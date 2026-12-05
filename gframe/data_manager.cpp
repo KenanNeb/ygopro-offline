@@ -42,8 +42,17 @@ bool DataManager::ReadDB(sqlite3* pDB) {
 		cd.code = code;
 		cd.ot = sqlite3_column_int(pStmt, 1);
 		cd.alias = sqlite3_column_int(pStmt, 2);
-		uint64_t setcode = static_cast<uint64_t>(sqlite3_column_int64(pStmt, 3));
-		write_setcode(cd.setcode, setcode);
+		if (sqlite3_column_type(pStmt, 3) == SQLITE_BLOB) {
+			// TDOANE databases store setcodes as a little-endian uint16 list
+			const int count = sqlite3_column_bytes(pStmt, 3) / 2;
+			const auto* bytes = static_cast<const unsigned char*>(sqlite3_column_blob(pStmt, 3));
+			std::memset(cd.setcode, 0, sizeof cd.setcode);
+			for (int i = 0; i < count && i < SIZE_SETCODE; ++i)
+				cd.setcode[i] = static_cast<uint16_t>(bytes[2 * i] | (bytes[2 * i + 1] << 8));
+		} else {
+			uint64_t setcode = static_cast<uint64_t>(sqlite3_column_int64(pStmt, 3));
+			write_setcode(cd.setcode, setcode);
+		}
 		cd.type = static_cast<decltype(cd.type)>(sqlite3_column_int64(pStmt, 4));
 		cd.attack = sqlite3_column_int(pStmt, 5);
 		cd.defense = sqlite3_column_int(pStmt, 6);

@@ -1,0 +1,92 @@
+// Loads every card in a cards.cdb into ocgcore and reports Lua script errors.
+// Usage: script_check <cards.cdb> <script_dir>
+#include <cstdio>
+#include <cstring>
+#include <string>
+#include <vector>
+#include <unordered_map>
+#include <sqlite3.h>
+#include "../../ocgcore/ocgapi.h"
+#include "../../ocgcore/card_data.h"
+#include "../../ocgcore/common.h"
+
+static std::unordered_map<uint32_t, card_data> g_cards;
+static std::string g_script_dir;
+static std::vector<uint8_t> g_buf;
+static std::vector<std::string> g_errors;
+
+static uint8_t* reader(const char* name, int* len) {
+	std::string n(name);
+	if (n.rfind("./script/", 0) == 0) n = n.substr(9);
+	std::string path = g_script_dir + "/" + n;
+	FILE* f = std::fopen(path.c_str(), "rb");
+	if (!f) return nullptr;
+	std::fseek(f, 0, SEEK_END); long sz = std::ftell(f); std::fseek(f, 0, SEEK_SET);
+	g_buf.resize(sz + 1);
+	*len = (int)std::fread(g_buf.data(), 1, sz, f);
+	std::fclose(f);
+	return g_buf.data();
+}
+static uint32_t sc_read_card(uint32_t code, card_data* data) {
+	auto it = g_cards.find(code);
+	if (it == g_cards.end()) { data->clear(); return 0; }
+	*data = it->second;
+	return 0;
+}
+static uint32_t msg_handler(intptr_t pduel, uint32_t type) {
+	char buf[1024];
+	get_log_message(pduel, buf);
+	g_errors.push_back(buf);
+	return 0;
+}
+
+int main(int argc, char** argv) {
+	if (argc < 3) { std::fprintf(stderr, "usage: %s cards.cdb script_dir\n", argv[0]); return 2; }
+	g_script_dir = argv[2];
+	sqlite3* db;
+	if (sqlite3_open_v2(argv[1], &db, SQLITE_OPEN_READONLY, nullptr) != SQLITE_OK) return 2;
+	sqlite3_stmt* st;
+	sqlite3_prepare_v2(db, "SELECT id,alias,setcode,type,atk,def,level,race,attribute FROM datas", -1, &st, nullptr);
+	std::vector<uint32_t> codes;
+	while (sqlite3_step(st) == SQLITE_ROW) {
+		card_data cd;
+		cd.code = sqlite3_column_int(st, 0);
+		cd.alias = sqlite3_column_int(st, 1);
+		if (sqlite3_column_type(st, 2) == SQLITE_BLOB) {
+			int n = sqlite3_column_bytes(st, 2) / 2;
+			const uint8_t* b = (const uint8_t*)sqlite3_column_blob(st, 2);
+			for (int i = 0; i < n && i < SIZE_SETCODE; ++i) cd.setcode[i] = b[2*i] | (b[2*i+1] << 8);
+		} else {
+			write_setcode(cd.setcode, (uint64_t)sqlite3_column_int64(st, 2));
+		}
+		cd.type = sqlite3_column_int(st, 3);
+		cd.attack = sqlite3_column_int(st, 4);
+		cd.defense = sqlite3_column_int(st, 5);
+		if (cd.type & TYPE_LINK) { cd.link_marker = cd.defense; cd.defense = 0; }
+		uint32_t lv = (uint32_t)sqlite3_column_int64(st, 6);
+		cd.level = lv & 0xff; cd.lscale = (lv >> 24) & 0xff; cd.rscale = (lv >> 16) & 0xff;
+		cd.race = sqlite3_column_int(st, 7);
+		cd.attribute = sqlite3_column_int(st, 8);
+		g_cards[cd.code] = cd;
+		if (!(cd.type & TYPE_TOKEN)) codes.push_back(cd.code);
+	}
+	sqlite3_finalize(st); sqlite3_close(db);
+	set_script_reader(reader);
+	set_card_reader(sc_read_card);
+	set_message_handler(msg_handler);
+	int fail = 0;
+	for (uint32_t code : codes) {
+		g_errors.clear();
+		intptr_t pduel = create_duel(code);
+		set_player_info(pduel, 0, 8000, 5, 1);
+		set_player_info(pduel, 1, 8000, 5, 1);
+		new_card(pduel, code, 0, 0, LOCATION_DECK, 0, POS_FACEDOWN_DEFENSE);
+		end_duel(pduel);
+		if (!g_errors.empty()) {
+			++fail;
+			std::printf("FAIL %u %s\n", code, g_errors[0].c_str());
+		}
+	}
+	std::printf("TOTAL %zu FAIL %d\n", codes.size(), fail);
+	return fail ? 1 : 0;
+}
