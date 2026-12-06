@@ -3,7 +3,11 @@
 #include "config.h"
 #include "single_duel.h"
 #include "netserver.h"
+#ifdef YGOPRO_SERVER_MODE
+#include "server_game.h"
+#else
 #include "game.h"
+#endif
 #include "data_manager.h"
 #include "deck_manager.h"
 #include "../ocgcore/mtrandom.h"

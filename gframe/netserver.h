@@ -12,6 +12,8 @@ private:
 	static size_t last_sent;
 	static bufferevent* disconnecting_bev;
 	static int WriteBufferEvent(bufferevent* bufev, const void* data, size_t size);
+	static bool BindServer(unsigned short port, unsigned int ip, unsigned short* out_actual_port, bool enable_broadcast);
+	static bool CreateDuelMode(HostInfo& info);
 
 	static bool CanWriteToPlayer(DuelPlayer* dp) {
 		return dp && dp->bev && dp->bev != disconnecting_bev;
@@ -19,6 +21,10 @@ private:
 
 public:
 	static bool StartServer(unsigned short port, unsigned int ip = 0, unsigned short* out_actual_port = nullptr, bool enable_broadcast = true);
+	// Headless server: the room exists from the start with these settings; clients only join.
+	static bool StartDedicated(unsigned short port, const HostInfo& info, const wchar_t* name, const wchar_t* pass);
+	// False once the server thread has finished (the room was closed).
+	static bool IsRunning();
 	static bool StartBroadcast();
 	static void StopServer();
 	static void StopBroadcast();

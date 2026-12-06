@@ -1,7 +1,12 @@
 #include "data_manager.h"
+#ifdef YGOPRO_SERVER_MODE
+#include "server_game.h"
+#else
 #include "game.h"
+#endif
 #include "client_card.h"
 #include "file_system.h"
+#include "plain_read_file.h"
 #include <sqlite3.h>
 
 namespace ygo {
@@ -117,7 +122,7 @@ bool DataManager::ReadDB(sqlite3* pDB) {
 	return true;
 }
 bool DataManager::LoadDB(const char* file) {
-	auto reader = IrrFileSystem->createAndOpenFile(file);
+	auto reader = OpenReadFile(IrrFileSystem, file);
 	if (reader == nullptr) {
 		mysnprintf(errmsg, "File does not exist or failed to unzip: %s", file);
 		return false;
@@ -525,7 +530,7 @@ unsigned char* DataManager::ScriptReaderEx(const char* script_path, int* slen) {
 	return nullptr;
 }
 unsigned char* DataManager::ReadScriptFromIrrFS(const char* script_name, int* slen) {
-	auto reader = dataManager.IrrFileSystem->createAndOpenFile(script_name);
+	auto reader = OpenReadFile(dataManager.IrrFileSystem, script_name);
 	if (!reader)
 		return nullptr;
 	int size = reader->read(scriptBuffer, sizeof scriptBuffer);

@@ -2,8 +2,13 @@
 #include <cerrno>
 #include "deck_manager.h"
 #include "data_manager.h"
+#ifdef YGOPRO_SERVER_MODE
+#include "server_game.h"
+#else
 #include "game.h"
+#endif
 #include "file_system.h"
+#include "plain_read_file.h"
 #include "network.h"
 
 namespace ygo {
@@ -284,7 +289,7 @@ FILE* DeckManager::OpenDeckFile(const wchar_t* file, const char* mode) {
 irr::io::IReadFile* DeckManager::OpenDeckReader(const wchar_t* file) {
 	char file2[256];
 	BufferIO::EncodeUTF8(file, file2);
-	auto reader = dataManager.IrrFileSystem->createAndOpenFile(file2);
+	auto reader = OpenReadFile(dataManager.IrrFileSystem, file2);
 	return reader;
 }
 bool DeckManager::LoadCurrentDeck(std::istringstream& deckStream, bool is_packlist) {

@@ -7,6 +7,7 @@ project "YGOPro"
 
     dofile("../irrlicht/defines.lua")
     files { "*.cpp", "*.h" }
+    removefiles { "server_main.cpp", "server_game.h" }
 
     includedirs { "../ocgcore" }
     links { "ocgcore" }
@@ -77,3 +78,58 @@ project "YGOPro"
 
     filter "system:linux"
         links { "GL", "X11", "dl", "pthread" }
+
+    filter {}
+
+-- Headless dedicated server: same network and duel code, no window, no Irrlicht library
+-- (only its headers, for the file-reader interface).
+project "YGOPro_Server"
+    kind "ConsoleApp"
+    rtti "Off"
+    targetname "ygopro_server"
+    defines { "YGOPRO_SERVER_MODE" }
+    dofile("../irrlicht/defines.lua")
+    files {
+        "server_main.cpp", "server_game.h", "plain_read_file.h",
+        "netserver.cpp", "netserver.h", "single_duel.cpp", "single_duel.h", "tag_duel.cpp", "tag_duel.h",
+        "data_manager.cpp", "data_manager.h", "deck_manager.cpp", "deck_manager.h",
+        "replay.cpp", "replay.h", "file_system.cpp", "file_system.h",
+    }
+
+    includedirs { "../ocgcore" }
+    links { "ocgcore" }
+
+    for _, name in ipairs({ "lua", "event", "sqlite", "lzma", "irrlicht" }) do
+        local upper = string.upper(name)
+        includedirs { _G[upper .. "_INCLUDE_DIR"] }
+        if name ~= "irrlicht" then
+            if _G["BUILD_" .. upper] then
+                links { name }
+            else
+                links { _G[upper .. "_LIB_NAME"] }
+                libdirs { _G[upper .. "_LIB_DIR"] }
+            end
+        end
+    end
+
+    if not BUILD_EVENT and not os.istarget("windows") then
+        links { EVENT_PTHREADS_LIB_NAME }
+    end
+
+    filter "system:windows"
+        links { "ws2_32", "iphlpapi" }
+        defines { "NOMINMAX=1", "WIN32_LEAN_AND_MEAN" }
+
+    filter "not action:vs*"
+        cppdialect "C++14"
+
+    filter { "system:windows", "action:gmake" }
+        linkoptions { "-static" }
+
+    filter "system:linux"
+        links { "dl", "pthread" }
+
+    filter "system:macosx"
+        links { "pthread" }
+
+    filter {}

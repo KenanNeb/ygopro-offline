@@ -264,6 +264,45 @@ jobs:
           miniaudio/
           !miniaudio/external/opus/dnn/
 
+  test-server-linux:
+    needs: prepare
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v6
+      with:
+        submodules: false
+
+    - name: Download prepare sources
+      uses: actions/download-artifact@v7
+      with:
+        name: dependencies-sources
+        path: .
+
+    - name: Install packages
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libevent-dev liblzma-dev libsqlite3-dev libfreetype-dev libjpeg-dev libpng-dev
+        pip install pytest
+
+    - name: Download premake
+      id: premake
+      uses: mercury233/action-cache-download-file@42a33307a0e00b163efaf26f29149a62d7bbd37d
+      with:
+        url: https://github.com/premake/premake-core/releases/download/v5.0.0/premake-5.0.0-linux.tar.gz
+        filename: premake5.tar.gz
+
+    - name: Build headless server
+      run: |
+        tar xf ${{ steps.premake.outputs.filepath }}
+        cp -pr premake/* .
+        ./premake5 gmake --no-audio
+        make -C build YGOPro_Server config=release -j4
+
+    - name: LAN protocol tests
+      run: python -m pytest tools/tests -v
+
   build-windows:
     needs: [prepare, prepare-static-dependencies]
     strategy:
@@ -421,6 +460,9 @@ jobs:
         $exe = Get-ChildItem -Recurse bin/release -Filter YGOPro.exe | Select-Object -First 1
         if (-not $exe) { throw "YGOPro.exe not found" }
         Copy-Item $exe.FullName "$out/YGOPro.exe"
+        $server = Get-ChildItem -Recurse bin/release -Filter ygopro_server.exe | Select-Object -First 1
+        if (-not $server) { throw "ygopro_server.exe not found" }
+        Copy-Item $server.FullName "$out/YGOPro_Server.exe"
         foreach ($d in @("script","textures","sound","fonts","skins","single","deck")) {
           if (Test-Path $d) { Copy-Item -Recurse $d "$out/$d" }
         }

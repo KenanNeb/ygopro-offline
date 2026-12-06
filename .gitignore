@@ -44,3 +44,4 @@
 /premake5
 /tools/script_check/script_check
 /pics
+__pycache__/

@@ -5,6 +5,8 @@
 #include "deck_manager.h"
 #include "mysocket.h"
 #include <thread>
+#include <atomic>
+#include <set>
 #include <unordered_map>
 #include <event2/event.h>
 #include <event2/listener.h>
@@ -22,6 +24,20 @@ namespace{
 	evconnlistener* listener{};
 	DuelMode* duel_mode{};
 	bool broadcast_enabled{};
+	std::atomic<bool> server_running{ false };
+	std::set<bufferevent*> closing_bevs{};
+
+	void FinishClosing(bufferevent* bev) {
+		closing_bevs.erase(bev);
+		bufferevent_free(bev);
+	}
+	void CloseAfterWrite(bufferevent* bev, void*) {
+		if(evbuffer_get_length(bufferevent_get_output(bev)) == 0)
+			FinishClosing(bev);
+	}
+	void CloseAfterWriteEvent(bufferevent* bev, short, void*) {
+		FinishClosing(bev);
+	}
 	unsigned char net_server_read[SIZE_NETWORK_BUFFER]{};
 
 	void DuelTimer(EventSocket, short, void* arg) {
@@ -37,7 +53,7 @@ int NetServer::WriteBufferEvent(bufferevent* bufev, const void* data, size_t siz
 	return bufferevent_write(bufev, data, size);
 }
 
-bool NetServer::StartServer(unsigned short port, unsigned int ip, unsigned short* out_actual_port, bool enable_broadcast) {
+bool NetServer::BindServer(unsigned short port, unsigned int ip, unsigned short* out_actual_port, bool enable_broadcast) {
 	if(net_evbase)
 		return false;
 	net_evbase = event_base_new();
@@ -70,7 +86,64 @@ bool NetServer::StartServer(unsigned short port, unsigned int ip, unsigned short
 		*out_actual_port = server_port;
 	broadcast_enabled = enable_broadcast;
 	evconnlistener_set_error_cb(listener, ServerAcceptError);
+	return true;
+}
+bool NetServer::StartServer(unsigned short port, unsigned int ip, unsigned short* out_actual_port, bool enable_broadcast) {
+	if(!BindServer(port, ip, out_actual_port, enable_broadcast))
+		return false;
+	server_running = true;
 	std::thread(ServerThread).detach();
+	return true;
+}
+bool NetServer::StartDedicated(unsigned short port, const HostInfo& info, const wchar_t* name, const wchar_t* pass) {
+	if(!BindServer(port, 0, nullptr, true))
+		return false;
+	HostInfo room = info;
+	if(!CreateDuelMode(room)) {
+		evconnlistener_free(listener);
+		listener = nullptr;
+		event_base_free(net_evbase);
+		net_evbase = nullptr;
+		return false;
+	}
+	BufferIO::CopyWideString(name, duel_mode->name);
+	BufferIO::CopyWideString(pass, duel_mode->pass);
+	StartBroadcast();
+	server_running = true;
+	std::thread(ServerThread).detach();
+	return true;
+}
+bool NetServer::IsRunning() {
+	return server_running;
+}
+bool NetServer::CreateDuelMode(HostInfo& info) {
+	if(info.rule > CURRENT_RULE)
+		info.rule = CURRENT_RULE;
+	if(info.mode > MODE_TAG)
+		info.mode = MODE_SINGLE;
+	bool found = false;
+	for (const auto& lflist : deckManager._lfList) {
+		if(info.lflist == lflist.hash) {
+			found = true;
+			break;
+		}
+	}
+	if (!found) {
+		if (deckManager._lfList.size())
+			info.lflist = deckManager._lfList[0].hash;
+		else
+			info.lflist = 0;
+	}
+	if (info.mode == MODE_SINGLE)
+		duel_mode = new SingleDuel(false);
+	else if (info.mode == MODE_MATCH)
+		duel_mode = new SingleDuel(true);
+	else if (info.mode == MODE_TAG)
+		duel_mode = new TagDuel();
+	else
+		return false;
+	duel_etimer = event_new(net_evbase, -1, EV_PERSIST, DuelTimer, duel_mode);
+	duel_mode->host_info = info;
 	return true;
 }
 bool NetServer::StartBroadcast() {
@@ -202,6 +275,9 @@ void NetServer::ServerThread() {
 		bufferevent_free(bit->first);
 	}
 	users.clear();
+	for(auto* bev : closing_bevs)
+		bufferevent_free(bev);
+	closing_bevs.clear();
 	evconnlistener_free(listener);
 	listener = nullptr;
 	if(broadcast_ev) {
@@ -219,6 +295,7 @@ void NetServer::ServerThread() {
 	duel_mode = nullptr;
 	event_base_free(net_evbase);
 	net_evbase = nullptr;
+	server_running = false;
 }
 void NetServer::DisconnectPlayer(DuelPlayer* dp) {
 	auto bit = users.find(dp->bev);
@@ -227,11 +304,21 @@ void NetServer::DisconnectPlayer(DuelPlayer* dp) {
 			dp->game->OnPlayerDisconnected(dp);
 			dp->game = nullptr;
 		}
-		bufferevent_flush(dp->bev, EV_WRITE, BEV_FLUSH);
-		bufferevent_disable(dp->bev, EV_READ);
-		bufferevent_free(dp->bev);
-		dp->bev = nullptr;
+		bufferevent* bev = dp->bev;
+		bufferevent_disable(bev, EV_READ);
 		users.erase(bit);
+		// bufferevent_flush does nothing on socket bufferevents, so freeing right away drops
+		// packets that are still queued (e.g. the version or join error the player should see).
+		// Close only after the output buffer has been sent, or after a short timeout.
+		if(evbuffer_get_length(bufferevent_get_output(bev)) > 0) {
+			closing_bevs.insert(bev);
+			bufferevent_setcb(bev, nullptr, CloseAfterWrite, CloseAfterWriteEvent, nullptr);
+			timeval timeout = { 3, 0 };
+			bufferevent_set_timeouts(bev, nullptr, &timeout);
+			bufferevent_enable(bev, EV_WRITE);
+		} else {
+			bufferevent_free(bev);
+		}
 	}
 }
 void NetServer::HandleCTOSPacket(DuelPlayer* dp, unsigned char* data, size_t len) {
@@ -323,36 +410,8 @@ void NetServer::HandleCTOSPacket(DuelPlayer* dp, unsigned char* data, size_t len
 		CTOS_CreateGame packet;
 		std::memcpy(&packet, pdata, sizeof packet);
 		auto pkt = &packet;
-		if(pkt->info.rule > CURRENT_RULE)
-			pkt->info.rule = CURRENT_RULE;
-		if(pkt->info.mode > MODE_TAG)
-			pkt->info.mode = MODE_SINGLE;
-		bool found = false;
-		for (const auto& lflist : deckManager._lfList) {
-			if(pkt->info.lflist == lflist.hash) {
-				found = true;
-				break;
-			}
-		}
-		if (!found) {
-			if (deckManager._lfList.size())
-				pkt->info.lflist = deckManager._lfList[0].hash;
-			else
-				pkt->info.lflist = 0;
-		}
-		if (pkt->info.mode == MODE_SINGLE) {
-			duel_mode = new SingleDuel(false);
-		}
-		else if (pkt->info.mode == MODE_MATCH) {
-			duel_mode = new SingleDuel(true);
-		}
-		else if (pkt->info.mode == MODE_TAG) {
-			duel_mode = new TagDuel();
-		}
-		else
+		if(!CreateDuelMode(pkt->info))
 			return;
-		duel_etimer = event_new(net_evbase, -1, EV_PERSIST, DuelTimer, duel_mode);
-		duel_mode->host_info = pkt->info;
 		BufferIO::NullTerminate(pkt->name);
 		BufferIO::NullTerminate(pkt->pass);
 		BufferIO::CopyCharArray(pkt->name, duel_mode->name);
