@@ -63,8 +63,8 @@ struct Config {
 	unsigned int enable_log{ 0x3 };
 	unsigned short serverport{ 7911 };
 	unsigned char textfontsize{ 14 };
-	wchar_t lasthost[100]{};
-	wchar_t lastport[10]{};
+	wchar_t lasthost[100]{ L"127.0.0.1" };
+	wchar_t lastport[10]{ L"7911" };
 	wchar_t nickname[20]{ L"Player" };
 	wchar_t gamename[20]{ L"Game" };
 	wchar_t roompass[20]{};
