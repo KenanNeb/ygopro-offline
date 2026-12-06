@@ -15,6 +15,9 @@
 #include <cstring>
 #include <string>
 #include <thread>
+#ifdef _WIN32
+#include <winsock2.h>
+#endif
 #include <event2/thread.h>
 #include "config.h"
 #include "netserver.h"

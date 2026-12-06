@@ -296,6 +296,7 @@ jobs:
     - name: Build headless server
       run: |
         tar xf ${{ steps.premake.outputs.filepath }}
+        chmod +x premake5
         cp -pr premake/* .
         ./premake5 gmake --no-audio
         make -C build YGOPro_Server config=release -j4
