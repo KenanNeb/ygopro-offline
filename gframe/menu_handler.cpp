@@ -9,6 +9,7 @@
 #include "single_mode.h"
 #include "sound_manager.h"
 #include "game.h"
+#include "local_ip.h"
 
 namespace ygo {
 
@@ -43,7 +44,16 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 				mainGame->device->closeDevice();
 				break;
 			}
+			case BUTTON_QUICK_HOST: {
+				mainGame->host_from_main_menu = true;
+				mainGame->btnHostConfirm->setEnabled(true);
+				mainGame->btnHostCancel->setEnabled(true);
+				mainGame->HideElement(mainGame->wMainMenu);
+				mainGame->ShowElement(mainGame->wCreateHost);
+				break;
+			}
 			case BUTTON_LAN_MODE: {
+				mainGame->host_from_main_menu = false;
 				mainGame->btnCreateHost->setEnabled(true);
 				mainGame->btnJoinHost->setEnabled(true);
 				mainGame->btnJoinCancel->setEnabled(true);
@@ -53,6 +63,7 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 			}
 			case BUTTON_JOIN_HOST: {
 				mainGame->bot_mode = false;
+				mainGame->show_host_ips = false;
 				mainGame->TrimText(mainGame->ebJoinHost);
 				mainGame->TrimText(mainGame->ebJoinPort);
 				wchar_t hoststr[100];
@@ -103,8 +114,11 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 				mainGame->bot_mode = false;
 				BufferIO::CopyWideString(mainGame->ebServerName->getText(), mainGame->gameConf.gamename);
 				if(!NetServer::StartServer(mainGame->gameConf.serverport)) {
+					// Usually another host or YGOPro_Server already uses the port.
+					wchar_t msg[256];
+					myswprintf(msg, dataManager.GetSysString(1268), (int)mainGame->gameConf.serverport);
 					soundManager.PlaySoundEffect(SOUND_INFO);
-					mainGame->env->addMessageBox(L"", dataManager.GetSysString(1402));
+					mainGame->env->addMessageBox(L"", msg);
 					break;
 				}
 				if(!DuelClient::StartClient(0x7f000001, mainGame->gameConf.serverport)) {
@@ -112,6 +126,21 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 					soundManager.PlaySoundEffect(SOUND_INFO);
 					mainGame->env->addMessageBox(L"", dataManager.GetSysString(1402));
 					break;
+				}
+				{
+					// Tell the host which address the other players should type in "Join Game".
+					std::wstring ips;
+					for (const auto& ip : GetLocalIPv4Addresses()) {
+						if (!ips.empty())
+							ips += L", ";
+						ips += ip;
+					}
+					if (ips.empty())
+						ips = L"127.0.0.1";
+					wchar_t line[256];
+					myswprintf(line, dataManager.GetSysString(1267), ips.c_str(), (int)mainGame->gameConf.serverport);
+					mainGame->stHostIPs->setText(line);
+					mainGame->show_host_ips = true;
 				}
 				mainGame->btnHostConfirm->setEnabled(false);
 				mainGame->btnHostCancel->setEnabled(false);
@@ -122,7 +151,10 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 				mainGame->btnJoinHost->setEnabled(true);
 				mainGame->btnJoinCancel->setEnabled(true);
 				mainGame->HideElement(mainGame->wCreateHost);
-				mainGame->ShowElement(mainGame->wLanWindow);
+				if(mainGame->host_from_main_menu)
+					mainGame->ShowElement(mainGame->wMainMenu);
+				else
+					mainGame->ShowElement(mainGame->wLanWindow);
 				break;
 			}
 			case BUTTON_HP_DUELIST: {
@@ -305,6 +337,7 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 				if(sel == -1)
 					break;
 				mainGame->bot_mode = true;
+				mainGame->show_host_ips = false;
 				constexpr unsigned int localhost = 0x7f000001;
 				unsigned short bot_server_port = 0;
 				unsigned int bot_server_listen = localhost;

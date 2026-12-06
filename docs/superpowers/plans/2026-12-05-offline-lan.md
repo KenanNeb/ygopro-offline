@@ -81,7 +81,7 @@ TDOANE skriptləri köhnə ola bilər; ən böyük risk budur.
 - Modify: `gframe/game.cpp` — əsas menyuda `LAN Mode` yerinə iki düymə: `Host Game` (yeni `BUTTON_QUICK_HOST`) və `Join Game` (`BUTTON_LAN_MODE`-u açır); host otağında öz IP-lərin göstərildiyi `stHostIPs` mətni
 - Modify: `gframe/menu_handler.cpp` — `BUTTON_QUICK_HOST`: host ayarları pəncərəsini açır (mövcud `BUTTON_CREATE_HOST` axını); host başlayanda `NetServer::StartServer(port)` false qaytarırsa → `system 1411`-ə yeni mətn "Port %d is already in use." göstərilir
 - Create: `gframe/local_ip.h/.cpp` — `std::vector<std::wstring> GetLocalIPv4Addresses()` (Windows: `GetAdaptersAddresses`, Linux: `getifaddrs`), loopback xaric
-- Modify: `strings.conf` — `!system 1260 Host Game`, `!system 1261 Join Game`, `!system 1262 Your IP: %ls  Port: %d`, `!system 1263 Port %d is already in use.`
+- Modify: `strings.conf` — `!system 1265 Host Game`, `!system 1266 Join Game`, `!system 1267 Your IP: %ls   Port: %d`, `!system 1268 Port %d is already in use.` (1260–1264 artıq "Master Rules" üçün istifadə olunur)
 
 **Interfaces:**
 - Produces: `GetLocalIPv4Addresses()`; `NetServer::StartServer` qaytarma dəyəri yoxlanılır.

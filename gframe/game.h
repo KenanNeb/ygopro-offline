@@ -337,6 +337,8 @@ public:
 	bool open_file{ false };
 	wchar_t open_file_name[256]{};
 	bool bot_mode{ false };
+	bool show_host_ips{ false };
+	bool host_from_main_menu{ false };
 	std::wstring pending_bot_executable;
 	std::vector<std::wstring> pending_bot_args;
 
@@ -426,6 +428,7 @@ public:
 	irr::gui::IGUIButton* btnWinResizeXL{};
 	//main menu
 	irr::gui::IGUIWindow* wMainMenu{};
+	irr::gui::IGUIButton* btnQuickHost{};
 	irr::gui::IGUIButton* btnLanMode{};
 	irr::gui::IGUIButton* btnSingleMode{};
 	irr::gui::IGUIButton* btnReplayMode{};
@@ -470,6 +473,7 @@ public:
 	irr::gui::IGUIComboBox* cbDeckSelect{};
 	irr::gui::IGUIStaticText* stHostPrepRule{};
 	irr::gui::IGUIStaticText* stHostPrepOB{};
+	irr::gui::IGUIStaticText* stHostIPs{};
 	irr::gui::IGUIButton* btnHostPrepReady{};
 	irr::gui::IGUIButton* btnHostPrepNotReady{};
 	irr::gui::IGUIButton* btnHostPrepStart{};
@@ -727,6 +731,7 @@ extern Game* mainGame;
 #define BUTTON_TEST_MODE			103
 #define BUTTON_DECK_EDIT			104
 #define BUTTON_MODE_EXIT			105
+#define BUTTON_QUICK_HOST			106
 #define LISTBOX_LAN_HOST			110
 #define BUTTON_JOIN_HOST			111
 #define BUTTON_JOIN_CANCEL			112
