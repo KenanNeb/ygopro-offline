@@ -464,7 +464,7 @@ jobs:
         $server = Get-ChildItem -Recurse bin/release -Filter ygopro_server.exe | Select-Object -First 1
         if (-not $server) { throw "ygopro_server.exe not found" }
         Copy-Item $server.FullName "$out/YGOPro_Server.exe"
-        foreach ($d in @("script","textures","sound","fonts","skins","single","deck")) {
+        foreach ($d in @("script","expansions","textures","sound","fonts","skins","single","deck")) {
           if (Test-Path $d) { Copy-Item -Recurse $d "$out/$d" }
         }
         foreach ($f in @("cards.cdb","strings.conf","lflist.conf","LICENSE")) { Copy-Item $f "$out/$f" }

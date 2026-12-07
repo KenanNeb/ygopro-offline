@@ -1,10 +1,7 @@
+FAIL 10000100 "CallCardFunction"(c10000100.initial_effect): attempt to call an error function
 FAIL 12028500 "CallCardFunction"(c12028500.initial_effect): attempt to call an error function
 FAIL 12028605 "CallCardFunction"(c12028605.initial_effect): attempt to call an error function
 FAIL 12028606 "CallCardFunction"(c12028606.initial_effect): attempt to call an error function
-FAIL 27927359 "CallCardFunction"(c76812113.initial_effect): attempt to call an error function
-FAIL 54415063 "CallCardFunction"(c76812113.initial_effect): attempt to call an error function
-FAIL 80316585 "CallCardFunction"(c76812113.initial_effect): attempt to call an error function
-FAIL 91932350 "CallCardFunction"(c76812113.initial_effect): attempt to call an error function
 FAIL 100200257 "CallCardFunction"(c100200257.initial_effect): attempt to call an error function
 FAIL 100200260 "CallCardFunction"(c100200260.initial_effect): attempt to call an error function
 FAIL 100200261 "CallCardFunction"(c100200261.initial_effect): attempt to call an error function
@@ -16,4 +13,4 @@ FAIL 700000138 [string "./script/c700000138.lua"]:2: attempt to index a nil valu
 FAIL 700000139 [string "./script/c700000139.lua"]:2: attempt to index a nil value (global 'c55226821')
 FAIL 700000140 [string "./script/c700000140.lua"]:2: attempt to index a nil value (global 'c61854111')
 FAIL 700000141 [string "./script/c700000141.lua"]:2: malformed number near '700000141.i'
-TOTAL 14612 FAIL 18
+TOTAL 14612 FAIL 15

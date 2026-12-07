@@ -1,0 +1,179 @@
+-- Engine functions that EDOPro has and our ocgcore does not.
+-- Duel functions go into EDO_ENV.Duel only; Card methods must be global (c:Method()) and
+-- none of these names exist in our engine, so TDOANE scripts are not affected.
+do
+local G=_G
+local D=EDO_ENV.Duel
+local function noop() end
+local function no() return false end
+
+D.EnableUnofficialProc=noop
+D.EnableUnofficialRace=noop
+D.EnableUnofficialAttribute=noop
+D.SetPossibleOperationInfo=noop
+D.AssumeReset=noop
+D.TagSwap=noop
+D.SortDeckbottom=noop
+D.AttackCostPaid=noop
+function D.IsAttackCostPaid() return true end
+function D.IsDuelType() return false end
+function D.GetPlayersCount() return 1 end
+function D.GetStartingHand() return 5 end
+function D.GetPlayerEffect(p,code)
+	return G.Duel.IsPlayerAffectedByEffect(p,code)
+end
+-- deterministic (replays must replay the same): no duel RNG is exposed to Lua
+function D.GetRandomNumber(min,max)
+	if max==nil then min,max=0,min end
+	return min
+end
+function D.RemoveCards(g)
+	if G.aux.GetValueType(g)=="Card" then g=G.Group.FromCards(g) end
+	return G.Duel.Exile(g,G.REASON_RULE)
+end
+function D.SelectFieldZone(p,count,s,o,filter)
+	return G.Duel.SelectField(p,count,s,o,filter or 0)
+end
+function D.AnnounceNumberRange(p,min,max,...)
+	local t={}
+	for i=min,max do t[#t+1]=i end
+	return G.Duel.AnnounceNumber(p,G.table.unpack(t))
+end
+function D.SelectCardsFromCodes(p,min,max,cancel,return_index,...)
+	local codes={...}
+	if #codes==0 then return nil end
+	local code=G.Duel.AnnounceCard(p,G.table.unpack(codes))
+	if return_index then
+		for i,c in G.ipairs(codes) do if c==code then return {code,i} end end
+	end
+	return code
+end
+-- Deck Master (Duel Links style) and Action Cards (ARC-V) are not supported by our engine
+D.IsDeckMaster=no
+function D.GetDeckMaster() return nil end
+D.SummonDeckMaster=noop
+D.ClearDeckMasterZone=noop
+G.Card.IsDeckMaster=G.Card.IsDeckMaster or no
+G.Card.MoveToDeckMasterZone=G.Card.MoveToDeckMasterZone or noop
+G.Card.IsVirus=G.Card.IsVirus or no
+G.Card.IsPlusOrMinus=G.Card.IsPlusOrMinus or no
+G.Card.IsActionCard=G.Card.IsActionCard or no
+G.Card.IsActionSpell=G.Card.IsActionSpell or no
+G.Card.IsActionTrap=G.Card.IsActionTrap or no
+G.Card.IsActionField=G.Card.IsActionField or no
+end
+
+-- Functions EDOPro's helper libraries call. Built from our engine's own functions where possible.
+do
+local G=_G
+local D=EDO_ENV.Duel
+local C,Gr,E=G.Card,G.Group,G.Effect
+local function noop() end
+local function no() return false end
+
+function D.GetReasonEffect() return nil end
+function D.GetReasonPlayer() return nil end
+function D.HasFlagEffect(p,code,ct) return G.Duel.GetFlagEffect(p,code)>=(ct or 1) end
+function D.GetMetatable(code) return G.rawget(G,"c"..code) end
+function D.LoadCardScript(code) return G.rawget(G,"c"..G.tostring(code):gsub("^c",""):gsub("%.lua$","")) end
+D.LoadCardScriptAlias=D.LoadCardScript
+function D.GetMasterRule() return 5 end
+function D.IsDamageStep() return G.Duel.GetCurrentPhase()==G.PHASE_DAMAGE end
+function D.GetTargetCards(e)
+	local g=G.Duel.GetChainInfo(0,G.CHAININFO_TARGET_CARDS)
+	if not g then return G.Group.CreateGroup() end
+	return g:Filter(G.Card.IsRelateToEffect,nil,e)
+end
+function D.GetTargetGroup(f,p,s,o,ex,...)
+	local extra={...}
+	return G.Duel.GetMatchingGroup(function(c) return c:IsCanBeEffectTarget() and (not f or f(c,G.table.unpack(extra))) end,p,s,o,ex)
+end
+function D.SelectEffect(p,...)
+	local opts,map={},{}
+	for i,opt in G.ipairs({...}) do
+		if opt[1] then opts[#opts+1]=opt[2]; map[#opts]=i end
+	end
+	if #opts==0 then return nil end
+	return map[G.Duel.SelectOption(p,G.table.unpack(opts))+1]
+end
+-- EDOPro: (tp,f,minc,maxc,use_hand,check,ex,...); ours: (tp,f,count,ex,...)
+function D.CheckReleaseGroupCost(tp,f,minc,maxc,use_hand,check,ex,...)
+	return G.Duel.CheckReleaseGroup(tp,f,minc or 1,ex,...)
+end
+function D.SelectReleaseGroupCost(tp,f,minc,maxc,use_hand,check,ex,...)
+	return G.Duel.SelectReleaseGroup(tp,f,minc or 1,maxc or minc or 1,ex,...)
+end
+D.CheckReleaseGroupSummon=function(c,tp,e,f,minc,maxc,last,...) return G.Duel.CheckReleaseGroup(tp,f,minc or 1,nil,...) end
+D.SelectReleaseGroupSummon=function(c,tp,e,f,minc,maxc,last,...) return G.Duel.SelectReleaseGroup(tp,f,minc or 1,maxc or minc or 1,nil,...) end
+function D.IsPlayerCanAdditionalTributeSummon() return false end
+function D.MoveToDeckTop(c) return G.Duel.MoveSequence(c,G.SEQ_DECKTOP) end
+function D.MoveToDeckBottom(c) return G.Duel.MoveSequence(c,G.SEQ_DECKBOTTOM) end
+function D.SummonOrSet(tp,c,ignore,e,min)
+	if c:IsSummonable(ignore,e,min) then return G.Duel.Summon(tp,c,ignore,e,min) end
+	return G.Duel.MSet(tp,c,ignore,e,min)
+end
+function D.PlaceFieldSpell(c,p,tp) return G.Duel.MoveToField(c,p,tp,G.LOCATION_FZONE,G.POS_FACEUP,true) end
+function D.ActivateFieldSpell(c,e,tp) return G.Duel.MoveToField(c,tp,tp,G.LOCATION_FZONE,G.POS_FACEUP,true) end
+function D.GetCardSetcodeFromCode() return nil end
+function D.GetZoneWithLinkedCount() return 0 end
+function D.AskAny(desc) return G.Duel.SelectYesNo(0,desc) or G.Duel.SelectYesNo(1,desc) end
+function D.AskEveryone(desc) return G.Duel.SelectYesNo(0,desc) and G.Duel.SelectYesNo(1,desc) end
+function D.CallCoin(p) return G.Duel.SelectOption(p,60,61)==G.Duel.TossCoin(p,1) end
+function D.CountHeads(...) local n=0 for _,v in G.ipairs({...}) do if v==1 then n=n+1 end end return n end
+function D.CountTails(...) local n=0 for _,v in G.ipairs({...}) do if v==0 then n=n+1 end end return n end
+function D.AnnounceAnotherAttribute(g,p) local a=0 for c in G.aux.Next(g) do a=a|c:GetAttribute() end return G.Duel.AnnounceAttribute(p,1,G.ATTRIBUTE_ALL&~a) end
+function D.AnnounceAnotherRace(g,p) local r=0 for c in G.aux.Next(g) do r=r|c:GetRace() end return G.Duel.AnnounceRace(p,1,G.RACE_ALL&~r) end
+function D.GoatConfirm(tp,loc) end
+function D.GetPossibleOperationInfo() return false end
+function D.CheckPendulumZones(p) return G.Duel.CheckLocation(p,G.LOCATION_PZONE,0) or G.Duel.CheckLocation(p,G.LOCATION_PZONE,1) end
+
+-- Group methods (do not exist in our engine)
+function Gr.Includes(g1,g2) for c in G.aux.Next(g2) do if not g1:IsContains(c) then return false end end return true end
+function Gr.Match(g,f,ex,...)
+	local extra={...}
+	local rm=g:Filter(function(c) return (f and not f(c,G.table.unpack(extra))) end,nil)
+	if ex then if G.aux.GetValueType(ex)=="Card" then rm:AddCard(ex) else rm:Merge(ex) end end
+	g:Sub(rm)
+	return g
+end
+function Gr.Split(g,f,ex,...)
+	local yes=g:Filter(f,ex,...)
+	return yes,g-yes
+end
+function Gr.GetBitwiseOr(g,f,...) local v=0 for c in G.aux.Next(g) do v=v|(f(c,...) or 0) end return v end
+
+-- Card methods
+function C.GetCardEffect(c,code) return c:IsHasEffect(code) end
+function C.GetCardID(c) return c:GetRealFieldID() end
+function C.IsSummonCode(c,sc,st,tp,...) return c:IsCode(...) end
+function C.IsOriginalType(c,t) return c:GetOriginalType()&t~=0 end
+function C.IsOriginalAttribute(c,a) return c:GetOriginalAttribute()&a~=0 end
+function C.IsOriginalRace(c,r) return c:GetOriginalRace()&r~=0 end
+function C.IsOriginalCode(c,...) for _,code in G.ipairs({...}) do if c:GetOriginalCode()==code then return true end end return false end
+C.IsDeleted=no
+C.Cover=noop
+function C.GetOwnEffects() return {} end
+function C.GetLinkMarker(c) return 0 end
+
+-- Effect methods
+function E.GetReset() return 0,0 end
+function E.GetCountLimit() return 0 end
+E.RestoreCountLimit=noop
+function E.GetTargetRange() return 0,0 end
+E.SetReasonPlayer=noop
+end
+
+do
+local G=_G
+local C=G.Card
+-- EDOPro c:Alias(): the code the card is treated as
+function C.Alias(c) return c:GetOriginalCodeRule() end
+-- EDOPro c:EnableUnsummonable(): "Cannot be Normal Summoned/Set"
+function C.EnableUnsummonable(c)
+	local e=G.Effect.CreateEffect(c)
+	e:SetType(G.EFFECT_TYPE_SINGLE)
+	e:SetProperty(G.EFFECT_FLAG_CANNOT_DISABLE+G.EFFECT_FLAG_UNCOPYABLE)
+	e:SetCode(G.EFFECT_UNSUMMONABLE_CARD)
+	c:RegisterEffect(e)
+end
+end
