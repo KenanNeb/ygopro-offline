@@ -2,6 +2,7 @@
 #define GAME_H
 
 #include "config.h"
+#include "character_view.h"
 #include "mysignal.h"
 #include "client_field.h"
 #include "deck_con.h"
@@ -71,6 +72,7 @@ struct Config {
 	//path
 	wchar_t lastcategory[256]{};
 	wchar_t lastdeck[256]{};
+	uint8_t character{ 0 };	// 0 = none, 1 = Kai Valen, 2 = Nyra Vex
 	char textfont[256]{};
 	char numfont[256]{};
 	wchar_t bot_deck_path[256]{ L"./botdeck" };
@@ -351,6 +353,7 @@ public:
 	std::vector<std::wstring> anime_series_shown;
 	std::vector<std::wstring> anime_characters_shown;
 	std::vector<size_t> anime_decks_shown;   // indexes into anime_decks
+	CharacterView characterView;
 	void LoadAnimeIndex();
 	void RefreshAnimeSeries();
 	void RefreshAnimeCharacters();
@@ -446,6 +449,7 @@ public:
 	irr::gui::IGUIWindow* wMainMenu{};
 	irr::gui::IGUIButton* btnQuickHost{};
 	irr::gui::IGUIButton* btnAnimeGames{};
+	irr::gui::IGUIComboBox* cbCharacterSelect{};
 	//anime games: Series -> Character -> Deck
 	irr::gui::IGUIWindow* wAnimeGames{};
 	irr::gui::IGUIListBox* lstAnimeSeries{};
@@ -919,6 +923,7 @@ extern Game* mainGame;
 #define BUTTON_IMPORT_DECK_CODE		343
 #define BUTTON_EXPORT_DECK_CODE		344
 #define COMBOBOX_LFLIST				349
+#define COMBOBOX_HP_CHARACTER		350
 
 #define BUTTON_CLEAR_LOG			350
 #define LISTBOX_LOG					351

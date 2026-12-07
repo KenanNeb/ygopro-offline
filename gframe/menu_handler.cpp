@@ -682,6 +682,11 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 				mainGame->RefreshBot();
 				break;
 			}
+			case COMBOBOX_HP_CHARACTER: {
+				int c = mainGame->cbCharacterSelect->getSelected();
+				mainGame->gameConf.character = (c >= 0 && c <= 2) ? (uint8_t)c : 0;
+				break;
+			}
 			case COMBOBOX_HP_CATEGORY: {
 				int catesel = mainGame->cbCategorySelect->getSelected();
 				if(catesel == 3) {

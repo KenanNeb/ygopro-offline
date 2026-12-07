@@ -365,6 +365,11 @@ bool Game::Initialize() {
 	cbCategorySelect = env->addComboBox(irr::core::rect<irr::s32>(10, 230, 138, 255), wHostPrepare, COMBOBOX_HP_CATEGORY);
 	cbCategorySelect->setMaxSelectionRows(10);
 	cbDeckSelect = env->addComboBox(irr::core::rect<irr::s32>(142, 230, 340, 255), wHostPrepare);
+	// character standing beside the field during the duel
+	cbCharacterSelect = env->addComboBox(irr::core::rect<irr::s32>(345, 230, 470, 255), wHostPrepare, COMBOBOX_HP_CHARACTER);
+	for(int i = 0; i < 3; ++i)
+		cbCharacterSelect->addItem(dataManager.GetSysString(1811 + i));
+	cbCharacterSelect->setSelected(gameConf.character < 3 ? gameConf.character : 0);
 	cbDeckSelect->setMaxSelectionRows(10);
 	btnHostPrepReady = env->addButton(irr::core::rect<irr::s32>(170, 180, 270, 205), wHostPrepare, BUTTON_HP_READY, dataManager.GetSysString(1218));
 	btnHostPrepNotReady = env->addButton(irr::core::rect<irr::s32>(170, 180, 270, 205), wHostPrepare, BUTTON_HP_NOTREADY, dataManager.GetSysString(1219));
@@ -1089,6 +1094,8 @@ void Game::MainLoop() {
 				soundManager.PlayBGM(BGM_DUEL);
 			DrawBackImage(imageManager.tBackGround);
 			DrawBackGround();
+			// characters beside the field, behind the cards: you on the left of the field, the opponent top-right
+			characterView.Draw(driver, device->getTimer()->getTime(), Resize(300, 235, 460, 470), Resize(850, 45, 1010, 245));
 			DrawCards();
 			DrawMisc();
 			smgr->drawAll();
@@ -1693,6 +1700,9 @@ void Game::LoadConfig(const char* file) {
 				BufferIO::DecodeUTF8(valbuf, gameConf.roompass);
 			} else if (!std::strcmp(strbuf, "lastcategory")) {
 				BufferIO::DecodeUTF8(valbuf, gameConf.lastcategory);
+			} else if (!std::strcmp(strbuf, "character")) {
+				int c = std::atoi(valbuf);
+				gameConf.character = (c >= 0 && c <= 2) ? (uint8_t)c : 0;
 			} else if (!std::strcmp(strbuf, "lastdeck")) {
 				BufferIO::DecodeUTF8(valbuf, gameConf.lastdeck);
 			} else if(!std::strcmp(strbuf, "bot_deck_path")) {
@@ -1723,6 +1733,7 @@ void Game::SaveConfig() {
 	std::fprintf(fp, "lastcategory = %s\n", linebuf);
 	BufferIO::EncodeUTF8(gameConf.lastdeck, linebuf);
 	std::fprintf(fp, "lastdeck = %s\n", linebuf);
+	std::fprintf(fp, "character = %d\n", (int)gameConf.character);
 	std::fprintf(fp, "textfont = %s %d\n", gameConf.textfont, gameConf.textfontsize);
 	std::fprintf(fp, "numfont = %s\n", gameConf.numfont);
 	std::fprintf(fp, "serverport = %d\n", gameConf.serverport);

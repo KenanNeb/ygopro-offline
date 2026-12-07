@@ -104,6 +104,7 @@ void SingleMode::SinglePlayThread() {
 	mainGame->dInfo.isStarted = true;
 	mainGame->dInfo.isFinished = false;
 	mainGame->dInfo.isSingleMode = true;
+	mainGame->characterView.Request(0, mainGame->gameConf.character);
 	mainGame->device->setEventReceiver(&mainGame->dField);
 	mainGame->gMutex.unlock();
 	std::vector<unsigned char> engineBuffer;

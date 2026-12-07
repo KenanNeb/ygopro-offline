@@ -2,6 +2,7 @@
 #define CHARACTER_VIEW_H
 
 #include <irrlicht.h>
+#include <mutex>
 #include "character_anim.h"
 
 namespace ygo {
@@ -11,6 +12,9 @@ namespace ygo {
 // character is simply not drawn.
 class CharacterView {
 public:
+	// Any thread: ask for a character (0 = none); it is loaded at the next Draw on the render thread.
+	void Request(int side, uint8_t character_id);
+	// Render thread only (creates textures).
 	bool Load(irr::video::IVideoDriver* driver, int side, uint8_t character_id);
 	void Unload(int side);
 	void PlayAttack(int side, uint32_t now_ms);
@@ -27,6 +31,9 @@ private:
 	};
 	Side sides_[2];
 	CharacterClock clock_;
+	std::mutex pending_mutex_;
+	uint8_t pending_[2]{};
+	bool has_pending_[2]{};
 	void DrawSide(irr::video::IVideoDriver* driver, int side, uint32_t now_ms, const irr::core::recti& area, bool mirror);
 };
 

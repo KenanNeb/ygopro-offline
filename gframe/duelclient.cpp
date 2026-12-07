@@ -254,6 +254,8 @@ void DuelClient::ClientEvent(bufferevent* bev, short events, void* ctx) {
 					mainGame->closeDoneSignal.Wait();
 					mainGame->gMutex.lock();
 					mainGame->dInfo.isStarted = false;
+		mainGame->characterView.Request(0, 0);
+		mainGame->characterView.Request(1, 0);
 					mainGame->dInfo.isInDuel = false;
 					mainGame->dInfo.isFinished = false;
 					mainGame->is_building = false;
@@ -668,6 +670,8 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 	}
 	case STOC_DUEL_START: {
 		mainGame->HideElement(mainGame->wHostPrepare);
+		if(mainGame->dInfo.player_type < 7)  // a duelist: show my own character on my side
+			mainGame->characterView.Request(0, mainGame->gameConf.character);
 		mainGame->WaitFrameSignal(11);
 		mainGame->gMutex.lock();
 		mainGame->dField.Clear();
@@ -3489,6 +3493,7 @@ bool DuelClient::ClientAnalyze(unsigned char* msg, size_t len) {
 		int sa = BufferIO::Read<uint8_t>(pbuf);
 		BufferIO::Read<uint8_t>(pbuf);
 		mainGame->dField.attacker = mainGame->dField.GetCard(ca, la, sa);
+		mainGame->characterView.PlayAttack(ca, mainGame->device->getTimer()->getTime());
 		int cd = mainGame->LocalPlayer(BufferIO::Read<uint8_t>(pbuf));
 		unsigned int ld = BufferIO::Read<uint8_t>(pbuf);
 		int sd = BufferIO::Read<uint8_t>(pbuf);

@@ -55,6 +55,14 @@ bool CharacterView::Load(irr::video::IVideoDriver* driver, int side, uint8_t cha
 	return true;
 }
 
+void CharacterView::Request(int side, uint8_t character_id) {
+	if(side < 0 || side > 1)
+		return;
+	std::lock_guard<std::mutex> lock(pending_mutex_);
+	pending_[side] = character_id;
+	has_pending_[side] = true;
+}
+
 void CharacterView::Unload(int side) {
 	if(side < 0 || side > 1)
 		return;
@@ -67,6 +75,25 @@ void CharacterView::PlayAttack(int side, uint32_t now_ms) {
 }
 
 void CharacterView::Draw(irr::video::IVideoDriver* driver, uint32_t now_ms, const irr::core::recti& you, const irr::core::recti& opp) {
+	// load what other threads asked for: textures must be created on the render thread
+	for(int side = 0; side < 2; ++side) {
+		uint8_t id = 0;
+		bool load = false;
+		{
+			std::lock_guard<std::mutex> lock(pending_mutex_);
+			if(has_pending_[side]) {
+				id = pending_[side];
+				load = true;
+				has_pending_[side] = false;
+			}
+		}
+		if(load) {
+			if(id)
+				Load(driver, side, id);
+			else
+				Unload(side);
+		}
+	}
 	DrawSide(driver, 0, now_ms, you, false);
 	// the opponent stands on the other side of the field and faces the other way
 	DrawSide(driver, 1, now_ms, opp, true);
