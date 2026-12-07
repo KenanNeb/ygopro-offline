@@ -1,0 +1,70 @@
+{"id": 511000312, "desc": "Hər iki oyunçu 1 kart çəkir."}
+{"id": 511000313, "desc": "Zərər Mərhələsi zamanı, idarə etdiyin \"Destiny HERO - Plasma\"-ya rəqibinin canavarı hücum edəndə və \"D - Force\" Destənin üstündə üzüyuxarı olanda: Hücum edən canavarın ATK-sı yarıya enir və \"Destiny HERO - Plasma\" 1500 ATK qazanır."}
+{"id": 511000314, "desc": "İdarə etdiyin 1 Təchizat Kartını məhv et; bu növbənin Döyüş Fazasını keç."}
+{"id": 511000315, "desc": "Bu kart aktivləşdiriləndə, oyunçu(lar)ın əlində 4-dən çox kart varsa, əllərində 4 kart qalana qədər kartları Qəbiristanlığa göndərməlidirlər. Oyunçunun əlində 5 və ya daha çox kart olarsa, əlində 4 kart qalana qədər dərhal kartları Qəbiristanlığa göndərməlidir."}
+{"id": 511000318, "desc": "Döyüş zərəri alanda: Rəqibin bu effektlərdən 1-ni seçib tətbiq edir.\n● Təsadüfi 1 kartı at.\n● Rəqibin əlinə baxır, oradan 1 kart seçir və onu öz əlinə əlavə edir."}
+{"id": 511000319, "desc": "Yalnız idarə etdiyin canavara təchiz et. Təchiz edilmiş canavar 300 ATK qazanır. Hər növbədə bir dəfə: Rəqibinin idarə etdiyi 1 canavarı hədəf ala bilərsən; onun Döyüş Mövqeyini dəyiş. Təchiz edilmiş canavar hücum üçün yalnız rəqibinin ən aşağı ATK-lı Hücum Mövqeyli canavarını hədəf ala bilər."}
+{"id": 511000320, "desc": "Üzüqoylu bu kart sahədən ələ qaytarılanda: Rəqibinə 1000 zərər vur və 1000 LP qazan."}
+{"id": 511000321, "desc": "Canavar və üzüqoylu Sehr/Tələ idarə edirsənsə: Rəqibin bu effektlərdən 1-ni seçib tətbiq edir:\n● Rəqibinin idarə etdiyi 1 canavarın idarəsini ələ al.\n● Rəqibinin idarə etdiyi üzüqoylu 1 Sehr/Tələnin idarəsini ələ al."}
+{"id": 511000322, "desc": "Qəbiristanlığından bu növbə döyüşdə məhv edilmiş \"Ojama Yellow\", \"Ojama Green\" və \"Ojama Black\"-i Xüsusi Çağırışla çağır."}
+{"id": 511000323, "desc": "Əlin açıq şəkildə oyna. Hər növbədə bir dəfə, rəqibinin Gözləmə Fazası zamanı: Rəqibinə 600 zərər vur."}
+{"id": 511000326, "desc": "Təchiz edilmiş canavarın ATK və DEF-inin yerini dəyiş."}
+{"id": 511000328, "desc": "Hər növbədə bir dəfə, idarə etdiyin canavar bu növbə ilk dəfə rəqibinin idarə etdiyi canavarla döyüşərsə: O, döyüşdə məhv edilə bilməz və həmin döyüşdən döyüş zərəri almırsan, sonra rəqibin 1 kart çəkir."}
+{"id": 511000329, "desc": "Döyüş Fazan zamanı, təchiz edilmiş canavarın adi hücumuna əlavə olaraq bir hücum daha qazanması üçün 1 canavarı qurban verə bilərsən. O, bu effektdən istifadə edərək hücum edərsə, rəqibinə birbaşa hücum edə bilməz."}
+{"id": 511000330, "desc": "Rəqibinin Qəbiristanlığındakı ATK-sı 2000 və ya çox olan 1 canavarı hədəf al; onu rəqibinin tərəfinə Xüsusi Çağırışla çağır, sonra Qəbiristanlığından 1 Sehri əlinə əlavə et.\n\n(Bu kart həmişə \"Earth\" kartı sayılır.)"}
+{"id": 511000331, "desc": "Əlində bu kartdan başqa 1 və ya daha çox kart varsa: 2 kart çək, sonra əlindən 3 kartı Destənin üstünə qaytar."}
+{"id": 511000332, "desc": "Təchiz edilmiş canavar 300 ATK qazanır. Hər növbədə bir dəfə: Rəqibinin idarə etdiyi 1 Füzyon Canavarını hədəf ala bilərsən; onu Əlavə Destəyə qaytar, sonra onu Füzyon Çağırışı ilə çağırmaq üçün istifadə edilmiş bütün Füzyon Materialları rəqibinin Qəbiristanlığındadırsa, onları rəqibinin tərəfinə Xüsusi Çağırışla çağır. Rəqibin \"Polymerization\" aktivləşdirəndə: Üzüyuxarı bu kartı Qəbiristanlığa göndərə bilərsən; onun aktivləşməsini ləğv et və belə etsən, onu məhv et."}
+{"id": 511000333, "desc": "Bu effektlərdən 1-ni tətbiq et.\n● 1 kart çək.\n● Səviyyəsi 4 və ya aşağı olan canavarlar birinci növbədə hücum edə bilər."}
+{"id": 511000334, "desc": "Heç bir oyunçu ATK-sı 1000 və ya çox olan canavarlarla birbaşa hücum elan edə bilməz. ATK-sı 1000-dən az olan canavarın birbaşa hücumu ilə döyüş zərəri alsan: 1 kart çək."}
+{"id": 511000335, "desc": "İdarə etdiyin üzüyuxarı \"Ojama\" canavarı məhv edilib Qəbiristanlığa göndəriləndə: Həmin kartı Desteyə qaytar və 2 kart çək, sonra 1 kart at."}
+{"id": 511000336, "desc": "Sahədəki üzüqoylu bu kart Qəbiristanlığa göndəriləcəksə, əvəzində onu sürgün et. İdarə etdiyin canavar döyüşdə məhv edilib Qəbiristanlığa göndəriləndə: Bu kartı Qəbiristanlığından sürgün edə, sonra Qəbiristanlığındakı 1 \"Ojama\" canavarını hədəf ala bilərsən; onu Xüsusi Çağırışla çağır."}
+{"id": 511000349, "desc": "Rəqibin 2 kart çəkir; Qəbiristanlığından 1 canavarı əlinə əlavə et."}
+{"id": 511000370, "desc": "Rəqibinin növbəsi zamanı: Rəqibinin idarə etdiyi üzüyuxarı 1 canavarı məhv et və məhv edilən canavarla eyni Səviyyə, Növ, Atribut, ATK və DEF-ə malik 1 \"Selection Token\" Xüsusi Çağırışla çağır, lakin o, Son Fazası zamanı məhv edilir."}
+{"id": 511000372, "desc": "Rəqibinin idarə etdiyi 1 canavarı hədəf al; bu növbə canavar qurban versən, sanki onu idarə edirmişsən kimi həmin canavarı qurban verməlisən. Sonra rəqibin 1000 LP qazanır."}
+{"id": 511000373, "desc": "İdarə etdiyin bütün canavarları və bütün əlini Destəyə qarışdır, sonra 5 kart çək."}
+{"id": 511000376, "desc": "Rəqibin hücum elan edəndə: Sahədəki bütün canavarları rəqibinin Qəbiristanlığına göndər."}
+{"id": 511000378, "desc": "Adi Çağırışla çağırıla/üzüqoylu qoyula bilməz. \"A Deal with Dark Ruler\" ilə Xüsusi Çağırışla çağırılmalıdır. Bu kart hər Döyüş Fazası zamanı canavarlara 4-ə qədər hücum edə bilər. Hər növbədə bir dəfə, Son Fazan zamanı: Bu kart 500 ATK itirir."}
+{"id": 511000381, "desc": "İdarə etdiyin bütün kartları və əlindəki bütün kartları sürgün et; rəqibinin idarə etdiyi hər kart üçün 1 kart çək, sonra Destendəki bütün kartları sürgün et. Bu növbə ərzində sürgün edilmiş kart(lar)ı hədəf alan effektlərin ləğv olunur."}
+{"id": 511000382, "desc": "Yalnız \"Exodius the Ultimate Forbidden Lord\" idarə edirsənsə, rəqibinin canavarı hücum elan edəndə aktivləşdir: Həmin hücumu ləğv et və Döyüş Fazasını bitir. \"Exodius the Ultimate Forbidden Lord\" idarə etdiyin vaxt rəqibinin canavarı hücum elan edərsə: Hücumu ləğv edib Döyüş Fazasını bitirə bilərsən. \"Exodius the Ultimate Forbidden Lord\" sahəni tərk etsə, bu kartı məhv et."}
+{"id": 511000383, "desc": "\"Exodius the Ultimate Forbidden Lord\" idarə etdiyin müddətcə: Son Fazasına qədər rəqibinin idarə etdiyi və/və ya bu növbə oynadığı bütün kartların effektlərini ləğv et."}
+{"id": 511000400, "desc": "Rəqibin hücum elan edəndə: Hücum hədəfini hücum edən canavar istisna olmaqla rəqibinin idarə etdiyi canavara dəyiş."}
+{"id": 511000408, "desc": "Yalnız rəqibinin canavarı hücum edəndə aktivləşdir. Bu hücumdan aldığın istənilən döyüş zərərinin yarısı rəqibinə də vurulur."}
+{"id": 511000410, "desc": "Toon Canavarının hücumu ləğv ediləndə: Bu növbə Döyüş Fazanı yenidən keçirə bilərsən."}
+{"id": 511000411, "desc": "Əlindən istənilən sayda kartı at, sonra sahədəki 1 canavarı hədəf al; o, Döyüş Fazasının sonuna qədər atılan hər kart üçün 500 ATK qazanır."}
+{"id": 511000412, "desc": "Yalnız rəqibinin canavarı hücum elan edəndə aktivləşdir. Zərər Mərhələsinin sonunda, rəqibinin canavarı hücum edibsə: Rəqibinə 500 zərər vur."}
+{"id": 511000413, "desc": "İdarə etdiyin canavar rəqibinin canavarı ilə döyüşdə məhv ediləndə: İdarə etdiyin üzüyuxarı Hücum Mövqeyli 1 canavarın Zərər Mərhələsinin sonuna qədər həmin rəqib canavarının ATK-sının yarısı qədər ATK qazanmasını və həmin rəqib canavarı ilə döyüşməsini təmin edə bilərsən."}
+{"id": 511000414, "desc": "Təchiz edilmiş canavar hücum edə və ya döyüş mövqeyini dəyişə bilməz və effekt(lər)i ləğv olunur. Təchiz edilmiş kart məhv edilib Qəbiristanlığa göndəriləndə təchiz edilmiş canavarı idarə edən oyunçuya 500 zərər vur."}
+{"id": 511000415, "desc": "Əlindəki bütün kartları Qəbiristanlığa göndər; Destendən 1 Sehri əlinə əlavə et."}
+{"id": 511000416, "desc": "Təchiz edilmiş canavar 400 ATK qazanır. Bu kartı təchiz edəndə rəqibinin idarə etdiyi bütün Əjdaha Növlü canavarları məhv et və sürgün et. Zərər hesablanmasından əvvəl, təchiz edilmiş canavar Əjdaha Növlü canavarla döyüşərsə: Həmin canavarı məhv et."}
+{"id": 511000417, "desc": "Döyüş zərəri alacaqsansa: Aldığın zərər alacağın zərərin 10%-i olur."}
+{"id": 511000419, "desc": "Hər növbədə bir dəfə, Əsas Fazan zamanı: Rəqibinin Destəsinin üst 3 kartına baxa bilərsən və belə etsən, onları istənilən ardıcıllıqla onun Destəsinin üstünə qoy."}
+{"id": 511000420, "desc": "Hər növbədə bir dəfə: 1 kart növü (Canavar, Sehr və ya Tələ) elan edə bilərsən; rəqibinin Destəsinin üst kartını göstər və elan edilən növdəndirsə, rəqibin onu öz sahəsinə üzüqoylu qoyur."}
+{"id": 511000421, "desc": "Hər növbədə bir dəfə: 1 kart adı elan edə, sonra rəqibinin idarə etdiyi üzüqoylu 1 kartı hədəf ala bilərsən; üzüqoylu kartı göstər və elan edilən kartdırsa, onu sürgün et."}
+{"id": 511000422, "desc": "1 canavarı qurban ver, sonra 1 canavarı hədəf al; o, Son Fazasına qədər qurban verilən canavarın DEF-i qədər ATK qazanır."}
+{"id": 511000423, "desc": "Döyüş Fazan zamanı, idarə etdiyin canavar rəqibinin canavarı ilə döyüşərsə və rəqibin canavarı həmin döyüşdə məhv edilməzsə: 1 kart çək."}
+{"id": 511000424, "desc": "Rəqibinin canavarı hücum elan edəndə: 1 kart at; hücum rəqibinə birbaşa hücuma çevrilir, lakin onun bu döyüşdən alacağı döyüş zərəri 1000 olur."}
+{"id": 511000426, "desc": "Rəqibinin idarə etdiyi 1 canavarı hədəf al; o, 800 ATK itirir, sonra 800 LP qazan, onun effektləri aktivləşdirilə bilməz və o, qurban verilə bilməz."}
+{"id": 511000427, "desc": "Rəqibinin növbəsi zamanı əlindən 2 kart ataraq bu kartı əlindən aktivləşdirə bilərsən. İdarə etdiyin canavar məhv ediləndə bu növbənin Döyüş Fazasını bitir."}
+{"id": 511000428, "desc": "Hər iki oyunçu növbədə yalnız 1 canavar qurban verə bilər."}
+{"id": 511000439, "desc": "Rəqibinin canavarı hücum elan edəndə: Hücumu ləğv et, sonra Döyüş Fazasını bitir. Həmçinin 1 kart çək."}
+{"id": 511000440, "desc": "\"Guardian\" canavarı hücum hədəfi seçiləndə: Həmin canavarı boş Canavar Kart Zonasına köçür, sonra Destendən 1 Təchizat Sehrini idarə etdiyin uyğun canavara təchiz et."}
+{"id": 511000441, "desc": "Destendən 3 Əjdaha Növlü canavarı Qəbiristanlığa göndər, sonra idarə etdiyin 1 Əjdaha Növlü canavarı hədəf al; o, Son Fazasına qədər 1000 ATK qazanır. Bu kartı aktivləşdirdiyin növbə Adi və ya Xüsusi Çağırış edə bilməzsən."}
+{"id": 511000442, "desc": "Rəqibin hücum elan edəndə: Bu kartı hücum edən canavara təchiz et. Onunla döyüşən canavarlar döyüşdə məhv edilə bilməz."}
+{"id": 511000443, "desc": "Yalnız Heyvan-Döyüşçü Növlü canavara təchiz et. O, birbaşa hücum edə bilər."}
+{"id": 511000444, "desc": "Hər növbədə bir dəfə: Destendən 1 Heyvan-Döyüşçü Növlü canavarı əlinə əlavə edə bilərsən. Üzüyuxarı bu kart Hücum Mövqeyində olduğu müddətcə bütün Heyvan-Döyüşçü Növlü canavarlar 400 ATK qazanır."}
+{"id": 511000445, "desc": "İdarə etdiyin \"Path to Destiny\" ilə təchiz edilmiş \"Panther Warrior\" döyüşdə məhv ediləndə: Əlindən və ya Destendən 1 \"Bronze Warrior\"-u Xüsusi Çağırışla çağır."}
+{"id": 511000446, "desc": "Bu kartı idarə etdiyin 1 canavarı hədəf alaraq aktivləşdir; o, 300 ATK qazanır. Hədəf alınan canavar sahəni tərk etsə: İdarə etdiyin 1 canavarı hədəf al, əks halda bu kartı məhv et."}
+{"id": 511000449, "desc": "Rəqibin idarə etdiyin Sehr(lər)/Tələ(lər)i məhv edəcək kart və ya effekt aktivləşdirəndə: Onun aktivləşməsini ləğv et və belə etsən, onu məhv et. Üzüqoylu qoyulmuş bu kart məhv edilib Qəbiristanlığa göndərilsə: 1 kart çək."}
+{"id": 511000450, "desc": "Rəqibin kart(lar) çəkəndə: Rəqibinə 1000 zərər vur."}
+{"id": 511000451, "desc": "Rəqibinin idarə etdiyi Hücum Mövqeyli canavarları əlindəki kartların sayı qədər Müdafiə Mövqeyinə dəyiş. Həmin canavarların ilkin DEF-i Son Fazasına qədər 0 olur. "}
+{"id": 511000453, "desc": "Bu kartı rəqibinin idarə etdiyi üzüyuxarı 1 canavarı hədəf alaraq aktivləşdir. O, hücum edə, qurban verilə, döyüş mövqeyini dəyişə, effekt(lər)ini aktivləşdirə bilməz, həmçinin hücum hədəfi seçilə bilməz, lakin bu, sənin birbaşa hücum etməyinə mane olmur. O, ATK qazanarsa, bu kartı məhv et. Digər kart effektləri ilə məhv edilə bilməz."}
+{"id": 511000454, "desc": "Hər növbədə bir dəfə, rəqibinin Gözləmə Fazası zamanı: Əlindən və ya Destendən 1 \"Necro Soldier\"-i Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511000455, "desc": "İdarə etdiyin 1 canavarı hədəf al; onun döyüş mövqeyini dəyiş, sonra rəqibinin idarə etdiyi bütün Müdafiə Mövqeyli canavarları məhv et."}
+{"id": 511000456, "desc": "İdarə etdiyin canavar məhv ediləndə: Məhv edilən canavarın ATK-sı qədər LP qazan."}
+{"id": 511000457, "desc": "1 canavarı qurban ver; idarə etdiyin canavarlar bu növbə birbaşa hücum edə bilər."}
+{"id": 511000460, "desc": "Rəqibin zərər vuracaq canavar effektini aktivləşdirəndə: Həmin effekti ləğv et və rəqibinə sənin alacağın zərər +500 qədər zərər vur."}
+{"id": 511000461, "desc": "İdarə etdiyin 1 canavarı hədəf al; onu ələ qaytar, sonra əlindəki ən yüksək ATK-lı 1 digər canavarı qaytardığın canavarla eyni mövqedə Xüsusi Çağırışla çağır. Bu kart Tələ Kartı kimi aktivləşdirilə bilər."}
+{"id": 511000462, "desc": "\"Alpha The Magnet Warrior\" + \"Beta The Magnet Warrior\" + \"Gamma The Magnet Warrior\"\nƏvvəlcə idarə etdiyin yuxarıdakı kartları Qəbiristanlığa göndərməklə (Əlavə Destendən) Xüsusi Çağırışla çağırılmalıdır. (Bu, Füzyon Çağırışı sayılır. \"Polymerization\" istifadə etmirsən)."}
+{"id": 511000463, "desc": "Yalnız rəqibindən Döyüş Zərəri alanda aktivləşdir. Rəqibinə aldığın zərərin iki qatı qədər zərər vur."}
+{"id": 511000465, "desc": "Hər iki oyunçunun aldığı döyüş zərərini yarıya endir. Zərər hesablanması zamanı oyunçu(lar) döyüş zərəri alacaqsa: LP-nin yarısını ödəyib bu kartı Qəbiristanlığa göndərə bilərsən; həmin zərər 0 olur."}
+{"id": 511000466, "desc": "Rəqibinin idarə etdiyi bütün Sehrləri ləğv et və məhv et."}
