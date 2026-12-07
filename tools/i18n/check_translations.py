@@ -24,7 +24,8 @@ def problems(src, dst):
     out = []
     if not dst.strip():
         return ["empty translation"]
-    if dst.strip() == src.strip() and re.search(r"[A-Za-z]{4}", src):
+    # a text made only of quoted card names (Fusion Materials) has nothing to translate
+    if dst.strip() == src.strip() and re.search(r"[A-Za-z]{4}", QUOTED.sub("", src)):
         return ["untranslated (same as the English text)"]
     if collections.Counter(NUM.findall(src)) != collections.Counter(NUM.findall(dst)):
         out.append(f"numbers differ: {sorted(NUM.findall(src))} vs {sorted(NUM.findall(dst))}")

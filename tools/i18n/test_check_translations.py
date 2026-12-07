@@ -36,3 +36,8 @@ def test_quoted_sentence_may_be_translated():
     src = 'The equipped monster\'s effect "Trap Cards cannot be activated." becomes "Your opponent cannot activate Trap Cards." Equip only to "Jinzo".'
     az = 'Təchiz edilmiş canavarın "Tələ kartları aktivləşdirilə bilməz." effekti "Rəqibin Tələ kartlarını aktivləşdirə bilməz." olur. Yalnız "Jinzo"-ya təchiz et.'
     assert problems(src, az) == []
+
+
+def test_names_only_text_may_stay_the_same():
+    src = '"Gyroid" + "Steamroid"'
+    assert problems(src, src) == []
