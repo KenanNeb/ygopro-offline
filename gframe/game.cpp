@@ -1121,8 +1121,8 @@ void Game::MainLoop() {
 				soundManager.PlayBGM(BGM_DUEL);
 			DrawBackImage(imageManager.tBackGround);
 			DrawBackGround();
-			// characters beside the field, behind the cards: you on the left of the field, the opponent top-right
-			characterView.Draw(driver, device->getTimer()->getTime(), Resize(300, 235, 460, 470), Resize(850, 45, 1010, 245));
+			// characters beside the field, behind the cards, clear of every pile (Field Spell, Deck, Extra Deck, GY, banished): you left of the field above your Field Spell zone, the opponent top right above theirs
+			characterView.Draw(driver, device->getTimer()->getTime(), Resize(300, 230, 455, 395), Resize(895, 50, 1020, 210));
 			DrawCards();
 			DrawMisc();
 			smgr->drawAll();
