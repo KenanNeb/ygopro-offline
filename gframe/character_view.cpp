@@ -52,6 +52,7 @@ bool CharacterView::Load(irr::video::IVideoDriver* driver, int side, uint8_t cha
 	sides_[side].info = info;
 	sides_[side].idle = idle;
 	sides_[side].attack = attack;
+	loaded_[side] = true;
 	return true;
 }
 
@@ -66,12 +67,15 @@ void CharacterView::Request(int side, uint8_t character_id) {
 void CharacterView::Unload(int side) {
 	if(side < 0 || side > 1)
 		return;
+	loaded_[side] = false;
 	sides_[side] = Side();
 }
 
 void CharacterView::PlayAttack(int side, uint32_t now_ms) {
-	if(IsLoaded(side))
-		clock_.PlayAttack(side, now_ms);
+	if(!IsLoaded(side))
+		return;
+	std::lock_guard<std::mutex> lock(pending_mutex_);
+	clock_.PlayAttack(side, now_ms);
 }
 
 void CharacterView::Draw(irr::video::IVideoDriver* driver, uint32_t now_ms, const irr::core::recti& you, const irr::core::recti& opp) {
@@ -104,7 +108,11 @@ void CharacterView::DrawSide(irr::video::IVideoDriver* driver, int side, uint32_
 		return;
 	const Side& s = sides_[side];
 	const CharacterInfo& info = s.info;
-	auto ref = clock_.Frame(side, now_ms, info.idle_frames, info.attack_frames, info.fps);
+	CharacterClock::FrameRef ref;
+	{
+		std::lock_guard<std::mutex> lock(pending_mutex_);
+		ref = clock_.Frame(side, now_ms, info.idle_frames, info.attack_frames, info.fps);
+	}
 	irr::video::ITexture* tex = ref.attack ? s.attack : s.idle;
 	FramePos p = FrameRect(info, ref.index);
 	// keep the frame's aspect ratio, fit it into the area, feet at the bottom, centred horizontally

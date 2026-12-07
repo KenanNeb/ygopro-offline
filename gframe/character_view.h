@@ -2,6 +2,7 @@
 #define CHARACTER_VIEW_H
 
 #include <irrlicht.h>
+#include <atomic>
 #include <mutex>
 #include "character_anim.h"
 
@@ -20,7 +21,7 @@ public:
 	void PlayAttack(int side, uint32_t now_ms);
 	// `you` and `opp` are the screen rectangles the characters stand in (feet at the bottom).
 	void Draw(irr::video::IVideoDriver* driver, uint32_t now_ms, const irr::core::recti& you, const irr::core::recti& opp);
-	bool IsLoaded(int side) const { return side >= 0 && side < 2 && sides_[side].idle; }
+	bool IsLoaded(int side) const { return side >= 0 && side < 2 && loaded_[side]; }
 
 private:
 	struct Side {
@@ -30,7 +31,8 @@ private:
 		irr::video::ITexture* attack{};
 	};
 	Side sides_[2];
-	CharacterClock clock_;
+	CharacterClock clock_;           // guarded by pending_mutex_ (attacks come from the duel thread)
+	std::atomic<bool> loaded_[2]{};  // set on the render thread, read by PlayAttack on the duel thread
 	std::mutex pending_mutex_;
 	uint8_t pending_[2]{};
 	bool has_pending_[2]{};
