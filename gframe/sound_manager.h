@@ -33,6 +33,8 @@ public:
 	bool Init();
 	void RefreshBGMList();
 	void PlaySoundEffect(int sound);
+	// Voice line of the character standing on `side` (0 = you, 1 = opponent), in the chosen language.
+	void PlayCharacterVoice(int side, const char* event);
 	void PlayDialogSound(irr::gui::IGUIElement * element);
 	bool IsPlayingMusic(wchar_t* music = 0);
 	void PlayMusic(wchar_t* music, bool loop);

@@ -1,0 +1,18 @@
+{
+  "_comment": "Voice lines played with the character animations: characters/<folder>/voice/<lang>/<event>.mp3. Generated with Higgsfield text2speech_v2 (ElevenLabs).",
+  "voices": {"kai": "195e386a-cb61-5c1b-a53b-0e2f0669c408", "nyra": "c3204739-4084-41a3-9dc5-c805b307ec18"},
+  "lines": {
+    "kai": {
+      "direct":      {"en": "Nothing stands in my way. Direct attack!", "az": "Qarşımda heç nə yoxdur. Birbaşa hücum!", "tr": "Önümde hiçbir şey yok. Doğrudan saldırı!", "ru": "Ничто меня не остановит. Прямая атака!"},
+      "attack":      {"en": "I'm attacking your monster!", "az": "Sənin canavarına hücum edirəm!", "tr": "Canavarına saldırıyorum!", "ru": "Атакую твоего монстра!"},
+      "defense":     {"en": "Switching to defense mode.", "az": "Defans moduna keçirəm.", "tr": "Savunma moduna geçiyorum.", "ru": "Перехожу в режим защиты."},
+      "attack_mode": {"en": "Back to attack mode!", "az": "Hücum moduna keçirəm!", "tr": "Saldırı moduna geçiyorum!", "ru": "Перехожу в режим атаки!"}
+    },
+    "nyra": {
+      "direct":      {"en": "You're wide open. Direct attack!", "az": "Müdafiəsizsən. Birbaşa hücum!", "tr": "Savunmasızsın. Doğrudan saldırı!", "ru": "Ты беззащитен. Прямая атака!"},
+      "attack":      {"en": "I'm going to attack your monster!", "az": "Sənin canavarına hücum edəcəm!", "tr": "Canavarına saldıracağım!", "ru": "Я атакую твоего монстра!"},
+      "defense":     {"en": "Shields up. Defense mode.", "az": "Qalxanlar hazır. Defans moduna keçirəm.", "tr": "Kalkanlar hazır. Savunma moduna geçiyorum.", "ru": "Щиты подняты. Режим защиты."},
+      "attack_mode": {"en": "Enough waiting. Attack mode!", "az": "Gözləmək bəsdir. Hücum moduna keçirəm!", "tr": "Beklemek yeter. Saldırı moduna geçiyorum!", "ru": "Хватит ждать. Режим атаки!"}
+    }
+  }
+}

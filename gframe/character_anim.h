@@ -29,6 +29,14 @@ bool ParseCharacterConf(const char* text, CharacterInfo* out);
 // Folder name under characters/ for a character id: 1 -> "kai", 2 -> "nyra", otherwise nullptr.
 const char* CharacterFolder(uint8_t id);
 
+// Voice line file of a character: ./characters/<folder>/voice/<lang>/<event>.mp3.
+// Unknown or unsafe language codes fall back to "en"; empty for an unknown character.
+std::string CharacterVoicePath(uint8_t id, const char* lang, const char* event);
+
+// Voice event for a monster changing position from `previous` to `current`:
+// "defense" when it leaves attack position, "attack_mode" when it leaves defense, otherwise nullptr.
+const char* PositionVoiceEvent(uint32_t previous, uint32_t current);
+
 // Attack timing of both sides (0 = you, 1 = opponent).
 class CharacterClock {
 public:

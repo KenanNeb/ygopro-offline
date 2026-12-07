@@ -54,6 +54,19 @@ int main() {
 	// the other side is not affected
 	CHECK(clock.Frame(1, 1600, 48, 29, 24).attack == false);
 
+	// voice lines: characters/<folder>/voice/<lang>/<event>.mp3
+	CHECK(CharacterVoicePath(1, "az", "direct") == "./characters/kai/voice/az/direct.mp3");
+	CHECK(CharacterVoicePath(2, "ru", "defense") == "./characters/nyra/voice/ru/defense.mp3");
+	CHECK(CharacterVoicePath(0, "az", "direct").empty());
+	CHECK(CharacterVoicePath(1, "", "direct") == "./characters/kai/voice/en/direct.mp3");
+	CHECK(CharacterVoicePath(1, "../x", "direct") == "./characters/kai/voice/en/direct.mp3");
+	// which line a position change says (POS_FACEUP_ATTACK 0x1, POS_FACEDOWN_ATTACK 0x2, POS_FACEUP_DEFENSE 0x4, POS_FACEDOWN_DEFENSE 0x8)
+	CHECK(std::strcmp(PositionVoiceEvent(0x1, 0x4), "defense") == 0);
+	CHECK(std::strcmp(PositionVoiceEvent(0x1, 0x8), "defense") == 0);
+	CHECK(std::strcmp(PositionVoiceEvent(0x4, 0x1), "attack_mode") == 0);
+	CHECK(std::strcmp(PositionVoiceEvent(0x8, 0x1), "attack_mode") == 0);
+	CHECK(PositionVoiceEvent(0x4, 0x8) == nullptr);   // defense to defense: silent
+	CHECK(PositionVoiceEvent(0x1, 0x2) == nullptr);   // attack to attack: silent
 	if(failures == 0)
 		std::printf("ALL PASSED\n");
 	return failures ? 1 : 0;

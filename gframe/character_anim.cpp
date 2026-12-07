@@ -82,6 +82,29 @@ const char* CharacterFolder(uint8_t id) {
 	}
 }
 
+std::string CharacterVoicePath(uint8_t id, const char* lang, const char* event) {
+	const char* folder = CharacterFolder(id);
+	if(!folder || !event || !*event)
+		return std::string();
+	std::string code = lang ? lang : "";
+	bool safe = !code.empty() && code.size() <= 7;
+	for(char c : code)
+		if(c < 'a' || c > 'z')
+			safe = false;
+	if(!safe)
+		code = "en";
+	return std::string("./characters/") + folder + "/voice/" + code + "/" + event + ".mp3";
+}
+
+const char* PositionVoiceEvent(uint32_t previous, uint32_t current) {
+	const uint32_t attack = 0x3, defense = 0xc;
+	if((previous & attack) && (current & defense))
+		return "defense";
+	if((previous & defense) && (current & attack))
+		return "attack_mode";
+	return nullptr;
+}
+
 void CharacterClock::PlayAttack(int side, uint32_t now_ms) {
 	if(side < 0 || side > 1)
 		return;

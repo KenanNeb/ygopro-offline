@@ -22,6 +22,8 @@ public:
 	// `you` and `opp` are the screen rectangles the characters stand in (feet at the bottom).
 	void Draw(irr::video::IVideoDriver* driver, uint32_t now_ms, const irr::core::recti& you, const irr::core::recti& opp);
 	bool IsLoaded(int side) const { return side >= 0 && side < 2 && loaded_[side]; }
+	// Any thread: the character last requested for a side (0 = none).
+	uint8_t CharacterAt(int side) const { return (side >= 0 && side < 2) ? requested_[side].load() : 0; }
 
 private:
 	struct Side {
@@ -32,7 +34,8 @@ private:
 	};
 	Side sides_[2];
 	CharacterClock clock_;           // guarded by pending_mutex_ (attacks come from the duel thread)
-	std::atomic<bool> loaded_[2]{};  // set on the render thread, read by PlayAttack on the duel thread
+	std::atomic<bool> loaded_[2]{};
+	std::atomic<uint8_t> requested_[2]{};  // set on the render thread, read by PlayAttack on the duel thread
 	std::mutex pending_mutex_;
 	uint8_t pending_[2]{};
 	bool has_pending_[2]{};

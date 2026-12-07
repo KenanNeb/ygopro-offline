@@ -59,6 +59,7 @@ bool CharacterView::Load(irr::video::IVideoDriver* driver, int side, uint8_t cha
 void CharacterView::Request(int side, uint8_t character_id) {
 	if(side < 0 || side > 1)
 		return;
+	requested_[side] = character_id;
 	std::lock_guard<std::mutex> lock(pending_mutex_);
 	pending_[side] = character_id;
 	has_pending_[side] = true;

@@ -2887,6 +2887,8 @@ bool DuelClient::ClientAnalyze(unsigned char* msg, size_t len) {
 			pcard->SetCode(code);
 		pcard->position = cp;
 		if(!mainGame->dInfo.isReplay || !mainGame->dInfo.isReplaySkiping) {
+			if(cl == LOCATION_MZONE)
+				soundManager.PlayCharacterVoice(cc, PositionVoiceEvent(pp, cp));
 			myswprintf(event_string, dataManager.GetSysString(1600));
 			mainGame->dField.MoveCard(pcard, 10);
 			mainGame->WaitFrameSignal(11);
@@ -3517,6 +3519,7 @@ bool DuelClient::ClientAnalyze(unsigned char* msg, size_t len) {
 		float sy;
 		if (ld != 0) {
 			soundManager.PlaySoundEffect(SOUND_ATTACK);
+			soundManager.PlayCharacterVoice(ca, "attack");
 			mainGame->dField.attack_target = mainGame->dField.GetCard(cd, ld, sd);
 			myswprintf(event_string, dataManager.GetSysString(1619), dataManager.GetName(mainGame->dField.attacker->code),
 			           dataManager.GetName(mainGame->dField.attack_target->code));
@@ -3532,6 +3535,7 @@ bool DuelClient::ClientAnalyze(unsigned char* msg, size_t len) {
 				mainGame->atk_r = irr::core::vector3df(0, 0, 3.1415926 - atan((xd - xa) / (yd - ya)));
 		} else {
 			soundManager.PlaySoundEffect(SOUND_DIRECT_ATTACK);
+			soundManager.PlayCharacterVoice(ca, "direct");
 			myswprintf(event_string, dataManager.GetSysString(1620), dataManager.GetName(mainGame->dField.attacker->code));
 			float xa = mainGame->dField.attacker->curPos.X;
 			float ya = mainGame->dField.attacker->curPos.Y;

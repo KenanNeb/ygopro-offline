@@ -1,6 +1,7 @@
 #include "sound_manager.h"
 #include "game.h"
 #include "file_system.h"
+#include "character_anim.h"
 #ifdef YGOPRO_USE_MINIAUDIO
 #include <miniaudio.h>
 #ifdef YGOPRO_MINIAUDIO_SUPPORT_OPUS_VORBIS
@@ -261,6 +262,21 @@ void SoundManager::PlaySoundEffect(int sound) {
 #ifdef YGOPRO_USE_MINIAUDIO
 	if(miniAudio && miniAudio->engineSoundInitialized)
 		ma_engine_play_sound(&miniAudio->engineSound, soundPath.c_str(), nullptr);
+#endif
+#endif // YGOPRO_USE_AUDIO
+}
+void SoundManager::PlayCharacterVoice(int side, const char* event) {
+#ifdef YGOPRO_USE_AUDIO
+	if(!event || !mainGame->chkEnableSound->isChecked())
+		return;
+	std::string path = CharacterVoicePath(mainGame->characterView.CharacterAt(side), mainGame->gameConf.language, event);
+	if(path.empty())
+		return;
+	SetSoundVolume(mainGame->gameConf.sound_volume);
+#ifdef YGOPRO_USE_MINIAUDIO
+	// a missing file (character without lines in this language) just stays silent
+	if(miniAudio && miniAudio->engineSoundInitialized)
+		ma_engine_play_sound(&miniAudio->engineSound, path.c_str(), nullptr);
 #endif
 #endif // YGOPRO_USE_AUDIO
 }
