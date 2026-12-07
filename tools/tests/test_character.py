@@ -72,3 +72,12 @@ def test_unknown_character_id_is_relayed_as_none(server, clients):
     join(guest, "Guest")
     host.send(CTOS_CHARACTER, bytes([9]))
     assert character(guest.recv_until(STOC_CHARACTER)) == (0, 0)
+
+
+def test_every_character_has_every_voice_line():
+    import json, pathlib
+    root = pathlib.Path(__file__).resolve().parents[2]
+    lines = json.loads((root / "tools/characters/voice_lines.json").read_text(encoding="utf-8"))["lines"]
+    missing = [f"{c}/{lang}/{event}" for c, events in lines.items() for event, langs in events.items()
+               for lang in langs if not (root / "characters" / c / "voice" / lang / f"{event}.mp3").is_file()]
+    assert not missing, missing
