@@ -31,6 +31,8 @@ public:
 	void TimerTick() override;
 	void EndDuel() override;
 	void OnPlayerDisconnected(DuelPlayer* dp) override;
+	void SetCharacter(DuelPlayer* dp, uint8_t id) override;
+	void SendCharacters(DuelPlayer* dp);
 	
 	void DuelEndProc();
 	void WaitforResponse(int playerid);
@@ -47,6 +49,7 @@ private:
 	
 protected:
 	DuelPlayer* players[2]{};
+	uint8_t characters[2]{};
 	DuelPlayer* pplayer[2]{};
 	bool ready[2]{};
 	Deck pdeck[2];

@@ -85,10 +85,12 @@ void SingleDuel::JoinGame(DuelPlayer* dp, unsigned char* pdata, bool is_creater)
 			NetServer::SendPacketToPlayer(*pit, STOC_HS_PLAYER_ENTER, scpe);
 		if(!players[0]) {
 			players[0] = dp;
+			characters[0] = 0;
 			dp->type = NETPLAYER_TYPE_PLAYER1;
 			sctc.type |= NETPLAYER_TYPE_PLAYER1;
 		} else {
 			players[1] = dp;
+			characters[1] = 0;
 			dp->type = NETPLAYER_TYPE_PLAYER2;
 			sctc.type |= NETPLAYER_TYPE_PLAYER2;
 		}
@@ -134,6 +136,7 @@ void SingleDuel::JoinGame(DuelPlayer* dp, unsigned char* pdata, bool is_creater)
 		scwc.watch_count = (unsigned short)observers.size();
 		NetServer::SendPacketToPlayer(dp, STOC_HS_WATCH_CHANGE, scwc);
 	}
+	SendCharacters(dp);
 }
 void SingleDuel::LeaveGame(DuelPlayer* dp) {
 	if(dp == host_player) {
@@ -155,6 +158,7 @@ void SingleDuel::LeaveGame(DuelPlayer* dp) {
 	} else {
 		if(duel_stage == DUEL_STAGE_BEGIN) {
 			STOC_HS_PlayerChange scpc;
+			characters[dp->type] = 0;
 			players[dp->type] = 0;
 			ready[dp->type] = false;
 			scpc.status = (dp->type << 4) | PLAYERCHANGE_LEAVE;
@@ -202,10 +206,12 @@ void SingleDuel::ToDuelist(DuelPlayer* dp) {
 	BufferIO::CopyCharArray(dp->name, scpe.name);
 	if(!players[0]) {
 		players[0] = dp;
+		characters[0] = 0;
 		dp->type = NETPLAYER_TYPE_PLAYER1;
 		scpe.pos = 0;
 	} else {
 		players[1] = dp;
+		characters[1] = 0;
 		dp->type = NETPLAYER_TYPE_PLAYER2;
 		scpe.pos = 1;
 	}
@@ -236,6 +242,7 @@ void SingleDuel::ToObserver(DuelPlayer* dp) {
 		NetServer::SendPacketToPlayer(players[1], STOC_HS_PLAYER_CHANGE, scpc);
 	for(auto pit = observers.begin(); pit != observers.end(); ++pit)
 		NetServer::SendPacketToPlayer(*pit, STOC_HS_PLAYER_CHANGE, scpc);
+	characters[dp->type] = 0;
 	players[dp->type] = 0;
 	ready[dp->type] = false;
 	dp->type = NETPLAYER_TYPE_OBSERVER;
@@ -1467,6 +1474,7 @@ void SingleDuel::OnPlayerDisconnected(DuelPlayer* dp) {
 		host_player = nullptr;
 	for(int i = 0; i < 2; ++i) {
 		if(players[i] == dp) {
+			characters[i] = 0;
 			players[i] = nullptr;
 			ready[i] = false;
 		}
@@ -1649,6 +1657,37 @@ void SingleDuel::TimerTick() {
 		}
 		EndDuel();
 		DuelEndProc();
+	}
+}
+
+void SingleDuel::SetCharacter(DuelPlayer* dp, uint8_t id) {
+	int pos = -1;
+	for(int i = 0; i < 2; ++i)
+		if(players[i] == dp)
+			pos = i;
+	if(pos < 0)
+		return;  // observers have no character
+	if(id > CHARACTER_MAX_ID)
+		id = 0;
+	characters[pos] = id;
+	STOC_Character scc;
+	scc.pos = (uint8_t)pos;
+	scc.id = id;
+	for(int i = 0; i < 2; ++i)
+		if(players[i])
+			NetServer::SendPacketToPlayer(players[i], STOC_CHARACTER, scc);
+	for(auto pit = observers.begin(); pit != observers.end(); ++pit)
+		NetServer::SendPacketToPlayer(*pit, STOC_CHARACTER, scc);
+}
+// the characters already chosen, for someone who just came into the room
+void SingleDuel::SendCharacters(DuelPlayer* dp) {
+	for(int i = 0; i < 2; ++i) {
+		if(!players[i] || !characters[i])
+			continue;
+		STOC_Character scc;
+		scc.pos = (uint8_t)i;
+		scc.id = characters[i];
+		NetServer::SendPacketToPlayer(dp, STOC_CHARACTER, scc);
 	}
 }
 

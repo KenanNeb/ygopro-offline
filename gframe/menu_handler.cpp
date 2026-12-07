@@ -685,6 +685,7 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 			case COMBOBOX_HP_CHARACTER: {
 				int c = mainGame->cbCharacterSelect->getSelected();
 				mainGame->gameConf.character = (c >= 0 && c <= 2) ? (uint8_t)c : 0;
+				DuelClient::SendCharacter();
 				break;
 			}
 			case COMBOBOX_HP_CATEGORY: {

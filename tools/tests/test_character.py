@@ -1,0 +1,74 @@
+"""The duelists' characters are relayed through the server (CTOS_CHARACTER -> STOC_CHARACTER).
+
+Run from the repository root: pytest tools/tests/test_character.py -v
+"""
+import os
+import struct
+import sys
+import time
+
+import pytest
+
+sys.path.insert(0, os.path.dirname(__file__))
+from ygo_client import (  # noqa: E402
+    CTOS_CHARACTER, CTOS_HS_READY, CTOS_HS_START, STOC_CHARACTER, STOC_DUEL_START, STOC_SELECT_HAND,
+)
+from test_lan import clients, join, server, valid_deck  # noqa: E402,F401  (fixtures)
+
+
+def character(packet):
+    pos, cid = struct.unpack("<BB", packet.data[:2])
+    return pos, cid
+
+
+def test_character_relayed_to_other_player(server, clients):
+    host = clients(server)
+    join(host, "Host")
+    guest = clients(server)
+    join(guest, "Guest")
+    host.send(CTOS_CHARACTER, bytes([1]))
+    assert character(guest.recv_until(STOC_CHARACTER)) == (0, 1)
+
+
+def test_spectator_gets_choices_made_before_it_came(server, clients):
+    host = clients(server)
+    join(host, "Host")
+    guest = clients(server)
+    join(guest, "Guest")
+    host.send(CTOS_CHARACTER, bytes([1]))
+    guest.send(CTOS_CHARACTER, bytes([2]))
+    guest.recv_until(STOC_CHARACTER)
+    time.sleep(0.2)
+    watcher = clients(server)
+    join(watcher, "Watcher")
+    got = {character(watcher.recv_until(STOC_CHARACTER)) for _ in range(2)}
+    assert got == {(0, 1), (1, 2)}
+
+
+def test_player_without_character_sends_nothing_and_duel_starts(server, clients):
+    host = clients(server)
+    join(host, "Host")
+    guest = clients(server)
+    join(guest, "Guest")
+    host.send(CTOS_CHARACTER, bytes([1]))
+    for c in (host, guest):
+        c.update_deck(valid_deck())
+        c.send(CTOS_HS_READY)
+    time.sleep(0.3)
+    host.send(CTOS_HS_START)
+    for c in (host, guest):
+        c.recv_until(STOC_DUEL_START)
+        c.recv_until(STOC_SELECT_HAND)
+    # nobody announced a character for slot 1
+    with pytest.raises(TimeoutError):
+        while True:
+            assert character(host.recv_until(STOC_CHARACTER, timeout=1.0))[0] != 1
+
+
+def test_unknown_character_id_is_relayed_as_none(server, clients):
+    host = clients(server)
+    join(host, "Host")
+    guest = clients(server)
+    join(guest, "Guest")
+    host.send(CTOS_CHARACTER, bytes([9]))
+    assert character(guest.recv_until(STOC_CHARACTER)) == (0, 0)

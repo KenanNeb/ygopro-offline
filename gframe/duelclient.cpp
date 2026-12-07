@@ -63,6 +63,7 @@ namespace {
 bufferevent* DuelClient::client_bev = 0;
 unsigned char DuelClient::duel_client_write[SIZE_NETWORK_BUFFER]{};
 unsigned char DuelClient::selftype = 0;
+uint8_t DuelClient::room_characters[4] = {};
 std::vector<HostPacket> DuelClient::hosts;
 
 int DuelClient::WriteBufferEvent(bufferevent* bufev, const void* data, size_t size) {
@@ -484,6 +485,7 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 		break;
 	}
 	case STOC_JOIN_GAME: {
+		std::memset(room_characters, 0, sizeof room_characters);
 		if (len < 1 + sizeof(STOC_JoinGame))
 			return;
 		STOC_JoinGame packet;
@@ -643,6 +645,7 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 			}
 		}
 		mainGame->dInfo.player_type = selftype;
+		SendCharacter();
 		if(mainGame->bot_mode && !mainGame->pending_bot_executable.empty()) {
 			std::wstring executableName = mainGame->pending_bot_executable;
 			std::vector<std::wstring> processArgs = mainGame->pending_bot_args;
@@ -668,10 +671,21 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 		}
 		break;
 	}
+	case STOC_CHARACTER: {
+		if (len < 1 + sizeof(STOC_Character))
+			return;
+		STOC_Character scc;
+		std::memcpy(&scc, pdata, sizeof scc);
+		if(scc.pos < 4) {
+			room_characters[scc.pos] = scc.id <= CHARACTER_MAX_ID ? scc.id : 0;
+			if(mainGame->dInfo.isStarted)
+				ApplyCharacters();
+		}
+		break;
+	}
 	case STOC_DUEL_START: {
 		mainGame->HideElement(mainGame->wHostPrepare);
-		if(mainGame->dInfo.player_type < 7)  // a duelist: show my own character on my side
-			mainGame->characterView.Request(0, mainGame->gameConf.character);
+		ApplyCharacters();
 		mainGame->WaitFrameSignal(11);
 		mainGame->gMutex.lock();
 		mainGame->dField.Clear();
@@ -4298,4 +4312,24 @@ unsigned int DuelClient::ResolveHostName(const char* hostname, const char* port)
 	evutil_freeaddrinfo(answer);
 	return remote_addr;
 }
+void DuelClient::SendCharacter() {
+	if(!client_bev || selftype >= 4)
+		return;
+	SendPacketToServer(CTOS_CHARACTER, mainGame->gameConf.character);
+}
+void DuelClient::ApplyCharacters() {
+	// side 0 is the bottom of the screen (me, or duelist 0 for a spectator), side 1 the top
+	int opponent;
+	uint8_t mine;
+	if(selftype < 4) {
+		mine = mainGame->gameConf.character;
+		opponent = mainGame->dInfo.isTag ? (selftype < 2 ? 2 : 0) : 1 - selftype;
+	} else {
+		mine = room_characters[0];
+		opponent = mainGame->dInfo.isTag ? 2 : 1;
+	}
+	mainGame->characterView.Request(0, mine);
+	mainGame->characterView.Request(1, room_characters[opponent]);
+}
+
 }

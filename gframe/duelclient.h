@@ -25,6 +25,12 @@ private:
 
 public:
 	static unsigned char selftype;
+	// characters chosen in the room, by duelist position (0 = none)
+	static uint8_t room_characters[4];
+	// tell the room which character I show (duelists only; safe to call when not connected)
+	static void SendCharacter();
+	// show the right characters on both sides (call from any thread)
+	static void ApplyCharacters();
 	static bool StartClient(unsigned int ip, unsigned short port, bool create_game = true);
 	static void ConnectTimeout(EventSocket fd, short events, void* arg);
 	static void StopClient(unsigned reason = CLIENT_CLOSE_REASON_STOP);

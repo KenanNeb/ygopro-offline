@@ -470,6 +470,12 @@ void NetServer::HandleCTOSPacket(DuelPlayer* dp, unsigned char* data, size_t len
 		duel_mode->PlayerKick(dp, pkt->pos);
 		break;
 	}
+	case CTOS_CHARACTER: {
+		if(!dp->game || len < 1 + sizeof(uint8_t))
+			return;
+		dp->game->SetCharacter(dp, BufferIO::Read<uint8_t>(pdata));
+		break;
+	}
 	case CTOS_HS_START: {
 		if (!duel_mode || duel_mode->pduel)
 			return;
