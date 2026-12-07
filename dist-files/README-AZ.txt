@@ -28,3 +28,8 @@ Ayrica server (oynamadan host etmek):
   "Port ... is already in use" yazir ve baglanir.
 
 Mənbə kodu: GPL v2.0. Orijinal: github.com/Fluorohydride/ygopro
+
+Personaj (Kai Valen / Nyra Vex):
+  Duel otaginda deste siyahisinin yaninda personaji sec.
+  Duel zamani personajin sahenin yaninda dayanir, hucum edende hereket edir.
+  Reqibin secdiyi personaj yuxari sagda gorunur.
