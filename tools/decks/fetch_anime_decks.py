@@ -207,7 +207,10 @@ def main():
     json.dump(index, open(index_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     # plain index the game reads for the Anime Games window:
     # series <TAB> character <TAB> role <TAB> source <TAB> deck file name without .ydk
+    custom = os.path.join(args.repo, "decks", "custom_index.tsv")  # hand-made Decks (fan cards), kept as they are
     with open(os.path.join(args.repo, "decks", "anime_index.tsv"), "w", encoding="utf-8", newline="\n") as f:
+        if os.path.exists(custom):
+            f.writelines(l for l in open(custom, encoding="utf-8") if l.strip() and not l.startswith("#"))
         for e in index:
             f.write("\t".join([e["series"], e["character"], e["role"], e["source"],
                                os.path.basename(e["file"])[:-4]]) + "\n")

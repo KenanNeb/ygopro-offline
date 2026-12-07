@@ -471,6 +471,8 @@ jobs:
         python -m pip install --quiet pillow
         python tools/card_images/make_card_images.py expansions/anime.cdb "$out/expansions/pics"
         if ($LASTEXITCODE -ne 0) { throw "card image generation failed" }
+        python tools/card_images/make_card_images.py expansions/fan.cdb "$out/expansions/pics"
+        if ($LASTEXITCODE -ne 0) { throw "card image generation failed" }
         Copy-Item dist-files/system.conf "$out/system.conf"
         Copy-Item dist-files/README-AZ.txt "$out/README-AZ.txt"
         New-Item -ItemType Directory -Force -Path "$out/pics","$out/replay","$out/deck" | Out-Null
