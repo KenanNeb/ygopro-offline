@@ -172,6 +172,7 @@ void SingleMode::SinglePlayThread() {
 		mainGame->dInfo.isFinished = true;
 		mainGame->dInfo.isSingleMode = false;
 		mainGame->gMutex.unlock();
+		mainGame->characterView.Request(0, 0);
 		mainGame->closeDoneSignal.Reset();
 		mainGame->closeSignal.Set();
 		mainGame->closeDoneSignal.Wait();

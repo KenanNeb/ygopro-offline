@@ -24,8 +24,13 @@ struct SoundManager::MiniAudioImpl {
 	bool resourceManagerInitialized{};
 #endif
 	wchar_t currentPlayingMusic[1024]{};
+	ma_sound voice[2];              // the line each character (0 = you, 1 = opponent) is saying
+	bool voiceInitialized[2]{};
 
 	~MiniAudioImpl() {
+		for(int i = 0; i < 2; ++i)
+			if(voiceInitialized[i])
+				ma_sound_uninit(&voice[i]);
 		if(soundBGMInitialized)
 			ma_sound_uninit(&soundBGM);
 		if(engineMusicInitialized)
@@ -274,9 +279,21 @@ void SoundManager::PlayCharacterVoice(int side, const char* event) {
 		return;
 	SetSoundVolume(mainGame->gameConf.sound_volume);
 #ifdef YGOPRO_USE_MINIAUDIO
+	if(side < 0 || side > 1 || !miniAudio || !miniAudio->engineSoundInitialized)
+		return;
+	ma_sound& voice = miniAudio->voice[side];
+	if(miniAudio->voiceInitialized[side]) {
+		// one line at a time per character: attacks cut in, position changes wait
+		if(ma_sound_is_playing(&voice) && !VoiceInterrupts(event))
+			return;
+		ma_sound_uninit(&voice);
+		miniAudio->voiceInitialized[side] = false;
+	}
 	// a missing file (character without lines in this language) just stays silent
-	if(miniAudio && miniAudio->engineSoundInitialized)
-		ma_engine_play_sound(&miniAudio->engineSound, path.c_str(), nullptr);
+	if(ma_sound_init_from_file(&miniAudio->engineSound, path.c_str(), 0, nullptr, nullptr, &voice) != MA_SUCCESS)
+		return;
+	miniAudio->voiceInitialized[side] = true;
+	ma_sound_start(&voice);
 #endif
 #endif // YGOPRO_USE_AUDIO
 }

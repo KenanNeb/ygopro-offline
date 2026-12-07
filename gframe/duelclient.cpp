@@ -953,6 +953,9 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 		unsigned char state = pkt->status & 0xf;
 		if(pos > 3)
 			break;
+		// the seat is emptied (moved, observing or left); a duelist who moved resends theirs
+		if(state < 8 || state == PLAYERCHANGE_OBSERVE || state == PLAYERCHANGE_LEAVE)
+			room_characters[pos] = 0;
 		mainGame->gMutex.lock();
 		if(state < 8) {
 			soundManager.PlaySoundEffect(SOUND_PLAYER_ENTER);
@@ -3509,13 +3512,13 @@ bool DuelClient::ClientAnalyze(unsigned char* msg, size_t len) {
 		int sa = BufferIO::Read<uint8_t>(pbuf);
 		BufferIO::Read<uint8_t>(pbuf);
 		mainGame->dField.attacker = mainGame->dField.GetCard(ca, la, sa);
-		mainGame->characterView.PlayAttack(ca, mainGame->device->getTimer()->getTime());
 		int cd = mainGame->LocalPlayer(BufferIO::Read<uint8_t>(pbuf));
 		unsigned int ld = BufferIO::Read<uint8_t>(pbuf);
 		int sd = BufferIO::Read<uint8_t>(pbuf);
 		BufferIO::Read<uint8_t>(pbuf);
 		if(mainGame->dInfo.isReplay && mainGame->dInfo.isReplaySkiping)
 			return true;
+		mainGame->characterView.PlayAttack(ca, mainGame->device->getTimer()->getTime());
 		float sy;
 		if (ld != 0) {
 			soundManager.PlaySoundEffect(SOUND_ATTACK);

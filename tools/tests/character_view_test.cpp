@@ -67,6 +67,9 @@ int main() {
 	CHECK(std::strcmp(PositionVoiceEvent(0x8, 0x1), "attack_mode") == 0);
 	CHECK(PositionVoiceEvent(0x4, 0x8) == nullptr);   // defense to defense: silent
 	CHECK(PositionVoiceEvent(0x1, 0x2) == nullptr);   // attack to attack: silent
+	// attacks cut off a line still playing; position lines wait their turn (no spam from mass changes)
+	CHECK(VoiceInterrupts("attack") && VoiceInterrupts("direct"));
+	CHECK(!VoiceInterrupts("defense") && !VoiceInterrupts("attack_mode") && !VoiceInterrupts(nullptr));
 	if(failures == 0)
 		std::printf("ALL PASSED\n");
 	return failures ? 1 : 0;

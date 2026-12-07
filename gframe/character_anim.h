@@ -37,6 +37,10 @@ std::string CharacterVoicePath(uint8_t id, const char* lang, const char* event);
 // "defense" when it leaves attack position, "attack_mode" when it leaves defense, otherwise nullptr.
 const char* PositionVoiceEvent(uint32_t previous, uint32_t current);
 
+// True when a voice line for `event` should cut off the character's line still playing
+// (attacks); false when it should be skipped instead (position changes, which can come in bursts).
+bool VoiceInterrupts(const char* event);
+
 // Attack timing of both sides (0 = you, 1 = opponent).
 class CharacterClock {
 public:

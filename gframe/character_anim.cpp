@@ -105,6 +105,10 @@ const char* PositionVoiceEvent(uint32_t previous, uint32_t current) {
 	return nullptr;
 }
 
+bool VoiceInterrupts(const char* event) {
+	return event && (!std::strcmp(event, "attack") || !std::strcmp(event, "direct"));
+}
+
 void CharacterClock::PlayAttack(int side, uint32_t now_ms) {
 	if(side < 0 || side > 1)
 		return;

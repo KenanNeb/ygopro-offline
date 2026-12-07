@@ -76,6 +76,9 @@ void ReplayMode::ReplayThread() {
 	mainGame->dInfo.isFinished = false;
 	mainGame->dInfo.isReplay = true;
 	mainGame->dInfo.isReplaySkiping = (skip_turn > 0);
+	// replays do not record characters: show none (also clears one left over from Single Mode)
+	mainGame->characterView.Request(0, 0);
+	mainGame->characterView.Request(1, 0);
 	std::vector<unsigned char> engineBuffer;
 	engineBuffer.resize(SIZE_MESSAGE_BUFFER);
 	is_continuing = true;
