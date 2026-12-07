@@ -1,0 +1,504 @@
+{
+ "Duel Monsters": [
+  {
+   "name": "Yugi Muto",
+   "role": "Hero"
+  },
+  {
+   "name": "Yami Yugi",
+   "role": "Hero"
+  },
+  {
+   "name": "Seto Kaiba",
+   "role": "Rival"
+  },
+  {
+   "name": "Joey Wheeler",
+   "role": "Friend"
+  },
+  {
+   "name": "Téa Gardner",
+   "role": "Friend"
+  },
+  {
+   "name": "Tristan Taylor",
+   "role": "Friend"
+  },
+  {
+   "name": "Mai Valentine",
+   "role": "Friend"
+  },
+  {
+   "name": "Duke Devlin",
+   "role": "Friend"
+  },
+  {
+   "name": "Mokuba Kaiba",
+   "role": "Friend"
+  },
+  {
+   "name": "Ishizu Ishtar",
+   "role": "Friend"
+  },
+  {
+   "name": "Odion",
+   "role": "Friend"
+  },
+  {
+   "name": "Maximillion Pegasus",
+   "role": "Villain"
+  },
+  {
+   "name": "Yami Bakura",
+   "role": "Villain"
+  },
+  {
+   "name": "Yami Marik",
+   "role": "Villain"
+  },
+  {
+   "name": "Marik Ishtar",
+   "role": "Villain"
+  },
+  {
+   "name": "Dartz",
+   "role": "Villain"
+  },
+  {
+   "name": "Rafael",
+   "role": "Villain"
+  },
+  {
+   "name": "Valon",
+   "role": "Villain"
+  },
+  {
+   "name": "Alister",
+   "role": "Villain"
+  },
+  {
+   "name": "Noah Kaiba",
+   "role": "Villain"
+  },
+  {
+   "name": "Gozaburo Kaiba",
+   "role": "Villain"
+  },
+  {
+   "name": "Weevil Underwood",
+   "role": "Villain"
+  },
+  {
+   "name": "Rex Raptor",
+   "role": "Villain"
+  },
+  {
+   "name": "Bandit Keith",
+   "role": "Villain"
+  },
+  {
+   "name": "Panik",
+   "role": "Villain"
+  },
+  {
+   "name": "Bonz",
+   "role": "Villain"
+  },
+  {
+   "name": "Arkana",
+   "role": "Villain"
+  },
+  {
+   "name": "Espa Roba",
+   "role": "Villain"
+  },
+  {
+   "name": "Mako Tsunami",
+   "role": "Villain"
+  },
+  {
+   "name": "Zigfried von Schroeder",
+   "role": "Villain"
+  }
+ ],
+ "GX": [
+  {
+   "name": "Jaden Yuki",
+   "role": "Hero"
+  },
+  {
+   "name": "Chazz Princeton",
+   "role": "Rival"
+  },
+  {
+   "name": "Zane Truesdale",
+   "role": "Rival"
+  },
+  {
+   "name": "Aster Phoenix",
+   "role": "Rival"
+  },
+  {
+   "name": "Syrus Truesdale",
+   "role": "Friend"
+  },
+  {
+   "name": "Alexis Rhodes",
+   "role": "Friend"
+  },
+  {
+   "name": "Bastion Misawa",
+   "role": "Friend"
+  },
+  {
+   "name": "Tyranno Hassleberry",
+   "role": "Friend"
+  },
+  {
+   "name": "Jesse Anderson",
+   "role": "Friend"
+  },
+  {
+   "name": "Atticus Rhodes",
+   "role": "Friend"
+  },
+  {
+   "name": "Dr. Vellian Crowler",
+   "role": "Friend"
+  },
+  {
+   "name": "Yubel",
+   "role": "Villain"
+  },
+  {
+   "name": "Kagemaru",
+   "role": "Villain"
+  },
+  {
+   "name": "Sartorius Kumar",
+   "role": "Villain"
+  },
+  {
+   "name": "Camula",
+   "role": "Villain"
+  },
+  {
+   "name": "Tania",
+   "role": "Villain"
+  },
+  {
+   "name": "Amnael",
+   "role": "Villain"
+  },
+  {
+   "name": "Titan",
+   "role": "Villain"
+  },
+  {
+   "name": "Nightshroud",
+   "role": "Villain"
+  },
+  {
+   "name": "Viper",
+   "role": "Villain"
+  },
+  {
+   "name": "Adrian Gecko",
+   "role": "Villain"
+  },
+  {
+   "name": "Axel Brodie",
+   "role": "Friend"
+  },
+  {
+   "name": "Professor Cobra",
+   "role": "Villain"
+  },
+  {
+   "name": "Marcel Bonaparte",
+   "role": "Villain"
+  }
+ ],
+ "5D's": [
+  {
+   "name": "Yusei Fudo",
+   "role": "Hero"
+  },
+  {
+   "name": "Jack Atlas",
+   "role": "Rival"
+  },
+  {
+   "name": "Crow Hogan",
+   "role": "Friend"
+  },
+  {
+   "name": "Akiza Izinski",
+   "role": "Friend"
+  },
+  {
+   "name": "Leo",
+   "role": "Friend"
+  },
+  {
+   "name": "Luna",
+   "role": "Friend"
+  },
+  {
+   "name": "Kalin Kessler",
+   "role": "Rival"
+  },
+  {
+   "name": "Bruno",
+   "role": "Friend"
+  },
+  {
+   "name": "Sherry LeBlanc",
+   "role": "Friend"
+  },
+  {
+   "name": "Rex Goodwin",
+   "role": "Villain"
+  },
+  {
+   "name": "Roman Goodwin",
+   "role": "Villain"
+  },
+  {
+   "name": "Misty Tredwell",
+   "role": "Villain"
+  },
+  {
+   "name": "Devack",
+   "role": "Villain"
+  },
+  {
+   "name": "Greiger",
+   "role": "Villain"
+  },
+  {
+   "name": "Carly Carmine",
+   "role": "Villain"
+  },
+  {
+   "name": "Z-one",
+   "role": "Villain"
+  },
+  {
+   "name": "Aporia",
+   "role": "Villain"
+  },
+  {
+   "name": "Primo",
+   "role": "Villain"
+  },
+  {
+   "name": "Lester",
+   "role": "Villain"
+  },
+  {
+   "name": "Jakob",
+   "role": "Villain"
+  },
+  {
+   "name": "Trudge",
+   "role": "Friend"
+  },
+  {
+   "name": "Lazar",
+   "role": "Villain"
+  },
+  {
+   "name": "Bolton",
+   "role": "Villain"
+  },
+  {
+   "name": "Dragan",
+   "role": "Villain"
+  },
+  {
+   "name": "Harald",
+   "role": "Villain"
+  },
+  {
+   "name": "Brodor",
+   "role": "Villain"
+  }
+ ],
+ "ARC-V": [
+  {
+   "name": "Yuya Sakaki",
+   "role": "Hero"
+  },
+  {
+   "name": "Declan Akaba",
+   "role": "Rival"
+  },
+  {
+   "name": "Shay Obsidian",
+   "role": "Rival"
+  },
+  {
+   "name": "Yuto",
+   "role": "Hero"
+  },
+  {
+   "name": "Yugo",
+   "role": "Hero"
+  },
+  {
+   "name": "Yuri",
+   "role": "Villain"
+  },
+  {
+   "name": "Zuzu Boyle",
+   "role": "Friend"
+  },
+  {
+   "name": "Gong Strong",
+   "role": "Friend"
+  },
+  {
+   "name": "Sora Perse",
+   "role": "Friend"
+  },
+  {
+   "name": "Sylvio Sawatari",
+   "role": "Friend"
+  },
+  {
+   "name": "Dennis McField",
+   "role": "Villain"
+  },
+  {
+   "name": "Lulu Obsidian",
+   "role": "Friend"
+  },
+  {
+   "name": "Celina",
+   "role": "Friend"
+  },
+  {
+   "name": "Leo Akaba",
+   "role": "Villain"
+  },
+  {
+   "name": "Crow Hogan (ARC-V)",
+   "role": "Friend"
+  },
+  {
+   "name": "Jack Atlas (ARC-V)",
+   "role": "Rival"
+  },
+  {
+   "name": "Yusho Sakaki",
+   "role": "Friend"
+  },
+  {
+   "name": "Barrett",
+   "role": "Villain"
+  },
+  {
+   "name": "Grizzlepike Jones",
+   "role": "Villain"
+  },
+  {
+   "name": "Kit Tatsuhisa",
+   "role": "Friend"
+  },
+  {
+   "name": "Allie",
+   "role": "Friend"
+  },
+  {
+   "name": "Shun Kurosaki",
+   "role": "Rival"
+  }
+ ],
+ "VRAINS": [
+  {
+   "name": "Yusaku Fujiki",
+   "role": "Hero"
+  },
+  {
+   "name": "Ryoken Kogami",
+   "role": "Rival"
+  },
+  {
+   "name": "Takeru Homura",
+   "role": "Friend"
+  },
+  {
+   "name": "Skye Zaizen",
+   "role": "Friend"
+  },
+  {
+   "name": "Akira Zaizen",
+   "role": "Friend"
+  },
+  {
+   "name": "Go Onizuka",
+   "role": "Friend"
+  },
+  {
+   "name": "Emma Bessho",
+   "role": "Friend"
+  },
+  {
+   "name": "Ai",
+   "role": "Friend"
+  },
+  {
+   "name": "Spectre",
+   "role": "Villain"
+  },
+  {
+   "name": "Baira",
+   "role": "Villain"
+  },
+  {
+   "name": "Faust",
+   "role": "Villain"
+  },
+  {
+   "name": "Dr. Genome",
+   "role": "Villain"
+  },
+  {
+   "name": "Lightning",
+   "role": "Villain"
+  },
+  {
+   "name": "Windy",
+   "role": "Villain"
+  },
+  {
+   "name": "Bohman",
+   "role": "Villain"
+  },
+  {
+   "name": "Haru",
+   "role": "Villain"
+  },
+  {
+   "name": "Earth",
+   "role": "Friend"
+  },
+  {
+   "name": "Aqua",
+   "role": "Friend"
+  },
+  {
+   "name": "Flame",
+   "role": "Friend"
+  },
+  {
+   "name": "Kolter",
+   "role": "Friend"
+  },
+  {
+   "name": "Queen",
+   "role": "Villain"
+  }
+ ]
+}
