@@ -1893,6 +1893,16 @@ bool ClientField::OnCommonEvent(const irr::SEvent& event) {
 				return true;
 				break;
 			}
+			case COMBOBOX_LANGUAGE: {
+				static const char* codes[] = { "en", "az", "tr", "ru" };
+				int sel = mainGame->cbLanguage->getSelected();
+				if(sel >= 0 && sel < 4) {
+					BufferIO::CopyString(codes[sel], mainGame->gameConf.language);
+					mainGame->SaveConfig();
+					mainGame->env->addMessageBox(L"", dataManager.GetSysString(1821));
+				}
+				return true;
+			}
 			}
 			break;
 		}

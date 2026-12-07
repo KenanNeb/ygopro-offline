@@ -80,6 +80,9 @@ public:
 	DataManager();
 	bool ReadDB(sqlite3* pDB);
 	bool LoadDB(const char* file);
+	// Replace card texts with a translation (texts table: id, desc). Names stay as they are.
+	// Returns the number of cards translated, or -1 when the file cannot be read.
+	int LoadTextOverlay(const char* file);
 	bool LoadStrings(const char* file);
 	bool LoadStrings(irr::io::IReadFile* reader);
 	void ReadStringConfLine(const char* linebuf);

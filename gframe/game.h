@@ -75,6 +75,7 @@ struct Config {
 	uint8_t character{ 0 };	// 0 = none, 1 = Kai Valen, 2 = Nyra Vex
 	char textfont[256]{};
 	char numfont[256]{};
+	char language[8]{ "en" };	// en, az, tr, ru: card texts from locales/<language>/cards.cdb
 	wchar_t bot_deck_path[256]{ L"./botdeck" };
 	//settings
 	int chkMAutoPos{ 0 };
@@ -450,6 +451,7 @@ public:
 	irr::gui::IGUIButton* btnQuickHost{};
 	irr::gui::IGUIButton* btnAnimeGames{};
 	irr::gui::IGUIComboBox* cbCharacterSelect{};
+	irr::gui::IGUIComboBox* cbLanguage{};
 	//anime games: Series -> Character -> Deck
 	irr::gui::IGUIWindow* wAnimeGames{};
 	irr::gui::IGUIListBox* lstAnimeSeries{};
@@ -924,6 +926,7 @@ extern Game* mainGame;
 #define BUTTON_EXPORT_DECK_CODE		344
 #define COMBOBOX_LFLIST				349
 #define COMBOBOX_HP_CHARACTER		350
+#define COMBOBOX_LANGUAGE			351
 
 #define BUTTON_CLEAR_LOG			350
 #define LISTBOX_LOG					351

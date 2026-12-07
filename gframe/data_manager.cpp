@@ -121,6 +121,33 @@ bool DataManager::ReadDB(sqlite3* pDB) {
 	}
 	return true;
 }
+int DataManager::LoadTextOverlay(const char* file) {
+	sqlite3* db = nullptr;
+	if (sqlite3_open_v2(file, &db, SQLITE_OPEN_READONLY, nullptr) != SQLITE_OK) {
+		sqlite3_close(db);
+		return -1;
+	}
+	sqlite3_stmt* stmt = nullptr;
+	if (sqlite3_prepare_v2(db, "SELECT id, desc FROM texts", -1, &stmt, nullptr) != SQLITE_OK) {
+		sqlite3_close(db);
+		return -1;
+	}
+	int count = 0;
+	wchar_t strBuffer[4096];
+	while (sqlite3_step(stmt) == SQLITE_ROW) {
+		uint32_t code = static_cast<uint32_t>(sqlite3_column_int64(stmt, 0));
+		const char* text = (const char*)sqlite3_column_text(stmt, 1);
+		auto it = _strings.find(code);
+		if (it == _strings.end() || !text || !*text)
+			continue;
+		BufferIO::DecodeUTF8(text, strBuffer);
+		it->second.text = strBuffer;
+		++count;
+	}
+	sqlite3_finalize(stmt);
+	sqlite3_close(db);
+	return count;
+}
 bool DataManager::LoadDB(const char* file) {
 	auto reader = OpenReadFile(IrrFileSystem, file);
 	if (reader == nullptr) {

@@ -125,6 +125,20 @@ bool Game::Initialize() {
 		return false;
 	}
 	LoadExpansions();
+	if(std::strcmp(gameConf.language, "en")) {
+		// translated card texts; the bundled default font has no Azerbaijani/Turkish letters
+		char path[64];
+		mysnprintf(path, "locales/%s/cards.cdb", gameConf.language);
+		if(dataManager.LoadTextOverlay(path) < 0) {
+			std::string msg = "Translation not found: ";
+			msg.append(path);
+			ErrorLog(msg.c_str());
+		}
+		if(FILE* f = myfopen("fonts/DejaVuSans.ttf", "rb")) {
+			std::fclose(f);
+			BufferIO::CopyString("fonts/DejaVuSans.ttf", gameConf.textfont);
+		}
+	}
 	env = device->getGUIEnvironment();
 	numFont = irr::gui::CGUITTFont::createTTFont(env, gameConf.numfont, 16);
 	if(!numFont) {
@@ -545,7 +559,20 @@ bool Game::Initialize() {
 	posY += 30;
 	chkMusicMode = env->addCheckBox(false, irr::core::rect<irr::s32>(posX, posY, posX + chkBoxLabelWidth, posY + 25), tabSystem, -1, dataManager.GetSysString(1281));
 	chkMusicMode->setChecked(gameConf.music_mode != 0);
-	elmTabSystemLast = chkMusicMode;
+	posY += 30;
+	// language of card texts (restart needed: fonts and texts are loaded at start)
+	env->addStaticText(dataManager.GetSysString(1820), irr::core::rect<irr::s32>(posX, posY + 4, posX + 110, posY + 25), false, false, tabSystem);
+	cbLanguage = env->addComboBox(irr::core::rect<irr::s32>(posX + 115, posY, posX + 250, posY + 25), tabSystem, COMBOBOX_LANGUAGE);
+	{
+		static const char* codes[] = { "en", "az", "tr", "ru" };
+		static const wchar_t* names[] = { L"English", L"Az\u0259rbaycan", L"T\u00fcrk\u00e7e", L"\u0420\u0443\u0441\u0441\u043a\u0438\u0439" };
+		for(int i = 0; i < 4; ++i) {
+			cbLanguage->addItem(names[i]);
+			if(!std::strcmp(codes[i], gameConf.language))
+				cbLanguage->setSelected(i);
+		}
+	}
+	elmTabSystemLast = cbLanguage;
 	//
 	wHand = env->addWindow(irr::core::rect<irr::s32>(500, 450, 825, 605), false, L"");
 	wHand->getCloseButton()->setVisible(false);
@@ -1681,7 +1708,10 @@ void Game::LoadConfig(const char* file) {
 			// options allowing multiple words
 			if (std::sscanf(linebuf, "%63s = %959[^\n]", strbuf, valbuf) != 2)
 				continue;
-			if (!std::strcmp(strbuf, "textfont")) {
+			if (!std::strcmp(strbuf, "language")) {
+				if(!std::strcmp(valbuf, "az") || !std::strcmp(valbuf, "tr") || !std::strcmp(valbuf, "ru") || !std::strcmp(valbuf, "en"))
+					BufferIO::CopyString(valbuf, gameConf.language);
+			} else if (!std::strcmp(strbuf, "textfont")) {
 				char* last_space = std::strrchr(valbuf, ' ');
 				if (last_space == nullptr)
 					continue;
@@ -1734,6 +1764,7 @@ void Game::SaveConfig() {
 	BufferIO::EncodeUTF8(gameConf.lastdeck, linebuf);
 	std::fprintf(fp, "lastdeck = %s\n", linebuf);
 	std::fprintf(fp, "character = %d\n", (int)gameConf.character);
+	std::fprintf(fp, "language = %s\n", gameConf.language);
 	std::fprintf(fp, "textfont = %s %d\n", gameConf.textfont, gameConf.textfontsize);
 	std::fprintf(fp, "numfont = %s\n", gameConf.numfont);
 	std::fprintf(fp, "serverport = %d\n", gameConf.serverport);
