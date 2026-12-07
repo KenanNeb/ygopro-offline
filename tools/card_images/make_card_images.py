@@ -79,26 +79,50 @@ def fit_text(draw, text, box, max_size, min_size=9):
     return f, lines[: (y1 - y0) // (min_size + 2)]
 
 
-def art(img, box, code, accent):
-    """Abstract pattern from the card ID."""
+def art(img, box, code, accent, emblem):
+    """Original art: soft radial light in the attribute colour, glowing particles and the
+    attribute emblem. Varies with the card ID. No official artwork is used."""
     rnd = random.Random(code)
     bx0, by0, bx1, by1 = box
-    canvas = Image.new("RGB", (bx1 - bx0, by1 - by0))
-    x0, y0, x1, y1 = 0, 0, bx1 - bx0, by1 - by0
+    w, h = bx1 - bx0, by1 - by0
+    from PIL import ImageFilter
+    # radial gradient: light centre, dark edges
+    cx, cy = rnd.uniform(0.35, 0.65) * w, rnd.uniform(0.35, 0.6) * h
+    grad = Image.radial_gradient("L").resize((w * 2, h * 2))
+    grad = grad.crop((int(w - cx), int(h - cy), int(w - cx) + w, int(h - cy) + h))
+    dark = tuple(int(c * 0.12) for c in accent)
+    light = tuple(min(255, int(c * 1.25 + 40)) for c in accent)
+    canvas = Image.composite(Image.new("RGB", (w, h), dark), Image.new("RGB", (w, h), light), grad)
+    # soft glowing orbs and particles
+    glow = Image.new("RGB", (w, h), (0, 0, 0))
+    g = ImageDraw.Draw(glow)
+    for _ in range(rnd.randint(4, 7)):
+        r = rnd.randint(25, 90)
+        x, y = rnd.randint(0, w), rnd.randint(0, h)
+        c = tuple(min(255, int(a * rnd.uniform(0.8, 1.5) + 30)) for a in accent)
+        g.ellipse([x - r, y - r, x + r, y + r], fill=c)
+    glow = glow.filter(ImageFilter.GaussianBlur(28))
+    canvas = Image.blend(canvas, Image.composite(glow, canvas, glow.convert("L")), 0.55)
     d = ImageDraw.Draw(canvas)
-    for i in range(y1 - y0):
-        t = i / (y1 - y0)
-        c = tuple(int(15 + (a * 0.6) * (1 - t) + 10 * t) for a in accent)
-        d.line([(x0, y0 + i), (x1, y0 + i)], fill=c)
-    for _ in range(rnd.randint(5, 9)):
-        r = rnd.randint(20, 120)
-        cx, cy = rnd.randint(x0, x1), rnd.randint(y0, y1)
-        shade = tuple(min(255, int(a * rnd.uniform(0.7, 1.4))) for a in accent)
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=shade, width=rnd.randint(2, 5))
-    for _ in range(rnd.randint(3, 6)):
-        pts = [(rnd.randint(x0, x1), rnd.randint(y0, y1)) for _ in range(3)]
-        d.line(pts, fill=(240, 240, 240), width=1)
-    img.paste(canvas, (bx0, by0))  # pasting clips the pattern to the art box
+    for _ in range(rnd.randint(40, 80)):
+        x, y = rnd.randint(0, w), rnd.randint(0, h)
+        r = rnd.choice((1, 1, 1, 2, 2, 3))
+        a = rnd.randint(170, 255)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(a, a, min(255, a + 20)))
+    # emblem: ring + attribute name, blurred glow behind it
+    er = int(min(w, h) * 0.24)
+    ex, ey = int(cx), int(cy)
+    halo = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(halo).ellipse([ex - er - 18, ey - er - 18, ex + er + 18, ey + er + 18], fill=200)
+    halo = halo.filter(ImageFilter.GaussianBlur(22))
+    canvas = Image.composite(Image.new("RGB", (w, h), light), canvas, halo)
+    d = ImageDraw.Draw(canvas)
+    d.ellipse([ex - er, ey - er, ex + er, ey + er], outline=(255, 255, 255), width=4)
+    d.ellipse([ex - er + 10, ey - er + 10, ex + er - 10, ey + er - 10], outline=(255, 255, 255), width=1)
+    size = 34 if len(emblem) <= 5 else 28
+    d.text((ex, ey), emblem, font=font(FONT_BOLD, size), fill=(255, 255, 255), anchor="mm",
+           stroke_width=2, stroke_fill=dark)
+    img.paste(canvas, (bx0, by0))
 
 
 def draw_card(row, out_path):
@@ -142,7 +166,7 @@ def draw_card(row, out_path):
 
     # art
     art_box = (46, 100, W - 46, 100 + (W - 92))
-    art(img, art_box, code, color)
+    art(img, art_box, code, color, attr)
     d.rectangle(art_box, outline=(25, 25, 25), width=3)
 
     # text box
