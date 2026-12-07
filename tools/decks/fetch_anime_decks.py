@@ -7,7 +7,8 @@ characters.json: {"<Series folder name>": [{"name": "Yugi Muto", "role": "Hero"}
 For each character, reads the page "<name>'s Decks" (or the character page when there is none),
 takes every {{Decklist|...}} block and writes
   deck/Anime - <Series>/<name> - <deck title>.ydk
-plus decks/anime_index.json (series, character, role, deck, file, counts) and
+plus decks/anime_index.json (series, character, role, deck, file, counts),
+decks/anime_index.tsv (the same, read by the game's Anime Games window) and
 decks/anime_missing.txt (cards that could not be matched).
 
 Card matching: a link to "X (anime)" uses the anime card "X (Anime)" when the anime
@@ -96,7 +97,7 @@ def category(heading):
         return "Manga"
     if "movie" in h or "film" in h:
         return "Movie"
-    if re.search(r"event|championship|qualifier|festa|tournament", h):
+    if re.search(r"\bevents?\b|world championship|championship series|qualifier|festa", h):
         return "Event"
     return "Anime"
 
@@ -139,7 +140,7 @@ def decklists(text):
         level3 = [h for h in heads if h[0] < start and h[1] >= 3 and (not level2 or h[0] > level2[-1][0])]
         cat = category(level2[-1][2]) if level2 else "Anime"
         section = level3[-1][2] if level3 else (level2[-1][2] if level2 else "")
-        if re.search(r"championship|qualifier|festa", section, re.I):
+        if re.search(r"world championship|championship series|qualifier|festa", section, re.I):
             cat = "Event"
         if cards and not NOT_A_DECK.search(title) and not NOT_A_DECK.search(section):
             yield cat, section, title, cards
@@ -204,6 +205,12 @@ def main():
         print(f"{series}: {sum(1 for e in index if e['series'] == series)} decks")
     os.makedirs(os.path.dirname(index_path), exist_ok=True)
     json.dump(index, open(index_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # plain index the game reads for the Anime Games window:
+    # series <TAB> character <TAB> role <TAB> source <TAB> deck file name without .ydk
+    with open(os.path.join(args.repo, "decks", "anime_index.tsv"), "w", encoding="utf-8", newline="\n") as f:
+        for e in index:
+            f.write("\t".join([e["series"], e["character"], e["role"], e["source"],
+                               os.path.basename(e["file"])[:-4]]) + "\n")
     with open(os.path.join(args.repo, "decks", "anime_missing.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(missing) + "\n")
     total = sum(e["main"] + e["extra"] for e in index)

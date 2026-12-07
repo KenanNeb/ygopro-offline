@@ -216,15 +216,32 @@ bool Game::Initialize() {
 	//main menu
 	wchar_t strbuf[256];
 	myswprintf(strbuf, L"YGOPro Version:%X.0%X.%X", (PRO_VERSION & 0xf000U) >> 12, (PRO_VERSION & 0x0ff0U) >> 4, PRO_VERSION & 0x000fU);
-	wMainMenu = env->addWindow(irr::core::rect<irr::s32>(370, 183, 650, 433), false, strbuf);
+	wMainMenu = env->addWindow(irr::core::rect<irr::s32>(370, 165, 650, 450), false, strbuf);
 	wMainMenu->getCloseButton()->setVisible(false);
 	// Offline build: "Host Game" opens the room settings directly, "Join Game" opens the LAN window (IP + list).
 	btnQuickHost = env->addButton(irr::core::rect<irr::s32>(10, 30, 270, 60), wMainMenu, BUTTON_QUICK_HOST, dataManager.GetSysString(1265));
 	btnLanMode = env->addButton(irr::core::rect<irr::s32>(10, 65, 270, 95), wMainMenu, BUTTON_LAN_MODE, dataManager.GetSysString(1266));
-	btnSingleMode = env->addButton(irr::core::rect<irr::s32>(10, 100, 270, 130), wMainMenu, BUTTON_SINGLE_MODE, dataManager.GetSysString(1201));
-	btnReplayMode = env->addButton(irr::core::rect<irr::s32>(10, 135, 270, 165), wMainMenu, BUTTON_REPLAY_MODE, dataManager.GetSysString(1202));
-	btnDeckEdit = env->addButton(irr::core::rect<irr::s32>(10, 170, 270, 200), wMainMenu, BUTTON_DECK_EDIT, dataManager.GetSysString(1204));
-	btnModeExit = env->addButton(irr::core::rect<irr::s32>(10, 205, 270, 235), wMainMenu, BUTTON_MODE_EXIT, dataManager.GetSysString(1210));
+	btnAnimeGames = env->addButton(irr::core::rect<irr::s32>(10, 100, 270, 130), wMainMenu, BUTTON_ANIME_GAMES, dataManager.GetSysString(1800));
+	btnSingleMode = env->addButton(irr::core::rect<irr::s32>(10, 135, 270, 165), wMainMenu, BUTTON_SINGLE_MODE, dataManager.GetSysString(1201));
+	btnReplayMode = env->addButton(irr::core::rect<irr::s32>(10, 170, 270, 200), wMainMenu, BUTTON_REPLAY_MODE, dataManager.GetSysString(1202));
+	btnDeckEdit = env->addButton(irr::core::rect<irr::s32>(10, 205, 270, 235), wMainMenu, BUTTON_DECK_EDIT, dataManager.GetSysString(1204));
+	btnModeExit = env->addButton(irr::core::rect<irr::s32>(10, 240, 270, 270), wMainMenu, BUTTON_MODE_EXIT, dataManager.GetSysString(1210));
+	//anime games: Series -> Character -> Deck, then host with that Deck
+	wAnimeGames = env->addWindow(irr::core::rect<irr::s32>(160, 90, 860, 540), false, dataManager.GetSysString(1800));
+	wAnimeGames->getCloseButton()->setVisible(false);
+	wAnimeGames->setVisible(false);
+	env->addStaticText(dataManager.GetSysString(1801), irr::core::rect<irr::s32>(10, 28, 150, 48), false, false, wAnimeGames);
+	env->addStaticText(dataManager.GetSysString(1802), irr::core::rect<irr::s32>(160, 28, 380, 48), false, false, wAnimeGames);
+	env->addStaticText(dataManager.GetSysString(1803), irr::core::rect<irr::s32>(390, 28, 690, 48), false, false, wAnimeGames);
+	lstAnimeSeries = env->addListBox(irr::core::rect<irr::s32>(10, 50, 150, 400), wAnimeGames, LISTBOX_ANIME_SERIES, true);
+	lstAnimeSeries->setItemHeight(22);
+	lstAnimeCharacters = env->addListBox(irr::core::rect<irr::s32>(160, 50, 380, 400), wAnimeGames, LISTBOX_ANIME_CHARACTER, true);
+	lstAnimeCharacters->setItemHeight(20);
+	lstAnimeDecks = env->addListBox(irr::core::rect<irr::s32>(390, 50, 690, 400), wAnimeGames, LISTBOX_ANIME_DECK, true);
+	lstAnimeDecks->setItemHeight(20);
+	btnAnimeHost = env->addButton(irr::core::rect<irr::s32>(470, 410, 580, 440), wAnimeGames, BUTTON_ANIME_HOST, dataManager.GetSysString(1804));
+	btnAnimeHost->setEnabled(false);
+	btnAnimeCancel = env->addButton(irr::core::rect<irr::s32>(590, 410, 690, 440), wAnimeGames, BUTTON_ANIME_CANCEL, dataManager.GetSysString(1210));
 	//lan mode
 	wLanWindow = env->addWindow(irr::core::rect<irr::s32>(220, 100, 800, 520), false, dataManager.GetSysString(1200));
 	wLanWindow->getCloseButton()->setVisible(false);
@@ -1338,6 +1355,103 @@ void Game::RefreshCategoryDeck(irr::gui::IGUIComboBox* cbCategory, irr::gui::IGU
 		}
 	}
 }
+void Game::LoadAnimeIndex() {
+	anime_decks.clear();
+	FILE* fp = myfopen("decks/anime_index.tsv", "r");
+	if(!fp)
+		return;
+	char line[1024];
+	wchar_t wline[1024];
+	while(std::fgets(line, sizeof line, fp)) {
+		line[std::strcspn(line, "\r\n")] = 0;
+		BufferIO::DecodeUTF8(line, wline);
+		std::wstring rest(wline);
+		AnimeDeck entry;
+		std::wstring* fields[5] = { &entry.series, &entry.character, &entry.role, &entry.source, &entry.deck };
+		size_t pos = 0;
+		int n = 0;
+		for(; n < 5; ++n) {
+			size_t tab = rest.find(L'\t', pos);
+			*fields[n] = rest.substr(pos, tab == std::wstring::npos ? std::wstring::npos : tab - pos);
+			if(tab == std::wstring::npos)
+				break;
+			pos = tab + 1;
+		}
+		if(n == 4 && !entry.deck.empty())
+			anime_decks.push_back(entry);
+	}
+	std::fclose(fp);
+}
+void Game::RefreshAnimeSeries() {
+	lstAnimeSeries->clear();
+	anime_series_shown.clear();
+	for(const auto& d : anime_decks) {
+		if(std::find(anime_series_shown.begin(), anime_series_shown.end(), d.series) == anime_series_shown.end()) {
+			anime_series_shown.push_back(d.series);
+			lstAnimeSeries->addItem(d.series.c_str());
+		}
+	}
+	lstAnimeCharacters->clear();
+	lstAnimeDecks->clear();
+	btnAnimeHost->setEnabled(false);
+}
+static const wchar_t* AnimeRoleName(const std::wstring& role) {
+	static const wchar_t* roles[] = { L"Hero", L"Rival", L"Friend", L"Villain" };
+	for(int i = 0; i < 4; ++i)
+		if(role == roles[i])
+			return dataManager.GetSysString(1805 + i);
+	return role.c_str();
+}
+void Game::RefreshAnimeCharacters() {
+	lstAnimeCharacters->clear();
+	anime_characters_shown.clear();
+	lstAnimeDecks->clear();
+	btnAnimeHost->setEnabled(false);
+	int sel = lstAnimeSeries->getSelected();
+	if(sel < 0 || sel >= (int)anime_series_shown.size())
+		return;
+	// heroes first, then rivals, friends and villains; inside a role, the order of the index
+	static const wchar_t* order[] = { L"Hero", L"Rival", L"Friend", L"Villain", L"" };
+	for(const wchar_t* role : order) {
+		for(const auto& d : anime_decks) {
+			if(d.series != anime_series_shown[sel])
+				continue;
+			bool known = d.role == L"Hero" || d.role == L"Rival" || d.role == L"Friend" || d.role == L"Villain";
+			if(*role ? d.role != role : known)
+				continue;
+			if(std::find(anime_characters_shown.begin(), anime_characters_shown.end(), d.character) != anime_characters_shown.end())
+				continue;
+			anime_characters_shown.push_back(d.character);
+			std::wstring label = d.character + L"  (" + AnimeRoleName(d.role) + L")";
+			lstAnimeCharacters->addItem(label.c_str());
+		}
+	}
+}
+void Game::RefreshAnimeDecks() {
+	lstAnimeDecks->clear();
+	anime_decks_shown.clear();
+	btnAnimeHost->setEnabled(false);
+	int ss = lstAnimeSeries->getSelected();
+	int cs = lstAnimeCharacters->getSelected();
+	if(ss < 0 || cs < 0 || ss >= (int)anime_series_shown.size() || cs >= (int)anime_characters_shown.size())
+		return;
+	for(size_t i = 0; i < anime_decks.size(); ++i) {
+		const auto& d = anime_decks[i];
+		if(d.series != anime_series_shown[ss] || d.character != anime_characters_shown[cs])
+			continue;
+		anime_decks_shown.push_back(i);
+		// "Yugi Muto - Battle City - Deck" -> "Battle City - Deck"
+		std::wstring label = d.deck;
+		if(label.compare(0, d.character.size() + 3, d.character + L" - ") == 0)
+			label = label.substr(d.character.size() + 3);
+		else {
+			size_t p = label.find(d.character + L" - ");
+			if(p != std::wstring::npos)
+				label = label.substr(0, p) + label.substr(p + d.character.size() + 3);
+		}
+		lstAnimeDecks->addItem(label.c_str());
+	}
+}
 void Game::RefreshDeck(irr::gui::IGUIComboBox* cbCategory, irr::gui::IGUIComboBox* cbDeck) {
 	if(cbCategory != cbDBCategory && cbCategory->getSelected() == 0) {
 		// can't use pack list in duel
@@ -2043,7 +2157,8 @@ void Game::OnResize() {
 			button->setImage(imageManager.tButtonFacedown[imgInfo.first]);
 	}
 
-	wMainMenu->setRelativePosition(ResizeWin(370, 183, 650, 433));
+	wMainMenu->setRelativePosition(ResizeWin(370, 165, 650, 450));
+	wAnimeGames->setRelativePosition(ResizeWin(160, 90, 860, 540));
 	wDeckEdit->setRelativePosition(Resize(309, 5, 605, 130));
 	cbDBDecks->setRelativePosition(Resize(80, 35, 220, 60));
 	btnClearDeck->setRelativePosition(Resize(115, 99, 165, 120));

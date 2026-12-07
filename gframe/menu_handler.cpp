@@ -52,6 +52,39 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 				mainGame->ShowElement(mainGame->wCreateHost);
 				break;
 			}
+			case BUTTON_ANIME_GAMES: {
+				if(mainGame->anime_decks.empty())
+					mainGame->LoadAnimeIndex();
+				mainGame->RefreshAnimeSeries();
+				mainGame->HideElement(mainGame->wMainMenu);
+				mainGame->ShowElement(mainGame->wAnimeGames);
+				break;
+			}
+			case BUTTON_ANIME_CANCEL: {
+				mainGame->HideElement(mainGame->wAnimeGames);
+				mainGame->ShowElement(mainGame->wMainMenu);
+				break;
+			}
+			case BUTTON_ANIME_HOST: {
+				int sel = mainGame->lstAnimeDecks->getSelected();
+				if(sel < 0 || sel >= (int)mainGame->anime_decks_shown.size())
+					break;
+				const auto& d = mainGame->anime_decks[mainGame->anime_decks_shown[sel]];
+				// the host room picks lastcategory/lastdeck when it opens
+				std::wstring category = L"Anime - " + d.series;
+				BufferIO::CopyWideString(category.c_str(), mainGame->gameConf.lastcategory);
+				BufferIO::CopyWideString(d.deck.c_str(), mainGame->gameConf.lastdeck);
+				// anime cards together with real cards; anime Decks are what was shown on screen,
+				// usually under 40 cards, so the Deck size is not checked
+				mainGame->cbRule->setSelected(5);
+				mainGame->chkNoCheckDeck->setChecked(true);
+				mainGame->host_from_main_menu = true;
+				mainGame->btnHostConfirm->setEnabled(true);
+				mainGame->btnHostCancel->setEnabled(true);
+				mainGame->HideElement(mainGame->wAnimeGames);
+				mainGame->ShowElement(mainGame->wCreateHost);
+				break;
+			}
 			case BUTTON_LAN_MODE: {
 				mainGame->host_from_main_menu = false;
 				mainGame->btnCreateHost->setEnabled(true);
@@ -490,6 +523,18 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 		}
 		case irr::gui::EGET_LISTBOX_CHANGED: {
 			switch(id) {
+			case LISTBOX_ANIME_SERIES: {
+				mainGame->RefreshAnimeCharacters();
+				break;
+			}
+			case LISTBOX_ANIME_CHARACTER: {
+				mainGame->RefreshAnimeDecks();
+				break;
+			}
+			case LISTBOX_ANIME_DECK: {
+				mainGame->btnAnimeHost->setEnabled(mainGame->lstAnimeDecks->getSelected() >= 0);
+				break;
+			}
 			case LISTBOX_LAN_HOST: {
 				int sel = mainGame->lstHostList->getSelected();
 				if(sel == -1)

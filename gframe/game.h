@@ -339,6 +339,22 @@ public:
 	bool bot_mode{ false };
 	bool show_host_ips{ false };
 	bool host_from_main_menu{ false };
+	// one line of decks/anime_index.tsv
+	struct AnimeDeck {
+		std::wstring series;
+		std::wstring character;
+		std::wstring role;
+		std::wstring source;
+		std::wstring deck;   // file name in "deck/Anime - <series>/" without .ydk
+	};
+	std::vector<AnimeDeck> anime_decks;
+	std::vector<std::wstring> anime_series_shown;
+	std::vector<std::wstring> anime_characters_shown;
+	std::vector<size_t> anime_decks_shown;   // indexes into anime_decks
+	void LoadAnimeIndex();
+	void RefreshAnimeSeries();
+	void RefreshAnimeCharacters();
+	void RefreshAnimeDecks();
 	std::wstring pending_bot_executable;
 	std::vector<std::wstring> pending_bot_args;
 
@@ -429,6 +445,14 @@ public:
 	//main menu
 	irr::gui::IGUIWindow* wMainMenu{};
 	irr::gui::IGUIButton* btnQuickHost{};
+	irr::gui::IGUIButton* btnAnimeGames{};
+	//anime games: Series -> Character -> Deck
+	irr::gui::IGUIWindow* wAnimeGames{};
+	irr::gui::IGUIListBox* lstAnimeSeries{};
+	irr::gui::IGUIListBox* lstAnimeCharacters{};
+	irr::gui::IGUIListBox* lstAnimeDecks{};
+	irr::gui::IGUIButton* btnAnimeHost{};
+	irr::gui::IGUIButton* btnAnimeCancel{};
 	irr::gui::IGUIButton* btnLanMode{};
 	irr::gui::IGUIButton* btnSingleMode{};
 	irr::gui::IGUIButton* btnReplayMode{};
@@ -732,6 +756,12 @@ extern Game* mainGame;
 #define BUTTON_DECK_EDIT			104
 #define BUTTON_MODE_EXIT			105
 #define BUTTON_QUICK_HOST			106
+#define BUTTON_ANIME_GAMES			107
+#define LISTBOX_ANIME_SERIES		108
+#define LISTBOX_ANIME_CHARACTER		109
+#define LISTBOX_ANIME_DECK			117
+#define BUTTON_ANIME_HOST			118
+#define BUTTON_ANIME_CANCEL			119
 #define LISTBOX_LAN_HOST			110
 #define BUTTON_JOIN_HOST			111
 #define BUTTON_JOIN_CANCEL			112

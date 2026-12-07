@@ -36,7 +36,7 @@
 [Duel Monsters] Yugi Muto - Waking the Dragons Deck: Beast of Gilfer
 [Duel Monsters] Yugi Muto - Waking the Dragons Deck: Obnoxious Celtic Guardian
 [Duel Monsters] Yugi Muto - Waking the Dragons Deck: Pump Up
-[Duel Monsters] [Event] Yugi Muto - Grand Championship Deck: Obnoxious Celtic Guardian
+[Duel Monsters] Yugi Muto - Grand Championship Deck: Obnoxious Celtic Guardian
 [Duel Monsters] Yugi Muto - Dawn of the Duel Deck: Silent Magician LV1
 [Duel Monsters] Yugi Muto - Dawn of the Duel Deck: Silent Magician LV2
 [Duel Monsters] Yugi Muto - Dawn of the Duel Deck: Silent Magician LV3
@@ -96,8 +96,8 @@
 [Duel Monsters] Seto Kaiba - Battle City - Deck: Absorb Spell
 [Duel Monsters] Seto Kaiba - Flashbacks - Deck: Blue-Eyes White Dragon drawing
 [Duel Monsters] Seto Kaiba - Waking the Dragons - Deck: Fang of Critias
-[Duel Monsters] [Event] Seto Kaiba - Grand Championship - Deck: Absorb Spell
-[Duel Monsters] [Event] Seto Kaiba - Grand Championship - Deck: Flat Lv 4
+[Duel Monsters] Seto Kaiba - Grand Championship - Deck: Absorb Spell
+[Duel Monsters] Seto Kaiba - Grand Championship - Deck: Flat Lv 4
 [Duel Monsters] Seto Kaiba - School - Deck: Gremlin
 [Duel Monsters] Seto Kaiba - Yu-Gi-Oh! (Toei film) - Deck: Blue-Eyes White Dragon's 3-Body Connection
 [Duel Monsters] Seto Kaiba - Yu-Gi-Oh! (Toei film) - Deck: Dark Zora
@@ -133,8 +133,8 @@
 [Duel Monsters] Joey Wheeler - Virtual World Deck: Cyber Harpie
 [Duel Monsters] Joey Wheeler - Waking the Dragons Deck: Knight of Dark Dragon
 [Duel Monsters] Joey Wheeler - Waking the Dragons Deck: Claw of Hermos
-[Duel Monsters] [Event] Joey Wheeler - Grand Championship Deck: Knight of Dark Dragon
-[Duel Monsters] [Event] Joey Wheeler - Grand Championship Deck: Landstar Shot
+[Duel Monsters] Joey Wheeler - Grand Championship Deck: Knight of Dark Dragon
+[Duel Monsters] Joey Wheeler - Grand Championship Deck: Landstar Shot
 [Duel Monsters] Joey Wheeler - Toei anime - Deck: Winged Dragon, Guardian of the Fortress 1
 [Duel Monsters] [Manga] Joey Wheeler - Duelist Kingdom Deck: Glassman
 [Duel Monsters] [Manga] Joey Wheeler - Duelist Kingdom Deck: Kung Fu Fighter Ultimator
