@@ -41,7 +41,7 @@
 {"id": 53527835, "desc": "\"Destiny HERO\" canavarı daha yüksək ATK-lı canavara hücum edərsə, hücum edən canavar yalnız zərər hesablanması zamanı 1000 ATK qazanır."}
 {"id": 53530069, "desc": "Bu kart sənin tərəfində üzüyuxarı Hücum Mövqeyində qaldığı müddətcə hər Gözləmə Fazan zamanı Həyat Xallarını 1000 xal artır."}
 {"id": 53539634, "desc": "\"Sangan\" + \"Witch of the Black Forest\""}
-{"id": 53567095, "desc": "1 Qanadlı Vəhşi canavarı qurban ver, sonra sahədəki 2 kartı hədəf al; onları məhv et."}
+{"id": 53567095, "desc": "1 Qanadlı Heyvan canavarı qurban ver, sonra sahədəki 2 kartı hədəf al; onları məhv et."}
 {"id": 53581214, "desc": "Düşməni kömürə döndərən alovlu oxa malik ölüm mələyi."}
 {"id": 53582587, "desc": "Canavar(lar) çağırılanda: Sahədəki bütün canavarları məhv et."}
 {"id": 53586134, "desc": "Bu kartı yalnız \"Elemental Hero Bubbleman\"-a təchiz edə bilərsən. Təchiz edilmiş canavarın ATK-sını 800 xal artır. Təchiz edilmiş canavar döyüş nəticəsində məhv ediləcəksə, əvəzində bu kartı məhv et və təchiz edilmiş canavarın sahibinə dəyən Döyüş Zərərini 0 et."}
@@ -56,7 +56,7 @@
 {"id": 53839837, "desc": "Bu kart rəqibinə döyüş zərəri vurarsa: 1 kart növü elan et (Canavar, Sehr və ya Tələ); rəqibin Destesindən həmin növdən 1 kartı Qəbiristanlığa göndərir. Hər növbədə bir dəfə, sənə məxsus bu kart rəqibinin kart effekti ilə məhv edilib Qəbiristanlığına göndərildikdən sonrakı növbəti Gözləmə Fazan zamanı: Bu kartı Qəbiristanlıqdan Xüsusi Çağırışla çağır."}
 {"id": 53927679, "desc": "Bu kart çağırılanda onu Qəbiristanlığa göndərərək rəqibinə 1000 zərər vura bilərsən."}
 {"id": 53936268, "desc": "Hər növbədə bir dəfə: Əlindən və ya sahəndən üzüyuxarı 1 \"Altergeist\" kartını Əsas Desteyə qarışdıra bilərsən; Destendən 1 \"Altergeist\" canavarını əlinə əlavə et."}
-{"id": 53982768, "desc": "Qəbiristanlıqdan Xüsusi Çağırışla çağırıla bilməz. İdarə etdiyin İblis canavarları ilə döyüşdə məhv edilən canavarların effektlərini ləğv et."}
+{"id": 53982768, "desc": "Qəbiristanlıqdan Xüsusi Çağırışla çağırıla bilməz. İdarə etdiyin Şeytan canavarları ilə döyüşdə məhv edilən canavarların effektlərini ləğv et."}
 {"id": 54088068, "desc": "Bu kart əlindədirsə: Əlindən 1 digər \"Gouki\" canavarını Qəbiristanlığa göndərə, sonra idarə etdiyin 1 \"Gouki\" canavarını hədəf ala bilərsən; bu kartı Müdafiə Mövqeyində Xüsusi Çağırışla çağır və belə etsən, hədəf alınan canavar bu növbənin sonuna qədər 800 ATK qazanır. Bu kart sahədən Qəbiristanlığa göndərilsə: Destendən \"Gouki Headbatt\" istisna olmaqla 1 \"Gouki\" kartını əlinə əlavə edə bilərsən. \"Gouki Headbatt\"-ın hər effektindən növbədə yalnız bir dəfə istifadə edə bilərsən."}
 {"id": 54109233, "desc": "Səviyyəsi 3 və ya aşağı olan canavarlar Adi Çağırış və ya Çevirmə Çağırışı ilə çağırıldıqları növbənin Son Fazası zamanı məhv edilir."}
 {"id": 54175023, "desc": "Bu kartı idarə etdiyin üzüyuxarı Hücum Mövqeyli 1 canavarı hədəf alaraq aktivləşdir. O, döyüşdə və ya kart effektləri ilə məhv edilə bilməz. Hədəf alınan canavar sahəni tərk etsə, bu kartı məhv et."}

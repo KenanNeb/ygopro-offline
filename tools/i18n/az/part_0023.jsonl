@@ -11,7 +11,7 @@
 {"id": 49587396, "desc": "Qədimlərin Xarabalıqlarında tapılmış dağıdıcı maşın."}
 {"id": 49702428, "desc": "\"Dark Magician Girl\" canavarı idarə edirsənsə: Rəqibinin idarə etdiyi bütün üzüyuxarı canavarları məhv et."}
 {"id": 49725936, "desc": "Tokenlər istisna olmaqla 2+ canavar\nHər növbədə bir dəfə, Zərər Mərhələsi zamanı, Sehr/Tələ Kartı və ya canavar effekti aktivləşdiriləndə (Sürətli Effekt): Aktivləşməni ləğv edə bilərsən. Bu kart Müdafiə Mövqeyli canavara hücum edərsə, deşən döyüş zərəri vur. Əsas Fazan zamanı, bu kartın Xüsusi Çağırışla çağırıldığı növbə istisna olmaqla: Bu kartı qurban verə, sonra Qəbiristanlığındakı Link-2 və ya aşağı olan 1 canavarı hədəf ala bilərsən; onu Xüsusi Çağırışla çağır, sonra əlindən Səviyyəsi 4 və ya aşağı olan 1 Əjdaha canavarını Xüsusi Çağırışla çağıra bilərsən."}
-{"id": 49791927, "desc": "Balta gəzdirən sürətli və güclü vəhşi-döyüşçü."}
+{"id": 49791927, "desc": "Balta gəzdirən sürətli və güclü heyvan-döyüşçü."}
 {"id": 49833312, "desc": "Yalnız heç bir canavar idarə etmədiyin vaxt rəqibin birbaşa hücum elan edəndə aktivləşdir. Həmin hücumu ləğv et və əlindən 1 \"Morphtronic\" canavarını Xüsusi Çağırışla çağır."}
 {"id": 49847524, "desc": "2 Cyberse canavarı\nİdarə etdiyin bütün Link Canavarları 800 ATK qazanır. Yalnız 1 \"Flame Administrator\" idarə edə bilərsən."}
 {"id": 49881766, "desc": "Seçmə şeytani dəstəyə mənsub döyüş ustası. Hər tapşırığı həmişə yerinə yetirdiyi üçün məşhurdur."}
@@ -37,10 +37,10 @@
 {"id": 50702124, "desc": "Bu kart Adi Çağırışla çağırıla və ya üzüqoylu qoyula bilməz. Sinxro Canavarını Sinxro Çağırışı ilə çağıranda bu kartı əlindən Xüsusi Çağırışla çağıra bilərsən."}
 {"id": 50705071, "desc": "Adi Çağırışla çağırıla/üzüqoylu qoyula bilməz. Əvvəlcə \"Metalmorph\" ilə təchiz edilmiş \"Zoa\"-nı qurban verərək (Destendən) Xüsusi Çağırışla çağırılmalıdır."}
 {"id": 50725996, "desc": "Adi Çağırışla çağırıla/üzüqoylu qoyula bilməz. \"Knight's Title\" ilə Xüsusi Çağırışla çağırılmalıdır və başqa yollarla Xüsusi Çağırışla çağırıla bilməz. Bu kart Xüsusi Çağırışla çağırılanda: Sahədəki 1 kartı hədəf al; həmin hədəfi məhv et."}
-{"id": 50732780, "desc": "Bu kart döyüşdə məhv edilib Qəbiristanlığa göndərilsə: Destendən 1 Səviyyə 1 İblis Növlü canavarı Xüsusi Çağırışla çağır."}
+{"id": 50732780, "desc": "Bu kart döyüşdə məhv edilib Qəbiristanlığa göndərilsə: Destendən 1 Səviyyə 1 Şeytan Növlü canavarı Xüsusi Çağırışla çağır."}
 {"id": 50834074, "desc": "Rəqibin KÜLƏK canavarları istisna olmaqla 2 və ya daha çox üzüyuxarı canavar idarə edirsə, həmin canavarlar bu kartı hücum üçün hədəf ala bilməz. \"Kaitoptera\"-nın aşağıdakı effektlərinin hər birindən növbədə yalnız bir dəfə istifadə edə bilərsən. Əsas Fazan zamanı: Destendən 1 \"Polymerization\"-ı əlinə əlavə edə bilərsən. Bu kart sürgün edilsə: Onu Xüsusi Çağırışla çağıra, sonra Qəbiristanlığından 1 \"Polymerization\"-ı əlinə əlavə edə bilərsən."}
 {"id": 50903514, "desc": "Hər növbədə bir dəfə, Döyüş Fazası zamanı (Sürətli Effekt): İdarə etdiyin 1 digər Döyüşçü canavarını hədəf ala bilərsən; bu kart düz 600 ATK itirir və itirsə, həmin canavar 600 ATK qazanır. Sənə məxsus bu kart rəqibinin kartı ilə məhv edilib Qəbiristanlığına göndəriləndə: Bu kartı Qəbiristanlığından sürgün edə, sonra Qəbiristanlığındakı 1 OD Döyüşçü canavarını hədəf ala bilərsən; həmin hədəfi Xüsusi Çağırışla çağır."}
-{"id": 50913601, "desc": "Sahədəki bütün Əjdaha, Qanadlı Vəhşi və İldırım canavarları 200 ATK/DEF qazanır."}
+{"id": 50913601, "desc": "Sahədəki bütün Əjdaha, Qanadlı Heyvan və İldırım canavarları 200 ATK/DEF qazanır."}
 {"id": 50930991, "desc": "Təkcə sehrbazlıqla məşğul olmayan, həm də qılınc və döyüş sənətləri ustası olan ölçülər arası səyyah."}
 {"id": 50939127, "desc": "Bu kart onu hədəf almayan Sehr/Tələ effektləri ilə məhv edilə bilməz. Bu kart ATK-sı 1900 və ya az olan canavarla döyüşdə məhv edilə bilməz."}
 {"id": 50947142, "desc": "Material kimi Sinxro Canavarından bəhs edən Sinxro Canavarı idarə etdiyin vaxt rəqibin canavar effekti aktivləşdirəndə: Aktivləşməni ləğv et, həmçinin bundan sonra bu kartı Qəbiristanlığa göndərmək əvəzinə üzüqoylu qoy. Növbədə yalnız 1 \"Scrap-Iron Signal\" aktivləşdirə bilərsən."}
@@ -57,7 +57,7 @@
 {"id": 51394546, "desc": "Rəqibinin Qəbiristanlığındakı hər kart üçün ona 100 zərər vur."}
 {"id": 51452091, "desc": "Sahədəki bütün digər Tələ effektlərini ləğv et."}
 {"id": 51482758, "desc": "Sahədəki üzüyuxarı 1 Tələni hədəf al; onu məhv et."}
-{"id": 51497409, "desc": "2 Səviyyə 3 İblis Növlü canavar\nHər növbədə bir dəfə, istənilən oyunçunun növbəsi zamanı: Bu kartdan 1 Xyz Materialını ayıra, sonra idarə etdiyin 1 \"Dark Contract\" kartını hədəf ala bilərsən; onu məhv et və belə etsən, 1 kart çək. Bu kart rəqibinin canavarı ilə döyüşərsə, zərər hesablanması zamanı: Bu kartdan 1 Xyz Materialını ayıra bilərsən; bu kartı həmin döyüşdə məhv edilməz et, zərər hesablanmasından sonra onunla döyüşən rəqib canavarını məhv et və belə etsən, rəqibinə 500 zərər vur."}
+{"id": 51497409, "desc": "2 Səviyyə 3 Şeytan Növlü canavar\nHər növbədə bir dəfə, istənilən oyunçunun növbəsi zamanı: Bu kartdan 1 Xyz Materialını ayıra, sonra idarə etdiyin 1 \"Dark Contract\" kartını hədəf ala bilərsən; onu məhv et və belə etsən, 1 kart çək. Bu kart rəqibinin canavarı ilə döyüşərsə, zərər hesablanması zamanı: Bu kartdan 1 Xyz Materialını ayıra bilərsən; bu kartı həmin döyüşdə məhv edilməz et, zərər hesablanmasından sonra onunla döyüşən rəqib canavarını məhv et və belə etsən, rəqibinə 500 zərər vur."}
 {"id": 51566770, "desc": "Əlində heç bir kart olmadığı müddətcə bu üzüyuxarı kart döyüşdə və ya kart effektləri ilə məhv edilə bilməz."}
 {"id": 51630558, "desc": "İdarə etdiyin Səviyyəsi 8 və ya yuxarı olan üzüyuxarı 1 canavarı qurban ver; 2 kart çək."}
 {"id": 51632798, "desc": "Bu kartı qurban vermədən Adi Çağırışla çağıra/üzüqoylu qoya bilərsən, lakin onun ilkin ATK və DEF-i yarıya enir."}

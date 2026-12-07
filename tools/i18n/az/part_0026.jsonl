@@ -11,7 +11,7 @@
 {"id": 57902462, "desc": "Zərər hesablanmasından sonra, bu kart canavarı döyüşdə məhv edəndə: Həmin canavarı sürgün et."}
 {"id": 57935140, "desc": "Sevgi hədiyyəsini qeyd edən sevimli pəri."}
 {"id": 57953380, "desc": "Qəbiristanlığından canavar(lar) Xüsusi Çağırışla çağırılanda (Zərər Mərhələsi istisna olmaqla): 1 kart çəkə bilərsən."}
-{"id": 58071123, "desc": "Bu kart Atəş canavarı ilə döyüşdə məhv edilib Qəbiristanlığa göndərilsə: Hər oyunçu 800 zərər alır."}
+{"id": 58071123, "desc": "Bu kart Piro canavarı ilə döyüşdə məhv edilib Qəbiristanlığa göndərilsə: Hər oyunçu 800 zərər alır."}
 {"id": 58074572, "desc": "1 oyunçu seç; həmin oyunçu 200 Həyat Xalı qazanır."}
 {"id": 58120309, "desc": "İdarə etdiyin 2 və ya daha çox kartı məhv edəcək kart və ya effekt aktivləşdiriləndə: Effekti ləğv et və belə etsən, həmin kartı məhv et, sonra Əlavə Destendən 1 \"Stardust Dragon\"-u Xüsusi Çağırışla çağıra bilərsən."}
 {"id": 58132856, "desc": "Bu kartı əlindən Sehr və Tələ Zonana Sehr kimi üzüqoylu qoya bilərsən. Son Fazası zamanı, Sehr və Tələ Zonandakı bu üzüqoylu kart bu növbə rəqibinin kart effekti ilə məhv edilib Qəbiristanlığa göndərilibsə: Bu kartı Xüsusi Çağırışla çağır. Bu kart Çevirmə Çağırışı ilə çağırılsa: Sahədəki \"Toy Magicians\" sayı qədər sahədəki Sehr və Tələləri məhv et."}
@@ -22,7 +22,7 @@
 {"id": 58257569, "desc": "Bu kart döyüşdə məhv edilib Qəbiristanlığa göndəriləndə: Destendən Səviyyəsi 7 və ya aşağı olan 1 \"Red-Eyes\" canavarını Xüsusi Çağırışla çağıra bilərsən və belə etsən, bu kartı Qəbiristanlıqdan ona təchiz et. O, 300 ATK qazanır. Bu kart canavara təchiz edilmiş halda Qəbiristanlığa göndərilsə: Destendən və ya Qəbiristanlığından 1 Səviyyə 1 Əjdaha canavarını əlinə əlavə edə bilərsən."}
 {"id": 58293343, "desc": "\"Tyrant Wing\" istifadə edilərək \"The Fang of Critias\" ilə Xüsusi Çağırışla çağırılmalıdır. Bu kart rəqibinin bütün canavarlarına hər birinə bir dəfə hücum edə bilər. İdarə etdiyin üzüyuxarı 1 canavarı hədəf ala bilərsən; bu canavarı həmin hədəfə təchiz et. O, 400 ATK/DEF qazanır, həmçinin hər Döyüş Fazası ərzində 3 hücum edə bilər."}
 {"id": 58314394, "desc": "Bir vaxtlar dəniz müharibəsində istifadə edilmiş səth döyüş robotu."}
-{"id": 58332301, "desc": "1 İblis canavarı + 1 Qaya canavarı\n\"Dark Fusion\" ilə Xüsusi Çağırışla çağırılmalıdır. Bu kartın ilkin ATK-sı onun Füzyon Çağırışı üçün istifadə edilən materialların ilkin ATK-larının cəmi olur. Bu kart hücum elan edəndə: Rəqibinin idarə etdiyi bütün Müdafiə Mövqeyli canavarları üzüyuxarı Hücum Mövqeyinə dəyişə bilərsən. (Bu zaman Flip effektləri aktivləşdirilmir.)"}
+{"id": 58332301, "desc": "1 Şeytan canavarı + 1 Qaya canavarı\n\"Dark Fusion\" ilə Xüsusi Çağırışla çağırılmalıdır. Bu kartın ilkin ATK-sı onun Füzyon Çağırışı üçün istifadə edilən materialların ilkin ATK-larının cəmi olur. Bu kart hücum elan edəndə: Rəqibinin idarə etdiyi bütün Müdafiə Mövqeyli canavarları üzüyuxarı Hücum Mövqeyinə dəyişə bilərsən. (Bu zaman Flip effektləri aktivləşdirilmir.)"}
 {"id": 58392024, "desc": "Yalnız Füzyon Canavarı Xüsusi Çağırışla çağırılanda aktivləşdir. Bütün üzüyuxarı Füzyon Canavarlarını müvafiq Əlavə Destələrinə qaytar."}
 {"id": 58551308, "desc": "FLIP: Bu kart çevrildikdən sonra Qəbiristanlığa göndəriləndə hər oyunçu öz Qəbiristanlığından 1 canavar seçir və onu üzüyuxarı Hücum Mövqeyində və ya üzüqoylu Müdafiə Mövqeyində Xüsusi Çağırışla çağırır."}
 {"id": 58554959, "desc": "Rəqibin canavar idarə edirsə, bu kartı 1 qurbanla üzüyuxarı Qurbanla Çağırışla çağıra bilərsən. Bu kart Müdafiə Mövqeyli canavara hücum edərsə, deşən döyüş zərəri vur."}
@@ -42,7 +42,7 @@
 {"id": 58932615, "desc": "İlk Elemental HERO qadını olan alov idarəçisi. Onun Partlayış Alovu yamanlığı yandırıb kül edir."}
 {"id": 59042331, "desc": "Zərər hesablanması zamanı, istənilən oyunçunun növbəsində, idarə etdiyin canavar hücum edəndə və ya hücuma məruz qalanda: Bu kartı əlindən Qəbiristanlığa göndərə bilərsən; idarə etdiyin həmin canavarın ATK-sını bu növbənin sonuna qədər yarıya endir, lakin həmin canavar bu döyüşdə məhv edilə bilməz."}
 {"id": 59053232, "desc": "Nizəsinin bir zərbəsi ilə düşməni yerə sərə bilən qəribə, təkgözlü canavar."}
-{"id": 59197169, "desc": "Sahədəki bütün İblis və Sehrbaz canavarları 200 ATK/DEF qazanır, həmçinin sahədəki bütün Pəri canavarları 200 ATK/DEF itirir."}
+{"id": 59197169, "desc": "Sahədəki bütün Şeytan və Sehrbaz canavarları 200 ATK/DEF qazanır, həmçinin sahədəki bütün Pəri canavarları 200 ATK/DEF itirir."}
 {"id": 59383041, "desc": "Düz cizgi filmlərindən çıxmış timsah canavarı."}
 {"id": 59464593, "desc": "Adi Çağırışla çağırıla/üzüqoylu qoyula bilməz. 1 \"Armed Dragon LV7\"-ni qurban verərək (əlindən) Xüsusi Çağırışla çağırılmalıdır. Əlindən 1 kartı Qəbiristanlığa göndərə bilərsən; rəqibinin idarə etdiyi bütün üzüyuxarı canavarları məhv et."}
 {"id": 59490397, "desc": "İdarə etdiyin 1 \"Tindangle\" Link Canavarını hədəf al; bu kartı ona təchiz et. O, döyüşdə və ya kart effektləri ilə məhv edilə bilməz, həmçinin rəqibin onu kart effektləri ilə hədəf ala bilməz. Hər növbədə bir dəfə, təchiz edilmiş canavarın göstərdiyi bütün zonalarda canavarlar varsa: Təchiz edilmiş canavarın göstərdiyi bütün zonalarda hələ də canavarlar varsa, bu kartı və həmin canavarların hamısını məhv edə, sonra rəqibinə təchiz edilmiş canavarın onlar məhv edilməzdən əvvəlki ATK-sı qədər zərər vura bilərsən."}
