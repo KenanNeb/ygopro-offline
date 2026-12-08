@@ -1,13 +1,24 @@
 --Egyptian God Guardian (fan card by TeamSamuraiX1, ygopro-offline)
 --You can send 1 DIVINE monster from your hand or Deck to the GY; Special Summon this card from your hand,
---then you can Set 1 Trap that mentions "Divine-Beast" from your Deck or GY (it can be activated this turn).
+--then you can Set 1 Trap that mentions a "Divine-Beast" monster or such a monster's card name from your Deck or GY (it can be activated this turn).
 --When your opponent activates a card or effect on the field, while a Divine-Beast monster is on your field
---or in your GY (Quick Effect): You can banish this card from your hand or GY; negate the activation.
+--or in your GY (Quick Effect): You can banish this card from your hand or GY; negate that effect.
 local s,id,o=GetID()
 s.divine_mentions={5253985,7373632,32247099,41044418,59094601,79387392,
 	900000101,900000102,900000103,900000104,900000105}
+--the Egyptian Gods: a card that lists one of their names also counts
+s.god_codes={10000000,10000010,10000020,10000080,10000090}
 function s.mentions(c)
-	return c:IsCode(table.unpack(s.divine_mentions))
+	if c:IsCode(table.unpack(s.divine_mentions)) then return true end
+	for _,code in ipairs(s.god_codes) do
+		if c.card_code_list and c.card_code_list[code] then return true end
+		if type(c.listed_names)=="table" then
+			for _,v in ipairs(c.listed_names) do
+				if v==code then return true end
+			end
+		end
+	end
+	return false
 end
 function s.initial_effect(c)
 	--Special Summon
@@ -24,7 +35,7 @@ function s.initial_effect(c)
 	--negate
 	local e2=Effect.CreateEffect(c)
 	e2:SetDescription(aux.Stringid(id,1))
-	e2:SetCategory(CATEGORY_NEGATE)
+	e2:SetCategory(CATEGORY_DISABLE)
 	e2:SetType(EFFECT_TYPE_QUICK_O)
 	e2:SetCode(EVENT_CHAINING)
 	e2:SetRange(LOCATION_HAND+LOCATION_GRAVE)
@@ -77,7 +88,7 @@ function s.godfilter(c)
 end
 function s.negcon(e,tp,eg,ep,ev,re,r,rp)
 	local loc=Duel.GetChainInfo(ev,CHAININFO_TRIGGERING_LOCATION)
-	return rp==1-tp and loc&LOCATION_ONFIELD~=0 and Duel.IsChainNegatable(ev)
+	return rp==1-tp and loc&LOCATION_ONFIELD~=0 and Duel.IsChainDisablable(ev)
 		and Duel.IsExistingMatchingCard(s.godfilter,tp,LOCATION_MZONE+LOCATION_GRAVE,0,1,nil)
 end
 function s.negcost(e,tp,eg,ep,ev,re,r,rp,chk)
@@ -87,8 +98,8 @@ function s.negcost(e,tp,eg,ep,ev,re,r,rp,chk)
 end
 function s.negtg(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return true end
-	Duel.SetOperationInfo(0,CATEGORY_NEGATE,eg,1,0,0)
+	Duel.SetOperationInfo(0,CATEGORY_DISABLE,eg,1,0,0)
 end
 function s.negop(e,tp,eg,ep,ev,re,r,rp)
-	Duel.NegateActivation(ev)
+	Duel.NegateEffect(ev)
 end

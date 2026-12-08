@@ -1,13 +1,12 @@
 --Egyptian God's Anger (fan card by TeamSamuraiX1, ygopro-offline)
 --If your opponent controls more monsters than you do, or you control a Divine-Beast monster, you can activate
 --this card from your hand.
---Destroy cards on the field, up to the number of Divine-Beast monsters on your field and in your GY,
---then apply 1 of these effects:
---● (Slifer) Until the end of your opponent's next turn, monsters cannot be Special Summoned in Defense Position.
---● (Obelisk) Special Summon 2 "Egyptian God Servant Tokens" (Fairy/LIGHT/Level 1/ATK 0/DEF 0).
---  They cannot be used as Link Material.
---● (Ra - Sphere Mode) Return control of all face-up monsters on the field to their owners.
---You can only activate 1 "Egyptian God's Anger" per turn.
+--Choose cards on the field, up to the number of Divine-Beast monsters on the field and in your GY,
+--destroy them, then apply 1 of these effects.
+--● Until the end of your opponent's turn, they must Special Summon monsters in Attack Position.
+--● Special Summon 2 "Egyptian God Servant Tokens" (Fiend/LIGHT/Level 4/ATK 0/DEF 0).
+--  They cannot be used as material for a Link Summon this turn.
+--● Return control of all face-up monsters to their owners.
 local s,id,o=GetID()
 local TOKEN_SERVANT=900000106
 function s.initial_effect(c)
@@ -17,7 +16,6 @@ function s.initial_effect(c)
 	e1:SetType(EFFECT_TYPE_ACTIVATE)
 	e1:SetCode(EVENT_FREE_CHAIN)
 	e1:SetHintTiming(0,TIMINGS_CHECK_MONSTER+TIMING_END_PHASE)
-	e1:SetCountLimit(1,id+EFFECT_COUNT_CODE_OATH)
 	e1:SetTarget(s.target)
 	e1:SetOperation(s.activate)
 	c:RegisterEffect(e1)
@@ -38,7 +36,7 @@ function s.handcon(e)
 		or Duel.IsExistingMatchingCard(s.godfilter,tp,LOCATION_MZONE,0,1,nil)
 end
 function s.godcount(tp)
-	return Duel.GetMatchingGroupCount(s.godfilter,tp,LOCATION_MZONE+LOCATION_GRAVE,0,nil)
+	return Duel.GetMatchingGroupCount(s.godfilter,tp,LOCATION_MZONE+LOCATION_GRAVE,LOCATION_MZONE,nil)
 end
 function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
@@ -60,7 +58,7 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 	Duel.HintSelection(dg)
 	if Duel.Destroy(dg,REASON_EFFECT)==0 then return end
 	local b2=Duel.GetLocationCount(tp,LOCATION_MZONE)>1 and not Duel.IsPlayerAffectedByEffect(tp,59822133)
-		and Duel.IsPlayerCanSpecialSummonMonster(tp,TOKEN_SERVANT,0,TYPES_TOKEN_MONSTER,0,0,1,RACE_FAIRY,ATTRIBUTE_LIGHT)
+		and Duel.IsPlayerCanSpecialSummonMonster(tp,TOKEN_SERVANT,0,TYPES_TOKEN_MONSTER,0,0,4,RACE_FIEND,ATTRIBUTE_LIGHT)
 	local ops={aux.Stringid(id,1)}
 	local sel={1}
 	if b2 then ops[#ops+1]=aux.Stringid(id,2) sel[#sel+1]=2 end
@@ -72,10 +70,10 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 		e1:SetType(EFFECT_TYPE_FIELD)
 		e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
 		e1:SetCode(EFFECT_LIMIT_SPECIAL_SUMMON_POSITION)
-		e1:SetTargetRange(1,1)
+		e1:SetTargetRange(0,1)
 		e1:SetTarget(s.sumlimit)
 		if Duel.GetTurnPlayer()==tp then
-			e1:SetReset(RESET_PHASE+PHASE_END,2)
+			e1:SetReset(RESET_PHASE+PHASE_END+RESET_OPPO_TURN)
 		else
 			e1:SetReset(RESET_PHASE+PHASE_END)
 		end
@@ -89,7 +87,7 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 			e1:SetCode(EFFECT_CANNOT_BE_LINK_MATERIAL)
 			e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
 			e1:SetValue(1)
-			e1:SetReset(RESET_EVENT+RESETS_STANDARD)
+			e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
 			token:RegisterEffect(e1,true)
 		end
 		Duel.SpecialSummonComplete()
