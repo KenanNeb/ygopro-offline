@@ -157,6 +157,9 @@ private:
 	const wchar_t* GetMapString(const wstring_map& table, uint32_t code) const;
 	std::unordered_map<uint32_t, CardDataC> _datas;
 	std::unordered_map<uint32_t, CardString> _strings;
+	// a string reference is code * 16 + n in 32 bits, so for a code above 0x0fffffff (many anime
+	// cards: 511000000+) only the low 28 bits arrive; this maps them back to the card
+	std::unordered_map<uint32_t, uint32_t> _wide_codes;
 	std::unordered_map<uint32_t, std::vector<uint16_t>> extra_setcode;
 };
 

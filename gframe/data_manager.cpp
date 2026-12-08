@@ -84,6 +84,8 @@ bool DataManager::ReadDB(sqlite3* pDB) {
 			cd.alias = 0;
 		}
 		auto& cs = _strings[code];
+		if (code > 0x0fffffff)
+			_wide_codes[code & 0x0fffffff] = code;
 		if (const char* text = (const char*)sqlite3_column_text(pStmt, texts_offset + 0)) {
 			BufferIO::DecodeUTF8(text, strBuffer);
 			cs.name = strBuffer;
@@ -311,6 +313,14 @@ const wchar_t* DataManager::GetDesc(uint32_t strCode) const {
 	unsigned int code = (strCode >> 4) & 0x0fffffff;
 	unsigned int offset = strCode & 0xf;
 	auto csit = _strings.find(code);
+	if(csit == _strings.end() || csit->second.desc[offset].empty()) {
+		auto wide = _wide_codes.find(code);
+		if(wide != _wide_codes.end()) {
+			auto wit = _strings.find(wide->second);
+			if(wit != _strings.end() && !wit->second.desc[offset].empty())
+				return wit->second.desc[offset].c_str();
+		}
+	}
 	if(csit == _strings.end())
 		return unknown_string;
 	if(!csit->second.desc[offset].empty())
