@@ -82,6 +82,9 @@ const LFList* DeckManager::GetLFList(unsigned int lfhash) {
 	return nullptr;
 }
 static unsigned int checkAvail(unsigned int ot, unsigned int avail) {
+	// Rush cards only in the Rush card pool, and only Rush cards there
+	if(!!(ot & AVAIL_RUSH) != (avail == AVAIL_RUSH))
+		return DECKERROR_NOTAVAIL;
 	if((ot & avail) == avail)
 		return 0;
 	if((ot & AVAIL_OCG) && (avail != AVAIL_OCG))
@@ -89,6 +92,12 @@ static unsigned int checkAvail(unsigned int ot, unsigned int avail) {
 	if((ot & AVAIL_TCG) && (avail != AVAIL_TCG))
 		return DECKERROR_TCGONLY;
 	return DECKERROR_NOTAVAIL;
+}
+static bool countLegend(const CardDataC* card, int legends[3]) {
+	if(!(card->ot & CardDataC::OT_LEGEND))
+		return true;
+	int kind = (card->type & TYPE_MONSTER) ? 0 : (card->type & TYPE_SPELL) ? 1 : 2;
+	return ++legends[kind] <= 1;
 }
 uint32_t DeckManager::CheckDeck(const Deck& deck, unsigned int lfhash, size_t rule) {
 	std::unordered_map<uint32_t, int> ccount;
@@ -103,7 +112,9 @@ uint32_t DeckManager::CheckDeck(const Deck& deck, unsigned int lfhash, size_t ru
 	if (!lflist)
 		return 0;
 	auto& list = lflist->content;
-	const unsigned int rule_map[6] = { AVAIL_OCG, AVAIL_TCG, AVAIL_SC, AVAIL_CUSTOM, AVAIL_OCGTCG, 0 };
+	const unsigned int rule_map[7] = { AVAIL_OCG, AVAIL_TCG, AVAIL_SC, AVAIL_CUSTOM, AVAIL_OCGTCG, 0, AVAIL_RUSH };
+	// Rush Duel: one Legend Monster, one Legend Spell and one Legend Trap at most
+	int legends[3] = {};
 	unsigned int avail = 0;
 	if (rule < sizeof rule_map / sizeof rule_map[0])
 		avail = rule_map[rule];
@@ -111,8 +122,10 @@ uint32_t DeckManager::CheckDeck(const Deck& deck, unsigned int lfhash, size_t ru
 		auto gameruleDeckError = checkAvail(cit->ot, avail);
 		if(gameruleDeckError)
 			return (gameruleDeckError << 28) | cit->code;
-		if (cit->type & (TYPES_EXTRA_DECK | TYPE_TOKEN))
+		if (cit->is_extra_deck_card() || (cit->type & TYPE_TOKEN))
 			return (DECKERROR_MAINCOUNT << 28);
+		if (!countLegend(cit, legends))
+			return (DECKERROR_LEGEND << 28) | cit->code;
 		auto code = cit->get_duel_code();
 		ccount[code]++;
 		int dc = ccount[code];
@@ -126,8 +139,10 @@ uint32_t DeckManager::CheckDeck(const Deck& deck, unsigned int lfhash, size_t ru
 		auto gameruleDeckError = checkAvail(cit->ot, avail);
 		if(gameruleDeckError)
 			return (gameruleDeckError << 28) | cit->code;
-		if (!(cit->type & TYPES_EXTRA_DECK) || cit->type & TYPE_TOKEN)
+		if (!cit->is_extra_deck_card() || cit->type & TYPE_TOKEN)
 			return (DECKERROR_EXTRACOUNT << 28);
+		if (!countLegend(cit, legends))
+			return (DECKERROR_LEGEND << 28) | cit->code;
 		auto code = cit->get_duel_code();
 		ccount[code]++;
 		int dc = ccount[code];
@@ -174,7 +189,7 @@ uint32_t DeckManager::LoadDeck(Deck& deck, uint32_t dbuf[], uint32_t mainc, uint
 			deck.main.push_back(&cd);
 			continue;
 		}
-		if (cd.type & TYPES_EXTRA_DECK) {
+		if (cd.is_extra_deck_card()) {
 			if (deck.extra.size() < EXTRA_MAX_SIZE)
 				deck.extra.push_back(&cd);
 		}

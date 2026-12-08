@@ -287,7 +287,7 @@ bool Game::Initialize() {
 		cbHostLFlist->addItem(deckManager._lfList[i].listName.c_str(), deckManager._lfList[i].hash);
 	cbHostLFlist->setSelected(gameConf.use_lflist ? gameConf.default_lflist : cbHostLFlist->getItemCount() - 1);
 	env->addStaticText(dataManager.GetSysString(1225), irr::core::rect<irr::s32>(20, 60, 220, 80), false, false, wCreateHost);
-	cbRule = env->addComboBox(irr::core::rect<irr::s32>(140, 55, 300, 80), wCreateHost);
+	cbRule = env->addComboBox(irr::core::rect<irr::s32>(140, 55, 300, 80), wCreateHost, COMBOBOX_HOST_RULE);
 	cbRule->setMaxSelectionRows(10);
 	cbRule->addItem(dataManager.GetSysString(1481));
 	cbRule->addItem(dataManager.GetSysString(1482));
@@ -295,6 +295,7 @@ bool Game::Initialize() {
 	cbRule->addItem(dataManager.GetSysString(1484));
 	cbRule->addItem(dataManager.GetSysString(1485));
 	cbRule->addItem(dataManager.GetSysString(1486));
+	cbRule->addItem(dataManager.GetSysString(1489)); // RULE_RUSH
 	switch(gameConf.defaultOT) {
 	case 1:
 		cbRule->setSelected(0);

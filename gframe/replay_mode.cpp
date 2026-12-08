@@ -176,6 +176,8 @@ bool ReplayMode::StartDuel() {
 		pduel = create_duel_v2(cur_replay.pheader.seed_sequence);
 	}
 	mainGame->dInfo.duel_rule = cur_replay.params.duel_flag >> 16;
+	preset_duel_options(pduel, cur_replay.params.duel_flag);
+	mainGame->dInfo.rush = (cur_replay.params.duel_flag & DUEL_RUSH) != 0;
 	set_player_info(pduel, 0, cur_replay.params.start_lp, cur_replay.params.start_hand, cur_replay.params.draw_count);
 	set_player_info(pduel, 1, cur_replay.params.start_lp, cur_replay.params.start_hand, cur_replay.params.draw_count);
 	mainGame->dInfo.lp[0] = cur_replay.params.start_lp;

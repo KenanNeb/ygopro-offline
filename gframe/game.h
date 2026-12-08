@@ -120,6 +120,7 @@ struct Config {
 };
 
 struct DuelInfo {
+	bool rush{ false }; // Rush Duel: 3-column field
 	bool isStarted{ false };
 	bool isInDuel{ false };
 	bool isFinished{false};
@@ -927,6 +928,7 @@ extern Game* mainGame;
 #define COMBOBOX_LFLIST				349
 #define COMBOBOX_HP_CHARACTER		350
 #define COMBOBOX_LANGUAGE			351
+#define COMBOBOX_HOST_RULE			352
 
 #define BUTTON_CLEAR_LOG			350
 #define LISTBOX_LOG					351
@@ -962,6 +964,7 @@ extern Game* mainGame;
 #define AVAIL_CUSTOM				0x4
 #define AVAIL_SC					0x8
 #define AVAIL_OCGTCG				(AVAIL_OCG|AVAIL_TCG)
+#define AVAIL_RUSH					0x200
 
 #define MAX_LAYER_COUNT	6
 #endif // GAME_H

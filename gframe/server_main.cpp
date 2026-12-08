@@ -2,8 +2,8 @@
 // Opens one room with the settings given on the command line; players join it with
 // "Join Game" (IP + port). When the room closes, a new one is opened, until stopped.
 //
-//   ygopro_server [--port 7911] [--mode single|match|tag] [--cards all|ocg|tcg|both|custom|noexcl]
-//                 [--duel-rule 1-5] [--lflist N] [--lp 8000] [--hand 5] [--draw 1] [--time 180]
+//   ygopro_server [--port 7911] [--mode single|match|tag] [--cards all|ocg|tcg|both|custom|noexcl|rush]
+//                 [--duel-rule 1-5] [--lflist N] [--lp 8000] [--hand 5 (rush: 4)] [--draw 1] [--time 180]
 //                 [--name "Room"] [--password ""] [--no-check-deck] [--no-shuffle-deck] [--once]
 //
 // Exit codes: 0 normal, 1 bad arguments or data, 2 port cannot be opened.
@@ -24,6 +24,7 @@
 #include "data_manager.h"
 #include "deck_manager.h"
 #include "server_game.h"
+#include "file_system.h"
 #include "../ocgcore/common.h"
 
 namespace ygo {
@@ -41,7 +42,7 @@ void OnSignal(int) {
 void PrintUsage() {
 	std::fprintf(stderr,
 		"usage: ygopro_server [--port 7911] [--mode single|match|tag]\n"
-		"                     [--cards all|ocg|tcg|both|custom|noexcl] [--duel-rule 1-5]\n"
+		"                     [--cards all|ocg|tcg|both|custom|noexcl|rush] [--duel-rule 1-5]\n"
 		"                     [--lflist N] [--lp 8000] [--hand 5] [--draw 1] [--time 180]\n"
 		"                     [--name Room] [--password PASS] [--no-check-deck] [--no-shuffle-deck] [--once]\n");
 }
@@ -76,7 +77,7 @@ int main(int argc, char* argv[]) {
 	std::signal(SIGINT, OnSignal);
 	std::signal(SIGTERM, OnSignal);
 
-	long port = 7911, lflist_index = 0, lp = 8000, hand = 5, draw = 1, time_limit = 180, duel_rule = CURRENT_RULE;
+	long port = 7911, lflist_index = 0, lp = 8000, hand = -1, draw = 1, time_limit = 180, duel_rule = CURRENT_RULE;
 	int cards = 5, mode = MODE_SINGLE;
 	bool check_deck = true, shuffle_deck = true, once = false;
 	wchar_t room_name[20] = L"Game";
@@ -113,9 +114,9 @@ int main(int argc, char* argv[]) {
 			else { std::fprintf(stderr, "unknown mode: %s\n", m.c_str()); return 1; }
 		} else if (a == "--cards") {
 			std::string c = next_str();
-			const char* names[] = { "ocg", "tcg", "both", "custom", "noexcl", "all" };
+			const char* names[] = { "ocg", "tcg", "both", "custom", "noexcl", "all", "rush" };
 			cards = -1;
-			for (int k = 0; k < 6; ++k)
+			for (int k = 0; k < 7; ++k)
 				if (c == names[k]) cards = k;
 			if (cards < 0) { std::fprintf(stderr, "unknown card pool: %s\n", c.c_str()); return 1; }
 		}
@@ -135,6 +136,16 @@ int main(int argc, char* argv[]) {
 		std::fprintf(stderr, "cannot load cards.cdb: %s\n", ygo::dataManager.errmsg);
 		return 1;
 	}
+	// anime, Rush and fan cards, as the game loads them
+	FileSystem::TraversalDir("./expansions", [](const char* name, bool isdir) {
+		if (isdir || std::strlen(name) < 4 || std::strcmp(name + std::strlen(name) - 4, ".cdb"))
+			return;
+		std::string path = std::string("./expansions/") + name;
+		if (!ygo::dataManager.LoadDB(path.c_str()))
+			std::fprintf(stderr, "warning: cannot load %s: %s\n", path.c_str(), ygo::dataManager.errmsg);
+	});
+	if (hand < 0)
+		hand = (cards == RULE_RUSH) ? 4 : 5; // Rush Duel starts with 4 cards
 	if (!ygo::dataManager.LoadStrings("strings.conf"))
 		std::fprintf(stderr, "warning: strings.conf not found\n");
 	if (lflist_index >= (long)ygo::deckManager._lfList.size()) {

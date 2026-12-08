@@ -1773,7 +1773,7 @@ void DeckBuilder::CloseBigCard() {
 }
 
 bool DeckBuilder::push_main(const CardDataC* pointer, int seq) {
-	if(pointer->type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK))
+	if(pointer->is_extra_deck_card())
 		return false;
 	auto& container = deckManager.current_deck.main;
 	int maxc = mainGame->is_siding ? DECK_MAX_SIZE + 5 : DECK_MAX_SIZE;
@@ -1788,7 +1788,7 @@ bool DeckBuilder::push_main(const CardDataC* pointer, int seq) {
 	return true;
 }
 bool DeckBuilder::push_extra(const CardDataC* pointer, int seq) {
-	if(!(pointer->type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)))
+	if(!pointer->is_extra_deck_card())
 		return false;
 	auto& container = deckManager.current_deck.extra;
 	int maxc = mainGame->is_siding ? EXTRA_MAX_SIZE + 5 : EXTRA_MAX_SIZE;

@@ -363,6 +363,10 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 				myswprintf(msgbuf, dataManager.GetSysString(1432), dataManager.GetName(code));
 				break;
 			}
+			case DECKERROR_LEGEND: {
+				myswprintf(msgbuf, dataManager.GetSysString(1490), dataManager.GetName(code));
+				break;
+			}
 			default: {
 				myswprintf(msgbuf, dataManager.GetSysString(1406));
 				break;
@@ -495,7 +499,7 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 		wchar_t msgbuf[256];
 		myswprintf(msgbuf, L"%ls%ls\n", dataManager.GetSysString(1226), deckManager.GetLFListName(pkt->info.lflist));
 		str.append(msgbuf);
-		myswprintf(msgbuf, L"%ls%ls\n", dataManager.GetSysString(1225), dataManager.GetSysString(1481 + pkt->info.rule));
+		myswprintf(msgbuf, L"%ls%ls\n", dataManager.GetSysString(1225), dataManager.GetSysString(pkt->info.rule == RULE_RUSH ? 1489 : 1481 + pkt->info.rule));
 		str.append(msgbuf);
 		myswprintf(msgbuf, L"%ls%ls\n", dataManager.GetSysString(1227), dataManager.GetSysString(1244 + pkt->info.mode));
 		str.append(msgbuf);
@@ -564,6 +568,7 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 			mainGame->wChat->setVisible(true);
 		mainGame->gMutex.unlock();
 		mainGame->dInfo.duel_rule = pkt->info.duel_rule;
+		mainGame->dInfo.rush = pkt->info.rule == RULE_RUSH;
 		mainGame->dInfo.start_lp = pkt->info.start_lp;
 		watching = 0;
 		connect_state |= CONNECT_STATE_JOINED;
@@ -4278,7 +4283,7 @@ void DuelClient::BroadcastReply(EventSocket fd, short events, void * arg) {
 			hoststr.append(L"[");
 			hoststr.append(deckManager.GetLFListName(pHP->host.lflist));
 			hoststr.append(L"][");
-			hoststr.append(dataManager.GetSysString(pHP->host.rule + 1481));
+			hoststr.append(dataManager.GetSysString(pHP->host.rule == RULE_RUSH ? 1489 : pHP->host.rule + 1481));
 			hoststr.append(L"][");
 			hoststr.append(dataManager.GetSysString(pHP->host.mode + 1244));
 			hoststr.append(L"][");

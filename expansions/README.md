@@ -12,3 +12,14 @@ Rebuild:
 ```
 python3 tools/edopro_compat/build_bundle.py <CardScripts> . <BabelCDB>/cards-unofficial.cdb
 ```
+
+# Rush Duel cards
+
+- `rush.cdb` — Project Ignis BabelCDB `cards-rush.cdb` (IDs 160 000 000+). `ot`: 0x200 Rush, 0x400 Legend.
+- Their scripts (`script/c160*.lua`) come from CardScripts `rush/`, converted the same way.
+- They are only allowed in the card pool "Rush", which starts the duel with Rush Duel rules (`DUEL_RUSH`).
+
+Rebuild (after `build_bundle.py`):
+```
+python3 tools/edopro_compat/build_rush.py <CardScripts> <BabelCDB>/cards-rush.cdb .
+```

@@ -206,3 +206,91 @@ def test_new_room_after_host_leaves():
     finally:
         proc.terminate()
         proc.wait(5)
+
+
+# ---- Rush Duel (card pool "rush": Rush cards only, Rush Duel rules) ----
+STOC_GAME_MSG = 0x1
+STOC_SELECT_TP = 0x4
+CTOS_HAND_RESULT_ = 0x3
+CTOS_TP_RESULT = 0x4
+MSG_FIELD_DISABLED = 56
+DECKERROR_NOTAVAIL = 0x9
+DECKERROR_LEGEND = 0xA
+RUSH_DISABLED_ZONES = 0x1171  # ocgcore/common.h: zones a 3-column field never uses
+
+
+def rush_cards(where, limit):
+    db = sqlite3.connect(os.path.join(ROOT, "expansions", "rush.cdb"))
+    rows = db.execute(f"SELECT id FROM datas WHERE {where} ORDER BY id LIMIT {limit}").fetchall()
+    db.close()
+    return [r[0] for r in rows]
+
+
+def rush_deck():
+    """40 Rush Normal Monsters, no Legend cards."""
+    return (rush_cards("type=17 AND alias=0 AND ot=512", 14) * 3)[:40]
+
+
+def rejected(c, deck):
+    c.update_deck(deck)
+    c.send(CTOS_HS_READY)
+    msg, code = parse_error(c.recv_until(STOC_ERROR_MSG))
+    assert msg == ERRMSG_DECKERROR
+    return code
+
+
+@pytest.mark.parametrize("server", [["--cards", "rush"]], indirect=True)
+def test_rush_room_rejects_other_cards(server, clients):
+    c = clients(server)
+    join(c, "Rush")
+    code = rejected(c, valid_deck())
+    assert code >> 28 == DECKERROR_NOTAVAIL
+
+
+def test_normal_room_rejects_rush_cards(server, clients):
+    c = clients(server)
+    join(c, "Normal")
+    deck = valid_deck()
+    deck[0] = rush_deck()[0]
+    code = rejected(c, deck)
+    assert code >> 28 == DECKERROR_NOTAVAIL
+
+
+@pytest.mark.parametrize("server", [["--cards", "rush"]], indirect=True)
+def test_rush_room_one_legend_monster(server, clients):
+    c = clients(server)
+    join(c, "Rush")
+    legends = rush_cards("type&1=1 AND ot&1024=1024 AND type&0x4000=0", 2)
+    deck = rush_deck()
+    deck[0], deck[1] = legends
+    code = rejected(c, deck)
+    assert code >> 28 == DECKERROR_LEGEND
+    assert code & 0x0FFFFFFF == legends[1]
+
+
+@pytest.mark.parametrize("server", [["--cards", "rush"]], indirect=True)
+def test_rush_duel_uses_three_columns(server, clients):
+    host = clients(server)
+    join(host, "Host")
+    guest = clients(server)
+    join(guest, "Guest")
+    for c in (host, guest):
+        c.update_deck(rush_deck())
+        c.send(CTOS_HS_READY)
+    time.sleep(0.3)
+    host.send(CTOS_HS_START)
+    for c, hand in ((host, 1), (guest, 2)):  # scissors vs rock: no draw
+        c.recv_until(STOC_DUEL_START)
+        c.recv_until(STOC_SELECT_HAND)
+        c.send(CTOS_HAND_RESULT_, bytes([hand]))
+    chooser = guest  # rock beats scissors
+    chooser.recv_until(STOC_SELECT_TP)
+    chooser.send(CTOS_TP_RESULT, bytes([1]))
+    deadline = time.monotonic() + 10
+    while time.monotonic() < deadline:
+        p = host.recv_until(STOC_GAME_MSG, timeout=10)
+        if p.data[0] == MSG_FIELD_DISABLED:
+            (zones,) = struct.unpack_from("<I", p.data, 1)
+            assert zones == RUSH_DISABLED_ZONES | (RUSH_DISABLED_ZONES << 16)
+            return
+    pytest.fail("no MSG_FIELD_DISABLED")

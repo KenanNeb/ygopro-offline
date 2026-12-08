@@ -678,6 +678,16 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 		}
 		case irr::gui::EGET_COMBO_BOX_CHANGED: {
 			switch(id) {
+			case COMBOBOX_HOST_RULE: {
+				// Rush Duel starts with 4 cards in hand
+				const wchar_t* hand = mainGame->ebStartHand->getText();
+				if(mainGame->cbRule->getSelected() == RULE_RUSH) {
+					if(!std::wcscmp(hand, L"5"))
+						mainGame->ebStartHand->setText(L"4");
+				} else if(!std::wcscmp(hand, L"4"))
+					mainGame->ebStartHand->setText(L"5");
+				break;
+			}
 			case COMBOBOX_BOT_RULE: {
 				mainGame->RefreshBot();
 				break;

@@ -24,6 +24,9 @@ using EventSocket = int;
 constexpr int SIZE_NETWORK_BUFFER = 0x20000;
 constexpr int MAX_DATA_SIZE = UINT16_MAX - 1;
 
+// card pool (HostInfo.rule) that plays Rush Duel rules with Rush cards only
+#define RULE_RUSH	6
+
 struct HostInfo {
 	uint32_t lflist{};
 	uint8_t rule{};
@@ -342,6 +345,7 @@ public:
 #define DECKERROR_EXTRACOUNT	0x7U
 #define DECKERROR_SIDECOUNT		0x8U
 #define DECKERROR_NOTAVAIL		0x9U
+#define DECKERROR_LEGEND		0xaU
 
 #define MODE_SINGLE		0x0
 #define MODE_MATCH		0x1

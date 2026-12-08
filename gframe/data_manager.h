@@ -43,6 +43,13 @@ struct CardDataC {
 	uint32_t ot{};
 	uint32_t category{};
 
+	// Rush Duel cards (ot from Project Ignis BabelCDB): Ritual Monsters are kept in the Extra Deck
+	static constexpr uint32_t OT_RUSH = 0x200;
+	static constexpr uint32_t OT_LEGEND = 0x400;
+	bool is_extra_deck_card() const {
+		return (type & TYPES_EXTRA_DECK) || ((ot & OT_RUSH) && (type & TYPE_MONSTER) && (type & TYPE_RITUAL));
+	}
+
 	bool is_setcodes(const std::vector<unsigned int>& values) const {
 		for (auto& value : values) {
 			for (const auto& x : setcode) {

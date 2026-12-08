@@ -117,8 +117,9 @@ bool NetServer::IsRunning() {
 	return server_running;
 }
 bool NetServer::CreateDuelMode(HostInfo& info) {
-	if(info.rule > CURRENT_RULE)
-		info.rule = CURRENT_RULE;
+	// card pool: 0-5 as upstream, RULE_RUSH for Rush Duel; anything else means all cards (5)
+	if(info.rule > RULE_RUSH)
+		info.rule = 5;
 	if(info.mode > MODE_TAG)
 		info.mode = MODE_SINGLE;
 	bool found = false;

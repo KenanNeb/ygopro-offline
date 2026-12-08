@@ -15,6 +15,7 @@
 #define AVAIL_CUSTOM				0x4
 #define AVAIL_SC					0x8
 #define AVAIL_OCGTCG				(AVAIL_OCG|AVAIL_TCG)
+#define AVAIL_RUSH					0x200
 
 namespace ygo {
 

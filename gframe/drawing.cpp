@@ -358,34 +358,50 @@ void Game::DrawBackGround() {
 				DrawSelectionLine(matManager.vFieldSzone[1][i][rule], !(dField.selected_field & filter), 0xff0000ff);
 		}
 	}
+	//Rush Duel: zones of the 3-column field that do not exist are shaded instead of crossed out
+	const unsigned int rush_closed = dInfo.rush ? (RUSH_DISABLED_ZONES | (RUSH_DISABLED_ZONES << 16)) : 0;
+	if(rush_closed) {
+		irr::video::SMaterial closed = matManager.mSelField;
+		closed.AmbientColor = 0xff000000;
+		closed.DiffuseColor = 0xc8000000;
+		driver->setMaterial(closed);
+		for(int p = 0; p < 2; ++p) {
+			for(int i = 0; i < 7; ++i)
+				if(rush_closed & (0x1u << (p * 16 + i)))
+					driver->drawVertexPrimitiveList(matManager.vFieldMzone[p][i], 4, matManager.iRectangle, 2);
+			for(int i = 0; i < 8; ++i)
+				if(rush_closed & (0x100u << (p * 16 + i)))
+					driver->drawVertexPrimitiveList(matManager.vFieldSzone[p][i][rule], 4, matManager.iRectangle, 2);
+		}
+	}
 	//disabled field
 	driver->setMaterial(matManager.mBackLine);
 	{
 		/*float cv[4] = {0.0f, 0.0f, 1.0f, 1.0f};*/
 		unsigned int filter = 0x1;
 		for (int i = 0; i < 7; ++i, filter <<= 1) {
-			if (dField.disabled_field & filter) {
+			if (dField.disabled_field & filter & ~rush_closed) {
 				driver->draw3DLine(matManager.vFieldMzone[0][i][0].Pos, matManager.vFieldMzone[0][i][3].Pos, 0xffffffff);
 				driver->draw3DLine(matManager.vFieldMzone[0][i][1].Pos, matManager.vFieldMzone[0][i][2].Pos, 0xffffffff);
 			}
 		}
 		filter = 0x100;
 		for (int i = 0; i < 8; ++i, filter <<= 1) {
-			if (dField.disabled_field & filter) {
+			if (dField.disabled_field & filter & ~rush_closed) {
 				driver->draw3DLine(matManager.vFieldSzone[0][i][rule][0].Pos, matManager.vFieldSzone[0][i][rule][3].Pos, 0xffffffff);
 				driver->draw3DLine(matManager.vFieldSzone[0][i][rule][1].Pos, matManager.vFieldSzone[0][i][rule][2].Pos, 0xffffffff);
 			}
 		}
 		filter = 0x10000;
 		for (int i = 0; i < 7; ++i, filter <<= 1) {
-			if (dField.disabled_field & filter) {
+			if (dField.disabled_field & filter & ~rush_closed) {
 				driver->draw3DLine(matManager.vFieldMzone[1][i][0].Pos, matManager.vFieldMzone[1][i][3].Pos, 0xffffffff);
 				driver->draw3DLine(matManager.vFieldMzone[1][i][1].Pos, matManager.vFieldMzone[1][i][2].Pos, 0xffffffff);
 			}
 		}
 		filter = 0x1000000;
 		for (int i = 0; i < 8; ++i, filter <<= 1) {
-			if (dField.disabled_field & filter) {
+			if (dField.disabled_field & filter & ~rush_closed) {
 				driver->draw3DLine(matManager.vFieldSzone[1][i][rule][0].Pos, matManager.vFieldSzone[1][i][rule][3].Pos, 0xffffffff);
 				driver->draw3DLine(matManager.vFieldSzone[1][i][rule][1].Pos, matManager.vFieldSzone[1][i][rule][2].Pos, 0xffffffff);
 			}
