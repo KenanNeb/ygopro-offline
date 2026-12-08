@@ -8,7 +8,7 @@
 --  They cannot be used as material for a Link Summon this turn.
 --● Return control of all face-up monsters to their owners.
 local s,id,o=GetID()
-local TOKEN_SERVANT=900000106
+local TOKEN_SERVANT=260000106
 function s.initial_effect(c)
 	--Activate
 	local e1=Effect.CreateEffect(c)

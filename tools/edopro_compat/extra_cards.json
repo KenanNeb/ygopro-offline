@@ -27,7 +27,7 @@
  ],
  "custom": [
   {
-   "id": 900000101,
+   "id": 260000101,
    "name": "Egyptian Gods' Disciple",
    "type": 33,
    "atk": 1100,
@@ -44,7 +44,7 @@
    ]
   },
   {
-   "id": 900000102,
+   "id": 260000102,
    "name": "Egyptian God Guardian",
    "type": 33,
    "atk": 0,
@@ -61,7 +61,7 @@
    ]
   },
   {
-   "id": 900000103,
+   "id": 260000103,
    "name": "Egyptian God's Knight",
    "type": 33,
    "atk": 1600,
@@ -78,7 +78,7 @@
    ]
   },
   {
-   "id": 900000104,
+   "id": 260000104,
    "name": "Prayers to the Egyptian Gods",
    "type": 131074,
    "category": 131200,
@@ -89,7 +89,7 @@
    ]
   },
   {
-   "id": 900000105,
+   "id": 260000105,
    "name": "Egyptian God's Anger",
    "type": 4,
    "category": 1537,
@@ -102,7 +102,7 @@
    ]
   },
   {
-   "id": 900000106,
+   "id": 260000106,
    "name": "Egyptian God Servant Token",
    "type": 16401,
    "atk": 0,

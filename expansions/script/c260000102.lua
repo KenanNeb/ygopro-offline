@@ -5,7 +5,7 @@
 --or in your GY (Quick Effect): You can banish this card from your hand or GY; negate that effect.
 local s,id,o=GetID()
 s.divine_mentions={5253985,7373632,32247099,41044418,59094601,79387392,
-	900000101,900000102,900000103,900000104,900000105}
+	260000101,260000102,260000103,260000104,260000105}
 --the Egyptian Gods: a card that lists one of their names also counts
 s.god_codes={10000000,10000010,10000020,10000080,10000090}
 function s.mentions(c)
