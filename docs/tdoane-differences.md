@@ -23,7 +23,7 @@ Kart datası (`cards.cdb`, `script/`, `pics/`) artıq bizdə var. Burada yalnız
 
 | # | Xüsusiyyət | Nə edir | Bizdə | Çətinlik |
 |---|---|---|---|---|
-| 1 | **Kart mətnləri DE / FR / ES** | `MultiLanguage/<dil>/cards.cdb` + `strings.conf`: almanca, fransızca, ispanca kart adları və effektləri | **Edildi**: `tools/i18n/import_tdoane.py` → `locales/de|fr|es/cards.cdb` (~13 900 kart hər dildə) | Asan |
+| 1 | **Kart mətnləri DE / FR / ES** | `MultiLanguage/<dil>/cards.cdb` + `strings.conf`: almanca, fransızca, ispanca kart adları və effektləri | **Edildi**: `tools/i18n/import_tdoane.py` → `locales/{de,fr,es}/cards.cdb` (~13 900 kart hər dildə) | Asan |
 | 2 | **Tam ekran** (`fullscreen`) | Oyunu tam ekranda açır | Yalnız `window_maximized` | **Asan**: Irrlicht `createDevice` parametri + ayar düyməsi |
 | 3 | **GUI dəriləri** (`skins/`, `skin_index`) | Düymə, pəncərə və menyunun görünüşünü `skin.xml` ilə dəyişir | Yoxdur | **Orta**: Irrlicht üçün skin loader (CGUISkinSystem) əlavə etmək lazımdır |
 | 4 | **Profil çərçivələri** (`textures/borders/`, 354 fayl) | Oyunçu adı/LP panelinin ətrafında bəzəkli çərçivə | Yoxdur | **Orta**: çərçivəni seçmək və şəbəkədə rəqibə göndərmək (bizim personaj mesajı kimi) |
