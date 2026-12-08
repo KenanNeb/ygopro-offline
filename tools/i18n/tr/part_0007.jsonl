@@ -1,0 +1,70 @@
+{"id": 15310033, "desc": "Yalnızca rakibin bir canavar kontrol ediyorsa, bu kartı (elinden) Özel Çağırabilirsin. \"Unknown Synchron\"ı bu şekilde Düello başına yalnızca bir kez Özel Çağırabilirsin."}
+{"id": 15313433, "desc": "Yalnızca kontrol ettiğin bir \"Infernity\" canavarı savaşta yok edilip Mezarlığa gönderildiğinde elindeki tüm kartları atarak aktifleştir. O canavarı Mezarlığından seçip Özel Çağır ve rakibine 1000 hasar ver."}
+{"id": 15341821, "desc": "Bu kart Mezarlığa gönderilirse: Savunma Pozisyonunda 2 \"Fluff Tokens\" (Bitki/RÜZGAR/Seviye 1/SAL 0/SAV 0) Özel Çağır. Bu Jetonlar, Özel Çağrıldıkları tur Kurbanla Çağırma için kurban edilemez."}
+{"id": 15367030, "desc": "Düşmanlarının üzerinden yuvarlanarak saldıran büyük, küresel bir hamamböceği."}
+{"id": 15394083, "desc": "Bu kart savaşta yok edilip Mezarlığa gönderilirse: 2 \"Nordic Beast Tokens\" (Hayvan/TOPRAK/Seviye 3/SAL 0/SAV 0) Özel Çağır."}
+{"id": 15401633, "desc": "Mavi Alev Hükümdarı'nın dublörü olarak hizmet eden, ince bir kılıç kullanan usta bir kılıç ustası."}
+{"id": 15480588, "desc": "Çok sert bir derisi ve acımasız bir ısırığı olan bir kertenkele."}
+{"id": 15495787, "desc": "Mezarlığında herhangi bir Büyü/Tuzak Kartı varsa Normal veya Çevirme Çağrılamaz. Savaş hasarı aldığında, Mezarlığında Büyü/Tuzak Kartı yoksa ve bu kart elindeyse: Bu kartı Özel Çağırabilirsin ve öyle yaparsan bu tur savaşta veya kart efektleriyle yok edilemez."}
+{"id": 15507080, "desc": "Bu büyücü karanlığa tapar ve düşmanlarını unutuluşa sürükleyen uğursuz bir el ona hizmet eder."}
+{"id": 15510988, "desc": "Bu canavar vücudunda elektrik depolar ve onu yıkıcı bir güçle salabilir."}
+{"id": 15543940, "desc": "Kontrol ettiğin canavarları Füzyon Materyali olarak kullanarak Ekstra Destenden 1 \"Dinowrestler\" canavarını Füzyon Çağır. Öyle yaparsan, sahadaki o açık canavar ilk kez savaşta veya kart efektiyle yok edilecek olduğunda yok edilmez."}
+{"id": 15552258, "desc": "Rakibinin Savaş Aşaması sırasında (Hasar Adımı hariç): Rakibin bu efektlerden 1 tanesini seçer.\n● Şu anda kontrol ettiği tüm canavarların SAL değerini Savaş Aşamasının sonuna kadar yarıya indir.\n● Savaş Aşamasını bitir."}
+{"id": 15609017, "desc": "Mezarlığından en fazla 2 \"Speedroid\" canavarını sürgün et, sonra sahadaki o kadar kartı hedefle; onları yok et."}
+{"id": 15629801, "desc": "Kontrol ettiğin 1 Senkro Canavarını hedefle; o canavarın mevcut Türü, Niteliği, Seviyesi, SAL ve SAV değerlerine sahip 1 \"Waltz Token\" Özel Çağır. Hiçbir oyuncu bu Jetonun dahil olduğu saldırılardan savaş hasarı almaz."}
+{"id": 15653824, "desc": "Bu canavarı kurban ederek bir İblis Türü canavarı Kurbanla Çağırırsan, Destenden 1 \"Skull Knight #2\" Özel Çağır. Sonra Desteni karıştır."}
+{"id": 15684835, "desc": "Yalnızca rakibinin sahasına bir canavar Özel Çağrıldığında aktifleştir. Bu kartı o canavara kuşandır. 500 SAL kazanır. Rakibinin her Bekleme Aşamasında rakibine 500 hasar ver."}
+{"id": 15717011, "desc": "Bu kartı herhangi 1 Füzyon Materyal Canavarının yerine kullanabilirsin, ancak diğer Füzyon Materyal Canavar(lar)ı doğru olmalıdır. Bu açık kart dahil sahadaki Füzyon Materyal Canavarlarını kurban edebilirsin; Ekstra Destenden karşılık gelen 1 IŞIK Füzyon Canavarını Özel Çağır."}
+{"id": 15734813, "desc": "İnsan ruhlarını yuttuğu söylenen bir kaplanın ruhu. Karanlık bir sokakta karşılaşmak istemeyeceğin ünlü bir ruhtur."}
+{"id": 15800838, "desc": "1 kart adı ilan et; o kart rakibinin elindeyse, rakibin onun tüm kopyalarını atmalıdır; değilse sen rastgele 1 kart atarsın."}
+{"id": 15844566, "desc": "3 canavar\nHer turda bir kez: Sahadaki 1 açık canavarı hedefleyebilirsin; bu turun sonuna kadar o hedefin efektlerini geçersiz kıl. Her turda bir kez, bu kart rakibin bir canavarıyla savaşırsa, hasar hesaplaması sırasında (Hızlı Efekt): Bu kartın işaret ettiği 1 canavarı kurban edebilirsin; bu kartın SAL değeri yalnızca o hasar hesaplaması sırasında orijinal SAL değerinin iki katı olur."}
+{"id": 15894048, "desc": "Bu kart rakibinin kontrol ettiği tüm canavarlara, her birine birer kez saldırabilir. Savaş Aşamanda, saldırabilecek bir \"Ultimate Tyranno\" kontrol ediyorsan, \"Ultimate Tyranno\" dışındaki canavarlar saldıramaz."}
+{"id": 15960641, "desc": "Rakibin Savaş Aşaması sırasında Tuzak Kartı aktifleştiremez."}
+{"id": 15978426, "desc": "Bu kart Normal veya Özel Çağrıldığında: Destenden \"Performapal Secondonkey\" hariç 1 \"Performapal\" canavarını Mezarlığa gönderebilirsin. Pendulum Bölgelerinde 2 kart varsa, bunun yerine onu eline ekleyebilirsin."}
+{"id": 15981690, "desc": "Bu kart bir ATEŞ canavarıyla savaşırsa, hasar hesaplaması sırasında: Bu kart yalnızca hasar hesaplaması sırasında 1000 SAL kazanır. Bu kartı Mezarlığından sürgün edebilirsin; elinden veya Destenden Seviye 7 veya daha düşük 1 Ejderha Normal Canavarını açık Savunma Pozisyonunda Özel Çağır. \"Carboneddon\"ın bu efektini turda yalnızca bir kez kullanabilirsin."}
+{"id": 16008155, "desc": "Sahada bu kart dışında açık canavarlar varsa bu kartı yok et. Bir Büyü veya Tuzak Kartının efektiyle hedeflendiğinde bu kartı yok et. Bu kart sahada açık olduğu sürece hiçbir oyuncu canavar Normal Çağıramaz."}
+{"id": 16135253, "desc": "Bu kart savaşta yok edilip Mezarlığa gönderilirse: Altı yüzlü bir zar at, sonra Mezarlığından Seviyesi sonuca eşit olan 1 Peri canavarını Özel Çağırabilirsin. (Sonuç 6 ise, Seviye 6 veya daha yüksek bir canavarı Özel Çağırabilirsin.)"}
+{"id": 16222645, "desc": "Hasar Adımının başında, bu kart kapalı Savunma Pozisyonundaki bir canavara saldırırsa: O kapalı canavarı yok et."}
+{"id": 16229315, "desc": "3000 YP ödeyebilirsin; Ekstra Destenden 1 canavarı Mezarlığa gönder."}
+{"id": 16246527, "desc": "Bu canavar farenin kürkü kılıçları geri püskürtecek kadar serttir."}
+{"id": 16255442, "desc": "Tüm elini at, sonra bu efektle Mezarlığa attığın her kart için Mezarlığından 1 IŞIK canavarını eline ekle."}
+{"id": 16313112, "desc": "Bu kartı \"Rise of the Salamangreat\" ile Ritüel Çağırabilirsin. Bu kart kontrol ettiğin \"Salamangreat Emerald Eagle\" kullanılarak Ritüel Çağrıldığında: Rakibinin kontrol ettiği tüm Özel Çağrılmış canavarları yok edebilirsin. Her turda bir kez: 1 \"Salamangreat\" Link Canavarını kurban edebilirsin; bu tur bu kart şu efekti kazanır.\n● Hasar Adımının başında, bu kart rakibin bir canavarıyla savaşırsa: O rakip canavarı yok et ve öyle yaparsan rakibine o canavarın orijinal SAL değerine eşit hasar ver."}
+{"id": 16353197, "desc": "Yakınından geçen her canlıya saldıran, insan kılığında kan emici bir yılan."}
+{"id": 16392422, "desc": "Çağrıldığı tur saldıramaz. Sahadaki \"Toon World\" yok edilirse, bu kartı yok et. \"Toon World\" kontrol ettiğin ve rakibin hiç Toon canavarı kontrol etmediği sürece, bu kart rakibine doğrudan saldırabilir. Bu kart rakibine savaş hasarı verirse: 1 kart çek."}
+{"id": 16404809, "desc": "Bitiş Aşamasında, bu kart bu tur Normal Çağrıldıysa: Bu kartı kurban edebilirsin; Destenin en üstteki 5 kartını kazı, kazınan 1 Büyü/Tuzak kartını eline ekleyebilirsin, ayrıca kalan kartları Mezarlığa gönder."}
+{"id": 16507828, "desc": "\"Two-Headed King Rex\" + \"Crawling Dragon #2\""}
+{"id": 16589042, "desc": "Elindeki tek kart buysa, bu kartı kurban etmeden Normal Çağırabilirsin."}
+{"id": 16616620, "desc": "Kontrol ettiğin tüm \"Chrysalis\" canavarlarını Mezarlığa gönder ve elinden veya Destenden o kartların metninde yazan 1 canavarı Özel Çağır."}
+{"id": 16638212, "desc": "Kontrol ettiğin 1 açık canavarı sürgün ederek bu kartı (elinden) Özel Çağırabilirsin. Bu şekilde Çağırırsan, bir sonraki Bekleme Aşamanda: Sürgün edilen canavarı sahaya geri döndür."}
+{"id": 16674846, "desc": "Rakibinin turunda, hasar hesaplamasında: Bu savaştan aldığın savaş hasarını 0 yap, sonra Mezarlığından SAV değeri 1500 veya daha az olan 1 Savaşçı Türü Tuner canavarını eline ekleyebilirsin."}
+{"id": 16751086, "desc": "Bu kart yok edilirse, rakibinin Destesinin en üstteki 3 kartını Mezarlığa gönder."}
+{"id": 16762927, "desc": "Rakibin Destesinin en üstünden 1 kartı Mezarlığa göndermedikçe saldırı ilan edemez."}
+{"id": 16825874, "desc": "Bu kartı Senkro Materyal Canavarı olarak kullanırken, diğer Senkro Materyal Canavarı elindeki 1 canavardır. Bu kartı Senkro Materyal Canavarı olarak kullanan Senkro Canavarı efektini aktifleştiremez, efekt(ler)i geçersiz kılınır ve sahadan kaldırıldığında oyundan çıkarılır."}
+{"id": 16898077, "desc": "Bu kart Normal Çağrılamaz veya Kapalı Koyulamaz. Bu kart \"Summon Reactor・SK\" efekti dışında Özel Çağrılamaz. Her turda bir kez, rakibinin kontrol ettiği 1 kartı yok etmek için elinden 1 kartı Mezarlığa gönderebilirsin. Rakibinin her turunda bir kez, aşağıdaki efektlerden 1 tanesini aktifleştirebilirsin:\n● Rakibin bir canavar Normal Çağırdığında veya Özel Çağırdığında, onu yok et ve rakibine 800 hasar ver.\n● Rakibin bir kartı kapalı koyduğunda, onu yok et ve rakibine 800 hasar ver."}
+{"id": 16899564, "desc": "Çok sayıda düşman canavarın kafasını kesmiş acımasız bir yaratık."}
+{"id": 16946849, "desc": "Her Karşı Tuzak Kartı aktifleştirildiğinde, çözüldükten hemen sonra 1 \"Synthetic Seraphim Token\" (Peri/IŞIK/Seviye 1/SAL 300/SAV 300) Özel Çağır."}
+{"id": 16964437, "desc": "Savaş veya efekt hasarı aldığında: Destenden SAL değeri aldığın hasara eşit veya ondan az olan 1 KARANLIK Büyücü Türü canavarı Özel Çağır."}
+{"id": 16972957, "desc": "Bu peri varoluşun sonuna hükmeder."}
+{"id": 17078030, "desc": "1000 Yaşam Puanının herhangi bir katını ödeyerek aktifleştir. Rakibinin kontrol ettiği canavarlar, SAL değerleri ödediğin miktara eşit veya ondan azsa saldıramaz."}
+{"id": 17115745, "desc": "Mitler dünyasında yaşayan son derece uzun bir yılan."}
+{"id": 17170970, "desc": "Sahada bir Senkro Canavarı varken bu kart Normal veya Özel Çağrılırsa: Mezarlığındaki 1 Saha Büyüsünü hedefleyebilirsin; onu eline ekle. Bu kart savaşta yok edilip Mezarlığa gönderilirse veya sana ait bu kart rakibin bir kart efektiyle yok edilip Mezarlığına gönderilirse: Destenden veya Mezarlığından \"Armored White Bear\" hariç Seviye 4 veya daha düşük 1 Hayvan canavarını Özel Çağırabilirsin. \"Armored White Bear\"ın her efektini turda yalnızca bir kez kullanabilirsin."}
+{"id": 17185260, "desc": "Bu kart savaş sonucunda rakibinin canavarını yok edip Mezarlığa gönderdiğinde, rakibinin sahasındaki 1 açık canavarı seçip kapalı Savunma Pozisyonuna çevirebilirsin."}
+{"id": 17189677, "desc": "1 kart at; Destenden 4 Sürüngen canavarını Mezarlığa gönder."}
+{"id": 17192817, "desc": "Magmadan doğmuş bir dev; magma yumruğuyla saldırır."}
+{"id": 17194258, "desc": "Ekstra Destendeki 1 Füzyon Canavarını göster ve o kartta adı özellikle belirtilen Füzyon Materyallerinden 1 tanesini Destenden veya Mezarlığından eline ekle; öyle yaparsan, bu kart çözüldükten sonra bu turun geri kalanında eklenen canavarın adına sahip canavarları Normal Çağıramaz/Kapalı Koyamaz veya Özel Çağıramazsın, ayrıca o isme sahip canavarların efektlerini aktifleştiremez. Turda yalnızca 1 \"Fusion Conscription\" aktifleştirebilirsin."}
+{"id": 17238333, "desc": "Hemen her çatı katında gizlenirken bulunan zararsız bir canavar."}
+{"id": 17243896, "desc": "Her turda bir kez, rakibin bir canavar(lar) Normal veya Özel Çağırdığında Savunma Pozisyonundaki bu açık canavarı kontrol ediyorsan, o canavar(lar)ı Savunma Pozisyonuna çevirebilirsin."}
+{"id": 17286057, "desc": "1 \"Helios Duo Megistus\" kurban ederek bu kartı (elinden) Özel Çağırabilirsin. Bu kartın SAL/SAV değeri, sürgün edilmiş canavar sayısı x 300 olur. Bu kart saldırdıktan sonra, rakibin bir canavar kontrol ediyorsa, bu kart art arda ikinci bir saldırı yapabilir. Bitiş Aşamasında, bu kart bu tur savaşta yok edilip oraya gönderildiği için Mezarlıktaysa: Bu kartı Özel Çağırabilirsin ve 500 SAL/SAV kazanır."}
+{"id": 17358176, "desc": "Gizemli bir büyü okuyarak başkalarının ruhlarını yatıştırır."}
+{"id": 17363041, "desc": "Sahada \"Neo Space\" varken, elinden veya Destenden 1 \"Neo-Spacian Air Hummingbird\" Özel Çağırmak için bu kartı kurban edebilirsin."}
+{"id": 17375316, "desc": "1000 Yaşam Puanı öde. Rakibinin eline bak, içinden 1 kart seç ve o kartı attır."}
+{"id": 17393207, "desc": "Bu kartı Mezarlığa atabilirsin; Destenden 1 \"Necrovalley\" kartını eline ekle."}
+{"id": 17415895, "desc": "Her turda bir kez, rakibine 500 hasar verebilirsin. Bu efekti aktifleştirirsen, bu kart bu tur saldıramaz."}
+{"id": 17441953, "desc": "Sağlam bir kaplumbağa kabuğuyla korunan kurnaz bir rakun; aldatmacayla saldırır."}
+{"id": 17444133, "desc": "Bu kart bir IŞIK canavarının Kurbanla Çağırması için 2 Kurban olarak sayılabilir."}
+{"id": 17484499, "desc": "Her iki oyuncunun da Mezarlığında 15 veya daha fazla kart varsa: 1000 YP öde; her oyuncu Mezarlığındaki kartları Destesindeki kartlarla değiştirir, sonra Destesini karıştırır. Düello başına yalnızca 1 \"Exchange of the Spirit\" aktifleştirebilirsin."}
+{"id": 17511156, "desc": "Kötü bir gülümsemeye ve ölümcül bir oraka sahip bir yaratık."}
+{"id": 17540705, "desc": "←2 【Pendulum Efekti】 2→\nAna Aşamanda, bu kart bu tur aktifleştirildiyse: Mezarlığındaki 1 \"Performapal\" canavarını hedefleyebilirsin; onu eline ekle. \"Performapal Dag Daggerman\"ın bu efektini turda yalnızca bir kez kullanabilirsin.\n【Canavar Efekti】\nAna Aşamanda, bu kart bu tur Pendulum Çağrıldıysa: Elinden 1 \"Performapal\" canavarını Mezarlığa gönderebilirsin; 1 kart çek. \"Performapal Dag Daggerman\"ın bu efektini turda yalnızca bir kez kullanabilirsin."}
+{"id": 17597059, "desc": "Bu kart Çağrılırsa: Sahadaki tüm kapalı kartları ele geri döndür."}
+{"id": 17653779, "desc": "Rakibin sahadaki tam olarak 1 canavarı (ve başka hiçbir kartı) hedefleyen bir Büyü Kartı aktifleştirdiğinde: Uygun bir hedef olabilecek başka bir kartı hedefle; o Büyü artık yeni hedefi hedefler."}
+{"id": 17655904, "desc": "\"Blue-Eyes White Dragon\" kontrol ediyorsan: Rakibinin kontrol ettiği tüm canavarları yok et. Kontrol ettiğin \"Blue-Eyes White Dragon\", bu kartı aktifleştirdiğin tur saldıramaz."}
