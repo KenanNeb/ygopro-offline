@@ -318,7 +318,7 @@ int32_t query_field_info(intptr_t pduel, uint8_t* buf) {
 	duel* ptduel = (duel*)pduel;
 	uint8_t* p = buf;
 	*p++ = MSG_RELOAD_FIELD;
-	*p++ = (uint8_t)ptduel->game_field->core.duel_rule;
+	*p++ = (uint8_t)(ptduel->game_field->core.duel_rule | (ptduel->game_field->is_flag(DUEL_RUSH) ? RELOAD_FIELD_RUSH : 0));
 	for(int playerid = 0; playerid < 2; ++playerid) {
 		auto& player = ptduel->game_field->player[playerid];
 		buffer_write<int32_t>(p, player.lp);

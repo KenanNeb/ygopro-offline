@@ -147,6 +147,9 @@ int32_t scriptlib::debug_reload_field_begin(lua_State *L) {
 	int32_t rule = (int32_t)lua_tointeger(L, 2);
 	pduel->clear();
 	pduel->game_field->core.duel_options |= flag;
+	// Rush Duel puzzles: the same rule flags start_duel sets
+	if (flag & DUEL_RUSH)
+		pduel->game_field->core.duel_options |= DUEL_MODE_RUSH;
 	if (rule)
 		pduel->game_field->core.duel_rule = rule;
 	else if (flag & DUEL_OBSOLETE_RULING)

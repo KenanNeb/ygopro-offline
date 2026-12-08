@@ -427,6 +427,8 @@ inline bool check_playerid(int32_t playerid) {
 #define DUEL_REVEAL_DECK_SEQ	0x100
 // Rush Duel (start_duel option); expanded into the rule flags below
 #define DUEL_RUSH				0x200
+// MSG_RELOAD_FIELD: bit added to the duel rule byte in a Rush Duel
+#define RELOAD_FIELD_RUSH		0x80
 // rule flags (core.duel_options only, above the 16 option bits), names as in EDOPro
 #define DUEL_3_COLUMNS_FIELD		0x10000
 #define DUEL_NO_STANDBY_PHASE		0x20000

@@ -76,7 +76,7 @@ field::field(duel* pd)
 }
 void field::reload_field_info() {
 	pduel->write_buffer8(MSG_RELOAD_FIELD);
-	pduel->write_buffer8(core.duel_rule);
+	pduel->write_buffer8(core.duel_rule | (is_flag(DUEL_RUSH) ? RELOAD_FIELD_RUSH : 0));
 	for(int32_t playerid = 0; playerid < 2; ++playerid) {
 		pduel->write_buffer32(player[playerid].lp);
 		for(auto& pcard : player[playerid].list_mzone) {

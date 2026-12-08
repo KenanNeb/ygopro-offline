@@ -3979,7 +3979,12 @@ bool DuelClient::ClientAnalyze(unsigned char* msg, size_t len) {
 			mainGame->gMutex.lock();
 		}
 		mainGame->dField.Clear();
-		mainGame->dInfo.duel_rule = BufferIO::Read<uint8_t>(pbuf);
+		{
+			const uint8_t rule = BufferIO::Read<uint8_t>(pbuf);
+			// the core marks a Rush Duel in the rule byte (Rush Duel puzzles, reconnects)
+			mainGame->dInfo.rush = (rule & RELOAD_FIELD_RUSH) != 0;
+			mainGame->dInfo.duel_rule = rule & ~RELOAD_FIELD_RUSH;
+		}
 		int val = 0;
 		for(int i = 0; i < 2; ++i) {
 			int p = mainGame->LocalPlayer(i);

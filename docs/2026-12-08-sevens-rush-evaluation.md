@@ -75,6 +75,12 @@ yalnız Card/Effect/Group qəbul edir.
   öz şəkilləri ilə çəkir, üzərinə gələndə də onları göstərir. Yan hissələrin ATK/DEF yazısı gizlədilir,
   3 zona qızılı rənglə işarələnir. 31 Maximum setinin hamısı adla tapılır.
 
+- Ekranda yoxlandı (Single Mode, `single/Rush - Maximum.lua`): 3 kartdan Maximum Çağırma, yan hissələr
+  öz [L]/[R] şəkilləri ilə, yalnız mərkəzin ATK/səviyyəsi yazılır, 3 zona qızılı; birbaşa hücumla qələbə.
+  Mühərrik yan hissələrin kodunu dəyişmir, ona görə klient hər iki halı tanıyır.
+- Single Mode-da Rush: `Debug.ReloadFieldBegin(DUEL_RUSH, 5)` Rush qaydalarını açır; `MSG_RELOAD_FIELD`-də
+  qayda baytının 0x80 biti klientə Rush olduğunu bildirir.
+
 ### 5-ci addım edildi (2026-12-08)
 
 - Anime Games-də iki yeni seriya: **Sevens** (27 personaj, 42 deste) və **GO RUSH!!** (17 personaj,

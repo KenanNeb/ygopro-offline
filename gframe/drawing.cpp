@@ -381,7 +381,7 @@ void Game::DrawBackGround() {
 				continue;
 			irr::video::SMaterial gold = matManager.mSelField;
 			gold.AmbientColor = 0xffffd700;
-			gold.DiffuseColor = 0x60ffd700;
+			gold.DiffuseColor = 0x48ffd700;
 			driver->setMaterial(gold);
 			for(int i = 1; i <= 3; ++i)
 				driver->drawVertexPrimitiveList(matManager.vFieldMzone[p][i], 4, matManager.iRectangle, 2);
@@ -573,27 +573,9 @@ void Game::DrawCards() {
 		}
 	}
 }
-// Rush Duel Maximum mode: the center sits in the middle zone and both side pieces
-// next to it, all face-up Maximum monsters that the engine shows under the center's code
-bool Game::IsMaximumMode(int player) const {
-	if(!dInfo.rush)
-		return false;
-	const ClientCard* center = dField.mzone[player][2];
-	if(!center || !center->code || !(center->position & POS_FACEUP) || !(center->type & TYPE_MAXIMUM))
-		return false;
-	for(int seq : {1, 3}) {
-		const ClientCard* side = dField.mzone[player][seq];
-		if(!side || side->code != center->code || !(side->position & POS_FACEUP))
-			return false;
-	}
-	return true;
-}
-// The engine renames both side pieces to the center; for drawing, find the [L]/[R] card by name
-uint32_t Game::MaximumSideCode(const ClientCard* pcard) const {
-	if(!dInfo.rush || pcard->location != LOCATION_MZONE || (pcard->sequence != 1 && pcard->sequence != 3))
-		return 0;
-	if(pcard->controler > 1 || !IsMaximumMode(pcard->controler))
-		return 0;
+// Rush Duel Maximum mode: the center sits in the middle zone and its [L]/[R] pieces next to it,
+// all face-up Maximum monsters. The side pieces show either their own code or the center's.
+static uint32_t MaximumPieceCode(uint32_t center_code, int seq) {
 	static std::unordered_map<std::wstring, uint32_t> by_name;
 	if(by_name.empty()) {
 		for(const auto& entry : dataManager.GetStringTable()) {
@@ -602,10 +584,33 @@ uint32_t Game::MaximumSideCode(const ClientCard* pcard) const {
 				by_name.emplace(name, entry.first);
 		}
 	}
-	std::wstring name = dataManager.GetName(pcard->code);
-	name += (pcard->sequence == 1) ? L" [L]" : L" [R]";
+	std::wstring name = dataManager.GetName(center_code);
+	name += (seq == 1) ? L" [L]" : L" [R]";
 	auto it = by_name.find(name);
 	return it == by_name.end() ? 0 : it->second;
+}
+bool Game::IsMaximumMode(int player) const {
+	if(!dInfo.rush)
+		return false;
+	const ClientCard* center = dField.mzone[player][2];
+	if(!center || !center->code || !(center->position & POS_FACEUP) || !(center->type & TYPE_MAXIMUM))
+		return false;
+	for(int seq : {1, 3}) {
+		const ClientCard* side = dField.mzone[player][seq];
+		if(!side || !(side->position & POS_FACEUP) || !(side->type & TYPE_MAXIMUM))
+			return false;
+		if(side->code != center->code && side->code != MaximumPieceCode(center->code, seq))
+			return false;
+	}
+	return true;
+}
+// For a side piece in Maximum mode: the [L]/[R] card to show; 0 for any other card
+uint32_t Game::MaximumSideCode(const ClientCard* pcard) const {
+	if(!dInfo.rush || pcard->location != LOCATION_MZONE || (pcard->sequence != 1 && pcard->sequence != 3))
+		return 0;
+	if(pcard->controler > 1 || !IsMaximumMode(pcard->controler))
+		return 0;
+	return MaximumPieceCode(dField.mzone[pcard->controler][2]->code, pcard->sequence);
 }
 void Game::DrawCard(ClientCard* pcard) {
 	if(pcard->aniFrame) {
