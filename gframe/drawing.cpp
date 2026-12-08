@@ -801,12 +801,23 @@ void Game::DrawMisc() {
 	if(btnLeaveGame->isVisible() && dField.tag_teammate_surrender)
 		DrawSelectionLine(btnLeaveGame, 2, 0xffffff00);
 	//lp bar
+	// a profile frame (textures/borders, 602x194) makes the panel taller: its top bar lies on the LP bar
+	irr::video::ITexture* frames[2] = { imageManager.GetBorder(border_shown[0], false), imageManager.GetBorder(border_shown[1], true) };
+	irr::s32 panelBottom[2] = { 51, 51 };
+	for(int side = 0; side < 2; ++side)
+		if(frames[side]) {
+			auto fsize = frames[side]->getOriginalSize();
+			panelBottom[side] = 6 + 303 * (irr::s32)fsize.Height / std::max<irr::s32>(1, (irr::s32)fsize.Width);
+			driver->draw2DRectangle(0x80000000, Resize(side ? 689 : 327, 8, side ? 992 : 630, panelBottom[side]));
+		}
 	if((dInfo.turn % 2 && dInfo.isFirst) || (!(dInfo.turn % 2) && !dInfo.isFirst)) {
 		driver->draw2DRectangle(0xa0000000, Resize(327, 8, 630, 51));
-		driver->draw2DRectangleOutline(Resize(327, 8, 630, 51), 0xffff8080);
+		if(!frames[0])
+			driver->draw2DRectangleOutline(Resize(327, 8, 630, 51), 0xffff8080);
 	} else {
 		driver->draw2DRectangle(0xa0000000, Resize(689, 8, 992, 51));
-		driver->draw2DRectangleOutline(Resize(689, 8, 992, 51), 0xffff8080);
+		if(!frames[1])
+			driver->draw2DRectangleOutline(Resize(689, 8, 992, 51), 0xffff8080);
 	}
 	if(dInfo.start_lp > 0) {
 		constexpr float maxBarWidth = 292.0f;
@@ -843,6 +854,17 @@ void Game::DrawMisc() {
 	auto tLPFrameRect = irr::core::recti(0, 0, imageManager.tLPFrame->getOriginalSize().Width, imageManager.tLPFrame->getOriginalSize().Height);
 	driver->draw2DImage(imageManager.tLPFrame, Resize(329, 10, 629, 30), tLPFrameRect, 0, 0, true);
 	driver->draw2DImage(imageManager.tLPFrame, Resize(691, 10, 991, 30), tLPFrameRect, 0, 0, true);
+	for(int side = 0; side < 2; ++side) {
+		if(!frames[side])
+			continue;
+		auto fsize = frames[side]->getOriginalSize();
+		irr::s32 left = side == 0 ? 327 : 689;
+		driver->draw2DImage(frames[side], Resize(left, 6, left + 303, panelBottom[side]), irr::core::recti(0, 0, fsize.Width, fsize.Height), 0, 0, true);
+		// whose turn it is: a red line under the panel
+		bool turn = ((dInfo.turn % 2 && dInfo.isFirst) || (!(dInfo.turn % 2) && !dInfo.isFirst)) == (side == 0);
+		if(turn)
+			driver->draw2DRectangle(0xffff8080, Resize(left, panelBottom[side] + 1, left + 303, panelBottom[side] + 3));
+	}
 	if(lpframe) {
 		dInfo.lp[lpplayer] -= lpd;
 		myswprintf(dInfo.strLP[lpplayer], L"%d", dInfo.lp[lpplayer]);
@@ -866,20 +888,23 @@ void Game::DrawMisc() {
 	DrawShadowText(numFont, dInfo.strLP[1], Resize(691, 12, 992, 30), Resize(0, 1, 2, 0), 0xffffff00, 0xff000000, true, false, 0);
 
 	if(!gameConf.hide_player_name) {
-		irr::core::recti p1size = Resize(334, 31, 624, 50);
-		irr::core::recti p2size = Resize(986, 31, 986, 50);
+		// with a frame the name goes in the frame's strip next to the picture box
+		irr::core::recti p1size = frames[0] ? Resize(404, 29, 522, 46) : Resize(334, 31, 624, 50);
+		irr::core::recti p2size = frames[1] ? Resize(914, 29, 914, 46) : Resize(986, 31, 986, 50);
+		irr::core::recti p1clip = frames[0] ? Resize(402, 27, 524, 48) : Resize(327, 27, 630, 52);
+		irr::core::recti p2clip = frames[1] ? Resize(791, 27, 916, 48) : Resize(689, 27, 992, 52);
 		if(!dInfo.isTag || !dInfo.tag_player[0])
-			textFont->drawUstring(dInfo.hostname, p1size, 0xffffffff, false, false, 0);
+			textFont->drawUstring(dInfo.hostname, p1size, 0xffffffff, false, false, &p1clip);
 		else
-			textFont->drawUstring(dInfo.hostname_tag, p1size, 0xffffffff, false, false, 0);
+			textFont->drawUstring(dInfo.hostname_tag, p1size, 0xffffffff, false, false, &p1clip);
 		if(!dInfo.isTag || !dInfo.tag_player[1]) {
 			auto cld = textFont->getDimension(dInfo.clientname);
 			p2size.UpperLeftCorner.X -= cld.Width;
-			textFont->drawUstring(dInfo.clientname, p2size, 0xffffffff, false, false, 0);
+			textFont->drawUstring(dInfo.clientname, p2size, 0xffffffff, false, false, &p2clip);
 		} else {
 			auto cld = textFont->getDimension(dInfo.clientname_tag);
 			p2size.UpperLeftCorner.X -= cld.Width;
-			textFont->drawUstring(dInfo.clientname_tag, p2size, 0xffffffff, false, false, 0);
+			textFont->drawUstring(dInfo.clientname_tag, p2size, 0xffffffff, false, false, &p2clip);
 		}
 	}
 	driver->draw2DRectangle(Resize(632, 10, 688, 30), 0x00000000, 0x00000000, 0xffffffff, 0xffffffff);

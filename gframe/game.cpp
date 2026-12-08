@@ -557,6 +557,31 @@ bool Game::Initialize() {
 		if(skin_indexes[i] == gameConf.skin_index)
 			cbSkin->setSelected((irr::s32)i);
 	posY += 30;
+	// profile frame around my LP panel, shown to the opponent too
+	env->addStaticText(dataManager.GetSysString(1494), irr::core::rect<irr::s32>(posX + 23, posY + 3, posX + 110, posY + 28), false, false, tabSystem);
+	cbBorder = env->addComboBox(irr::core::rect<irr::s32>(posX + 115, posY, posX + 250, posY + 25), tabSystem, COMBOBOX_BORDER);
+	cbBorder->setMaxSelectionRows(10);
+	cbBorder->addItem(dataManager.GetSysString(1493));
+	border_indexes.push_back(-1);
+	for(int i = 0; i < 1000; ++i) {
+		char file[64];
+		std::snprintf(file, sizeof file, "textures/borders/%d.png", i);
+		if(!device->getFileSystem()->existFile(file))
+			continue;
+		cbBorder->addItem((L"#" + std::to_wstring(i)).c_str());
+		border_indexes.push_back(i);
+	}
+	if(gameConf.border >= 0 && std::find(border_indexes.begin(), border_indexes.end(), gameConf.border) == border_indexes.end())
+		gameConf.border = -1;
+	for(size_t i = 0; i < border_indexes.size(); ++i)
+		if(border_indexes[i] == gameConf.border)
+			cbBorder->setSelected((irr::s32)i);
+	posY += 30;
+	imgBorder = env->addImage(irr::core::rect<irr::s32>(posX + 23, posY, posX + 250, posY + 73), tabSystem);
+	imgBorder->setScaleImage(true);
+	imgBorder->setUseAlphaChannel(true);
+	ShowBorderPreview();
+	posY += 78;
 	chkResizePopupMenu = env->addCheckBox(gameConf.resize_popup_menu > 0, irr::core::rect<irr::s32>(posX, posY, posX + 110, posY + 25), tabSystem, CHECKBOX_RESIZE_POPUP_MENU, dataManager.GetSysString(1386));
 	scrResizePopupMenu = env->addScrollBar(true, irr::core::rect<irr::s32>(posX + 115, posY + 4, posX + 250, posY + 21), tabSystem, SCROLL_RESIZE_POPUP_MENU);
 	scrResizePopupMenu->setMax(5);
@@ -1719,6 +1744,9 @@ void Game::LoadConfig(const char* file) {
 			gameConf.swap_yes_no_button = std::strtol(valbuf, nullptr, 10) > 0;
 		} else if(!std::strcmp(strbuf, "window_maximized")) {
 			gameConf.window_maximized = std::strtol(valbuf, nullptr, 10) > 0;
+		} else if(!std::strcmp(strbuf, "border")) {
+			int b = std::atoi(valbuf);
+			gameConf.border = (b >= 0 && b < BORDER_MAX_ID) ? b : -1;
 		} else if(!std::strcmp(strbuf, "skin_index")) {
 			gameConf.skin_index = std::strtol(valbuf, nullptr, 10);
 		} else if(!std::strcmp(strbuf, "fullscreen")) {
@@ -1854,6 +1882,8 @@ void Game::SaveConfig() {
 	std::fprintf(fp, "fullscreen = %d\n", (gameConf.fullscreen ? 1 : 0));
 	std::fprintf(fp, "#skin_index: folder skins/<n> with a skin.xml, -1 = no skin\n");
 	std::fprintf(fp, "skin_index = %d\n", gameConf.skin_index);
+	std::fprintf(fp, "#border: profile frame textures/borders/<n>.png, -1 = none\n");
+	std::fprintf(fp, "border = %d\n", gameConf.border);
 	std::fprintf(fp, "window_width = %d\n", gameConf.window_width);
 	std::fprintf(fp, "window_height = %d\n", gameConf.window_height);
 	std::fprintf(fp, "resize_select_window = %d\n", (chkResizeSelectWindow->isChecked() ? 1 : 0));
@@ -2644,6 +2674,13 @@ static void RecolorPanels(irr::gui::IGUIElement* e, irr::video::SColor from, irr
 	}
 	for(auto* child : e->getChildren())
 		RecolorPanels(child, from, to);
+}
+void Game::ShowBorderPreview() {
+	if(!imgBorder)
+		return;
+	irr::video::ITexture* tex = imageManager.GetBorder(gameConf.border, false);
+	imgBorder->setImage(tex);
+	imgBorder->setVisible(tex != nullptr);
 }
 void Game::ApplySkin(int index) {
 	if(!panelColorSet) {

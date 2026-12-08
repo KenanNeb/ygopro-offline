@@ -79,6 +79,7 @@ void ReplayMode::ReplayThread() {
 	// replays do not record characters: show none (also clears one left over from Single Mode)
 	mainGame->characterView.Request(0, 0);
 	mainGame->characterView.Request(1, 0);
+	mainGame->border_shown[0] = mainGame->border_shown[1] = -1;
 	std::vector<unsigned char> engineBuffer;
 	engineBuffer.resize(SIZE_MESSAGE_BUFFER);
 	is_continuing = true;

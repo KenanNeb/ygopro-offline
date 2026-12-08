@@ -193,9 +193,11 @@ static_assert(sizeof(STOC_HS_PlayerChange) == 1, "size mismatch: STOC_HS_PlayerC
 struct STOC_Character {
 	uint8_t pos{};
 	uint8_t id{};
+	uint16_t border{};	// profile frame: 0 none, n = textures/borders/<n-1>.png (older clients send/read only pos and id)
 };
 check_trivially_copyable(STOC_Character);
 constexpr uint8_t CHARACTER_MAX_ID = 2;
+constexpr uint16_t BORDER_MAX_ID = 1000;
 
 struct STOC_HS_WatchChange {
 	uint16_t watch_count{};
@@ -243,7 +245,7 @@ public:
 	virtual void EndDuel() = 0;
 	virtual void OnPlayerDisconnected(DuelPlayer* dp) = 0;
 	// a duelist chose the character shown beside the field (cosmetic, relayed to everyone in the room)
-	virtual void SetCharacter(DuelPlayer* dp, uint8_t id) {}
+	virtual void SetCharacter(DuelPlayer* dp, uint8_t id, uint16_t border) {}
 
 public:
 	DuelPlayer* host_player{ nullptr };
@@ -286,7 +288,7 @@ public:
 #define CTOS_HS_KICK		0x24	// CTOS_Kick
 #define CTOS_HS_START		0x25	// no data
 #define CTOS_REQUEST_FIELD	0x30
-#define CTOS_CHARACTER		0x31	// uint8_t character id (0 none, 1 Kai Valen, 2 Nyra Vex)
+#define CTOS_CHARACTER		0x31	// uint8_t character id (0 none, 1 Kai Valen, 2 Nyra Vex), then optional uint16_t profile frame
 
 #define STOC_GAME_MSG		0x1		// byte array
 #define STOC_ERROR_MSG		0x2		// STOC_ErrorMsg

@@ -64,6 +64,7 @@ bufferevent* DuelClient::client_bev = 0;
 unsigned char DuelClient::duel_client_write[SIZE_NETWORK_BUFFER]{};
 unsigned char DuelClient::selftype = 0;
 uint8_t DuelClient::room_characters[4] = {};
+uint16_t DuelClient::room_borders[4] = {};
 std::vector<HostPacket> DuelClient::hosts;
 
 int DuelClient::WriteBufferEvent(bufferevent* bufev, const void* data, size_t size) {
@@ -257,6 +258,7 @@ void DuelClient::ClientEvent(bufferevent* bev, short events, void* ctx) {
 					mainGame->dInfo.isStarted = false;
 		mainGame->characterView.Request(0, 0);
 		mainGame->characterView.Request(1, 0);
+		mainGame->border_shown[0] = mainGame->border_shown[1] = -1;
 					mainGame->dInfo.isInDuel = false;
 					mainGame->dInfo.isFinished = false;
 					mainGame->is_building = false;
@@ -490,6 +492,7 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 	}
 	case STOC_JOIN_GAME: {
 		std::memset(room_characters, 0, sizeof room_characters);
+		std::memset(room_borders, 0, sizeof room_borders);
 		if (len < 1 + sizeof(STOC_JoinGame))
 			return;
 		STOC_JoinGame packet;
@@ -677,12 +680,14 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 		break;
 	}
 	case STOC_CHARACTER: {
-		if (len < 1 + sizeof(STOC_Character))
+		// pos and id always; the frame only from servers that know it
+		if (len < 1 + 2)
 			return;
 		STOC_Character scc;
-		std::memcpy(&scc, pdata, sizeof scc);
+		std::memcpy(&scc, pdata, len - 1 >= (int)sizeof scc ? sizeof scc : 2);
 		if(scc.pos < 4) {
 			room_characters[scc.pos] = scc.id <= CHARACTER_MAX_ID ? scc.id : 0;
+			room_borders[scc.pos] = scc.border <= BORDER_MAX_ID ? scc.border : 0;
 			if(mainGame->dInfo.isStarted)
 				ApplyCharacters();
 		}
@@ -960,7 +965,10 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 			break;
 		// the seat is emptied (moved, observing or left); a duelist who moved resends theirs
 		if(state < 8 || state == PLAYERCHANGE_OBSERVE || state == PLAYERCHANGE_LEAVE)
+		{
 			room_characters[pos] = 0;
+			room_borders[pos] = 0;
+		}
 		mainGame->gMutex.lock();
 		if(state < 8) {
 			soundManager.PlaySoundEffect(SOUND_PLAYER_ENTER);
@@ -4332,7 +4340,11 @@ unsigned int DuelClient::ResolveHostName(const char* hostname, const char* port)
 void DuelClient::SendCharacter() {
 	if(!client_bev || selftype >= 4)
 		return;
-	SendPacketToServer(CTOS_CHARACTER, mainGame->gameConf.character);
+	unsigned char buf[3];
+	auto* p = buf;
+	BufferIO::Write<uint8_t>(p, mainGame->gameConf.character);
+	BufferIO::Write<uint16_t>(p, (uint16_t)(mainGame->gameConf.border + 1));
+	SendBufferToServer(CTOS_CHARACTER, buf, sizeof buf);
 }
 void DuelClient::ApplyCharacters() {
 	// side 0 is the bottom of the screen (me, or duelist 0 for a spectator), side 1 the top
@@ -4347,6 +4359,8 @@ void DuelClient::ApplyCharacters() {
 	}
 	mainGame->characterView.Request(0, mine);
 	mainGame->characterView.Request(1, room_characters[opponent]);
+	mainGame->border_shown[0] = selftype < 4 ? mainGame->gameConf.border : (int)room_borders[0] - 1;
+	mainGame->border_shown[1] = (int)room_borders[opponent] - 1;
 }
 
 }

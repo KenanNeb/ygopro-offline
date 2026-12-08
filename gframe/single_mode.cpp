@@ -105,6 +105,8 @@ void SingleMode::SinglePlayThread() {
 	mainGame->dInfo.isFinished = false;
 	mainGame->dInfo.isSingleMode = true;
 	mainGame->characterView.Request(0, mainGame->gameConf.character);
+	mainGame->border_shown[0] = mainGame->gameConf.border;
+	mainGame->border_shown[1] = -1;
 	mainGame->device->setEventReceiver(&mainGame->dField);
 	mainGame->gMutex.unlock();
 	std::vector<unsigned char> engineBuffer;
@@ -173,6 +175,7 @@ void SingleMode::SinglePlayThread() {
 		mainGame->dInfo.isSingleMode = false;
 		mainGame->gMutex.unlock();
 		mainGame->characterView.Request(0, 0);
+		mainGame->border_shown[0] = -1;
 		mainGame->closeDoneSignal.Reset();
 		mainGame->closeSignal.Set();
 		mainGame->closeDoneSignal.Wait();

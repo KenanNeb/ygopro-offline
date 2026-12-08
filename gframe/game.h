@@ -73,6 +73,7 @@ struct Config {
 	wchar_t lastcategory[256]{};
 	wchar_t lastdeck[256]{};
 	uint8_t character{ 0 };	// 0 = none, 1 = Kai Valen, 2 = Nyra Vex
+	int border{ -1 };	// profile frame: textures/borders/<n>.png, -1 = none
 	char textfont[256]{};
 	char numfont[256]{};
 	char language[8]{ "en" };	// en, az, tr, ru: card texts from locales/<language>/cards.cdb
@@ -362,6 +363,8 @@ public:
 	std::vector<std::wstring> anime_characters_shown;
 	std::vector<size_t> anime_decks_shown;   // indexes into anime_decks
 	CharacterView characterView;
+	// profile frames drawn around the LP panels (0 = bottom/me, 1 = top/opponent), -1 = none
+	int border_shown[2]{ -1, -1 };
 	void LoadAnimeIndex();
 	void RefreshAnimeSeries();
 	void RefreshAnimeCharacters();
@@ -438,6 +441,10 @@ public:
 	irr::gui::IGUICheckBox* chkAutoSearch{};
 	irr::gui::IGUICheckBox* chkFullscreen{};
 	irr::gui::IGUIComboBox* cbSkin{};
+	irr::gui::IGUIComboBox* cbBorder{};
+	irr::gui::IGUIImage* imgBorder{};
+	std::vector<int> border_indexes;
+	void ShowBorderPreview();
 	std::vector<int> skin_indexes;
 	irr::gui::IGUISkin* baseSkin{};
 	irr::video::SColor panelColor{ 0 };
@@ -947,6 +954,7 @@ extern Game* mainGame;
 #define SCROLL_CARDTEXT				352
 #define CHECKBOX_AUTO_SEARCH		360
 #define CHECKBOX_FULLSCREEN			395
+#define COMBOBOX_BORDER				397
 #define COMBOBOX_SKIN				396
 #define CHECKBOX_ENABLE_SOUND		361
 #define CHECKBOX_ENABLE_MUSIC		362

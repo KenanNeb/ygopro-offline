@@ -1891,6 +1891,18 @@ bool ClientField::OnCommonEvent(const irr::SEvent& event) {
 		}
 		case irr::gui::EGET_COMBO_BOX_CHANGED: {
 			switch(id) {
+			case COMBOBOX_BORDER: {
+				int sel = mainGame->cbBorder->getSelected();
+				if(sel >= 0 && sel < (int)mainGame->border_indexes.size()) {
+					mainGame->gameConf.border = mainGame->border_indexes[sel];
+					mainGame->ShowBorderPreview();
+					if(mainGame->dInfo.isSingleMode || (mainGame->dInfo.isStarted && !mainGame->dInfo.isReplay))
+						mainGame->border_shown[0] = mainGame->gameConf.border;
+					DuelClient::SendCharacter();
+					mainGame->SaveConfig();
+				}
+				return true;
+			}
 			case COMBOBOX_SKIN: {
 				irr::s32 sel = mainGame->cbSkin->getSelected();
 				if(sel >= 0 && sel < (irr::s32)mainGame->skin_indexes.size())

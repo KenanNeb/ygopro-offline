@@ -465,3 +465,21 @@ irr::video::ITexture* ImageManager::GetTextureButton(int code, bool defense) {
 	return texture;
 }
 }
+
+namespace ygo {
+irr::video::ITexture* ImageManager::GetBorder(int index, bool mirrored) {
+	if(index < 0)
+		return nullptr;
+	int key = index * 2 + (mirrored ? 1 : 0);
+	auto it = tBorders.find(key);
+	if(it != tBorders.end())
+		return it->second;
+	char file[64];
+	std::snprintf(file, sizeof file, mirrored ? "textures/borders/%d 2.png" : "textures/borders/%d.png", index);
+	irr::video::ITexture* tex = nullptr;
+	if(device->getFileSystem()->existFile(file))
+		tex = driver->getTexture(file);
+	tBorders[key] = tex;
+	return tex;
+}
+}
