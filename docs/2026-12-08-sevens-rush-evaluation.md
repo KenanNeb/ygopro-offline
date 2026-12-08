@@ -26,6 +26,22 @@ TOTAL 3668 FAIL 361
 Shim düzəlişindən sonra yükləmə ≈ 99.8% olacaq. **Amma yüklənmək düzgün oynamaq demək deyil**: bütün
 Rush skriptləri mühərrikin Rush rejimində işlədiyini fərz edir.
 
+### 1-ci addım edildi (2026-12-08)
+
+`build_bundle.resolve_alias`: alternativ rəsm skriptləri (`Duel.LoadCardScriptAlias(X)`, X rəqəm və ya
+`CARD_*` sabiti) build zamanı orijinal skriptlə əvəz olunur; `id` orijinal kod qalır (EDOPro-da olduğu kimi).
+Lua-da həll mümkün deyil: mühərrik skript yüklənərkən `Duel.CreateToken`-ə icazə vermir.
+
+Yoxlama: `python3 tools/edopro_compat/check_rush.py <CardScripts> <cards-rush.cdb> <iş qovluğu>`
+
+```
+TOTAL 3668 FAIL 6   (99.84%)
+```
+
+Qalan 6 kart: 3-nün skripti yoxdur (`160022200`, `160027200`, `160220000`); 3-ü
+`Effect.SetLabelObject`-ə Lua cədvəli verir (`160018042`, `160018053`, `160025047`), bizim mühərrik
+yalnız Card/Effect/Group qəbul edir.
+
 ## Mühərrikdə çatışmayanlar
 
 EDOPro Rush rejimini duel bayraqları ilə qurur:

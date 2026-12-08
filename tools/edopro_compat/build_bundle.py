@@ -42,6 +42,44 @@ def wrap(name, text):
     return 'EDO_LIBS["%s"]=function() local _ENV=EDO_ENV\n%s\nend\n' % (name, text)
 
 
+ALIAS_RE = re.compile(r"^\s*Duel\.LoadCardScriptAlias\((\w+)\)\s*$", re.M)
+CARD_CONST_RE = re.compile(r"^(CARD_\w+)\s*=\s*(\d+)", re.M)
+
+
+def card_constants(src):
+    """CARD_* names from EDOPro's constant.lua (some alias scripts use them instead of numbers)."""
+    found = {}
+    for name in ("constant.lua", "card_counter_constants.lua"):
+        path = os.path.join(src, name)
+        if os.path.exists(path):
+            found.update(CARD_CONST_RE.findall(open(path, encoding="utf-8", errors="replace").read()))
+    return found
+
+
+def resolve_alias(text, script_dir, consts=None, depth=0):
+    """Alternative artwork scripts only call Duel.LoadCardScriptAlias(<original>).
+
+    Our engine cannot load another card's script from Lua, so the original script is put in
+    its place. GetID() keeps returning the original code as id, as in EDOPro.
+    """
+    m = ALIAS_RE.search(text)
+    if not m or depth > 3:
+        return text
+    body = [l for l in ALIAS_RE.sub("", text).splitlines() if l.strip() and not l.strip().startswith("--")]
+    code = m.group(1) if m.group(1).isdigit() else (consts or {}).get(m.group(1))
+    if code is None:
+        return text
+    path = os.path.join(script_dir, "c%s.lua" % code)
+    if body or not os.path.exists(path):
+        return text
+    orig = resolve_alias(open(path, encoding="utf-8", errors="replace").read(), script_dir, consts, depth + 1)
+    if orig.startswith("\ufeff"):
+        orig = orig[1:]
+    orig = re.sub(r"\bGetID\(\)", "(function() local t=GetID() return t,%s end)()" % code, orig)
+    header = "".join(l + "\n" for l in text.replace("\r\n", "\n").splitlines() if l.startswith("--"))
+    return header + orig
+
+
 def convert_card(text):
     text = text.replace("\r\n", "\n")
     if text.startswith("﻿"):
@@ -102,6 +140,7 @@ def main():
         proc = proc[:proc.index(BEGIN)].rstrip("\n") + "\n"
     open(proc_path, "w", encoding="utf-8").write(proc + "\n" + bundle)
 
+    consts = card_constants(src)
     out_dir = os.path.join(repo, "expansions", "script")
     os.makedirs(out_dir, exist_ok=True)
     count = 0
@@ -113,6 +152,7 @@ def main():
         code = int(name[1:-4]) if name[1:-4].isdigit() else None
         if code in remap:
             name = "c%d.lua" % remap[code]
+        text = resolve_alias(text, os.path.join(src, "unofficial"), consts)
         open(os.path.join(out_dir, name), "w", encoding="utf-8").write(convert_card(text))
         count += 1
     print(f"libraries={len(libs)} bundle_bytes={len(bundle)} anime_scripts={count} remapped_ids={len(remap)}")
