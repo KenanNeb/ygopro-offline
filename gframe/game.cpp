@@ -11,6 +11,7 @@
 #include "CGUITTFont.h"
 #include "file_system.h"
 #include "image_manager.h"
+#include "image_skin.h"
 #include "data_manager.h"
 #include "deck_manager.h"
 #include "sound_manager.h"
@@ -536,6 +537,25 @@ bool Game::Initialize() {
 	btnWinResizeXL = env->addButton(irr::core::rect<irr::s32>(posX + 220, posY, posX + 250, posY + 25), tabSystem, BUTTON_WINDOW_RESIZE_XL, dataManager.GetSysString(1286));
 	posY += 30;
 	chkFullscreen = env->addCheckBox(gameConf.fullscreen, irr::core::rect<irr::s32>(posX, posY, posX + chkBoxLabelWidth, posY + 25), tabSystem, CHECKBOX_FULLSCREEN, dataManager.GetSysString(1491));
+	posY += 30;
+	env->addStaticText(dataManager.GetSysString(1492), irr::core::rect<irr::s32>(posX + 23, posY + 3, posX + 110, posY + 28), false, false, tabSystem);
+	cbSkin = env->addComboBox(irr::core::rect<irr::s32>(posX + 115, posY, posX + 250, posY + 25), tabSystem, COMBOBOX_SKIN);
+	cbSkin->setMaxSelectionRows(6);
+	cbSkin->addItem(dataManager.GetSysString(1493));
+	skin_indexes.push_back(-1);
+	for(int i = 0; i < 100; ++i) {
+		std::string dir = "./skins/" + std::to_string(i);
+		if(!device->getFileSystem()->existFile((dir + "/skin.xml").c_str()))
+			continue;
+		std::wstring name = ImageGUISkin::ReadName(device->getFileSystem(), dir);
+		if(name.empty())
+			name = L"Skin " + std::to_wstring(i);
+		cbSkin->addItem(name.c_str());
+		skin_indexes.push_back(i);
+	}
+	for(size_t i = 0; i < skin_indexes.size(); ++i)
+		if(skin_indexes[i] == gameConf.skin_index)
+			cbSkin->setSelected((irr::s32)i);
 	posY += 30;
 	chkResizePopupMenu = env->addCheckBox(gameConf.resize_popup_menu > 0, irr::core::rect<irr::s32>(posX, posY, posX + 110, posY + 25), tabSystem, CHECKBOX_RESIZE_POPUP_MENU, dataManager.GetSysString(1386));
 	scrResizePopupMenu = env->addScrollBar(true, irr::core::rect<irr::s32>(posX + 115, posY + 4, posX + 250, posY + 21), tabSystem, SCROLL_RESIZE_POPUP_MENU);
@@ -1076,6 +1096,9 @@ bool Game::Initialize() {
 		col.setAlpha(224);
 		env->getSkin()->setColor((irr::gui::EGUI_DEFAULT_COLOR)i, col);
 	}
+	baseSkin = env->getSkin();
+	baseSkin->grab();
+	ApplySkin(gameConf.skin_index);
 	window_size = driver->getScreenSize();
 	xScale = window_size.Width / static_cast<float>(GAME_WINDOW_WIDTH);
 	yScale = window_size.Height / static_cast<float>(GAME_WINDOW_HEIGHT);
@@ -1696,6 +1719,8 @@ void Game::LoadConfig(const char* file) {
 			gameConf.swap_yes_no_button = std::strtol(valbuf, nullptr, 10) > 0;
 		} else if(!std::strcmp(strbuf, "window_maximized")) {
 			gameConf.window_maximized = std::strtol(valbuf, nullptr, 10) > 0;
+		} else if(!std::strcmp(strbuf, "skin_index")) {
+			gameConf.skin_index = std::strtol(valbuf, nullptr, 10);
 		} else if(!std::strcmp(strbuf, "fullscreen")) {
 			gameConf.fullscreen = std::strtol(valbuf, nullptr, 10) > 0;
 		} else if(!std::strcmp(strbuf, "window_width")) {
@@ -1827,6 +1852,8 @@ void Game::SaveConfig() {
 	std::fprintf(fp, "swap_yes_no_button = %d\n", (chkSwapYesNoButton->isChecked() ? 1 : 0));
 	std::fprintf(fp, "window_maximized = %d\n", (gameConf.window_maximized ? 1 : 0));
 	std::fprintf(fp, "fullscreen = %d\n", (gameConf.fullscreen ? 1 : 0));
+	std::fprintf(fp, "#skin_index: folder skins/<n> with a skin.xml, -1 = no skin\n");
+	std::fprintf(fp, "skin_index = %d\n", gameConf.skin_index);
 	std::fprintf(fp, "window_width = %d\n", gameConf.window_width);
 	std::fprintf(fp, "window_height = %d\n", gameConf.window_height);
 	std::fprintf(fp, "resize_select_window = %d\n", (chkResizeSelectWindow->isChecked() ? 1 : 0));
@@ -2605,6 +2632,44 @@ void Game::SetWindowsScale(float scale) {
 		SetFullscreen(false);
 	device->restoreWindow();
 	device->setWindowSize(irr::core::dimension2du(GAME_WINDOW_WIDTH * scale, GAME_WINDOW_HEIGHT * scale));
+}
+// Picture skin from skins/<index>/skin.xml; -1 or a broken skin gives the normal look.
+// static texts with a background keep the colour they got when created: give them the skin's panel colour
+static void RecolorPanels(irr::gui::IGUIElement* e, irr::video::SColor from, irr::video::SColor to) {
+	if(e->getType() == irr::gui::EGUIET_STATIC_TEXT) {
+		auto* text = static_cast<irr::gui::IGUIStaticText*>(e);
+		// compare without alpha: texts made before the GUI alpha was set still hold the opaque colour
+		if(text->isDrawBackgroundEnabled() && (text->getBackgroundColor().color & 0xffffff) == (from.color & 0xffffff))
+			text->setBackgroundColor(to);
+	}
+	for(auto* child : e->getChildren())
+		RecolorPanels(child, from, to);
+}
+void Game::ApplySkin(int index) {
+	if(!panelColorSet) {
+		panelColor = baseSkin->getColor(irr::gui::EGDC_3D_FACE);
+		panelColorSet = true;
+	}
+	irr::video::SColor newPanel = baseSkin->getColor(irr::gui::EGDC_3D_FACE);
+	bool applied = false;
+	if(index >= 0) {
+		ImageGUISkin* skin = new ImageGUISkin(driver, baseSkin);
+		if(skin->Load(device->getFileSystem(), "./skins/" + std::to_string(index))) {
+			env->setSkin(skin);
+			newPanel = skin->PanelColor();
+			gameConf.skin_index = index;
+			applied = true;
+		}
+		skin->drop();
+	}
+	if(!applied) {
+		env->setSkin(baseSkin);
+		gameConf.skin_index = -1;
+	}
+	if(newPanel != panelColor) {
+		RecolorPanels(env->getRootGUIElement(), panelColor, newPanel);
+		panelColor = newPanel;
+	}
 }
 // Borderless window that covers the whole monitor; F11 or the System tab switches it.
 void Game::SetFullscreen(bool on) {

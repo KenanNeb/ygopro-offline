@@ -1891,6 +1891,12 @@ bool ClientField::OnCommonEvent(const irr::SEvent& event) {
 		}
 		case irr::gui::EGET_COMBO_BOX_CHANGED: {
 			switch(id) {
+			case COMBOBOX_SKIN: {
+				irr::s32 sel = mainGame->cbSkin->getSelected();
+				if(sel >= 0 && sel < (irr::s32)mainGame->skin_indexes.size())
+					mainGame->ApplySkin(mainGame->skin_indexes[sel]);
+				return true;
+			}
 			case COMBOBOX_LFLIST: {
 				mainGame->gameConf.default_lflist = mainGame->cbLFlist->getSelected();
 				mainGame->cbHostLFlist->setSelected(mainGame->gameConf.default_lflist);
