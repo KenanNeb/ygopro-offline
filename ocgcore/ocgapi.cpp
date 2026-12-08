@@ -76,11 +76,18 @@ intptr_t create_duel_v2(uint32_t seed_sequence[]) {
 	pduel->rng_version = 2;
 	return (intptr_t)pduel;
 }
+void preset_duel_options(intptr_t pduel, uint32_t options) {
+	duel* pd = (duel*)pduel;
+	if(options & DUEL_RUSH)
+		pd->game_field->core.duel_options |= DUEL_RUSH | DUEL_MODE_RUSH;
+}
 void start_duel(intptr_t pduel, uint32_t options) {
 	duel* pd = (duel*)pduel;
 	uint16_t duel_rule = options >> 16;
 	uint16_t duel_options = options & 0xffff;
 	pd->game_field->core.duel_options |= duel_options;
+	if(duel_options & DUEL_RUSH)
+		pd->game_field->core.duel_options |= DUEL_MODE_RUSH;
 	if (duel_rule >= 1 && duel_rule <= CURRENT_RULE)
 		pd->game_field->core.duel_rule = duel_rule;
 	else if(options & DUEL_OBSOLETE_RULING)		//provide backward compatibility with replay

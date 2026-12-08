@@ -63,6 +63,12 @@ int32_t scriptlib::duel_get_turn_player(lua_State *L) {
 	lua_pushinteger(L, pduel->game_field->infos.turn_player);
 	return 1;
 }
+// rule flags of this duel (DUEL_* in common.h), e.g. the expanded DUEL_MODE_RUSH
+int32_t scriptlib::duel_get_duel_options(lua_State *L) {
+	duel* pduel = interpreter::get_duel_info(L);
+	lua_pushinteger(L, pduel->game_field->core.duel_options);
+	return 1;
+}
 int32_t scriptlib::duel_get_turn_count(lua_State *L) {
 	duel* pduel = interpreter::get_duel_info(L);
 	if(lua_gettop(L) > 0) {
@@ -4852,6 +4858,7 @@ static const struct luaL_Reg duellib[] = {
 	{ "IsTurnPlayer", scriptlib::duel_is_turn_player },
 	{ "GetTurnPlayer", scriptlib::duel_get_turn_player },
 	{ "GetTurnCount", scriptlib::duel_get_turn_count },
+	{ "GetDuelOptions", scriptlib::duel_get_duel_options },
 	{ "GetDrawCount", scriptlib::duel_get_draw_count },
 	{ "RegisterEffect", scriptlib::duel_register_effect },
 	{ "RegisterFlagEffect", scriptlib::duel_register_flag_effect },

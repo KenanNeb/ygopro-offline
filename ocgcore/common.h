@@ -424,6 +424,22 @@ inline bool check_playerid(int32_t playerid) {
 #define DUEL_SIMPLE_AI			0x40
 #define DUEL_RETURN_DECK_TOP	0x80
 #define DUEL_REVEAL_DECK_SEQ	0x100
+// Rush Duel (start_duel option); expanded into the rule flags below
+#define DUEL_RUSH				0x200
+// rule flags (core.duel_options only, above the 16 option bits), names as in EDOPro
+#define DUEL_3_COLUMNS_FIELD		0x10000
+#define DUEL_NO_STANDBY_PHASE		0x20000
+#define DUEL_NO_MAIN_PHASE_2		0x40000
+#define DUEL_1ST_TURN_DRAW			0x80000
+#define DUEL_DRAW_UNTIL_5			0x100000
+#define DUEL_NO_HAND_LIMIT			0x200000
+#define DUEL_UNLIMITED_SUMMONS		0x400000
+#define DUEL_INVERTED_QUICK_PRIORITY	0x800000
+#define DUEL_EXTRA_DECK_RITUAL		0x1000000
+#define DUEL_MODE_RUSH	(DUEL_3_COLUMNS_FIELD | DUEL_NO_STANDBY_PHASE | DUEL_NO_MAIN_PHASE_2 | DUEL_1ST_TURN_DRAW \
+	| DUEL_DRAW_UNTIL_5 | DUEL_NO_HAND_LIMIT | DUEL_UNLIMITED_SUMMONS | DUEL_INVERTED_QUICK_PRIORITY | DUEL_EXTRA_DECK_RITUAL)
+// zones a 3-column field never uses: Main Monster Zones 1 and 5, both Extra Monster Zones, S/T Zones 1 and 5
+#define RUSH_DISABLED_ZONES		0x1171
 
 //Activity
 #define ACTIVITY_SUMMON			1

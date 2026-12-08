@@ -3201,10 +3201,16 @@ int32_t card::check_cost_condition(int32_t ecode, int32_t playerid, int32_t sumt
 	pduel->game_field->core.reason_player = op;
 	return res;
 }
+bool card::is_extra_deck_monster() const {
+	if(data.type & TYPES_EXTRA_DECK)
+		return true;
+	// Rush Duel: Ritual Monsters are kept in the Extra Deck
+	return (data.type & TYPE_MONSTER) && (data.type & TYPE_RITUAL) && pduel->game_field->is_flag(DUEL_EXTRA_DECK_RITUAL);
+}
 int32_t card::is_summonable_card() const {
 	if(!(data.type & TYPE_MONSTER))
 		return FALSE;
-	if (data.type & TYPES_EXTRA_DECK)
+	if (is_extra_deck_monster())
 		return FALSE;
 	return !(data.type & (TYPE_RITUAL | TYPE_SPSUMMON | TYPE_TOKEN));
 }

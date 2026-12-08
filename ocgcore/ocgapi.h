@@ -41,6 +41,8 @@ OCGCORE_API void set_message_handler(message_handler f);
 OCGCORE_API intptr_t create_duel(uint_fast32_t seed);
 OCGCORE_API intptr_t create_duel_v2(uint32_t seed_sequence[]);
 OCGCORE_API void start_duel(intptr_t pduel, uint32_t options);
+// rule options that card scripts must see while they load (call before new_card); start_duel adds them again
+OCGCORE_API void preset_duel_options(intptr_t pduel, uint32_t options);
 OCGCORE_API void end_duel(intptr_t pduel);
 OCGCORE_API void set_player_info(intptr_t pduel, int32_t playerid, int32_t lp, int32_t startcount, int32_t drawcount);
 OCGCORE_API void get_log_message(intptr_t pduel, char* buf);

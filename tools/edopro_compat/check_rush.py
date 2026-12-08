@@ -29,7 +29,7 @@ def main():
         with open(os.path.join(out, os.path.basename(path)), "w", encoding="utf-8") as f:
             f.write(convert_card(resolve_alias(text, rush_src, consts)))
     checker = os.path.join(ROOT, "tools", "script_check", "script_check")
-    res = subprocess.run([checker, cdb, out, os.path.join(ROOT, "script"),
+    res = subprocess.run([checker, "--rush", cdb, out, os.path.join(ROOT, "script"),
                           os.path.join(ROOT, "expansions", "script")], cwd=work,
                          capture_output=True, text=True)
     lines = res.stdout.splitlines()

@@ -1,5 +1,6 @@
 // Loads every card in a cards.cdb into ocgcore and reports Lua script errors.
-// Usage: script_check <cards.cdb> <script_dir> [more script dirs searched in order]
+// Usage: script_check [--rush] <cards.cdb> <script_dir> [more script dirs searched in order]
+// --rush: cards load in a Rush Duel (DUEL_RUSH), as Rush card scripts expect
 #include <cstdio>
 #include <cstring>
 #include <string>
@@ -45,6 +46,8 @@ static uint32_t msg_handler(intptr_t pduel, uint32_t type) {
 }
 
 int main(int argc, char** argv) {
+	bool rush = argc > 1 && !std::strcmp(argv[1], "--rush");
+	if (rush) { --argc; ++argv; }
 	if (argc < 3) { std::fprintf(stderr, "usage: %s cards.cdb script_dir\n", argv[0]); return 2; }
 	for (int i = 2; i < argc; ++i) g_script_dirs.push_back(argv[i]);
 	sqlite3* db;
@@ -91,6 +94,7 @@ int main(int argc, char** argv) {
 		intptr_t pduel = create_duel(code);
 		set_player_info(pduel, 0, 8000, 5, 1);
 		set_player_info(pduel, 1, 8000, 5, 1);
+		if (rush) preset_duel_options(pduel, DUEL_RUSH);
 		new_card(pduel, code, 0, 0, LOCATION_DECK, 0, POS_FACEDOWN_DEFENSE);
 		end_duel(pduel);
 		if (!g_errors.empty()) {

@@ -296,6 +296,11 @@ jobs:
     - name: LAN protocol tests
       run: python -m pytest tools/tests -v
 
+    - name: Rush Duel rules test
+      run: |
+        g++ -O2 -std=c++17 -o tools/script_check/rush_test tools/script_check/rush_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src
+        tools/script_check/rush_test
+
   build-windows:
     needs: [prepare, prepare-static-dependencies]
     strategy:

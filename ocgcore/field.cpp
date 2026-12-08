@@ -1830,6 +1830,8 @@ int32_t field::get_summon_release_list(card* target, card_set* release_list, car
 	return rcount + ex_oneof_max;
 }
 int32_t field::get_summon_count_limit(uint8_t playerid) {
+	if(is_flag(DUEL_UNLIMITED_SUMMONS))
+		return INT32_MAX - 100;
 	effect_set eset;
 	filter_player_effect(playerid, EFFECT_SET_SUMMON_COUNT_LIMIT, &eset);
 	int32_t count = 1;
@@ -1841,7 +1843,7 @@ int32_t field::get_summon_count_limit(uint8_t playerid) {
 	return count;
 }
 int32_t field::get_draw_count(uint8_t playerid) {
-	if ((core.duel_rule >= 3) && (infos.turn_id == 1) && (infos.turn_player == playerid)) {
+	if ((core.duel_rule >= 3) && (infos.turn_id == 1) && (infos.turn_player == playerid) && !is_flag(DUEL_1ST_TURN_DRAW)) {
 		return 0;
 	}
 	effect_set eset;

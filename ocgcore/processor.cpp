@@ -1209,7 +1209,7 @@ int32_t field::process_phase_event(int16_t step, int32_t phase) {
 			peffect->dec_count(check_player);
 			core.select_chains.clear();
 			add_process(PROCESSOR_ADD_CHAIN, 0, 0, 0, 0, 0);
-			add_process(PROCESSOR_QUICK_EFFECT, 0, 0, 0, FALSE, 1 - check_player);
+			add_process(PROCESSOR_QUICK_EFFECT, 0, 0, 0, FALSE, is_flag(DUEL_INVERTED_QUICK_PRIORITY) ? check_player : 1 - check_player);
 			infos.priorities[0] = 0;
 			infos.priorities[1] = 0;
 		} else {
@@ -1246,7 +1246,7 @@ int32_t field::process_phase_event(int16_t step, int32_t phase) {
 		if(eset.size())
 			limit = eset.back()->get_value();
 		int32_t hd = (int32_t)player[infos.turn_player].list_hand.size();
-		if(hd <= limit) {
+		if(hd <= limit || is_flag(DUEL_NO_HAND_LIMIT)) {
 			core.units.begin()->step = 24;
 			return FALSE;
 		}
@@ -1490,7 +1490,7 @@ int32_t field::process_point_event(int16_t step, int32_t skip_trigger, int32_t s
 		infos.priorities[1] = 0;
 		if(core.current_chain.size() == 0) {
 			if(!core.hand_adjusted)
-				add_process(PROCESSOR_QUICK_EFFECT, 0, 0, 0, skip_freechain, infos.turn_player);
+				add_process(PROCESSOR_QUICK_EFFECT, 0, 0, 0, skip_freechain, is_flag(DUEL_INVERTED_QUICK_PRIORITY) ? 1 - infos.turn_player : infos.turn_player);
 		} else
 			add_process(PROCESSOR_QUICK_EFFECT, 0, 0, 0, FALSE, 1 - core.current_chain.back().triggering_player);
 		return FALSE;
@@ -2483,7 +2483,7 @@ int32_t field::process_battle_command(uint16_t step) {
 			if(first_attack.size())
 				core.attackable_cards = first_attack;
 		}
-		core.to_m2 = TRUE;
+		core.to_m2 = is_flag(DUEL_NO_MAIN_PHASE_2) ? FALSE : TRUE;
 		core.to_ep = TRUE;
 		if(must_attack.size() || is_player_affected_by_effect(infos.turn_player, EFFECT_CANNOT_M2))
 			core.to_m2 = FALSE;
@@ -3803,8 +3803,10 @@ int32_t field::process_turn(uint16_t step, uint8_t turn_player) {
 	}
 	case 2: {
 		// Draw, new ruling
-		if((core.duel_rule <= 2) || (infos.turn_id > 1)) {
+		if((core.duel_rule <= 2) || (infos.turn_id > 1) || is_flag(DUEL_1ST_TURN_DRAW)) {
 			int32_t count = get_draw_count(infos.turn_player);
+			if(count > 0 && is_flag(DUEL_DRAW_UNTIL_5))
+				count = std::max<int32_t>(5 - (int32_t)player[turn_player].list_hand.size(), count);
 			if(count > 0) {
 				draw(nullptr, REASON_RULE, turn_player, turn_player, count);
 				add_process(PROCESSOR_POINT_EVENT, 0, 0, 0, 0, 0);
@@ -3825,7 +3827,7 @@ int32_t field::process_turn(uint16_t step, uint8_t turn_player) {
 		core.new_ochain.clear();
 		core.quick_f_chain.clear();
 		core.delayed_quick_tmp.clear();
-		if(is_player_affected_by_effect(infos.turn_player, EFFECT_SKIP_SP)) {
+		if(is_flag(DUEL_NO_STANDBY_PHASE) || is_player_affected_by_effect(infos.turn_player, EFFECT_SKIP_SP)) {
 			core.units.begin()->step = 5;
 			reset_phase(PHASE_STANDBY);
 			adjust_all();
@@ -3931,7 +3933,11 @@ int32_t field::process_turn(uint16_t step, uint8_t turn_player) {
 		}
 		// ensure "entered 2nd Battle Phase" marker stored in `arg2` do not carry over into Main Phase 2.
 		core.units.begin()->arg2 = 0;
-		
+		if(is_flag(DUEL_NO_MAIN_PHASE_2)) {
+			core.units.begin()->step = 14;
+			adjust_all();
+			return FALSE;
+		}
 		core.skip_m2 = FALSE;
 		if(returns.ivalue[0] == 3) { // End Phase
 			core.skip_m2 = TRUE;
@@ -4636,8 +4642,8 @@ void field::adjust_all() {
 void field::refresh_location_info_instant() {
 	effect_set eset;
 	uint32_t dis1 = player[0].disabled_location | (player[1].disabled_location << 16);
-	player[0].disabled_location = 0;
-	player[1].disabled_location = 0;
+	player[0].disabled_location = is_flag(DUEL_3_COLUMNS_FIELD) ? RUSH_DISABLED_ZONES : 0;
+	player[1].disabled_location = is_flag(DUEL_3_COLUMNS_FIELD) ? RUSH_DISABLED_ZONES : 0;
 	filter_field_effect(EFFECT_DISABLE_FIELD, &eset);
 	for (effect_set::size_type i = 0; i < eset.size(); ++i) {
 		uint32_t value = eset[i]->get_value();
@@ -4671,8 +4677,8 @@ int32_t field::refresh_location_info(uint16_t step) {
 	case 0: {
 		effect_set eset;
 		core.units.begin()->arg2 = player[0].disabled_location | (player[1].disabled_location << 16);
-		player[0].disabled_location = 0;
-		player[1].disabled_location = 0;
+		player[0].disabled_location = is_flag(DUEL_3_COLUMNS_FIELD) ? RUSH_DISABLED_ZONES : 0;
+		player[1].disabled_location = is_flag(DUEL_3_COLUMNS_FIELD) ? RUSH_DISABLED_ZONES : 0;
 		core.disfield_effects.clear();
 		core.extra_mzone_effects.clear();
 		core.extra_szone_effects.clear();

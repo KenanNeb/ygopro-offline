@@ -418,6 +418,7 @@ public:
 	static int32_t duel_is_turn_player(lua_State *L);
 	static int32_t duel_get_turn_player(lua_State *L);
 	static int32_t duel_get_turn_count(lua_State *L);
+	static int32_t duel_get_duel_options(lua_State *L);
 	static int32_t duel_get_draw_count(lua_State *L);
 	static int32_t duel_register_effect(lua_State *L);
 	static int32_t duel_register_flag_effect(lua_State *L);

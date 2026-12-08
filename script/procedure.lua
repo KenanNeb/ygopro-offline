@@ -2410,7 +2410,28 @@ D.TagSwap=noop
 D.SortDeckbottom=noop
 D.AttackCostPaid=noop
 function D.IsAttackCostPaid() return true end
-function D.IsDuelType() return false end
+-- EDOPro duel type flags -> the rule flags of our engine (ocgcore/common.h). Our engine plays
+-- Master Rule 2020, so triggers only activate where they are (TRIGGER_ONLY_IN_LOCATION) always.
+local EDO_DUEL_FLAGS={
+	{0x400000,0x10000},     -- DUEL_3_COLUMNS_FIELD
+	{0x100000,0x20000},     -- DUEL_NO_STANDBY_PHASE
+	{0x200000,0x40000},     -- DUEL_NO_MAIN_PHASE_2
+	{0x200,0x80000},        -- DUEL_1ST_TURN_DRAW
+	{0x800000,0x100000},    -- DUEL_DRAW_UNTIL_5
+	{0x1000000,0x200000},   -- DUEL_NO_HAND_LIMIT
+	{0x2000000,0x400000},   -- DUEL_UNLIMITED_SUMMONS
+	{0x4000000,0x800000},   -- DUEL_INVERTED_QUICK_PRIORITY
+	{0x800000000,0x1000000},-- DUEL_EXTRA_DECK_RITUAL
+}
+function D.IsDuelType(flags)
+	flags=flags or 0
+	local ours=G.Duel.GetDuelOptions and G.Duel.GetDuelOptions() or 0
+	local have=0x20000 -- DUEL_TRIGGER_ONLY_IN_LOCATION
+	for _,m in G.ipairs(EDO_DUEL_FLAGS) do
+		if ours&m[2]~=0 then have=have|m[1] end
+	end
+	return flags~=0 and flags&have==flags
+end
 function D.GetPlayersCount() return 1 end
 function D.GetStartingHand() return 5 end
 function D.GetPlayerEffect(p,code)
