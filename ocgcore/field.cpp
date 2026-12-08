@@ -1781,7 +1781,9 @@ int32_t field::get_summon_release_list(card* target, card_set* release_list, car
 				continue;
 			if(release_list)
 				release_list->insert(pcard);
-			if(pcard->is_affected_by_effect(EFFECT_DOUBLE_TRIBUTE, target))
+			if(pcard->is_affected_by_effect(EFFECT_TRIPLE_TRIBUTE, target))
+				pcard->release_param = 3;
+			else if(pcard->is_affected_by_effect(EFFECT_DOUBLE_TRIBUTE, target))
 				pcard->release_param = 2;
 			else
 				pcard->release_param = 1;
@@ -1794,7 +1796,9 @@ int32_t field::get_summon_release_list(card* target, card_set* release_list, car
 			continue;
 		if(mg && !mg->has_card(pcard))
 			continue;
-		if(pcard->is_affected_by_effect(EFFECT_DOUBLE_TRIBUTE, target))
+		if(pcard->is_affected_by_effect(EFFECT_TRIPLE_TRIBUTE, target))
+			pcard->release_param = 3;
+		else if(pcard->is_affected_by_effect(EFFECT_DOUBLE_TRIBUTE, target))
 			pcard->release_param = 2;
 		else
 			pcard->release_param = 1;
@@ -1821,7 +1825,9 @@ int32_t field::get_summon_release_list(card* target, card_set* release_list, car
 			continue;
 		if(release_list)
 			release_list->insert(pcard);
-		if(pcard->is_affected_by_effect(EFFECT_DOUBLE_TRIBUTE, target))
+		if(pcard->is_affected_by_effect(EFFECT_TRIPLE_TRIBUTE, target))
+			pcard->release_param = 3;
+		else if(pcard->is_affected_by_effect(EFFECT_DOUBLE_TRIBUTE, target))
 			pcard->release_param = 2;
 		else
 			pcard->release_param = 1;

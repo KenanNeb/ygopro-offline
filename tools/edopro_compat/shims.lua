@@ -76,6 +76,8 @@ D.SummonDeckMaster=noop
 D.ClearDeckMasterZone=noop
 G.Card.IsDeckMaster=G.Card.IsDeckMaster or no
 G.Card.MoveToDeckMasterZone=G.Card.MoveToDeckMasterZone or noop
+-- old trap-monster scripts finish with it; our engine needs no second step
+G.Card.AddMonsterAttributeComplete=G.Card.AddMonsterAttributeComplete or noop
 G.Card.IsVirus=G.Card.IsVirus or no
 G.Card.IsPlusOrMinus=G.Card.IsPlusOrMinus or no
 G.Card.IsActionCard=G.Card.IsActionCard or no

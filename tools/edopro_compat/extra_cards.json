@@ -1,0 +1,116 @@
+{
+ "official": [
+  82159583,
+  19491080,
+  31533473,
+  30109445,
+  91237821,
+  84031736,
+  42759961,
+  83232904,
+  57847269,
+  93172951,
+  6547248,
+  20448151,
+  70058649,
+  101403001,
+  101403002,
+  101403003,
+  101403004,
+  101403030,
+  101403031,
+  101403051,
+  101403052,
+  101403072,
+  101403073,
+  101403130
+ ],
+ "custom": [
+  {
+   "id": 900000101,
+   "name": "Egyptian God's Disciple",
+   "type": 33,
+   "atk": 1100,
+   "def": 600,
+   "level": 4,
+   "race": 4,
+   "attribute": 16,
+   "category": 131584,
+   "desc": "This card can be treated as 3 Tributes for the Tribute Summon of a Divine-Beast monster. You can only use each of the following effects of \"Egyptian God's Disciple\" once per turn.\n● During the Main Phase (Quick Effect): You can reveal 1 DIVINE monster or 1 card that mentions \"Divine-Beast\" in your hand; Special Summon this card from your hand, then you can Set 1 Spell that mentions \"Divine-Beast\" from your Deck or GY. It can be activated this turn.\n● If this card is Normal or Special Summoned: You can add 1 DIVINE monster from your Deck or GY to your hand.",
+   "strings": [
+    "Special Summon this card",
+    "Add 1 DIVINE monster",
+    "Set a Spell that mentions \"Divine-Beast\"?"
+   ]
+  },
+  {
+   "id": 900000102,
+   "name": "Egyptian God Guardian",
+   "type": 33,
+   "atk": 0,
+   "def": 3000,
+   "level": 10,
+   "race": 64,
+   "attribute": 2,
+   "category": 268435968,
+   "desc": "You can only use each of the following effects of \"Egyptian God Guardian\" once per turn.\n● You can send 1 DIVINE monster from your hand or Deck to the GY; Special Summon this card from your hand, then you can Set 1 Trap that mentions \"Divine-Beast\" from your Deck or GY. It can be activated this turn.\n● When your opponent activates a card or effect on the field, while a Divine-Beast monster is on your field or in your GY (Quick Effect): You can banish this card from your hand or GY; negate the activation.",
+   "strings": [
+    "Special Summon this card",
+    "Negate the activation",
+    "Set a Trap that mentions \"Divine-Beast\"?"
+   ]
+  },
+  {
+   "id": 900000103,
+   "name": "Egyptian God's Knight",
+   "type": 33,
+   "atk": 1600,
+   "def": 1400,
+   "level": 4,
+   "race": 1,
+   "attribute": 16,
+   "category": 768,
+   "desc": "You can only use each of the following effects of \"Egyptian God's Knight\" once per turn.\n● If this card is Normal or Special Summoned: You can Special Summon 1 monster that mentions \"Divine-Beast\" from your Deck in Defense Position, except \"Egyptian God's Knight\".\n● During the Main Phase (Quick Effect): You can Tribute this card from your hand or field; all Divine-Beast monsters you control gain 1000 ATK until the end of this turn, then you can Tribute Summon 1 DIVINE monster.",
+   "strings": [
+    "Special Summon from the Deck",
+    "Tribute this card: Divine-Beasts gain 1000 ATK",
+    "Tribute Summon a DIVINE monster?"
+   ]
+  },
+  {
+   "id": 900000104,
+   "name": "Prayers to the Egyptian Gods",
+   "type": 131074,
+   "category": 131200,
+   "desc": "When this card is activated: You can add 1 DIVINE monster and/or 1 other monster that mentions \"Divine-Beast\" from your Deck or GY to your hand, then discard 1 card. During your Main Phase, you can Normal Summon 1 DIVINE monster in addition to your Normal Summon/Set. (You can only gain this effect once per turn.) Divine-Beast monsters you control are unaffected by your opponent's monster effects. You can only activate 1 \"Prayers to the Egyptian Gods\" per turn.",
+   "strings": [
+    "Add monsters to your hand?",
+    "Normal Summon a DIVINE monster"
+   ]
+  },
+  {
+   "id": 900000105,
+   "name": "Egyptian God's Anger",
+   "type": 4,
+   "category": 1537,
+   "desc": "If your opponent controls more monsters than you do, or you control a Divine-Beast monster, you can activate this card from your hand. Destroy cards on the field, up to the number of Divine-Beast monsters on your field and in your GY, then apply 1 of these effects.\n● Until the end of your opponent's next turn, monsters cannot be Special Summoned in Defense Position.\n● Special Summon 2 \"Egyptian God Servant Tokens\" (Fairy/LIGHT/Level 1/ATK 0/DEF 0). They cannot be used as Link Material.\n● Return control of all face-up monsters on the field to their owners.\nYou can only activate 1 \"Egyptian God's Anger\" per turn.",
+   "strings": [
+    "Activate from your hand",
+    "Special Summons only in Attack Position",
+    "Summon 2 Servant Tokens",
+    "Return control to the owners"
+   ]
+  },
+  {
+   "id": 900000106,
+   "name": "Egyptian God Servant Token",
+   "type": 16401,
+   "atk": 0,
+   "def": 0,
+   "level": 1,
+   "race": 4,
+   "attribute": 16,
+   "desc": "Special Summoned with the effect of \"Egyptian God's Anger\"."
+  }
+ ]
+}

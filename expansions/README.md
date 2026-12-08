@@ -23,3 +23,16 @@ Rebuild (after `build_bundle.py`):
 ```
 python3 tools/edopro_compat/build_rush.py <CardScripts> <BabelCDB>/cards-rush.cdb .
 ```
+
+# Extra cards in the Anime pool
+
+`tools/edopro_compat/add_cards.py` adds the cards listed in `tools/edopro_compat/extra_cards.json`
+to `anime.cdb` (ot=4, card pool "Anime"); cards that `cards.cdb` already has are skipped.
+- official: Clown Crew (13) and the Sun God cards from "Immortal Phoenix" (Project Ignis pre-release IMPH)
+- custom: Egyptian God support proposed by TeamSamuraiX1 (IDs 900000101-900000106, scripts in
+  `tools/edopro_compat/custom/`)
+
+Rebuild (after `build_bundle.py`):
+```
+python3 tools/edopro_compat/add_cards.py <CardScripts> <BabelCDB dir> .
+```
