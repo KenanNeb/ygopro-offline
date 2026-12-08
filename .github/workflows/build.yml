@@ -452,6 +452,13 @@ jobs:
         mingw32-make -j 4
         cd ..
 
+    - name: Card picture cache
+      uses: actions/cache@v5
+      with:
+        path: card-pics-cache
+        key: card-pics-v1-${{ hashFiles('expansions/anime.cdb', 'expansions/rush.cdb') }}
+        restore-keys: card-pics-v1-
+
     - name: Package game with TDOANE data
       shell: pwsh
       run: |
@@ -468,11 +475,15 @@ jobs:
         }
         foreach ($f in @("cards.cdb","strings.conf","lflist.conf","LICENSE")) { Copy-Item $f "$out/$f" }
         python -m pip install --quiet pillow
-        python tools/card_images/make_card_images.py expansions/anime.cdb "$out/expansions/pics"
+        # card artwork from the picture server EDOPro uses; cards it does not have get a drawn picture
+        Get-ChildItem card-pics-cache -Filter *.missing -ErrorAction SilentlyContinue | Remove-Item
+        python tools/card_images/fetch_card_images.py "$out/expansions/pics" expansions/anime.cdb expansions/rush.cdb --cache card-pics-cache
+        if ($LASTEXITCODE -ne 0) { throw "card picture download failed" }
+        python tools/card_images/make_card_images.py expansions/anime.cdb "$out/expansions/pics" --skip-existing "$out/expansions/pics"
         if ($LASTEXITCODE -ne 0) { throw "card image generation failed" }
-        python tools/card_images/make_card_images.py expansions/fan.cdb "$out/expansions/pics"
+        python tools/card_images/make_card_images.py expansions/fan.cdb "$out/expansions/pics" --skip-existing "$out/expansions/pics"
         if ($LASTEXITCODE -ne 0) { throw "card image generation failed" }
-        python tools/card_images/make_card_images.py expansions/rush.cdb "$out/expansions/pics"
+        python tools/card_images/make_card_images.py expansions/rush.cdb "$out/expansions/pics" --skip-existing "$out/expansions/pics"
         if ($LASTEXITCODE -ne 0) { throw "card image generation failed" }
         Copy-Item dist-files/system.conf "$out/system.conf"
         Copy-Item dist-files/README-AZ.txt "$out/README-AZ.txt"
