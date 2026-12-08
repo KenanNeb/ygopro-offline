@@ -18,7 +18,7 @@
 {"id": 511002422, "desc": "N/A"}
 {"id": 511002423, "desc": "N/A"}
 {"id": 511002424, "desc": "N/A"}
-{"id": 511002425, "desc": "\"Material Bat\" + \"Material Lion\" + \"Material Scorpion\"\nÖnce kontrol ettiğin yukarıdaki kartları Mezarlığa göndererek (Ekstra Destenden) Özel Çağrılmalıdır. (\"Polymerization\" kullanmazsın.) Bu kart yok edildiğinde: Herhangi bir oyuncunun Mezarlığından 1 \"Material Bat\" ve \"Material Lion\" kartını bu kartın kontrolcüsünün sahasına Özel Çağır. Bu kartı Ekstra Desteye geri döndürüp sonra Mezarlığındaki \"Material Lion\", \"Material Scorpion\" ve \"Material Bat\" kartlarından birer tane hedefleyebilirsin; hepsini Özel Çağır."}
+{"id": 511002425, "desc": "\"Material Bat\" + \"Material Lion\" + \"Material Scorpion\"\nÖnce kontrol ettiğin yukarıdaki kartları Mezarlığa göndererek (Ekstra Destenden) Özel Çağrılmalıdır. (\"Polymerization\" kullanmazsın.) Bu kart yok edildiğinde: Herhangi bir oyuncunun Mezarlığından 1 \"Material Bat\" ve \"Material Lion\" kartını bu kartın kontrolcüsünün sahasına Özel Çağır. Bu kartı Ekstra Desteye geri döndürüp sonra Mezarlığındaki \"Material Lion\", \"Material Scorpion\" ve \"Material Bat\" kartlarından 1'er tane hedefleyebilirsin; hepsini Özel Çağır."}
 {"id": 511002426, "desc": "Sahadaki 1 Böcek canavarını hedefle; o hedefi yok et."}
 {"id": 511002427, "desc": "Rakibin tam olarak 1 canavar Çağırdığında: Onu yok et ve rakibine onun SAL değeri kadar hasar ver."}
 {"id": 511002428, "desc": "Kendiliğinden oluşan bir mutasyon sonucu vahşileşmiş bir karınca. Vücudu nispeten sert ve dayanıklıdır."}
