@@ -300,6 +300,8 @@ jobs:
       run: |
         g++ -O2 -std=c++17 -o tools/script_check/rush_test tools/script_check/rush_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src
         tools/script_check/rush_test
+        g++ -O2 -std=c++17 -o tools/script_check/maximum_test tools/script_check/maximum_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
+        tools/script_check/maximum_test
 
   build-windows:
     needs: [prepare, prepare-static-dependencies]

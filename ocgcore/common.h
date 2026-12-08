@@ -113,6 +113,7 @@ inline bool check_playerid(int32_t playerid) {
 #define TYPE_PENDULUM		0x1000000	//
 #define TYPE_SPSUMMON		0x2000000	//
 #define TYPE_LINK			0x4000000	//
+#define TYPE_MAXIMUM		0x8000		//Rush Duel: Maximum monster (EDOPro value)
 
 #define TYPES_EXTRA_DECK	(TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)
 

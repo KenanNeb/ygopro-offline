@@ -2473,6 +2473,49 @@ G.Card.MoveToDeckMasterZone=G.Card.MoveToDeckMasterZone or noop
 G.Card.IsVirus=G.Card.IsVirus or no
 G.Card.IsPlusOrMinus=G.Card.IsPlusOrMinus or no
 G.Card.IsActionCard=G.Card.IsActionCard or no
+-- EDOPro proc_workaround.lua sets it before Duel.MoveToField; our engine keeps the reason player itself
+G.Card.SetReasonPlayer=G.Card.SetReasonPlayer or noop
+-- EDOPro wrappers pass zone=nil explicitly; our engine reads a 7th argument nil as zone 0 (no zone)
+function D.MoveToField(c,move_player,target_player,dest,pos,enabled,zone)
+	if zone==nil then return G.Duel.MoveToField(c,move_player,target_player,dest,pos,enabled) end
+	return G.Duel.MoveToField(c,move_player,target_player,dest,pos,enabled,zone)
+end
+-- Maximum Summon (proc_maximum.lua) puts the 3 pieces wherever the player clicks; in a Rush Duel
+-- they belong Left - Center - Right in the 3 Main Monster Zones (sequences 1, 2, 3)
+function EDO_PATCH_MAXIMUM(env)
+	local M=env.Maximum
+	if not M or M.__zones then return end
+	M.__zones=true
+	local FLAG_CENTER,FLAG_SIDE,FLAG_CENTER_PRE,FLAG_SIDE_PRE,FLAG_REL=170000000,170000001,170000002,170000004,180000000
+	local RESET=env.RESET_EVENT+env.RESETS_STANDARD
+	M.Operation=function(mats)
+		local ct=#mats
+		return function(e,tp,eg,ep,ev,re,r,rp,c,sg,og)
+			if c==nil then return true end
+			local tp=c:GetControler()
+			local g=og and og:Filter(G.Card.IsLocation,nil,G.LOCATION_HAND) or G.Duel.GetFieldGroup(tp,G.LOCATION_HAND,0)
+			local tg=env.aux.SelectUnselectGroup(g,e,tp,ct,ct,M.spcheck(mats),1,tp,G.HINTMSG_SPSUMMON,nil,nil,false)
+			if #tg==0 then return end
+			c:RegisterFlagEffect(FLAG_CENTER,RESET-G.RESET_TOFIELD,0,1)
+			for tc in G.aux.Next(tg) do
+				tc:RegisterFlagEffect(FLAG_SIDE,RESET-G.RESET_TOFIELD,0,1)
+				tc:RegisterFlagEffect(FLAG_REL+c:GetCardID(),RESET-G.RESET_TOFIELD-G.RESET_TOGRAVE-G.RESET_LEAVE,0,1)
+			end
+			G.Duel.SendtoGrave(G.Duel.GetFieldGroup(tp,G.LOCATION_MZONE,0),G.REASON_RULE)
+			G.Duel.MoveToField(c,tp,tp,G.LOCATION_MZONE,G.POS_FACEUP_ATTACK,true,0x4)
+			for tc in G.aux.Next(tg) do
+				local zone=0x8
+				if tc:IsMaximumModeLeft() then zone=0x2 end
+				if G.Duel.GetLocationCount(tp,G.LOCATION_MZONE,tp,G.LOCATION_REASON_TOFIELD,zone)==0 then zone=0xff end
+				G.Duel.MoveToField(tc,tp,tp,G.LOCATION_MZONE,G.POS_FACEUP_ATTACK,true,zone)
+			end
+			c:RegisterFlagEffect(FLAG_CENTER_PRE,RESET-G.RESET_TOGRAVE-G.RESET_LEAVE,0,1)
+			for tc in G.aux.Next(tg) do
+				tc:RegisterFlagEffect(FLAG_SIDE_PRE,RESET-G.RESET_TOGRAVE-G.RESET_LEAVE,0,1)
+			end
+		end
+	end
+end
 G.Card.IsActionSpell=G.Card.IsActionSpell or no
 G.Card.IsActionTrap=G.Card.IsActionTrap or no
 G.Card.IsActionField=G.Card.IsActionField or no
@@ -17856,6 +17899,7 @@ function EDO_BOOT()
 	end
 	env.Duel.LoadScript("utility.lua")
 	env.Duel.LoadScript("deprecated_functions.lua")
+	EDO_PATCH_MAXIMUM(env)
 	for _,msg in G.ipairs(EDO_ERRORS) do G.Debug.Message("EDOPro library: "..msg) end
 	return env
 end

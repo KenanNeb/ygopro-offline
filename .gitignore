@@ -45,3 +45,4 @@
 /pics
 __pycache__/
 /tools/script_check/rush_test
+/tools/script_check/maximum_test

@@ -1508,7 +1508,8 @@ bool ClientField::OnEvent(const irr::SEvent& event) {
 					}
 					SetShowMark(mcard, true);
 					if(mcard->code) {
-						mainGame->ShowCardInfo(mcard->code);
+						const uint32_t maximum_side = mainGame->MaximumSideCode(mcard);
+						mainGame->ShowCardInfo(maximum_side ? maximum_side : mcard->code);
 						if(mcard->location & 0xe) {
 							std::wstring str;
 							myswprintf(formatBuffer, L"%ls", dataManager.GetName(mcard->code));

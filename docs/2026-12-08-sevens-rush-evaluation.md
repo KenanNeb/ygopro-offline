@@ -64,6 +64,17 @@ yalnız Card/Effect/Group qəbul edir.
 - Yoxlandı: LAN testləri (17/17) və ekranda həqiqi Rush dueli (oyun + server + test klienti).
 - Hələ yoxdur: Maximum Çağırmanın görünüşü, Sevens desteleri.
 
+### 4-cü addım edildi (2026-12-08)
+
+- Mühərrik: EDOPro-nun `proc_maximum.lua`-su bizim uyğunluq qatında işləyir. Lazım olanlar:
+  `Card.SetReasonPlayer` (boş), `Duel.MoveToField`-ə `zone=nil` ötürülməsi, və `Maximum.Operation`
+  əvəzi (`EDO_PATCH_MAXIMUM`): mərkəz orta zonaya, [L] solundakı, [R] sağındakı zonaya düşür.
+- Test: `tools/script_check/maximum_test` (CI-da): 3 hissə yerində, mərkəzin ATK-sı düzgün,
+  yan hissələr hücum edə bilmir, skript xətası yoxdur.
+- Klient: mühərrik yan hissələrə mərkəzin kodunu verir; klient onları adla ("<ad> [L]"/"[R]") tapıb
+  öz şəkilləri ilə çəkir, üzərinə gələndə də onları göstərir. Yan hissələrin ATK/DEF yazısı gizlədilir,
+  3 zona qızılı rənglə işarələnir. 31 Maximum setinin hamısı adla tapılır.
+
 ## Mühərrikdə çatışmayanlar
 
 EDOPro Rush rejimini duel bayraqları ilə qurur:

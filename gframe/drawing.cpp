@@ -374,6 +374,19 @@ void Game::DrawBackGround() {
 					driver->drawVertexPrimitiveList(matManager.vFieldSzone[p][i][rule], 4, matManager.iRectangle, 2);
 		}
 	}
+	//Rush Duel Maximum mode: the three zones of a Maximum monster get a gold tint
+	if(dInfo.rush) {
+		for(int p = 0; p < 2; ++p) {
+			if(!IsMaximumMode(p))
+				continue;
+			irr::video::SMaterial gold = matManager.mSelField;
+			gold.AmbientColor = 0xffffd700;
+			gold.DiffuseColor = 0x60ffd700;
+			driver->setMaterial(gold);
+			for(int i = 1; i <= 3; ++i)
+				driver->drawVertexPrimitiveList(matManager.vFieldMzone[p][i], 4, matManager.iRectangle, 2);
+		}
+	}
 	//disabled field
 	driver->setMaterial(matManager.mBackLine);
 	{
@@ -560,6 +573,40 @@ void Game::DrawCards() {
 		}
 	}
 }
+// Rush Duel Maximum mode: the center sits in the middle zone and both side pieces
+// next to it, all face-up Maximum monsters that the engine shows under the center's code
+bool Game::IsMaximumMode(int player) const {
+	if(!dInfo.rush)
+		return false;
+	const ClientCard* center = dField.mzone[player][2];
+	if(!center || !center->code || !(center->position & POS_FACEUP) || !(center->type & TYPE_MAXIMUM))
+		return false;
+	for(int seq : {1, 3}) {
+		const ClientCard* side = dField.mzone[player][seq];
+		if(!side || side->code != center->code || !(side->position & POS_FACEUP))
+			return false;
+	}
+	return true;
+}
+// The engine renames both side pieces to the center; for drawing, find the [L]/[R] card by name
+uint32_t Game::MaximumSideCode(const ClientCard* pcard) const {
+	if(!dInfo.rush || pcard->location != LOCATION_MZONE || (pcard->sequence != 1 && pcard->sequence != 3))
+		return 0;
+	if(pcard->controler > 1 || !IsMaximumMode(pcard->controler))
+		return 0;
+	static std::unordered_map<std::wstring, uint32_t> by_name;
+	if(by_name.empty()) {
+		for(const auto& entry : dataManager.GetStringTable()) {
+			const std::wstring& name = entry.second.name;
+			if(name.size() > 4 && name.back() == L']')
+				by_name.emplace(name, entry.first);
+		}
+	}
+	std::wstring name = dataManager.GetName(pcard->code);
+	name += (pcard->sequence == 1) ? L" [L]" : L" [R]";
+	auto it = by_name.find(name);
+	return it == by_name.end() ? 0 : it->second;
+}
 void Game::DrawCard(ClientCard* pcard) {
 	if(pcard->aniFrame) {
 		if(pcard->is_moving) {
@@ -585,6 +632,8 @@ void Game::DrawCard(ClientCard* pcard) {
 		auto code = pcard->code;
 		if (code == 0 && pcard->is_moving)
 			code = pcard->chain_code;
+		if(auto side = MaximumSideCode(pcard))
+			code = side;
 		matManager.mCard.setTexture(0, imageManager.GetTexture(code));
 		driver->setMaterial(matManager.mCard);
 		driver->drawVertexPrimitiveList(matManager.vCardFront, 4, matManager.iRectangle, 2);
@@ -834,7 +883,7 @@ void Game::DrawMisc() {
 	ClientCard* pcard;
 	for(int i = 0; i < 5; ++i) {
 		pcard = dField.mzone[0][i];
-		if(pcard && pcard->code != 0)
+		if(pcard && pcard->code != 0 && !MaximumSideCode(pcard))
 			DrawStatus(pcard, 493 + i * 85, 416, 473 + i * 80, 356);
 	}
 	pcard = dField.mzone[0][5];
@@ -845,7 +894,7 @@ void Game::DrawMisc() {
 		DrawStatus(pcard, 743, 338, 712, 291);
 	for(int i = 0; i < 5; ++i) {
 		pcard = dField.mzone[1][i];
-		if(pcard && (pcard->position & POS_FACEUP))
+		if(pcard && (pcard->position & POS_FACEUP) && !MaximumSideCode(pcard))
 			DrawStatus(pcard, 803 - i * 68, 235, 779 - i * 71, 272);
 	}
 	pcard = dField.mzone[1][5];

@@ -201,6 +201,8 @@ public:
 	void DrawCard(ClientCard* pcard);
 	void DrawMisc();
 	void DrawStatus(ClientCard* pcard, int x1, int y1, int x2, int y2);
+	bool IsMaximumMode(int player) const;
+	uint32_t MaximumSideCode(const ClientCard* pcard) const;
 	void DrawGUI(); // called from MainLoop with gMutex held
 	void DrawSpec();
 	void DrawBackImage(irr::video::ITexture* texture);
