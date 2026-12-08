@@ -42,6 +42,18 @@ Qalan 6 kart: 3-nün skripti yoxdur (`160022200`, `160027200`, `160220000`); 3-�
 `Effect.SetLabelObject`-ə Lua cədvəli verir (`160018042`, `160018053`, `160025047`), bizim mühərrik
 yalnız Card/Effect/Group qəbul edir.
 
+### 2-ci addım edildi (2026-12-08)
+
+- ocgcore submodule əvəzinə repoda saxlanılır (`ocgcore/UPSTREAM`: upstream 5b97f8c), CI onu yığır.
+- `start_duel` seçimi `DUEL_RUSH` (0x200) mühərrikdə bu qaydalara açılır: 3 sütunlu sahə (kənar zonalar və
+  Ekstra Canavar Zonaları bağlıdır), Standby və Main Phase 2 yoxdur, ilk turda çəkmə, 5 karta qədər çəkmə,
+  əl limiti yoxdur, limitsiz Normal Çağırma, tərs Hızlı Efekt prioriteti, Ritual canavarları Ekstra Destədə.
+  "Trigger yalnız öz yerində" Master Rule 2020-də onsuz da belədir.
+- `preset_duel_options()`: Rush kitabxanaları qaydalarını kartlar yüklənərkən qeyd edir, `start_duel`-dən
+  əvvəl; `Duel.GetDuelOptions()` + shim `Duel.IsDuelType` EDOPro bayraqlarını bizimkilərə çevirir.
+- Test: `tools/script_check/rush_test` (CI-də də) Rush və adi dueldə iki tur oynayır və qaydaları yoxlayır.
+- Adi duellər dəyişməyib: TDOANE 14612/15, anime 5699/118 (əvvəlki kimi). Rush rejimində 3662/3668 kart yüklənir.
+
 ## Mühərrikdə çatışmayanlar
 
 EDOPro Rush rejimini duel bayraqları ilə qurur:
