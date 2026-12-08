@@ -1894,9 +1894,9 @@ bool ClientField::OnCommonEvent(const irr::SEvent& event) {
 				break;
 			}
 			case COMBOBOX_LANGUAGE: {
-				static const char* codes[] = { "en", "az", "tr", "ru" };
+				static const char* codes[] = { "en", "az", "tr", "ru", "de", "fr", "es" };
 				int sel = mainGame->cbLanguage->getSelected();
-				if(sel >= 0 && sel < 4) {
+				if(sel >= 0 && sel < 7) {
 					BufferIO::CopyString(codes[sel], mainGame->gameConf.language);
 					mainGame->SaveConfig();
 					mainGame->env->addMessageBox(L"", dataManager.GetSysString(1821));

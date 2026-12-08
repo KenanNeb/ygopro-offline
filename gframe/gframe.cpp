@@ -3,6 +3,7 @@
 #include "data_manager.h"
 #include <event2/thread.h>
 #include <clocale>
+#include <cstring>
 #include <cstdlib>
 #include <memory>
 #ifdef _WIN32
@@ -205,7 +206,10 @@ int main(int argc, char* argv[]) {
 #ifdef __APPLE__
 	std::setlocale(LC_CTYPE, "UTF-8");
 #else
-	std::setlocale(LC_CTYPE, "");
+	const char* loc = std::setlocale(LC_CTYPE, "");
+	// card texts are UTF-8; without LANG the C locale cannot decode them
+	if(!loc || (!std::strstr(loc, "UTF-8") && !std::strstr(loc, "utf8")))
+		std::setlocale(LC_CTYPE, "C.UTF-8");
 #endif
 	std::vector<std::wstring> wide_arguments;
 	wide_arguments.reserve(argc);

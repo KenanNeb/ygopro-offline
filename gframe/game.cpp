@@ -564,9 +564,9 @@ bool Game::Initialize() {
 	env->addStaticText(dataManager.GetSysString(1820), irr::core::rect<irr::s32>(posX, posY + 4, posX + 110, posY + 25), false, false, tabSystem);
 	cbLanguage = env->addComboBox(irr::core::rect<irr::s32>(posX + 115, posY, posX + 250, posY + 25), tabSystem, COMBOBOX_LANGUAGE);
 	{
-		static const char* codes[] = { "en", "az", "tr", "ru" };
-		static const wchar_t* names[] = { L"English", L"Az\u0259rbaycan", L"T\u00fcrk\u00e7e", L"\u0420\u0443\u0441\u0441\u043a\u0438\u0439" };
-		for(int i = 0; i < 4; ++i) {
+		static const char* codes[] = { "en", "az", "tr", "ru", "de", "fr", "es" };
+		static const wchar_t* names[] = { L"English", L"Az\u0259rbaycan", L"T\u00fcrk\u00e7e", L"\u0420\u0443\u0441\u0441\u043a\u0438\u0439", L"Deutsch", L"Fran\u00e7ais", L"Espa\u00f1ol" };
+		for(int i = 0; i < 7; ++i) {
 			cbLanguage->addItem(names[i]);
 			if(!std::strcmp(codes[i], gameConf.language))
 				cbLanguage->setSelected(i);
@@ -1709,7 +1709,8 @@ void Game::LoadConfig(const char* file) {
 			if (std::sscanf(linebuf, "%63s = %959[^\n]", strbuf, valbuf) != 2)
 				continue;
 			if (!std::strcmp(strbuf, "language")) {
-				if(!std::strcmp(valbuf, "az") || !std::strcmp(valbuf, "tr") || !std::strcmp(valbuf, "ru") || !std::strcmp(valbuf, "en"))
+				if(!std::strcmp(valbuf, "az") || !std::strcmp(valbuf, "tr") || !std::strcmp(valbuf, "ru") || !std::strcmp(valbuf, "en")
+					|| !std::strcmp(valbuf, "de") || !std::strcmp(valbuf, "fr") || !std::strcmp(valbuf, "es"))
 					BufferIO::CopyString(valbuf, gameConf.language);
 			} else if (!std::strcmp(strbuf, "textfont")) {
 				char* last_space = std::strrchr(valbuf, ' ');
