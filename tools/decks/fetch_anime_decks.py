@@ -28,7 +28,12 @@ import urllib.request
 API = "https://yugipedia.com/api.php"
 UA = "ygopro-offline-deck-importer/1.0 (personal project)"
 EXTRA_TYPES = 0x40 | 0x2000 | 0x800000 | 0x4000000  # fusion, synchro, xyz, link
-LINK = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]")
+RUSH_EXTRA_TYPES = 0x40 | 0x80  # Rush Duel: fusion and ritual
+# Rush Duel series: Decks are on the character page under a heading with this text,
+# and cards come from the Rush card database only (Rush Duel rooms take no other cards)
+RUSH_SERIES = {"Sevens": "SEVENS", "GO RUSH!!": "GO RUSH"}
+# a link target can hold "[L]"/"[R]" (Rush Duel Maximum pieces)
+LINK = re.compile(r"\[\[((?:[^\]\[|#]|\[[LR]\])+)(?:#[^\]|]*)?(?:\|((?:[^\]\[]|\[[LR]\])+))?\]\]")
 
 
 def api(**params):
@@ -53,10 +58,12 @@ def wikitext(page):
 
 
 class Cards:
-    def __init__(self, repo):
+    def __init__(self, repo, rush=False):
         self.by_name = {}
         self.types = {}
-        for path in (os.path.join(repo, "cards.cdb"), os.path.join(repo, "expansions", "anime.cdb")):
+        paths = ((os.path.join(repo, "expansions", "rush.cdb"),) if rush else
+                 (os.path.join(repo, "cards.cdb"), os.path.join(repo, "expansions", "anime.cdb")))
+        for path in paths:
             db = sqlite3.connect(path)
             for code, name, ctype, alias in db.execute(
                     "select d.id, t.name, d.type, d.alias from datas d join texts t on t.id = d.id"):
@@ -84,7 +91,7 @@ class Cards:
         return None
 
 
-HEADING = re.compile(r"^(={2,4})\s*(.*?)\s*\1\s*$", re.M)
+HEADING = re.compile(r"^(={2,6})\s*(.*?)\s*\1\s*$", re.M)
 # lists on the pages that are not Decks someone played with
 NOT_A_DECK = re.compile(r"shares|briefcase|dropped|display case|binder|collection|cards seen|unused", re.I)
 
@@ -103,7 +110,8 @@ def category(heading):
 
 
 def decklists(text):
-    """Yield (category, section, title, [(target, shown, count)]) for each {{Decklist ...}} block."""
+    """Yield (category, section, title, [(target, shown, count)], headings) for each {{Decklist ...}} block.
+    headings: the headings below the last level-2 one, outermost first."""
     heads = [(m.start(), len(m.group(1)), re.sub(r"<[^>]+>|''+", "", m.group(2))) for m in HEADING.finditer(text)]
     pos = 0
     while True:
@@ -143,7 +151,13 @@ def decklists(text):
         if re.search(r"world championship|championship series|qualifier|festa", section, re.I):
             cat = "Event"
         if cards and not NOT_A_DECK.search(title) and not NOT_A_DECK.search(section):
-            yield cat, section, title, cards
+            # the chain of headings the block sits under, below the last level-2 one
+            chain = []
+            for h in level3:
+                while chain and chain[-1][1] >= h[1]:
+                    chain.pop()
+                chain.append(h)
+            yield cat, section, title, cards, [h[2] for h in chain]
 
 
 def safe(name):
@@ -156,15 +170,24 @@ def main():
     ap.add_argument("repo")
     ap.add_argument("--only")
     args = ap.parse_args()
-    cards = Cards(args.repo)
+    cards_by_kind = {}
     config = json.load(open(args.characters, encoding="utf-8"))
     index, missing = [], []
     index_path = os.path.join(args.repo, "decks", "anime_index.json")
     if args.only and os.path.exists(index_path):
         index = [e for e in json.load(open(index_path, encoding="utf-8")) if e["series"] != args.only]
+        missing_path = os.path.join(args.repo, "decks", "anime_missing.txt")
+        if os.path.exists(missing_path):
+            missing = [l.rstrip("\n") for l in open(missing_path, encoding="utf-8")
+                       if l.strip() and not l.startswith(f"[{args.only}]")]
     for series, people in config.items():
         if args.only and series != args.only:
             continue
+        rush = RUSH_SERIES.get(series)
+        if rush not in cards_by_kind:
+            cards_by_kind[rush] = Cards(args.repo, rush=bool(rush))
+        cards = cards_by_kind[rush]
+        extra_types = RUSH_EXTRA_TYPES if rush else EXTRA_TYPES
         folder = os.path.join(args.repo, "deck", "Anime - " + series)
         os.makedirs(folder, exist_ok=True)
         for person in people:
@@ -175,8 +198,20 @@ def main():
                 missing.append(f"[{series}] {name}: page not found")
                 continue
             seen = set()
-            for cat, section, title, entries in decklists(text):
+            blocks = list(decklists(text))
+            # a character in both Rush series has their Decks under one heading per series
+            split = rush and any(k.lower() in h.lower() for b in blocks for h in b[4] for k in RUSH_SERIES.values())
+            for cat, section, title, entries, headings in blocks:
                 label = title if not section or section.lower() in title.lower() else f"{section} - {title}"
+                if rush:
+                    # one character page holds the Decks of both Rush series
+                    at = next((i for i, h in enumerate(headings) if rush.lower() in h.lower()), None) if split else -1
+                    if at is None:
+                        continue
+                    path = [h for h in headings[at + 1:] if h.lower() != "owned cards"]
+                    if len(path) < len(headings[at + 1:]):
+                        continue
+                    label = " - ".join(path + ([] if title == "Deck" else [title])) or title
                 prefix = "" if cat == "Anime" else f"[{cat}] "
                 deck_name = safe(f"{prefix}{name} - {label}")[:120]
                 if deck_name in seen:
@@ -188,7 +223,7 @@ def main():
                     if not code:
                         miss.append(shown or target)
                         continue
-                    (extra if cards.types.get(code, 0) & EXTRA_TYPES else main).extend([code] * count)
+                    (extra if cards.types.get(code, 0) & extra_types else main).extend([code] * count)
                 if not main and not extra:
                     continue
                 file = os.path.join(folder, deck_name + ".ydk")

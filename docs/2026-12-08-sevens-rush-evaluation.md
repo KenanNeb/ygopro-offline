@@ -75,6 +75,15 @@ yalnız Card/Effect/Group qəbul edir.
   öz şəkilləri ilə çəkir, üzərinə gələndə də onları göstərir. Yan hissələrin ATK/DEF yazısı gizlədilir,
   3 zona qızılı rənglə işarələnir. 31 Maximum setinin hamısı adla tapılır.
 
+### 5-ci addım edildi (2026-12-08)
+
+- Anime Games-də iki yeni seriya: **Sevens** (27 personaj, 42 deste) və **GO RUSH!!** (17 personaj,
+  30 deste), Yugipedia-dan `tools/decks/fetch_anime_decks.py` ilə. Kartlar yalnız `rush.cdb`-dən;
+  Maximum hissələri ([L]/[R]) də tapılır. Yalnız animedə olmuş kartlar (EDOPro-da da yoxdur)
+  buraxılır: `decks/anime_missing.txt`.
+- Bu seriyaların destəsi seçiləndə otaq avtomatik "Rush Duel" kartları və 4 kartlıq əllə açılır.
+- Yoxlandı: ekranda Sevens → Yuga Ohdo → "Season 1 - Maximum" → Host: Rush Duel, əl 4, deste qəbul olunur.
+
 ## Mühərrikdə çatışmayanlar
 
 EDOPro Rush rejimini duel bayraqları ilə qurur:

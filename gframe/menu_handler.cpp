@@ -76,7 +76,15 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 				BufferIO::CopyWideString(d.deck.c_str(), mainGame->gameConf.lastdeck);
 				// anime cards together with real cards; anime Decks are what was shown on screen,
 				// usually under 40 cards, so the Deck size is not checked
-				mainGame->cbRule->setSelected(5);
+				// Rush Duel series (the same list as RUSH_SERIES in tools/decks/fetch_anime_decks.py):
+				// their Decks hold Rush cards only, so the room plays Rush Duel rules with 4 cards in hand
+				const bool rush = d.series == L"Sevens" || d.series == L"GO RUSH!!";
+				mainGame->cbRule->setSelected(rush ? RULE_RUSH : 5);
+				const wchar_t* hand = mainGame->ebStartHand->getText();
+				if(rush && !std::wcscmp(hand, L"5"))
+					mainGame->ebStartHand->setText(L"4");
+				else if(!rush && !std::wcscmp(hand, L"4"))
+					mainGame->ebStartHand->setText(L"5");
 				mainGame->chkNoCheckDeck->setChecked(true);
 				mainGame->host_from_main_menu = true;
 				mainGame->btnHostConfirm->setEnabled(true);

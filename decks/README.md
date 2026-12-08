@@ -14,6 +14,11 @@ Anime Decks show only the cards seen on screen, so most have fewer than 40 cards
 
 Rebuild: `python3 tools/decks/fetch_anime_decks.py decks/anime_characters.json .`
 
+Sevens and GO RUSH!! are Rush Duel series: their Decks are on the character pages (one heading per
+series when a character is in both), use cards from `expansions/rush.cdb` only, and the Anime Games
+window hosts them with Rush Duel rules ("Rush Duel" cards, 4 cards in hand). Rebuild one series with
+`--only Sevens` or `--only "GO RUSH!!"`.
+
 # Community Decks
 
 `deck/Community - <format>/` holds the 100 most popular Decks of each format on YGOPRODeck

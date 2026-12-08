@@ -500,5 +500,249 @@
    "name": "Queen",
    "role": "Villain"
   }
+ ],
+ "Sevens": [
+  {
+   "name": "Yuga Ohdo",
+   "role": "Hero"
+  },
+  {
+   "name": "Lucidien Kallister",
+   "role": "Rival"
+  },
+  {
+   "name": "Roa Kassidy",
+   "role": "Rival"
+  },
+  {
+   "name": "Otes",
+   "role": "Rival"
+  },
+  {
+   "name": "Romin Kassidy",
+   "role": "Friend"
+  },
+  {
+   "name": "Gavin Sogetsu",
+   "role": "Friend"
+  },
+  {
+   "name": "Nail Saionji",
+   "role": "Friend"
+  },
+  {
+   "name": "Asana Mutsuba",
+   "role": "Friend"
+  },
+  {
+   "name": "Mimi Imimi",
+   "role": "Friend"
+  },
+  {
+   "name": "Kaizo",
+   "role": "Friend"
+  },
+  {
+   "name": "Kirihito Kamagaya",
+   "role": "Friend"
+  },
+  {
+   "name": "Nana Nanahoshi",
+   "role": "Friend"
+  },
+  {
+   "name": "Yuo Goha",
+   "role": "Villain"
+  },
+  {
+   "name": "Yuga Goha",
+   "role": "Villain"
+  },
+  {
+   "name": "Yujin Goha",
+   "role": "Villain"
+  },
+  {
+   "name": "Yuro Goha",
+   "role": "Villain"
+  },
+  {
+   "name": "Yuka Goha",
+   "role": "Villain"
+  },
+  {
+   "name": "Yuran Goha",
+   "role": "Villain"
+  },
+  {
+   "name": "Galian Townsend",
+   "role": "Villain"
+  },
+  {
+   "name": "Kit Schrödinger",
+   "role": "Villain"
+  },
+  {
+   "name": "Grizzle Maxwell",
+   "role": "Villain"
+  },
+  {
+   "name": "Celestia Noodlina",
+   "role": "Villain"
+  },
+  {
+   "name": "Terra Kneadalina",
+   "role": "Villain"
+  },
+  {
+   "name": "Prioria Sweetalina",
+   "role": "Villain"
+  },
+  {
+   "name": "Ghostia Taxilina",
+   "role": "Villain"
+  },
+  {
+   "name": "Oceania Illumilina",
+   "role": "Villain"
+  },
+  {
+   "name": "Rayne Nanahoshi",
+   "role": "Villain"
+  },
+  {
+   "name": "Rino Nanahoshi",
+   "role": "Villain"
+  },
+  {
+   "name": "Tyler Getz",
+   "role": "Villain"
+  },
+  {
+   "name": "Konvoy Sagawa",
+   "role": "Villain"
+  },
+  {
+   "name": "Schubel Quill",
+   "role": "Villain"
+  },
+  {
+   "name": "Gakugen Sogetsu",
+   "role": "Villain"
+  },
+  {
+   "name": "Kabuto Bito",
+   "role": "Villain"
+  },
+  {
+   "name": "Valencia Siegle",
+   "role": "Villain"
+  },
+  {
+   "name": "Dr. Gamma",
+   "role": "Villain"
+  }
+ ],
+ "GO RUSH!!": [
+  {
+   "name": "Yuhi Ohdo",
+   "role": "Hero"
+  },
+  {
+   "name": "Yuamu Ohdo",
+   "role": "Hero"
+  },
+  {
+   "name": "Yudias Velgear",
+   "role": "Rival"
+  },
+  {
+   "name": "Zuwijo Zwil Velgear",
+   "role": "Rival"
+  },
+  {
+   "name": "Asaka Mutsuba",
+   "role": "Friend"
+  },
+  {
+   "name": "Yuga Ohdo",
+   "role": "Friend"
+  },
+  {
+   "name": "Kamos",
+   "role": "Friend"
+  },
+  {
+   "name": "The Luug",
+   "role": "Friend"
+  },
+  {
+   "name": "Damamu",
+   "role": "Villain"
+  },
+  {
+   "name": "Zaion",
+   "role": "Villain"
+  },
+  {
+   "name": "Myuda Velgear",
+   "role": "Villain"
+  },
+  {
+   "name": "Dinowa Velgear",
+   "role": "Villain"
+  },
+  {
+   "name": "Kuaidul Velgear",
+   "role": "Villain"
+  },
+  {
+   "name": "Sabyuas",
+   "role": "Villain"
+  },
+  {
+   "name": "Shoruta",
+   "role": "Villain"
+  },
+  {
+   "name": "Nostra",
+   "role": "Villain"
+  },
+  {
+   "name": "Phazer Ryugu",
+   "role": "Villain"
+  },
+  {
+   "name": "Kuyamuya",
+   "role": "Villain"
+  },
+  {
+   "name": "Deceptus",
+   "role": "Villain"
+  },
+  {
+   "name": "Yuna Goha",
+   "role": "Villain"
+  },
+  {
+   "name": "Epolonia Kallister",
+   "role": "Villain"
+  },
+  {
+   "name": "Rovian Kassidy",
+   "role": "Villain"
+  },
+  {
+   "name": "Maddox Sogetsu",
+   "role": "Villain"
+  },
+  {
+   "name": "Galixon Townsend",
+   "role": "Villain"
+  },
+  {
+   "name": "Tyson Getz",
+   "role": "Villain"
+  }
  ]
 }
