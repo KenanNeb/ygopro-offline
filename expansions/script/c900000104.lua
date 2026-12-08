@@ -1,14 +1,25 @@
 --Prayers to the Egyptian Gods (fan card by TeamSamuraiX1, ygopro-offline)
---When this card is activated: You can add 1 DIVINE monster and/or 1 other monster that mentions "Divine-Beast"
+--When this card is activated: You can add 1 DIVINE monster and/or 1 other monster that mentions a "Divine-Beast" monster or such a monster's card name
 --from your Deck or GY to your hand, then discard 1 card.
 --During your Main Phase, you can Normal Summon 1 DIVINE monster in addition to your Normal Summon/Set.
---Divine-Beast monsters you control are unaffected by your opponent's monster effects.
+--Your Divine-Beast monsters (anywhere) are unaffected by your opponent's monster effects.
 --You can only activate 1 "Prayers to the Egyptian Gods" per turn.
 local s,id,o=GetID()
 s.divine_mentions={5253985,7373632,32247099,41044418,59094601,79387392,
 	900000101,900000102,900000103,900000104,900000105}
+--the Egyptian Gods: a card that lists one of their names also counts
+s.god_codes={10000000,10000010,10000020,10000080,10000090}
 function s.mentions(c)
-	return c:IsCode(table.unpack(s.divine_mentions))
+	if c:IsCode(table.unpack(s.divine_mentions)) then return true end
+	for _,code in ipairs(s.god_codes) do
+		if c.card_code_list and c.card_code_list[code] then return true end
+		if type(c.listed_names)=="table" then
+			for _,v in ipairs(c.listed_names) do
+				if v==code then return true end
+			end
+		end
+	end
+	return false
 end
 function s.initial_effect(c)
 	--Activate
@@ -33,7 +44,7 @@ function s.initial_effect(c)
 	e3:SetType(EFFECT_TYPE_FIELD)
 	e3:SetCode(EFFECT_IMMUNE_EFFECT)
 	e3:SetRange(LOCATION_SZONE)
-	e3:SetTargetRange(LOCATION_MZONE,0)
+	e3:SetTargetRange(LOCATION_HAND+LOCATION_DECK+LOCATION_MZONE+LOCATION_GRAVE+LOCATION_REMOVED+LOCATION_EXTRA,0)
 	e3:SetTarget(aux.TargetBoolFunction(Card.IsRace,RACE_DIVINE))
 	e3:SetValue(s.immval)
 	c:RegisterEffect(e3)

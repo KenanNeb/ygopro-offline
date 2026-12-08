@@ -1,13 +1,24 @@
 --Egyptian God's Knight (fan card by TeamSamuraiX1, ygopro-offline)
---If this card is Normal or Special Summoned: You can Special Summon 1 monster that mentions "Divine-Beast"
+--If this card is Normal or Special Summoned: You can Special Summon 1 monster that mentions a "Divine-Beast" monster or such a monster's card name
 --from your Deck in Defense Position, except "Egyptian God's Knight".
 --During the Main Phase (Quick Effect): You can Tribute this card from your hand or field; Divine-Beast monsters
 --you control gain 1000 ATK this turn, then you can Tribute Summon 1 DIVINE monster immediately.
 local s,id,o=GetID()
 s.divine_mentions={5253985,7373632,32247099,41044418,59094601,79387392,
 	900000101,900000102,900000103,900000104,900000105}
+--the Egyptian Gods: a card that lists one of their names also counts
+s.god_codes={10000000,10000010,10000020,10000080,10000090}
 function s.mentions(c)
-	return c:IsCode(table.unpack(s.divine_mentions))
+	if c:IsCode(table.unpack(s.divine_mentions)) then return true end
+	for _,code in ipairs(s.god_codes) do
+		if c.card_code_list and c.card_code_list[code] then return true end
+		if type(c.listed_names)=="table" then
+			for _,v in ipairs(c.listed_names) do
+				if v==code then return true end
+			end
+		end
+	end
+	return false
 end
 function s.initial_effect(c)
 	--Special Summon from Deck
