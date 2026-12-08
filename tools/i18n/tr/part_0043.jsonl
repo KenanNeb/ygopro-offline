@@ -1,0 +1,70 @@
+{"id": 511000326, "desc": "Kuşanmış canavarın SAL/SAV değerlerini yer değiştir."}
+{"id": 511000328, "desc": "Her turda bir kez, kontrol ettiğin bir canavar bu tur ilk kez rakibinin kontrol ettiği bir canavarla savaşırsa: Savaşta yok edilemez ve o savaştan savaş hasarı almazsın, sonra rakibin 1 kart çeker."}
+{"id": 511000329, "desc": "Savaş Aşamanda, kuşanmış canavarın normal saldırısına ek olarak bir saldırı daha kazanması için 1 canavarı kurban edebilirsin. Bu efekti kullanarak saldırırsa, rakibine doğrudan saldıramaz."}
+{"id": 511000330, "desc": "Rakibinin Mezarlığındaki SAL değeri 2000 veya daha fazla olan 1 canavarı hedefle; onu rakibinin sahasına Özel Çağır, sonra Mezarlığından 1 Büyüyü eline ekle.\n\n(Bu kart her zaman bir \"Earth\" kartı olarak sayılır.)"}
+{"id": 511000331, "desc": "Elinde bu kart dışında 1 veya daha fazla kart varsa: 2 kart çek, sonra elinden 3 kartı Destenin en üstüne geri koy."}
+{"id": 511000332, "desc": "Kuşanmış canavar 300 SAL kazanır. Her turda bir kez: Rakibinin kontrol ettiği 1 Füzyon Canavarını hedefleyebilirsin; onu Ekstra Desteye geri döndür, sonra onu Füzyon Çağırmak için kullanılan tüm Füzyon Materyalleri rakibinin Mezarlığındaysa, onları rakibinin sahasına Özel Çağır. Rakibin bir \"Polymerization\" aktifleştirdiğinde: Bu açık kartı Mezarlığa gönderebilirsin; aktifleştirmesini geçersiz kıl ve öyle yaparsan onu yok et."}
+{"id": 511000333, "desc": "Bu efektlerden 1'ini uygula.\n● 1 kart çek.\n● Seviye 4 veya daha düşük canavarlar ilk turda saldırabilir."}
+{"id": 511000334, "desc": "Hiçbir oyuncu SAL değeri 1000 veya daha fazla olan canavarlarla doğrudan saldırı ilan edemez. SAL değeri 1000'den az olan bir canavarın doğrudan saldırısından savaş hasarı alırsan: 1 kart çek."}
+{"id": 511000335, "desc": "Kontrol ettiğin açık bir \"Ojama\" canavarı yok edilip Mezarlığa gönderildiğinde: O kartı Desteye geri döndür ve 2 kart çek, sonra 1 kart at."}
+{"id": 511000336, "desc": "Sahadaki bu kapalı kart Mezarlığa gönderilecekse, bunun yerine onu sürgün et. Kontrol ettiğin bir canavar savaşta yok edilip Mezarlığa gönderildiğinde: Bu kartı Mezarlığından sürgün edip sonra Mezarlığındaki 1 \"Ojama\" canavarını hedefleyebilirsin; onu Özel Çağır."}
+{"id": 511000349, "desc": "Rakibin 2 kart çeker; Mezarlığından 1 canavarı eline ekle."}
+{"id": 511000370, "desc": "Rakibinin turunda: Rakibinin kontrol ettiği 1 açık canavarı yok et ve yok edilen canavarla aynı Seviye, Tür, Nitelik, SAL ve SAV değerlerine sahip 1 \"Selection Token\" Özel Çağır, ancak Bitiş Aşamasında yok edilir."}
+{"id": 511000372, "desc": "Rakibinin kontrol ettiği 1 canavarı hedefle; Bu tur bir canavarı kurban edersen, o canavarı kontrol ediyormuşsun gibi onu kurban etmelisin. Sonra rakibin 1000 YP kazanır."}
+{"id": 511000373, "desc": "Kontrol ettiğin tüm canavarları ve tüm elini Desteye karıştır, sonra 5 kart çek."}
+{"id": 511000376, "desc": "Rakibin saldırı ilan ettiğinde: Sahadaki tüm canavarları rakibinin Mezarlığına gönder."}
+{"id": 511000378, "desc": "Normal Çağrılamaz/Kapalı Koyulamaz. \"A Deal with Dark Ruler\" ile Özel Çağrılmalıdır. Bu kart her Savaş Aşamasında canavarlara en fazla 4 saldırı yapabilir. Her turda bir kez, Bitiş Aşamanda: Bu kart 500 SAL kaybeder."}
+{"id": 511000381, "desc": "Kontrol ettiğin tüm kartları ve elindeki tüm kartları sürgün et; rakibinin kontrol ettiği her kart için 1 kart çek, sonra Destendeki tüm kartları sürgün et. Bu tur, sürgün edilmiş bir kart(lar)ı hedefleyen kendi efektlerini geçersiz kıl."}
+{"id": 511000382, "desc": "Yalnızca bir \"Exodius the Ultimate Forbidden Lord\" kontrol ediyorsan rakibin bir canavarı saldırı ilan ettiğinde aktifleştir: O saldırıyı geçersiz kıl ve Savaş Aşamasını bitir. Bir \"Exodius the Ultimate Forbidden Lord\" kontrol ederken rakibin bir canavarı saldırı ilan ederse: Saldırıyı geçersiz kılıp Savaş Aşamasını bitirebilirsin. \"Exodius the Ultimate Forbidden Lord\" sahadan ayrılırsa, bu kartı yok et."}
+{"id": 511000383, "desc": "Bir \"Exodius the Ultimate Forbidden Lord\" kontrol ettiğin sürece: Bitiş Aşamasına kadar rakibinin kontrol ettiği ve/veya bu tur oynanan tüm kartların efektlerini geçersiz kıl."}
+{"id": 511000400, "desc": "Rakibin saldırı ilan ettiğinde: Saldırı hedefini, saldıran canavar hariç rakibinin kontrol ettiği bir canavar olarak değiştir."}
+{"id": 511000408, "desc": "Yalnızca rakibin bir canavarı saldırdığında aktifleştir. Bu saldırıdan alacağın savaş hasarının yarısı rakibine de verilir."}
+{"id": 511000410, "desc": "Bir Toon Canavarının saldırısı geçersiz kılındığında: Bu tur Savaş Aşamanı tekrar gerçekleştirebilirsin."}
+{"id": 511000411, "desc": "Elinden istediğin sayıda kart at, sonra sahadaki 1 canavarı hedefle; Savaş Aşamasının sonuna kadar atılan her kart için 500 SAL kazanır."}
+{"id": 511000412, "desc": "Yalnızca rakibin bir canavarı saldırı ilan ettiğinde aktifleştir. Hasar Adımının sonunda, rakibin bir canavarı saldırdıysa: Rakibine 500 hasar ver."}
+{"id": 511000413, "desc": "Kontrol ettiğin bir canavar rakibin bir canavarıyla savaşta yok edildiğinde: Kontrol ettiğin 1 açık Saldırı Pozisyonundaki canavarın Hasar Adımının sonuna kadar o rakip canavarın SAL değerinin yarısı kadar SAL kazanmasını ve o rakip canavarla savaşmasını sağlayabilirsin."}
+{"id": 511000414, "desc": "Kuşanmış canavar saldıramaz veya savaş pozisyonunu değiştiremez ve efekt(ler)i geçersiz kılınır. Kuşanmış kart yok edilip Mezarlığa gönderildiğinde, kuşanmış canavarın kontrolcüsüne 500 hasar ver."}
+{"id": 511000415, "desc": "Elindeki tüm kartları Mezarlığa gönder; Destenden 1 Büyüyü eline ekle."}
+{"id": 511000416, "desc": "Kuşanmış canavar 400 SAL kazanır. Bu kartı kuşandırdığında, rakibinin kontrol ettiği tüm Ejderha Türü canavarları yok et ve sürgün et. Hasar hesaplamasından önce, kuşanmış canavar bir Ejderha Türü canavarla savaşırsa: O canavarı yok et."}
+{"id": 511000417, "desc": "Savaş hasarı alacağında: Aldığın Hasar, alacağın hasarın %10'u olur."}
+{"id": 511000419, "desc": "Her turda bir kez, Ana Aşamanda: Rakibinin Destesinin en üstteki 3 kartına bakabilirsin ve öyle yaparsan onları istediğin sırayla Destesinin en üstüne yerleştir."}
+{"id": 511000420, "desc": "Her turda bir kez: 1 kart türü (Canavar, Büyü veya Tuzak) ilan edebilirsin; rakibinin Destesinin en üstteki kartını göster ve ilan edilen türdeyse, rakibin onu sahasına kapalı koyar."}
+{"id": 511000421, "desc": "Her turda bir kez: 1 kart adı ilan edip sonra rakibinin kontrol ettiği 1 kapalı kartı hedefleyebilirsin; kapalı kartı göster ve ilan edilen kartsa onu sürgün et."}
+{"id": 511000422, "desc": "1 canavarı kurban et, sonra 1 canavarı hedefle; Bitiş Aşamasına kadar kurban edilen canavarın SAV değeri kadar SAL kazanır."}
+{"id": 511000423, "desc": "Savaş Aşamanda, kontrol ettiğin bir canavar rakibin bir canavarıyla savaşırsa ve rakip canavar o savaşta yok edilmezse: 1 kart çek."}
+{"id": 511000424, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: 1 kart at; saldırı rakibine doğrudan saldırıya dönüşür, ancak bu savaştan alacağı savaş hasarı 1000 olur."}
+{"id": 511000426, "desc": "Rakibinin kontrol ettiği 1 canavarı hedefle; 800 SAL kaybeder, sonra 800 YP kazan; efektleri aktifleştirilemez ve kurban edilemez."}
+{"id": 511000427, "desc": "Rakibinin turunda elinden 2 kart atarak bu kartı elinden aktifleştirebilirsin. Kontrol ettiğin bir canavar yok edildiğinde, bu turun Savaş Aşamasını bitir."}
+{"id": 511000428, "desc": "Her iki oyuncu da turda yalnızca 1 canavar kurban edebilir."}
+{"id": 511000439, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: Saldırıyı geçersiz kıl, sonra Savaş Aşamasını bitir. Ayrıca 1 kart çek."}
+{"id": 511000440, "desc": "Bir \"Guardian\" canavarı saldırı için hedeflendiğinde: O canavarı boş bir Canavar Kartı Bölgesine taşı, sonra Destenden 1 Kuşanma Büyüsünü kontrol ettiğin uygun bir canavara kuşandır."}
+{"id": 511000441, "desc": "Destenden 3 Ejderha Türü canavarı Mezarlığa gönder, sonra kontrol ettiğin 1 Ejderha Türü canavarı hedefle; Bitiş Aşamasına kadar 1000 SAL kazanır. Bu kartı aktifleştirdiğin tur Normal veya Özel Çağırma yapamazsın."}
+{"id": 511000442, "desc": "Rakibin saldırı ilan ettiğinde: Bu kartı saldıran canavara kuşandır. Onunla savaşan canavarlar savaşta yok edilemez."}
+{"id": 511000443, "desc": "Yalnızca bir Hayvan-Savaşçı Türü canavara kuşandır. Doğrudan saldırabilir."}
+{"id": 511000444, "desc": "Her turda bir kez: Destenden 1 Hayvan-Savaşçı Türü canavarı eline ekleyebilirsin. Bu açık kart Saldırı Pozisyonunda olduğu sürece, tüm Hayvan-Savaşçı Türü canavarlar 400 SAL kazanır."}
+{"id": 511000445, "desc": "Kontrol ettiğin \"Path to Destiny\" kuşanmış bir \"Panther Warrior\" savaşta yok edildiğinde: Elinden veya Destenden 1 \"Bronze Warrior\" Özel Çağır."}
+{"id": 511000446, "desc": "Bu kartı kontrol ettiğin 1 canavarı hedefleyerek aktifleştir; 300 SAL kazanır. Hedeflenen canavar sahadan ayrılırsa: Kontrol ettiğin 1 canavarı hedefle, aksi halde bu kartı yok et."}
+{"id": 511000449, "desc": "Rakibin kontrol ettiğin bir Büyü(ler)/Tuzak(lar)ı yok edecek bir kart veya efekt aktifleştirdiğinde: Aktifleştirmesini geçersiz kıl ve öyle yaparsan onu yok et. Bu kapalı kart yok edilip Mezarlığa gönderilirse: 1 kart çek."}
+{"id": 511000450, "desc": "Rakibin bir kart(lar) çektiğinde: Rakibine 1000 hasar ver."}
+{"id": 511000451, "desc": "Rakibinin kontrol ettiği Saldırı Pozisyonundaki canavarları, elindeki kart sayısı kadar Savunma Pozisyonuna çevir. O canavarların orijinal SAV değerleri Bitiş Aşamasına kadar 0 olur."}
+{"id": 511000453, "desc": "Bu kartı rakibinin kontrol ettiği 1 açık canavarı hedefleyerek aktifleştir. O canavar saldıramaz, kurban edilemez, savaş pozisyonunu değiştiremez, efekt(ler)ini aktifleştiremez, ayrıca saldırılar için hedeflenemez, ancak bu, senin doğrudan saldırmanı engellemez. SAL kazanırsa, bu kartı yok et. Diğer kart efektleriyle yok edilemez."}
+{"id": 511000454, "desc": "Her turda bir kez, rakibinin Bekleme Aşamasında: Elinden veya Destenden 1 \"Necro Soldier\" Özel Çağırabilirsin."}
+{"id": 511000455, "desc": "Kontrol ettiğin 1 canavarı hedefle; savaş pozisyonunu değiştir, sonra rakibinin kontrol ettiği tüm Savunma Pozisyonundaki canavarları yok et."}
+{"id": 511000456, "desc": "Kontrol ettiğin bir canavar yok edildiğinde: Yok edilen canavarın SAL değeri kadar YP kazan."}
+{"id": 511000457, "desc": "1 canavarı kurban et; kontrol ettiğin canavarlar bu tur doğrudan saldırabilir."}
+{"id": 511000460, "desc": "Rakibin hasar verecek bir canavar efekti aktifleştirdiğinde: O efekti geçersiz kıl ve rakibine alacağın hasar +500 kadar hasar ver."}
+{"id": 511000461, "desc": "Kontrol ettiğin 1 canavarı hedefle; onu ele geri döndür, sonra elindeki en yüksek SAL değerine sahip başka 1 canavarı geri döndürdüğün canavarla aynı pozisyonda Özel Çağır. Bu kart bir Tuzak Kartı olarak aktifleştirilebilir."}
+{"id": 511000462, "desc": "\"Alpha The Magnet Warrior\" + \"Beta The Magnet Warrior\" + \"Gamma The Magnet Warrior\"\nÖnce kontrol ettiğin yukarıdaki kartları Mezarlığa göndererek (Ekstra Destenden) Özel Çağrılmalıdır. (Bu bir Füzyon Çağırma olarak sayılır. \"Polymerization\" kullanmazsın)."}
+{"id": 511000463, "desc": "Yalnızca rakibinden Savaş Hasarı aldığında aktifleştir. Rakibine aldığın hasarın iki katı kadar hasar ver."}
+{"id": 511000465, "desc": "Her iki oyuncunun aldığı savaş hasarını yarıya indir. Hasar hesaplaması sırasında, bir oyuncu(lar) savaş hasarı alacaksa: YP'nin yarısını ödeyip bu kartı Mezarlığa gönderebilirsin; o hasar 0 olur."}
+{"id": 511000466, "desc": "Rakibinin kontrol ettiği tüm Büyüleri geçersiz kıl ve yok et."}
+{"id": 511000467, "desc": "Doğrudan saldırılardan savaş hasarı almazsın. 3000 veya daha fazla savaş hasarı almayı önlediysen, bu kartı yok et."}
+{"id": 511000480, "desc": "1000 YP öde; altı yüzlü bir zar at. ● 1 veya 2: Bu tur iki kez Normal Çağırma yapabilirsin. ● 3 veya 4: Mezarlığından bir canavar Özel Çağırabilirsin. ● 5 veya 6: Bu tur elinden Seviye 5 veya daha yüksek 1 canavarı kurban etmeden Normal Çağırabilirsin."}
+{"id": 511000483, "desc": "Açık bir canavar saldırı için hedeflendiğinde: Mezarlığındaki 1 \"Elemental HERO\" canavarını hedefle; o saldırı hedefi bu turun sonuna kadar hedeflenen canavarın SAL değeri kadar SAL kazanır."}
+{"id": 511000484, "desc": "Yalnızca bir \"Elemental HERO Clayman\" kartına kuşandır. 300 SAL kazanır. Rakibinin canavarı saldırı ilan ettiğinde: Bu kartı kurban edebilirsin; elinden Seviye 4 veya daha düşük 1 \"Elemental HERO\" canavarını Özel Çağır ve öyle yaparsan o saldırıyı geçersiz kıl."}
+{"id": 511000485, "desc": "Destenden rastgele 2 kartı Mezarlığa gönder, sonra rakibinin Mezarlığındaki 1 Büyüyü hedefle; onu eline ekle. Bu turun sonuna kadar onu kendi elinmiş gibi kullanabilirsin."}
+{"id": 511000486, "desc": "Bu kartın aktifleştirilmesinden sonraki 3. turunda (Çekme Aşamaların bir sonraki turundan itibaren sayılır), o Çekme Aşamasında bir canavar çekersen, onu Çağırma koşullarını yok sayarak Özel Çağır."}
+{"id": 511000487, "desc": "Kontrol ettiğin 1 \"Elemental HERO\" canavarını hedefle; altı yüzlü bir zar at ve uygun efekti uygula.\n● 1: Hedeflenen canavarın SAL değeri kadar hasar al.\n● 2: Kontrol ettiğin 1 Büyü Kartını yok et.\n● 3: Kontrol ettiğin 1 canavarı yok et.\n● 4: Rakibinin kontrol ettiği 1 canavarı yok et.\n● 5: Rakibinin kontrol ettiği 1 Büyü Kartını yok et.\n● 6: Hedeflenen canavar bu tur doğrudan saldırabilir."}
+{"id": 511000488, "desc": "Bir \"Elemental HERO Avian\" kontrol ediyorsan: Bitiş Aşamasına kadar rakibinin kontrol ettiği tüm canavarların orijinal SAL/SAV değerlerini yer değiştir."}
+{"id": 511000489, "desc": "Kuşanmış canavar bir canavarı savaşta yok ederse, o canavarın SAL değeri kadar SAL kazanır. Bitiş Aşamasında: Bu efektle kazanılan SAL'ı 0'a düşür."}
+{"id": 511000490, "desc": "Destendeki 1 canavarı Destenin en üstüne yerleştir."}
