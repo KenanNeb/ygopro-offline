@@ -50,13 +50,6 @@ jobs:
             f.write(f'ocgcore-ref={ocgcore_ref}\n')
             f.write(f'irrlicht-ref={irrlicht_ref}\n')
 
-    - name: Fetch ocgcore
-      uses: actions/checkout@v6
-      with:
-        repository: Fluorohydride/ygopro-core
-        path: ocgcore
-        ref: ${{ steps.parse-pr-override.outputs.ocgcore-ref }}
-
     - name: Fetch Irrlicht
       uses: actions/checkout@v6
       with:
@@ -101,7 +94,6 @@ jobs:
           !irrlicht/source/Irrlicht/jpeglib/
           !irrlicht/source/Irrlicht/libpng/
           !irrlicht/source/Irrlicht/zlib/
-          ocgcore/
 
   prepare-static-dependencies:
     runs-on: ubuntu-latest
