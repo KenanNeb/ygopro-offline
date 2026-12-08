@@ -54,6 +54,16 @@ yalnız Card/Effect/Group qəbul edir.
 - Test: `tools/script_check/rush_test` (CI-də də) Rush və adi dueldə iki tur oynayır və qaydaları yoxlayır.
 - Adi duellər dəyişməyib: TDOANE 14612/15, anime 5699/118 (əvvəlki kimi). Rush rejimində 3662/3668 kart yüklənir.
 
+### 3-cü addım edildi (2026-12-08)
+
+- `expansions/rush.cdb` + 3 251 skript (`tools/edopro_compat/build_rush.py`); CI kart şəkillərini çəkir.
+- Kart hovuzu "Rush Duel" (`RULE_RUSH` = 6): otaq `DUEL_RUSH` ilə oynayır (tək, match, tag, replay);
+  Rush kartları yalnız orada, orada da yalnız Rush kartları; hər növdən 1 Legend; Rush Ritual canavarları
+  Ekstra Destədə; başlanğıc əl 4. Dedicated server: `--cards rush`.
+- Sahə: Rush-da olmayan zonalar tündləşdirilir (3 sütun).
+- Yoxlandı: LAN testləri (17/17) və ekranda həqiqi Rush dueli (oyun + server + test klienti).
+- Hələ yoxdur: Maximum Çağırmanın görünüşü, Sevens desteleri.
+
 ## Mühərrikdə çatışmayanlar
 
 EDOPro Rush rejimini duel bayraqları ilə qurur:
