@@ -1,0 +1,70 @@
+{"id": 94585852, "desc": "Hiçbir oyuncu \"Archfiend\" canavarları için Bekleme Aşamasında YP ödemek zorunda değildir. Bir \"Archfiend\" canavarı savaş dışında yok edilip Mezarlığa gönderildiğinde: Sahibi Destesinden yok edilen karttan daha düşük Seviyeye sahip 1 \"Archfiend\" canavarını eline ekleyebilir."}
+{"id": 94626871, "desc": "2 \"Trickstar\" canavarı\nBu kartın işaret ettiği bir canavar(lar) savaşta veya kart efektiyle her yok edilip Mezarlığa gönderildiğinde, rakibine 200 hasar ver. Rakibin bir \"Trickstar\" canavarının efektiyle her hasar aldığında: Kontrol ettiği açık canavarlar bu turun sonuna kadar bu kartın işaret ettiği her canavar için 200 SAL kaybeder."}
+{"id": 94634433, "desc": "Savaş Aşaması sırasında: Bu efekt çözüldükten hemen sonra kontrol ettiğin canavarları kullanarak 1 Senkro Canavarını Senkro Çağır."}
+{"id": 94662235, "desc": "Yalnızca kontrol ettiğin tüm açık canavarlar \"Fortune Lady\" canavarıysa aktifleştir. Bir Büyü veya Tuzak Kartının aktifleştirilmesini veya bir canavarın Normal Çağırmasını geçersiz kıl ve o kartı oyundan çıkar. Bu efektle oyundan çıkarılan kart Bitiş Aşamasında sahibinin eline geri döner."}
+{"id": 94675535, "desc": "Uzun, ince kollarıyla rakip canavarları boğan, hızlı hareket eden kuş benzeri bir yaratık."}
+{"id": 94681654, "desc": "Kontrol ettiğin 1 \"Blackwing\" canavarını Ana Desteye karıştır; Destenden 1 \"Blackwing\" canavarını eline ekle."}
+{"id": 94703022, "desc": "\"Cluster Congester.\" efektiyle Özel Çağrıldı."}
+{"id": 94716515, "desc": "Sahadaki tüm Böcek canavarlarını yok et."}
+{"id": 94772232, "desc": "Yalnızca \"Destiny Board\" efektiyle sahaya yerleştirilebilir."}
+{"id": 94773007, "desc": "Bu kart saldırı ilan ettiğinde: Yazı tura at ve tahmin et. Yanlış tahmin edersen YP'nin yarısını kaybet."}
+{"id": 94793422, "desc": "Bu kartı kuşanan bir canavar rakibine Savaş Hasarı verirse, hasar 1000 puan olur."}
+{"id": 94804055, "desc": "Rakibin doğrudan saldırı ilan ettiğinde: Mezarlığındaki 1 Ateşçi canavarını sürgün edebilirsin; saldırıyı geçersiz kıl. Her turda bir kez, Bekleme Aşamanda 500 YP öde veya bu kartı yok et."}
+{"id": 94820406, "desc": "Elindeki veya sahandaki canavarları materyal olarak kullanarak Ekstra Destenden 1 İblis Füzyon Canavarını Füzyon Çağır. Rakibin bu tur onu kart efektleriyle hedefleyemez."}
+{"id": 94905343, "desc": "\"Battle Ox\" + \"Mystic Horseman\""}
+{"id": 94940436, "desc": "Elinden Seviye 2 veya daha düşük 1 Makine Türü canavarı Özel Çağır."}
+{"id": 94944637, "desc": "Bu kart sahada veya Mezarlıkta açıkken Normal Canavar olarak sayılır. Bu kart sahada Normal Canavarken, onu Normal Çağırarak bu efekte sahip bir Efekt Canavarı olmasını sağlayabilirsin.\n● Her turda bir kez: Elinden veya herhangi bir Mezarlıktan 1 İblis Türü canavarı Özel Çağırabilirsin. Bu kart sahadan ayrıldığında, bu efektle Özel Çağrılan tüm İblis Türü canavarları yok et."}
+{"id": 95026693, "desc": "Rakibin 1 kart çeker. Destenden 1 Ateşçi Türü canavarı seç ve oyundan çıkar. Rakibine oyundan çıkarılan canavarın SAL değerinin yarısı kadar hasar ver. Bu kartı aktifleştirirsen, bu tur saldırı ilan edemezsin."}
+{"id": 95081386, "desc": "Rakibin tam olarak 3 kart kontrol ediyorsa: Bu efektlerden 1'ini aktifleştir;\n● Bu tur canavarların savaşta yok edilemez.\n● Bu tur savaş hasarı almazsın.\n● Bu tur canavarın rakibine her savaş hasarı verdiğinde, aynı miktarda YP kazanırsın."}
+{"id": 95132338, "desc": "Sahada aynı ada sahip canavarlar varsa, o canavarlar 500 SAL/SAV kazanır."}
+{"id": 95144193, "desc": "\"Kuwagata α\" + \"Hercules Beetle\""}
+{"id": 95174353, "desc": "Sahadaki bu açık kartın kontrolü rakibine geçtiğinde, rakibinin Yaşam Puanlarına 2000 puan hasar ver. Bu efekt, bu kart sahada açık kaldığı sürece yalnızca bir kez kullanılabilir."}
+{"id": 95178994, "desc": "Bu kart savaşta yok edilip Mezarlığa gönderildiğinde: Rakibine 500 hasar ver, sonra Destenden istediğin sayıda \"Giant Germs\" kartını açık Saldırı Pozisyonunda Özel Çağırabilirsin."}
+{"id": 95194279, "desc": "Bu kartı yalnızca Mezarlığında hiç kart yoksa aktifleştirebilirsin. Oyundan çıkarılmış 1 canavarı seç ve senin sahana Özel Çağır."}
+{"id": 95220856, "desc": "Canavarlar Çağrıldıkları tur saldıramaz."}
+{"id": 95281259, "desc": "Mezarlığındaki 1 Savaşçı canavarını hedefle; o hedefi eline ekle."}
+{"id": 95286165, "desc": "Sahadaki 1 Füzyon Canavarını hedefle; o hedefi Ekstra Desteye geri döndür, sonra Füzyon Çağırması için kullanılan tüm materyaller Mezarlığındaysa, hepsini Özel Çağırabilirsin."}
+{"id": 95288024, "desc": "Çok tehlikeli bıçaklar barındıran dört kanatlı uçan bir ejderha."}
+{"id": 95308449, "desc": "2000 Yaşam Puanı öde. Bu kartı aktifleştirdikten sonra 20 tur geçtiğinde (bu kartı aktifleştirdiğin tur 1. tur sayılır), Düelloyu kazanırsın."}
+{"id": 95360850, "desc": "Hasar hesaplaması sırasında, her iki oyuncunun turunda: Bu kartı Mezarlığından sürgün edebilirsin; kontrol ettiğin canavarlar bu savaşta yok edilemez."}
+{"id": 95372220, "desc": "2+ Ejderha canavarı\nBu kartın işaret ettiği bir bölgeye canavar Çağıramaz/Kapalı Koyamazsın. Her turda bir kez, bu kartın işaret ettiği bir bölge(ler)e bir canavar(lar) Normal veya Özel Çağrılırsa (Hasar Adımı hariç): Bu kartın işaret ettiği 1 canavarı yok edebilirsin ve öyle yaparsan rakibine 500 hasar ver. Bu açık kartı hedefleyen bir kart veya efekt aktifleştirildiğinde (Hızlı Efekt): 1 canavarı kurban edebilirsin; aktifleştirmeyi geçersiz kıl."}
+{"id": 95492061, "desc": "Bu kart Normal veya Çevirme Çağrıldığında: Destenden 1 Ritüel Canavarı veya 1 Ritüel Büyüsünü eline ekleyebilirsin."}
+{"id": 95500396, "desc": "Kontrol ettiğin 1 \"Superheavy Samurai\" canavarını hedefleyebilirsin; bu canavarı elinden veya sahandan o hedefe kuşandır. Bu kart bu efektle bir canavara kuşandırılmışken, rakibinin kontrol ettiği canavarlar kuşanmış canavar hariç kontrol ettiğin canavarlara saldıramaz. Bu kartın efektiyle bu kartı kuşanmış, kontrol ettiğin bir canavarı kurban edebilirsin; Destenden 1 \"Superheavy Samurai\" canavarını Özel Çağır. \"Superheavy Samurai Soulpeacemaker\"ın bu efektini turda yalnızca bir kez kullanabilirsin."}
+{"id": 95515060, "desc": "Kuşanmış canavar 500 SAV kazanır. Kuşanmış canavarı hedefleyen diğer Büyü efektlerini geçersiz kıl ve öyle yaparsan o Büyü Kartını yok et."}
+{"id": 95600067, "desc": "Bu kart rakibin bir canavarına saldırırsa, yalnızca Hasar Adımı sırasında 400 SAL kazanır. Bu açık kart bir Canavar Bölgesinde yok edilirse, Mezarlığa göndermek yerine onu Büyü ve Tuzak Bölgene açık olarak Sürekli Büyü şeklinde yerleştirebilirsin."}
+{"id": 95637655, "desc": "Normal Çağrılamaz veya Kapalı Koyulamaz. Önce kontrol ettiğin tek canavarlar 2 Savunma Pozisyonundaki canavarken (elinden) Özel Çağrılmalıdır. Bu kartı Özel Çağırdığın tur Senkro Çağırma yapamazsın."}
+{"id": 95642274, "desc": "Elini göster, 1 kart seç ve onu Desteye karıştır."}
+{"id": 95697223, "desc": "Kontrol ettiğin ve bu tur Özel Çağrılmış 1 Ejderha Türü canavarı hedefle; rakibinin şu anda kontrol ettiği ve bu tur Özel Çağrılmış her canavar için, bu tur her Savaş Aşamasında 1 ek saldırı kazanır."}
+{"id": 95727991, "desc": "Her turda bir kez: 1 canavarı kurban edebilirsin; rakibine kurban edilen canavarın sahadaki SAL değerinin yarısı kadar hasar ver."}
+{"id": 95744531, "desc": "Sahadaki bu açık kartın kontrolü rakibine geçtiğinde, Yaşam Puanlarını 3000 puan artır. Bu efekt, bu kart sahada açık kaldığı sürece yalnızca bir kez kullanılabilir."}
+{"id": 95784434, "desc": "Yalnızca bir Sürüngen Türü canavara kuşandır. Her turda bir kez, kuşanmış canavar savaşta yok edilecekse yok edilmez. Bu efekt her uygulandığında kuşanmış canavar Hasar Adımının sonunda 300 SAL kazanır."}
+{"id": 95788410, "desc": "Kar tarlalarında yaşayan, dev kulaklı, süper duyarlı, kartopu şeklinde mutant bir ejderha! Kimsenin kaçma şansı yok."}
+{"id": 95943058, "desc": "Ana Aşama 1'inde: Bu kartı sahadan sürgün edip sonra kontrol ettiğin 1 İblis canavarını hedefleyebilirsin; o hedef sen onu açık kontrol ettiğin sürece her Savaş Aşamasında ikinci bir saldırı yapabilir. Her turda bir kez, bu kart bu efekti aktifleştirmek için sürgün edildikten sonraki ikinci Bekleme Aşamanda: Bu kartı Saldırı Pozisyonunda Özel Çağır."}
+{"id": 95956346, "desc": "Bu kart savaşta yok edilip Mezarlığa gönderildiğinde: Destenden SAL değeri 1500 veya daha az olan 1 IŞIK canavarı Saldırı Pozisyonunda Özel Çağırabilirsin."}
+{"id": 96005454, "desc": "Bu ejderha keskin dişleriyle sayısız avı devirmiştir. Çok hızlı saldırır, çünkü önce saldırmazsa karşı saldırıya açık kalır."}
+{"id": 96008713, "desc": "Rakibin 2 veya daha fazla açık canavar kontrol ederken ve sen bir canavar kontrol ederken rakibin bir canavarı saldırı ilan ettiğinde: Rakibinin kontrol ettiği, saldıran canavar hariç 1 açık canavarı hedefle; o açık canavarın kontrolünü al (Savaş Aşamasının sonuna kadar) ve öyle yaparsan saldırı hedefini ona çevir ve hasar hesaplaması yap."}
+{"id": 96146814, "desc": "Bu kartı Mezarlığından sürgün edip sonra sahadaki 1 canavarı hedefleyebilirsin; savaş pozisyonunu değiştir."}
+{"id": 96148285, "desc": "Yalnızca rakibinin sahasına bir canavar Özel Çağrıldığında aktifleştir. Her oyuncu elinden Seviye 4 veya daha düşük 1 canavarı Özel Çağırabilir."}
+{"id": 96182448, "desc": "Bu kart bir \"Nitro\" Senkro Canavarının Senkro Çağırması için Mezarlığa gönderilirse: 1 kart çek."}
+{"id": 96300057, "desc": "Her turda bir kez şunlardan birini yapabilirsin: Kontrol ettiğin 1 \"V-Tiger Jet\" kartını hedefle; bu kartı o hedefe kuşandır VEYA: Bu kartın kuşanmasını bozup onu Özel Çağır. Kuşanmış canavar savaşta veya kart efektiyle yok edilecekse, bunun yerine bu kartı yok et. Kuşanmış canavar 400 SAL/SAV kazanır."}
+{"id": 96316857, "desc": "Bekleme Aşamanda, 300 Yaşam Puanı ödeyerek Mezarlığındaki Canavar olmayan 1 kartı seç ve Destenin en altına geri döndür."}
+{"id": 96355986, "desc": "Saldıran 1 canavarın SAL değeri kadar Yaşam Puanını artır."}
+{"id": 96363153, "desc": "Destenden 1 \"Synchron\" Tuner'ı eline ekle, sonra Destenin en üstteki kartını Mezarlığa gönder."}
+{"id": 96420087, "desc": "Bu kart \"Dark Master - Zorc\" Ritüel Çağırmak için kullanılır. Ayrıca elinden veya sahandan toplam Seviyeleri 8 veya daha fazla olan canavarları kurban etmelisin."}
+{"id": 96501677, "desc": "Senin sahanda başka bir Hayvan Türü canavar varsa bu karta saldırılamaz. Her turda bir kez, rakibinin sahasındaki 1 canavarın SAV değerini bu turun sonuna kadar 0 yapabilirsin."}
+{"id": 96553688, "desc": "Elinden 1 \"Phoenixian Cluster Amaryllis\" Özel Çağırmak için bu açık kartı Mezarlığa gönderebilirsin."}
+{"id": 96561011, "desc": "Normal Çağrılamaz/Kapalı Koyulamaz. 1 \"Red-Eyes Black Dragon\" kurban edilerek (elinden) Özel Çağrılmalıdır. Mezarlığındaki her Ejderha canavarı için 300 SAL kazanır."}
+{"id": 96606246, "desc": "Bu kart Normal Çağrıldığında: Elinden veya Mezarlığından Seviye 4 veya daha düşük 1 \"Performapal\" canavarını Özel Çağırabilirsin."}
+{"id": 96622984, "desc": "Her turda bir kez: Rakibinin kontrol ettiği 1 açık canavarı hedefleyebilirsin; üzerine 1 Avcı Sayacı yerleştir ve Seviye 2 veya daha yüksekse, Avcı Sayacı olduğu sürece Seviye 1 olur. Hasar Adımının başında, bu kart eşit veya daha düşük Seviyeye sahip bir canavarla savaştığında: O canavarı yok edebilirsin, sonra bu kartın Seviyesini yok edilen canavarın orijinal Seviyesi kadar artır."}
+{"id": 96765646, "desc": "Mezarlığındaki 1 Normal Canavarı hedefle; onu Özel Çağır, ancak bu turun Bitiş Aşamasında onu yok et."}
+{"id": 96851799, "desc": "Yoluna çıkan her şeye çarpan, son derece sıcak bir alev yaratığı."}
+{"id": 96890582, "desc": "Elindeki her kart için bu kartın SAL ve SAV değerlerini 400 puan azalt."}
+{"id": 96907086, "desc": "Bir \"Earthbound Immortal\" canavarı kontrol ediyorsan: Rakibinin kontrol ettiği tüm Büyü ve Tuzakları yok et."}
+{"id": 97007933, "desc": "1 Tuner + 1 veya daha fazla Tuner olmayan canavar\nBu kart Savunma Pozisyonundaki bir canavara saldırırsa, rakibine delici savaş hasarı ver. \"Hi-Speedroid Kendama\"nın aşağıdaki efektlerinin her birini turda yalnızca bir kez kullanabilirsin.\n● Mezarlığından 1 Makine Türü canavarı sürgün edebilirsin; rakibine 500 hasar ver.\n● Bu kart Mezarlığındaysa ve hiç kart kontrol etmiyorsan: Bu kartı Özel Çağırabilirsin. Bu efekti aktifleştirdiğin tur Normal Çağırma/Kapalı Koyma yapamazsın."}
+{"id": 97017120, "desc": "Bu kart savaşta yok edilip Mezarlığa gönderildiğinde: Destenden SAL değeri 1500 veya daha az olan 1 TOPRAK canavarı Saldırı Pozisyonunda Özel Çağırabilirsin."}
+{"id": 97021916, "desc": "Bu kart her tur ilk kez savaşta yok edilecekken yok edilmez."}
+{"id": 97023549, "desc": "Buz üstünde bir güzellik timsali olan bu görkemli savaşçı, şık Accel Slicer saldırısıyla rakiplerini paramparça eder."}
+{"id": 97077563, "desc": "Bu kartı Mezarlığındaki 1 canavarı hedefleyerek aktifleştir; o hedefi Saldırı Pozisyonunda Özel Çağır. Bu kart sahadan ayrıldığında, o canavarı yok et. O canavar yok edildiğinde, bu kartı yok et."}
+{"id": 97151365, "desc": "Rakibinin kontrol ettiği bir canavar her saldırdığında veya saldırıya uğradığında, Hasar Adımının sonunda bu karta 1 Kapı Sayacı yerleştir. Ana Aşamanda: Bu kartı Mezarlığa gönderebilirsin; elinden Seviyesi bu karttaki Kapı Sayacı sayısına eşit veya ondan düşük olan 1 canavarı Özel Çağır."}
+{"id": 97168905, "desc": "Kontrol ettiğin 1 açık Saldırı Pozisyonundaki canavarı hedefle; rakibin 1 kart çeker, ayrıca o canavar bu turun sonuna kadar 1000 SAL kazanır ve öyle olursa bu tur her Savaş Aşamasında canavarlara en fazla 2 saldırı yapabilir. Bu tur saldırırsa veya saldırıya uğrarsa, rakibin o saldırıdan savaş hasarı almaz."}
+{"id": 97169186, "desc": "Rakibinin kontrol ettiği en yüksek SAV değerine sahip o 1 açık canavarı yok et (eşitlik varsa senin seçimin)."}
