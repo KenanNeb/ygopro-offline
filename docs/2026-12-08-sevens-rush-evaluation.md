@@ -1,0 +1,67 @@
+# Sevens (Rush Duel): qiymətləndirmə
+
+Anime Games dizaynının 6-cı mərhələsi. Sual: bizim mühərrikdə Sevens duelləri oynana bilərmi, və nə qədər iş tələb edir?
+
+## Nə var
+
+- **Kartlar**: Project Ignis BabelCDB `cards-rush.cdb`: 3 668 Rush kartı (ID 160 000 000+), bizim
+  ID aralıqları ilə toqquşmur.
+- **Skriptlər**: Project Ignis CardScripts `rush/`: 3 251 skript, `proc_rush.lua` (Legend, Rush
+  qaydaları) və `proc_maximum.lua` (Maximum Çağırma). Lisenziya anime kartları ilə eynidir (AGPL-3.0).
+- **TDOANE**: Rush kartı yoxdur (`ot` yalnız 0–4). Yalnız `textures/rush.png` nişanı var.
+
+## Ölçmə: skriptlər bizim uyğunluq qatında yüklənirmi?
+
+Rush skriptlərini anime kartları kimi (`build_bundle.convert_card`) çevirib `script_check` ilə yoxladım:
+
+```
+TOTAL 3668 FAIL 361
+```
+
+- 355 xəta `Duel.LoadCardScriptAlias` ilə bağlıdır: bizim shim onu `LoadCardScript`-ə yönləndirir, amma
+  alias kartının cədvəl adını düzəltmir. Bu **asan** düzəlir.
+- 4 kartın skripti yoxdur (436 Normal canavar skriptsizdir, bu normaldır).
+- 3 xəta parametr tipi ilə bağlıdır.
+
+Shim düzəlişindən sonra yükləmə ≈ 99.8% olacaq. **Amma yüklənmək düzgün oynamaq demək deyil**: bütün
+Rush skriptləri mühərrikin Rush rejimində işlədiyini fərz edir.
+
+## Mühərrikdə çatışmayanlar
+
+EDOPro Rush rejimini duel bayraqları ilə qurur:
+`DUEL_MODE_RUSH = 3_COLUMNS_FIELD | NO_MAIN_PHASE_2 | NO_STANDBY_PHASE | 1ST_TURN_DRAW |
+INVERTED_QUICK_PRIORITY | DRAW_UNTIL_5 | NO_HAND_LIMIT | UNLIMITED_SUMMONS | TRIGGER_ONLY_IN_LOCATION |
+EXTRA_DECK_RITUAL`. Bizim ocgcore-da (`common.h`) bunların **heç biri yoxdur**.
+
+| İş | Harada | Çətinlik |
+|---|---|---|
+| 3 sütunlu sahə (yalnız orta 3 canavar və 3 Büyü/Tuzaq zonası) | ocgcore `field.cpp` (boş zona sayı), klient sahə rəsmi və kliklər | Orta |
+| Standby və Main Phase 2 yoxdur, ilk turda çəkmə | ocgcore `processor.cpp` faza ardıcıllığı | Asan |
+| Çəkmə Aşamasında 5 karta qədər çəkmə, əl limiti yoxdur | ocgcore `processor.cpp` | Asan |
+| Limitsiz Normal Çağırma | ocgcore `field.cpp` / `operations.cpp` (summon count) | Asan |
+| Tərs Hızlı Efekt prioriteti | ocgcore zəncir prioriteti | Orta |
+| Trigger yalnız öz yerində | ocgcore trigger yoxlaması | Orta |
+| Maximum Çağırma: 3 kart bir canavar kimi (`TYPE_MAXIMUM 0x8000`, `SUMMON_TYPE_MAXIMUM`) | `proc_maximum.lua` + klientdə 3 kartı birləşmiş göstərmək | Çətin |
+| Legend: destedə hər növdən 1 Legend (`EFFECT_IS_LEGEND`) | deste yoxlaması (`deck_manager`) + kartda "L" nişanı | Asan |
+| Rush deste qaydaları: 40–60 kart, Ekstra 0–15 | `deck_manager` | Asan |
+| Otaq ayarı: "Rush Duel" rejimi, duel bayrağı serverə və core-a | `netserver`, `single_duel`, Host menyusu | Orta |
+| Sevens personaj desteleri (Yuga, Luke, Gakuto, Romin və s.) | `tools/decks`, Yugipedia | Orta |
+
+## Qiymət
+
+Bütövlükdə **böyük iş** (təxminən Anime Games-in uyğunluq qatı qədər): ocgcore-da 8 qayda bayrağı,
+klientdə 3 sütunlu sahə və Maximum görünüşü, deste qaydaları, rejim seçimi, desteler.
+
+Risk: Maximum Çağırma klientdə ən çətin hissədir. EDOPro onu 3 ayrı kart kimi saxlayır, ekranda isə
+birləşmiş göstərir. Bizim klientdə bu sıfırdan yazılmalıdır.
+
+## Tövsiyə olunan addımlar
+
+1. `LoadCardScriptAlias` shim-ini düzəlt, `script_check` ilə ≥99% (asan, 1 saat).
+2. ocgcore: `DUEL_MODE_RUSH` bayraqları (faza, çəkmə, çağırma limiti, 3 sütun), mövcud duellərə təsirsiz
+   (bayraq yalnız Rush otağında qoyulur). Test: Rush otağında iki bot və ya iki klient dueli.
+3. Klient: 3 sütunlu sahə, Legend nişanı, Rush deste qaydaları, Host menyusunda "Rush" rejimi.
+4. Maximum Çağırma (klient görünüşü).
+5. Sevens desteleri və Anime Games menyusunda Sevens seriyası.
+
+Hər addım ayrıca işləyir: 1–3-dən sonra Maximum kartları olmadan Rush dueli oynamaq olar.
