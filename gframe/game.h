@@ -112,6 +112,7 @@ struct Config {
 	int music_volume{ 50 };
 	int music_mode{ 1 };
 	bool window_maximized{ false };
+	bool fullscreen{ false };
 	int window_width{ GAME_WINDOW_WIDTH };
 	int window_height{ GAME_WINDOW_HEIGHT };
 	int resize_popup_menu{ 0 };
@@ -284,6 +285,7 @@ public:
 	static void FixMacOSBundleWorkingDirectory();
 	void SetWindowsIcon();
 	void SetWindowsScale(float scale);
+	void SetFullscreen(bool on);
 	void FlashWindow();
 	void SetCursor(irr::gui::ECURSOR_ICON icon);
 
@@ -432,6 +434,7 @@ public:
 	irr::gui::IGUIScrollBar* scrTabSystem{};
 	irr::gui::IGUICheckBox* chkIgnoreDeckChanges{};
 	irr::gui::IGUICheckBox* chkAutoSearch{};
+	irr::gui::IGUICheckBox* chkFullscreen{};
 	irr::gui::IGUICheckBox* chkMultiKeywords{};
 	irr::gui::IGUICheckBox* chkPreferExpansionScript{};
 	irr::gui::IGUICheckBox* chkSwapYesNoButton{};
@@ -936,6 +939,7 @@ extern Game* mainGame;
 #define LISTBOX_LOG					351
 #define SCROLL_CARDTEXT				352
 #define CHECKBOX_AUTO_SEARCH		360
+#define CHECKBOX_FULLSCREEN			395
 #define CHECKBOX_ENABLE_SOUND		361
 #define CHECKBOX_ENABLE_MUSIC		362
 #define SCROLL_VOLUME				363

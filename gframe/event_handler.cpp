@@ -1803,6 +1803,10 @@ bool ClientField::OnCommonEvent(const irr::SEvent& event) {
 		}
 		case irr::gui::EGET_CHECKBOX_CHANGED: {
 			switch(id) {
+			case CHECKBOX_FULLSCREEN: {
+				mainGame->SetFullscreen(mainGame->chkFullscreen->isChecked());
+				return true;
+			}
 			case CHECKBOX_AUTO_SEARCH: {
 				mainGame->gameConf.auto_search_limit = mainGame->chkAutoSearch->isChecked() ? 0 : -1;
 				if(mainGame->is_building && !mainGame->is_siding)
@@ -2016,7 +2020,17 @@ bool ClientField::OnCommonEvent(const irr::SEvent& event) {
 			return true;
 			break;
 		}
+		case irr::KEY_F11: {
+			if(!event.KeyInput.PressedDown)
+				mainGame->SetFullscreen(!mainGame->gameConf.fullscreen);
+			return true;
+			break;
+		}
 		case irr::KEY_ESCAPE: {
+			if(mainGame->gameConf.fullscreen && !event.KeyInput.PressedDown) {
+				mainGame->SetFullscreen(false);
+				return true;
+			}
 			if(!mainGame->HasFocus(irr::gui::EGUIET_EDIT_BOX))
 				mainGame->device->minimizeWindow();
 			return true;

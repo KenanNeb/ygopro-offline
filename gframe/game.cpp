@@ -1,3 +1,11 @@
+#if !defined(_WIN32) && !defined(__APPLE__)
+#include <X11/Xlib.h>
+#undef None
+#undef Status
+#undef Bool
+#undef True
+#undef False
+#endif
 #include "config.h"
 #include "game.h"
 #include "CGUITTFont.h"
@@ -227,6 +235,10 @@ bool Game::Initialize() {
 		hWnd = reinterpret_cast<HWND>(exposedData.OpenGLWin32.HWnd);
 #endif
 	SetWindowsIcon();
+	if(gameConf.fullscreen) {
+		gameConf.fullscreen = false;
+		SetFullscreen(true);
+	}
 	//main menu
 	wchar_t strbuf[256];
 	myswprintf(strbuf, L"YGOPro Version:%X.0%X.%X", (PRO_VERSION & 0xf000U) >> 12, (PRO_VERSION & 0x0ff0U) >> 4, PRO_VERSION & 0x000fU);
@@ -522,6 +534,8 @@ bool Game::Initialize() {
 	btnWinResizeM = env->addButton(irr::core::rect<irr::s32>(posX + 150, posY, posX + 180, posY + 25), tabSystem, BUTTON_WINDOW_RESIZE_M, dataManager.GetSysString(1284));
 	btnWinResizeL = env->addButton(irr::core::rect<irr::s32>(posX + 185, posY, posX + 215, posY + 25), tabSystem, BUTTON_WINDOW_RESIZE_L, dataManager.GetSysString(1285));
 	btnWinResizeXL = env->addButton(irr::core::rect<irr::s32>(posX + 220, posY, posX + 250, posY + 25), tabSystem, BUTTON_WINDOW_RESIZE_XL, dataManager.GetSysString(1286));
+	posY += 30;
+	chkFullscreen = env->addCheckBox(gameConf.fullscreen, irr::core::rect<irr::s32>(posX, posY, posX + chkBoxLabelWidth, posY + 25), tabSystem, CHECKBOX_FULLSCREEN, dataManager.GetSysString(1491));
 	posY += 30;
 	chkResizePopupMenu = env->addCheckBox(gameConf.resize_popup_menu > 0, irr::core::rect<irr::s32>(posX, posY, posX + 110, posY + 25), tabSystem, CHECKBOX_RESIZE_POPUP_MENU, dataManager.GetSysString(1386));
 	scrResizePopupMenu = env->addScrollBar(true, irr::core::rect<irr::s32>(posX + 115, posY + 4, posX + 250, posY + 21), tabSystem, SCROLL_RESIZE_POPUP_MENU);
@@ -1682,6 +1696,8 @@ void Game::LoadConfig(const char* file) {
 			gameConf.swap_yes_no_button = std::strtol(valbuf, nullptr, 10) > 0;
 		} else if(!std::strcmp(strbuf, "window_maximized")) {
 			gameConf.window_maximized = std::strtol(valbuf, nullptr, 10) > 0;
+		} else if(!std::strcmp(strbuf, "fullscreen")) {
+			gameConf.fullscreen = std::strtol(valbuf, nullptr, 10) > 0;
 		} else if(!std::strcmp(strbuf, "window_width")) {
 			gameConf.window_width = std::strtol(valbuf, nullptr, 10);
 		} else if(!std::strcmp(strbuf, "window_height")) {
@@ -1810,6 +1826,7 @@ void Game::SaveConfig() {
 	std::fprintf(fp, "prefer_expansion_script = %d\n", gameConf.prefer_expansion_script);
 	std::fprintf(fp, "swap_yes_no_button = %d\n", (chkSwapYesNoButton->isChecked() ? 1 : 0));
 	std::fprintf(fp, "window_maximized = %d\n", (gameConf.window_maximized ? 1 : 0));
+	std::fprintf(fp, "fullscreen = %d\n", (gameConf.fullscreen ? 1 : 0));
 	std::fprintf(fp, "window_width = %d\n", gameConf.window_width);
 	std::fprintf(fp, "window_height = %d\n", gameConf.window_height);
 	std::fprintf(fp, "resize_select_window = %d\n", (chkResizeSelectWindow->isChecked() ? 1 : 0));
@@ -2166,7 +2183,7 @@ void Game::OnResize() {
 	if(GetWindowPlacement(hWnd, &plc))
 		gameConf.window_maximized = (plc.showCmd == SW_SHOWMAXIMIZED);
 #endif // _WIN32
-	if(!gameConf.window_maximized) {
+	if(!gameConf.window_maximized && !gameConf.fullscreen) {
 		gameConf.window_width = window_size.Width;
 		gameConf.window_height = window_size.Height;
 	}
@@ -2584,8 +2601,54 @@ void Game::SetWindowsIcon() {
 #endif
 }
 void Game::SetWindowsScale(float scale) {
+	if(gameConf.fullscreen)
+		SetFullscreen(false);
 	device->restoreWindow();
 	device->setWindowSize(irr::core::dimension2du(GAME_WINDOW_WIDTH * scale, GAME_WINDOW_HEIGHT * scale));
+}
+// Borderless window that covers the whole monitor; F11 or the System tab switches it.
+void Game::SetFullscreen(bool on) {
+	if(on == gameConf.fullscreen)
+		return;
+#ifdef _WIN32
+	static WINDOWPLACEMENT saved_placement{ sizeof(WINDOWPLACEMENT) };
+	static LONG_PTR saved_style = 0;
+	if(on) {
+		GetWindowPlacement(hWnd, &saved_placement);
+		saved_style = GetWindowLongPtrW(hWnd, GWL_STYLE);
+		MONITORINFO mi{ sizeof(MONITORINFO) };
+		GetMonitorInfoW(MonitorFromWindow(hWnd, MONITOR_DEFAULTTONEAREST), &mi);
+		SetWindowLongPtrW(hWnd, GWL_STYLE, (saved_style & ~WS_OVERLAPPEDWINDOW) | WS_POPUP);
+		SetWindowPos(hWnd, HWND_TOP, mi.rcMonitor.left, mi.rcMonitor.top,
+		             mi.rcMonitor.right - mi.rcMonitor.left, mi.rcMonitor.bottom - mi.rcMonitor.top,
+		             SWP_NOOWNERZORDER | SWP_FRAMECHANGED | SWP_SHOWWINDOW);
+	} else {
+		SetWindowLongPtrW(hWnd, GWL_STYLE, saved_style ? saved_style : (WS_OVERLAPPEDWINDOW | WS_VISIBLE));
+		if(saved_placement.length)
+			SetWindowPlacement(hWnd, &saved_placement);
+		SetWindowPos(hWnd, nullptr, 0, 0, 0, 0,
+		             SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_FRAMECHANGED);
+	}
+#elif !defined(__APPLE__)
+	irr::video::SExposedVideoData data = driver->getExposedVideoData();
+	Display* dpy = static_cast<Display*>(data.OpenGLLinux.X11Display);
+	Window win = static_cast<Window>(data.OpenGLLinux.X11Window);
+	if(dpy && win) {
+		XEvent ev{};
+		ev.xclient.type = ClientMessage;
+		ev.xclient.window = win;
+		ev.xclient.message_type = XInternAtom(dpy, "_NET_WM_STATE", 0);
+		ev.xclient.format = 32;
+		ev.xclient.data.l[0] = on ? 1 : 0;
+		ev.xclient.data.l[1] = static_cast<long>(XInternAtom(dpy, "_NET_WM_STATE_FULLSCREEN", 0));
+		ev.xclient.data.l[3] = 1;
+		XSendEvent(dpy, DefaultRootWindow(dpy), 0, SubstructureRedirectMask | SubstructureNotifyMask, &ev);
+		XFlush(dpy);
+	}
+#endif
+	gameConf.fullscreen = on;
+	if(chkFullscreen)
+		chkFullscreen->setChecked(on);
 }
 void Game::FlashWindow() {
 #ifdef _WIN32
