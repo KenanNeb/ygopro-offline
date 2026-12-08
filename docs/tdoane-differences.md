@@ -24,13 +24,13 @@ Kart datası (`cards.cdb`, `script/`, `pics/`) artıq bizdə var. Burada yalnız
 | # | Xüsusiyyət | Nə edir | Bizdə | Çətinlik |
 |---|---|---|---|---|
 | 1 | **Kart mətnləri DE / FR / ES** | `MultiLanguage/<dil>/cards.cdb` + `strings.conf`: almanca, fransızca, ispanca kart adları və effektləri | **Edildi**: `tools/i18n/import_tdoane.py` → `locales/{de,fr,es}/cards.cdb` (~13 900 kart hər dildə) | Asan |
-| 2 | **Tam ekran** (`fullscreen`) | Oyunu tam ekranda açır | Yalnız `window_maximized` | **Asan**: Irrlicht `createDevice` parametri + ayar düyməsi |
-| 3 | **GUI dəriləri** (`skins/`, `skin_index`) | Düymə, pəncərə və menyunun görünüşünü `skin.xml` ilə dəyişir | Yoxdur | **Orta**: Irrlicht üçün skin loader (CGUISkinSystem) əlavə etmək lazımdır |
-| 4 | **Profil çərçivələri** (`textures/borders/`, 354 fayl) | Oyunçu adı/LP panelinin ətrafında bəzəkli çərçivə | Yoxdur | **Orta**: çərçivəni seçmək və şəbəkədə rəqibə göndərmək (bizim personaj mesajı kimi) |
+| 2 | **Tam ekran** (`fullscreen`) | Oyunu tam ekranda açır | **Edildi**: F11 və Settings → Fullscreen | Asan |
+| 3 | **GUI dəriləri** (`skins/`, `skin_index`) | Düymə, pəncərə və menyunun görünüşünü `skin.xml` ilə dəyişir | **Edildi**: Settings → GUI skin (`gframe/image_skin.cpp`) | Orta |
+| 4 | **Profil çərçivələri** (`textures/borders/`, 354 fayl) | Oyunçu adı/LP panelinin ətrafında bəzəkli çərçivə | **Edildi**: Settings → Profile frame, LAN-da rəqibə də görünür | Orta |
 | 5 | **Reytinq nişanları** (`textures/ranks/`, 21 fayl) | Onlayn reytinqə görə oyunçunun adının yanında nişan | Yoxdur | **Çətin / lazımsız**: TDOANE serverinin reytinq sistemi tələb olunur. Oflayn variantda yerli statistikaya görə (qələbə sayı) mümkündür |
 | 6 | **Avatar, Gold/Platinum Member** | Onlayn hesabın şəkli və üzvlük nişanı | Yoxdur | **Lazımsız**: onlayn hesab və ödənişli üzvlük, oflayn versiyaya aid deyil |
 | 7 | **HTTP (SFML Http)** | Server siyahısı, yeniləmə, hesab yoxlaması | Yoxdur | **Lazımsız**: hamısı TDOANE serverlərinə bağlıdır (158.69.x) |
-| 8 | **Legend / Rush işarələri** (`legend.png`, `rush.png`) | Kartın üstündə "L" (Duel Links Legend) və "RUSH" nişanı | Yoxdur | **Asan**, amma TDOANE bazasında Rush kartı yoxdur (`ot` yalnız 0–4). Sevens planında lazım olsa əlavə olunar |
+| 8 | **Legend / Rush işarələri** (`legend.png`, `rush.png`) | Kartın üstündə "L" (Duel Links Legend) və "RUSH" nişanı | **Edildi**: deste redaktorunda və kart şəklində "L" və "RUSH" nişanları | Asan |
 | 9 | **Kart sahəsi variantları** (`field-transparent2/3`) | Şəffaf sahə fonu | Qismən: upstream yalnız əsas variantı seçir | **Asan**: ayarda seçim |
 
 ## Tövsiyə

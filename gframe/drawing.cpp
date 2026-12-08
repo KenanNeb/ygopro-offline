@@ -1430,6 +1430,20 @@ void Game::DrawThumb(const CardDataC* cp, irr::core::vector2di pos, const LFList
 		otloc = irr::core::recti(pos.X + 7, pos.Y + 50 * yScale, pos.X + 37 * xScale, pos.Y + 65 * yScale);
 	}
 	driver->draw2DImage(img, dragloc, irr::core::rect<irr::s32>(0, 0, size.Width, size.Height), 0, 0, true);
+	// Rush Duel marks (TDOANE textures): "L" for Legend cards top right, "RUSH" bottom right
+	if((cp->ot & CardDataC::OT_LEGEND) && imageManager.tLegend) {
+		irr::core::recti r(dragloc.LowerRightCorner.X - dragloc.getWidth() * 2 / 5, dragloc.UpperLeftCorner.Y,
+		                   dragloc.LowerRightCorner.X, dragloc.UpperLeftCorner.Y + dragloc.getWidth() * 2 / 5);
+		auto ls = imageManager.tLegend->getOriginalSize();
+		driver->draw2DImage(imageManager.tLegend, r, irr::core::recti(0, 0, ls.Width, ls.Height), 0, 0, true);
+	}
+	if((cp->ot & CardDataC::OT_RUSH) && imageManager.tRush) {
+		irr::s32 w = dragloc.getWidth() / 2;
+		irr::core::recti r(dragloc.LowerRightCorner.X - w, dragloc.LowerRightCorner.Y - w / 2,
+		                   dragloc.LowerRightCorner.X, dragloc.LowerRightCorner.Y);
+		auto rs = imageManager.tRush->getOriginalSize();
+		driver->draw2DImage(imageManager.tRush, r, irr::core::recti(0, 0, rs.Width, rs.Height), 0, 0, true);
+	}
 	auto lfit = lflist->content.find(lcode);
 	if (lfit != lflist->content.end()) {
 		switch(lfit->second) {

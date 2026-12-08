@@ -67,6 +67,8 @@ public:
 	irr::video::ITexture* tChain;
 	irr::video::ITexture* tNumber;
 	irr::video::ITexture* tLPFrame;
+	irr::video::ITexture* tLegend{};
+	irr::video::ITexture* tRush{};
 	irr::video::ITexture* tLPBar;
 	irr::video::ITexture* tMask;
 	irr::video::ITexture* tEquip;

@@ -412,6 +412,12 @@ bool Game::Initialize() {
 	showingcode = 0;
 	imgCard->setScaleImage(true);
 	imgCard->setUseAlphaChannel(true);
+	// Legend mark on the big card picture (Rush Duel)
+	imgCardLegend = env->addImage(irr::core::rect<irr::s32>(10 + CARD_IMG_WIDTH - 40, 9, 10 + CARD_IMG_WIDTH, 9 + 40), wCardImg);
+	imgCardLegend->setScaleImage(true);
+	imgCardLegend->setUseAlphaChannel(true);
+	imgCardLegend->setImage(imageManager.tLegend);
+	imgCardLegend->setVisible(false);
 	//phase
 	wPhase = env->addStaticText(L"", irr::core::rect<irr::s32>(480, 310, 855, 330));
 	wPhase->setVisible(false);
@@ -1906,6 +1912,8 @@ void Game::ShowCardInfo(int code, bool resize) {
 	auto cit = _datas.find(code);
 	bool is_valid = (cit != _datas.end());
 	imgCard->setImage(imageManager.GetTexture(code, true));
+	if(imgCardLegend)
+		imgCardLegend->setVisible(is_valid && (cit->second.ot & CardDataC::OT_LEGEND) && imageManager.tLegend);
 	if (is_valid) {
 		auto& cd = cit->second;
 		myswprintf(formatBuffer, L"%ls[%08d]", dataManager.GetName(cd.get_original_code()), cd.get_original_code());
@@ -2393,6 +2401,11 @@ void Game::OnResize() {
 
 	wCardImg->setRelativePosition(ResizeCardImgWin(1, 1, 20, 18));
 	imgCard->setRelativePosition(ResizeCardImgWin(10, 9, 0, 0));
+	if(imgCardLegend) {
+		auto ir = imgCard->getRelativePosition();
+		irr::s32 lw = ir.getWidth() * 2 / 9;
+		imgCardLegend->setRelativePosition(irr::core::recti(ir.LowerRightCorner.X - lw, ir.UpperLeftCorner.Y, ir.LowerRightCorner.X, ir.UpperLeftCorner.Y + lw));
+	}
 	wInfos->setRelativePosition(Resize(1, 275, 301, 639));
 	stName->setRelativePosition(irr::core::recti(10, 10, 300 * xScale - 13, 10 + 22));
 	lstLog->setRelativePosition(Resize(10, 10, 290, 290));

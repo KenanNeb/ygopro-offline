@@ -90,6 +90,12 @@ yalnız Card/Effect/Group qəbul edir.
 - Bu seriyaların destəsi seçiləndə otaq avtomatik "Rush Duel" kartları və 4 kartlıq əllə açılır.
 - Yoxlandı: ekranda Sevens → Yuga Ohdo → "Season 1 - Maximum" → Host: Rush Duel, əl 4, deste qəbul olunur.
 
+### Qalıqlar düzəldildi (2026-12-08)
+
+- Lua cədvəlini `Effect.SetLabelObject`-ə verən 3 kart (`160018042`, `160018053`, `160025047`) indi yüklənir
+  (shim cədvəli effektin yanında saxlayır). Rush rejimində 3665/3668: qalan 3 kartın EDOPro-da da skripti yoxdur.
+- Legend kartlarında "L", Rush kartlarında "RUSH" nişanı (TDOANE `textures/legend.png`, `rush.png`).
+
 ## Mühərrikdə çatışmayanlar
 
 EDOPro Rush rejimini duel bayraqları ilə qurur:

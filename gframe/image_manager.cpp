@@ -26,6 +26,8 @@ bool ImageManager::Initial() {
 	tNumber = driver->getTexture("textures/number.png");
 	tLPBar = driver->getTexture("textures/lp.png");
 	tLPFrame = driver->getTexture("textures/lpf.png");
+	tLegend = driver->getTexture("textures/legend.png");
+	tRush = driver->getTexture("textures/rush.png");
 	tMask = driver->getTexture("textures/mask.png");
 	tEquip = driver->getTexture("textures/equip.png");
 	tTarget = driver->getTexture("textures/target.png");

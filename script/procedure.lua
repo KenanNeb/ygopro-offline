@@ -2637,6 +2637,35 @@ function C.EnableUnsummonable(c)
 	c:RegisterEffect(e)
 end
 end
+do
+local G=_G
+local E=G.Effect
+-- EDOPro scripts keep a Lua table as an effect's label object ({function, function}); our engine
+-- only takes a Card, Effect or Group there, so tables are kept beside the effect instead
+if not E.edo_table_label then
+	E.edo_table_label=true
+	local labels=G.setmetatable({},{__mode="k"})
+	local set,get,clone=E.SetLabelObject,E.GetLabelObject,E.Clone
+	function E.SetLabelObject(e,obj)
+		if G.type(obj)=="table" and G.getmetatable(obj)==nil then
+			labels[e]=obj
+			return
+		end
+		labels[e]=nil
+		return set(e,obj)
+	end
+	function E.GetLabelObject(e)
+		local t=labels[e]
+		if t~=nil then return t end
+		return get(e)
+	end
+	function E.Clone(e)
+		local ne=clone(e)
+		if labels[e]~=nil then labels[ne]=labels[e] end
+		return ne
+	end
+end
+end
 
 EDO_LIBS["archetype_setcode_constants.lua"]=function() local _ENV=EDO_ENV
 --[[

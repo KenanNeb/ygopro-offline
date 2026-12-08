@@ -442,6 +442,7 @@ public:
 	irr::gui::IGUICheckBox* chkFullscreen{};
 	irr::gui::IGUIComboBox* cbSkin{};
 	irr::gui::IGUIComboBox* cbBorder{};
+	irr::gui::IGUIImage* imgCardLegend{};
 	irr::gui::IGUIImage* imgBorder{};
 	std::vector<int> border_indexes;
 	void ShowBorderPreview();
