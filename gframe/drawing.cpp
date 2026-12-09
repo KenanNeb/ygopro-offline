@@ -893,18 +893,26 @@ void Game::DrawMisc() {
 		irr::core::recti p2size = frames[1] ? Resize(914, 29, 914, 46) : Resize(986, 31, 986, 50);
 		irr::core::recti p1clip = frames[0] ? Resize(402, 27, 524, 48) : Resize(327, 27, 630, 52);
 		irr::core::recti p2clip = frames[1] ? Resize(791, 27, 916, 48) : Resize(689, 27, 992, 52);
-		if(!dInfo.isTag || !dInfo.tag_player[0])
-			textFont->drawUstring(dInfo.hostname, p1size, 0xffffffff, false, false, &p1clip);
-		else
-			textFont->drawUstring(dInfo.hostname_tag, p1size, 0xffffffff, false, false, &p1clip);
-		if(!dInfo.isTag || !dInfo.tag_player[1]) {
-			auto cld = textFont->getDimension(dInfo.clientname);
-			p2size.UpperLeftCorner.X -= cld.Width;
-			textFont->drawUstring(dInfo.clientname, p2size, 0xffffffff, false, false, &p2clip);
-		} else {
-			auto cld = textFont->getDimension(dInfo.clientname_tag);
-			p2size.UpperLeftCorner.X -= cld.Width;
-			textFont->drawUstring(dInfo.clientname_tag, p2size, 0xffffffff, false, false, &p2clip);
+		const wchar_t* p1name = (!dInfo.isTag || !dInfo.tag_player[0]) ? dInfo.hostname : dInfo.hostname_tag;
+		const wchar_t* p2name = (!dInfo.isTag || !dInfo.tag_player[1]) ? dInfo.clientname : dInfo.clientname_tag;
+		textFont->drawUstring(p1name, p1size, 0xffffffff, false, false, &p1clip);
+		auto p1d = textFont->getDimension(p1name);
+		auto p2d = textFont->getDimension(p2name);
+		p2size.UpperLeftCorner.X -= p2d.Width;
+		textFont->drawUstring(p2name, p2size, 0xffffffff, false, false, &p2clip);
+		// rank badges: after my name, before the opponent's (both toward the middle of the screen)
+		irr::core::recti badge = Resize(0, 0, 20, 20);
+		irr::s32 bw = badge.getWidth(), bh = badge.getHeight(), gap = bw / 5;
+		for(int side = 0; side < 2; ++side) {
+			irr::video::ITexture* tex = imageManager.GetRank(rank_shown[side]);
+			if(!tex)
+				continue;
+			const auto& ns = side ? p2size : p1size;
+			irr::s32 x = side ? ns.UpperLeftCorner.X - gap - bw : ns.UpperLeftCorner.X + (irr::s32)p1d.Width + gap;
+			irr::s32 y = ns.UpperLeftCorner.Y + ((irr::s32)(side ? p2d.Height : p1d.Height) - bh) / 2;
+			auto ts = tex->getOriginalSize();
+			driver->draw2DImage(tex, irr::core::recti(x, y, x + bw, y + bh), irr::core::recti(0, 0, ts.Width, ts.Height),
+				side ? &p2clip : &p1clip, nullptr, true);
 		}
 	}
 	driver->draw2DRectangle(Resize(632, 10, 688, 30), 0x00000000, 0x00000000, 0xffffffff, 0xffffffff);

@@ -81,3 +81,30 @@ def test_every_character_has_every_voice_line():
     missing = [f"{c}/{lang}/{event}" for c, events in lines.items() for event, langs in events.items()
                for lang in langs if not (root / "characters" / c / "voice" / lang / f"{event}.mp3").is_file()]
     assert not missing, missing
+
+
+def profile(packet):
+    pos, cid, border = struct.unpack("<BBH", packet.data[:4])
+    return pos, cid, border
+
+
+def test_frame_and_rank_badge_relayed(server, clients):
+    # border field: low 10 bits frame (n = textures/borders/<n-1>.png), high 6 bits rank badge 1..21
+    host = clients(server)
+    join(host, "Host")
+    guest = clients(server)
+    join(guest, "Guest")
+    value = 3 | (17 << 10)
+    host.send(CTOS_CHARACTER, bytes([1]) + struct.pack("<H", value))
+    assert profile(guest.recv_until(STOC_CHARACTER)) == (0, 1, value)
+
+
+def test_out_of_range_rank_and_frame_are_dropped_separately(server, clients):
+    host = clients(server)
+    join(host, "Host")
+    guest = clients(server)
+    join(guest, "Guest")
+    host.send(CTOS_CHARACTER, bytes([0]) + struct.pack("<H", 5 | (40 << 10)))  # rank 40 does not exist
+    assert profile(guest.recv_until(STOC_CHARACTER)) == (0, 0, 5)
+    host.send(CTOS_CHARACTER, bytes([0]) + struct.pack("<H", 1010 | (2 << 10)))  # frame 1010 does not exist
+    assert profile(guest.recv_until(STOC_CHARACTER)) == (0, 0, 2 << 10)

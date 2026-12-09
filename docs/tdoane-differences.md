@@ -27,7 +27,7 @@ Kart datası (`cards.cdb`, `script/`, `pics/`) artıq bizdə var. Burada yalnız
 | 2 | **Tam ekran** (`fullscreen`) | Oyunu tam ekranda açır | **Edildi**: F11 və Settings → Fullscreen | Asan |
 | 3 | **GUI dəriləri** (`skins/`, `skin_index`) | Düymə, pəncərə və menyunun görünüşünü `skin.xml` ilə dəyişir | **Edildi**: Settings → GUI skin (`gframe/image_skin.cpp`) | Orta |
 | 4 | **Profil çərçivələri** (`textures/borders/`, 354 fayl) | Oyunçu adı/LP panelinin ətrafında bəzəkli çərçivə | **Edildi**: Settings → Profile frame, LAN-da rəqibə də görünür | Orta |
-| 5 | **Reytinq nişanları** (`textures/ranks/`, 21 fayl) | Onlayn reytinqə görə oyunçunun adının yanında nişan | Yoxdur | **Çətin / lazımsız**: TDOANE serverinin reytinq sistemi tələb olunur. Oflayn variantda yerli statistikaya görə (qələbə sayı) mümkündür |
+| 5 | **Reytinq nişanları** (`textures/ranks/`, 21 fayl) | Onlayn reytinqə görə oyunçunun adının yanında nişan | **Edildi (yerli)**: bu kompüterdə qazanılan duellərin sayına görə 21 pillə (`player_stats.conf`, `gframe/player_rank.cpp`); nişan adın yanında görünür, LAN-da rəqibə də göndərilir; Settings-də pillə və qələbə/məğlubiyyət sayı | Orta |
 | 6 | **Avatar, Gold/Platinum Member** | Onlayn hesabın şəkli və üzvlük nişanı | Yoxdur | **Lazımsız**: onlayn hesab və ödənişli üzvlük, oflayn versiyaya aid deyil |
 | 7 | **HTTP (SFML Http)** | Server siyahısı, yeniləmə, hesab yoxlaması | Yoxdur | **Lazımsız**: hamısı TDOANE serverlərinə bağlıdır (158.69.x) |
 | 8 | **Legend / Rush işarələri** (`legend.png`, `rush.png`) | Kartın üstündə "L" (Duel Links Legend) və "RUSH" nişanı | **Edildi**: deste redaktorunda və kart şəklində "L" və "RUSH" nişanları | Asan |

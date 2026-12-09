@@ -80,6 +80,7 @@ void ReplayMode::ReplayThread() {
 	mainGame->characterView.Request(0, 0);
 	mainGame->characterView.Request(1, 0);
 	mainGame->border_shown[0] = mainGame->border_shown[1] = -1;
+	mainGame->rank_shown[0] = mainGame->rank_shown[1] = 0;
 	std::vector<unsigned char> engineBuffer;
 	engineBuffer.resize(SIZE_MESSAGE_BUFFER);
 	is_continuing = true;

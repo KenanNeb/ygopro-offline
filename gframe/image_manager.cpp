@@ -1,4 +1,5 @@
 #include "image_manager.h"
+#include "player_rank.h"
 #include "image_utility.h"
 #include "game.h"
 #include <thread>
@@ -482,6 +483,20 @@ irr::video::ITexture* ImageManager::GetBorder(int index, bool mirrored) {
 	if(device->getFileSystem()->existFile(file))
 		tex = driver->getTexture(file);
 	tBorders[key] = tex;
+	return tex;
+}
+irr::video::ITexture* ImageManager::GetRank(int rank) {
+	if(rank < 1 || rank > RANK_COUNT)
+		return nullptr;
+	auto it = tRanks.find(rank);
+	if(it != tRanks.end())
+		return it->second;
+	char file[64];
+	RankTextureFile(rank, file, sizeof file);
+	irr::video::ITexture* tex = nullptr;
+	if(device->getFileSystem()->existFile(file))
+		tex = driver->getTexture(file);
+	tRanks[rank] = tex;
 	return tex;
 }
 }

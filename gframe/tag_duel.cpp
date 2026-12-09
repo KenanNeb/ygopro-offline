@@ -1800,8 +1800,7 @@ void TagDuel::SetCharacter(DuelPlayer* dp, uint8_t id, uint16_t border) {
 		return;  // observers have no character
 	if(id > CHARACTER_MAX_ID)
 		id = 0;
-	if(border > BORDER_MAX_ID)
-		border = 0;
+	border = SanitizeProfile(border);
 	characters[pos] = id;
 	borders[pos] = border;
 	STOC_Character scc;

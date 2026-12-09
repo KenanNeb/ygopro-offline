@@ -31,6 +31,8 @@ public:
 	irr::video::ITexture* GetTextureFromFile(const char* file, irr::s32 width, irr::s32 height);
 	// profile frame textures/borders/<index>.png, or "<index> 2.png" (mirrored, for the opponent); null when missing
 	irr::video::ITexture* GetBorder(int index, bool mirrored);
+	// rank badge textures/ranks/..., rank 1..21; null when missing or rank < 1
+	irr::video::ITexture* GetRank(int rank);
 	irr::video::IImage* GetImage(int code, irr::s32 targetWidth = 0, irr::s32 targetHeight = 0);
 	irr::video::ITexture* GetTexture(int code, irr::s32 width, irr::s32 height);
 	irr::video::ITexture* GetTexture(int code, bool fit = false);
@@ -42,6 +44,7 @@ public:
 
 	std::unordered_map<int, irr::video::ITexture*> tMap[2];
 	std::unordered_map<int, irr::video::ITexture*> tThumb;
+	std::unordered_map<int, irr::video::ITexture*> tRanks;
 	std::unordered_map<int, irr::video::ITexture*> tBorders;	// key index * 2 + mirrored, kept for the whole run
 	std::unordered_map<int, irr::video::ITexture*> tFields;
 	std::unordered_map<int, irr::video::ITexture*> tButton;

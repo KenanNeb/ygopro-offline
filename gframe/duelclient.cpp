@@ -259,6 +259,7 @@ void DuelClient::ClientEvent(bufferevent* bev, short events, void* ctx) {
 		mainGame->characterView.Request(0, 0);
 		mainGame->characterView.Request(1, 0);
 		mainGame->border_shown[0] = mainGame->border_shown[1] = -1;
+		mainGame->rank_shown[0] = mainGame->rank_shown[1] = 0;
 					mainGame->dInfo.isInDuel = false;
 					mainGame->dInfo.isFinished = false;
 					mainGame->is_building = false;
@@ -687,7 +688,7 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 		std::memcpy(&scc, pdata, len - 1 >= (int)sizeof scc ? sizeof scc : 2);
 		if(scc.pos < 4) {
 			room_characters[scc.pos] = scc.id <= CHARACTER_MAX_ID ? scc.id : 0;
-			room_borders[scc.pos] = scc.border <= BORDER_MAX_ID ? scc.border : 0;
+			room_borders[scc.pos] = SanitizeProfile(scc.border);
 			if(mainGame->dInfo.isStarted)
 				ApplyCharacters();
 		}
@@ -1335,6 +1336,17 @@ bool DuelClient::ClientAnalyze(unsigned char* msg, size_t len) {
 			else
 				myswprintf(vic_buf, L"%ls", dataManager.GetVictoryString(type));
 			mainGame->dInfo.vic_string = vic_buf;
+		}
+		// count my own duels (not replays, Single Mode or watching) for the rank badge
+		if(!mainGame->dInfo.isReplay && !mainGame->dInfo.isSingleMode && selftype < 4) {
+			int result = player == 2 ? 2 : (mainGame->LocalPlayer(player) == 0 ? 0 : 1);
+			int old_rank = mainGame->MyRank();
+			mainGame->gMutex.lock();
+			mainGame->RecordDuelResult(result);
+			mainGame->rank_shown[0] = mainGame->MyRank();
+			mainGame->gMutex.unlock();
+			if(mainGame->MyRank() != old_rank)
+				SendCharacter();
 		}
 		mainGame->showcard = 101;
 		mainGame->WaitFrameSignal(120);
@@ -4343,7 +4355,7 @@ void DuelClient::SendCharacter() {
 	unsigned char buf[3];
 	auto* p = buf;
 	BufferIO::Write<uint8_t>(p, mainGame->gameConf.character);
-	BufferIO::Write<uint16_t>(p, (uint16_t)(mainGame->gameConf.border + 1));
+	BufferIO::Write<uint16_t>(p, PackProfile((uint16_t)(mainGame->gameConf.border + 1), (uint16_t)mainGame->MyRank()));
 	SendBufferToServer(CTOS_CHARACTER, buf, sizeof buf);
 }
 void DuelClient::ApplyCharacters() {
@@ -4359,8 +4371,10 @@ void DuelClient::ApplyCharacters() {
 	}
 	mainGame->characterView.Request(0, mine);
 	mainGame->characterView.Request(1, room_characters[opponent]);
-	mainGame->border_shown[0] = selftype < 4 ? mainGame->gameConf.border : (int)room_borders[0] - 1;
-	mainGame->border_shown[1] = (int)room_borders[opponent] - 1;
+	mainGame->border_shown[0] = selftype < 4 ? mainGame->gameConf.border : ProfileFrame(room_borders[0]);
+	mainGame->border_shown[1] = ProfileFrame(room_borders[opponent]);
+	mainGame->rank_shown[0] = selftype < 4 ? mainGame->MyRank() : ProfileRank(room_borders[0]);
+	mainGame->rank_shown[1] = ProfileRank(room_borders[opponent]);
 }
 
 }

@@ -36,6 +36,7 @@
 /premake5.exe
 /ygopro
 /system.conf
+/player_stats.conf
 /build.log
 /lua/
 /miniaudio/

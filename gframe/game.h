@@ -3,6 +3,7 @@
 
 #include "config.h"
 #include "character_view.h"
+#include "player_rank.h"
 #include "mysignal.h"
 #include "client_field.h"
 #include "deck_con.h"
@@ -365,6 +366,13 @@ public:
 	CharacterView characterView;
 	// profile frames drawn around the LP panels (0 = bottom/me, 1 = top/opponent), -1 = none
 	int border_shown[2]{ -1, -1 };
+	// rank badges by the player names (0 = bottom/me, 1 = top/opponent), 0 = none
+	int rank_shown[2]{ 0, 0 };
+	PlayerStats playerStats;
+	int MyRank() const { return RankFromWins(playerStats.wins); }
+	// counts a finished duel (result: 0 win, 1 loss, 2 draw) and saves it
+	void RecordDuelResult(int result);
+	void RefreshRankInfo();
 	void LoadAnimeIndex();
 	void RefreshAnimeSeries();
 	void RefreshAnimeCharacters();
@@ -444,6 +452,8 @@ public:
 	irr::gui::IGUIComboBox* cbBorder{};
 	irr::gui::IGUIImage* imgCardLegend{};
 	irr::gui::IGUIImage* imgBorder{};
+	irr::gui::IGUIImage* imgRank{};
+	irr::gui::IGUIStaticText* stRank{};
 	std::vector<int> border_indexes;
 	void ShowBorderPreview();
 	std::vector<int> skin_indexes;

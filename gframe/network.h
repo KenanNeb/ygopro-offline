@@ -193,11 +193,29 @@ static_assert(sizeof(STOC_HS_PlayerChange) == 1, "size mismatch: STOC_HS_PlayerC
 struct STOC_Character {
 	uint8_t pos{};
 	uint8_t id{};
-	uint16_t border{};	// profile frame: 0 none, n = textures/borders/<n-1>.png (older clients send/read only pos and id)
+	// low 10 bits: profile frame, 0 none, n = textures/borders/<n-1>.png; high 6 bits: rank badge, 0 none, 1..21
+	// (older clients send/read only pos and id)
+	uint16_t border{};
 };
 check_trivially_copyable(STOC_Character);
 constexpr uint8_t CHARACTER_MAX_ID = 2;
 constexpr uint16_t BORDER_MAX_ID = 1000;
+constexpr uint16_t PROFILE_FRAME_MASK = 0x3ff;
+constexpr int PROFILE_RANK_SHIFT = 10;
+constexpr uint16_t PROFILE_RANK_MAX = 21;
+inline uint16_t PackProfile(uint16_t frame, uint16_t rank) {
+	if(frame > BORDER_MAX_ID + 1)
+		frame = 0;
+	if(rank > PROFILE_RANK_MAX)
+		rank = 0;
+	return (uint16_t)(frame | (rank << PROFILE_RANK_SHIFT));
+}
+// keeps a valid frame and rank, drops what is out of range
+inline uint16_t SanitizeProfile(uint16_t value) {
+	return PackProfile(value & PROFILE_FRAME_MASK, value >> PROFILE_RANK_SHIFT);
+}
+inline int ProfileFrame(uint16_t value) { return (int)(value & PROFILE_FRAME_MASK) - 1; }
+inline int ProfileRank(uint16_t value) { return value >> PROFILE_RANK_SHIFT; }
 
 struct STOC_HS_WatchChange {
 	uint16_t watch_count{};

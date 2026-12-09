@@ -93,6 +93,7 @@ void DuelInfo::Clear() {
 bool Game::Initialize() {
 	LoadConfig("system.conf");
 	LoadConfig("load-once.conf");
+	playerStats = LoadPlayerStats();
 	irr::SIrrlichtCreationParameters params{};
 	params.AntiAlias = gameConf.antialias;
 	if(gameConf.use_d3d)
@@ -588,6 +589,13 @@ bool Game::Initialize() {
 	imgBorder->setUseAlphaChannel(true);
 	ShowBorderPreview();
 	posY += 78;
+	// rank badge from the duels counted on this computer (player_stats.conf)
+	imgRank = env->addImage(irr::core::rect<irr::s32>(posX + 23, posY, posX + 55, posY + 32), tabSystem);
+	imgRank->setScaleImage(true);
+	imgRank->setUseAlphaChannel(true);
+	stRank = env->addStaticText(L"", irr::core::rect<irr::s32>(posX + 60, posY, posX + 250, posY + 40), false, true, tabSystem);
+	RefreshRankInfo();
+	posY += 44;
 	chkResizePopupMenu = env->addCheckBox(gameConf.resize_popup_menu > 0, irr::core::rect<irr::s32>(posX, posY, posX + 110, posY + 25), tabSystem, CHECKBOX_RESIZE_POPUP_MENU, dataManager.GetSysString(1386));
 	scrResizePopupMenu = env->addScrollBar(true, irr::core::rect<irr::s32>(posX + 115, posY + 4, posX + 250, posY + 21), tabSystem, SCROLL_RESIZE_POPUP_MENU);
 	scrResizePopupMenu->setMax(5);
@@ -2687,6 +2695,33 @@ static void RecolorPanels(irr::gui::IGUIElement* e, irr::video::SColor from, irr
 	}
 	for(auto* child : e->getChildren())
 		RecolorPanels(child, from, to);
+}
+void Game::RecordDuelResult(int result) {
+	if(result == 0)
+		++playerStats.wins;
+	else if(result == 1)
+		++playerStats.losses;
+	else
+		++playerStats.draws;
+	SavePlayerStats(playerStats);
+	RefreshRankInfo();
+}
+void Game::RefreshRankInfo() {
+	if(!stRank || !imgRank)
+		return;
+	int rank = MyRank();
+	irr::video::ITexture* tex = imageManager.GetRank(rank);
+	imgRank->setImage(tex);
+	imgRank->setVisible(tex != nullptr);
+	wchar_t line1[128], line2[128], buf[256];
+	int next = WinsForNextRank(playerStats.wins);
+	if(next >= 0)
+		myswprintf(line1, dataManager.GetSysString(1495), rank, RANK_COUNT, next - playerStats.wins);
+	else
+		myswprintf(line1, dataManager.GetSysString(1496), rank, RANK_COUNT);
+	myswprintf(line2, dataManager.GetSysString(1497), playerStats.wins, playerStats.losses, playerStats.draws);
+	myswprintf(buf, L"%ls\n%ls", line1, line2);
+	stRank->setText(buf);
 }
 void Game::ShowBorderPreview() {
 	if(!imgBorder)
