@@ -1903,6 +1903,16 @@ bool ClientField::OnCommonEvent(const irr::SEvent& event) {
 				}
 				return true;
 			}
+			case COMBOBOX_FIELD_STYLE: {
+				int sel = mainGame->cbFieldStyle->getSelected();
+				if(sel >= 0 && sel < FIELD_STYLE_COUNT) {
+					mainGame->gameConf.field_style = sel;
+					imageManager.SetFieldStyle(sel);
+					mainGame->ShowFieldStylePreview();
+					mainGame->SaveConfig();
+				}
+				return true;
+			}
 			case COMBOBOX_SKIN: {
 				irr::s32 sel = mainGame->cbSkin->getSelected();
 				if(sel >= 0 && sel < (irr::s32)mainGame->skin_indexes.size())

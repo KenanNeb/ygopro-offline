@@ -16,6 +16,22 @@ Qosulmaq:
   LAN Mode -> Host IP yerine hostun IP-sini, Port yerine 7911 yaz -> Join.
   Eyni sebekedeki oyunlar siyahida avtomatik gorunur (Refresh).
 
+Oz server siyahin:
+  Oz saytinda (meselen http://saytin.az/servers.txt) metn fayli saxla,
+  her setirde bir server:  Ad|IP ve ya domen|port
+    Menim serverim|203.0.113.5|7911
+    Dostun serveri|oyun.example.com|7922
+  # ile baslayan setirler serh sayilir.
+  Settings -> "Server list URL" yerine bu unvani yaz.
+  LAN Mode -> "Download server list" bas, sonra soldaki siyahidan
+  serveri sec (IP ve port ozu dolur) -> Join.
+  Son yuklenen siyahi serverlist.txt faylinda qalir, internetsiz de gorunur.
+
+Sahe fonu:
+  Settings -> "Field background":
+    Stadium - sahe arxa fon sekilindedir (evvelki kimi)
+    Transparent / darker / lighter - sahenin ustune seffaf xalca cekilir.
+
 Ayrica server (oynamadan host etmek):
   YGOPro_Server.exe-ni bu qovluqda ac (pencere acilmir, konsol).
   Otaq avtomatik acilir; oyuncular "Join" ile IP:7911-e qosulur.

@@ -144,6 +144,10 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 				DuelClient::BeginRefreshHost();
 				break;
 			}
+			case BUTTON_SERVER_LIST: {
+				mainGame->BeginServerListDownload();
+				break;
+			}
 			case BUTTON_CREATE_HOST: {
 				mainGame->btnHostConfirm->setEnabled(true);
 				mainGame->btnHostCancel->setEnabled(true);
@@ -686,6 +690,16 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 		}
 		case irr::gui::EGET_COMBO_BOX_CHANGED: {
 			switch(id) {
+			case COMBOBOX_SERVER_LIST: {
+				// item 0 is the heading, servers start at 1
+				int sel = mainGame->cbServerList->getSelected() - 1;
+				if(sel < 0 || sel >= (int)mainGame->serverList.size())
+					break;
+				const ServerEntry& server = mainGame->serverList[sel];
+				mainGame->ebJoinHost->setText(server.host.c_str());
+				mainGame->ebJoinPort->setText(std::to_wstring(server.port).c_str());
+				break;
+			}
 			case COMBOBOX_HOST_RULE: {
 				// Rush Duel starts with 4 cards in hand
 				const wchar_t* hand = mainGame->ebStartHand->getText();
