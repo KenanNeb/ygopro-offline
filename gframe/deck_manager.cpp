@@ -181,7 +181,7 @@ uint32_t DeckManager::LoadDeck(Deck& deck, uint32_t dbuf[], uint32_t mainc, uint
 			continue;
 		}
 		auto& cd = it->second;
-		if (cd.type & TYPE_TOKEN) {
+		if (!cd.is_deckable()) {
 			errorcode = code;
 			continue;
 		}
@@ -206,7 +206,7 @@ uint32_t DeckManager::LoadDeck(Deck& deck, uint32_t dbuf[], uint32_t mainc, uint
 			continue;
 		}
 		auto& cd = it->second;
-		if (cd.type & TYPE_TOKEN) {
+		if (!cd.is_deckable()) {
 			errorcode = code;
 			continue;
 		}

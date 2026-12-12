@@ -46,6 +46,12 @@ struct CardDataC {
 	// Rush Duel cards (ot from Project Ignis BabelCDB): Ritual Monsters are kept in the Extra Deck
 	static constexpr uint32_t OT_RUSH = 0x200;
 	static constexpr uint32_t OT_LEGEND = 0x400;
+	// Project Ignis "hidden" entries: names that effects refer to, not real cards ("The Legacy of Zeil")
+	static constexpr uint32_t OT_HIDDEN = 0x1000;
+	// tokens and hidden name entries never go into a deck
+	bool is_deckable() const {
+		return !(type & TYPE_TOKEN) && !(ot & OT_HIDDEN);
+	}
 	bool is_extra_deck_card() const {
 		return (type & TYPES_EXTRA_DECK) || ((ot & OT_RUSH) && (type & TYPE_MONSTER) && (type & TYPE_RITUAL));
 	}

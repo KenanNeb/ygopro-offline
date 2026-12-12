@@ -1479,7 +1479,7 @@ void DeckBuilder::FilterCards() {
 		if (strpointer == _strings.end())
 			continue;
 		const CardString& strings = strpointer->second;
-		if(data.type & TYPE_TOKEN)
+		if(!data.is_deckable())
 			continue;
 		switch(filter_type) {
 		case 1: {
