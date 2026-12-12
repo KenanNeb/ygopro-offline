@@ -86,6 +86,7 @@ jobs:
       uses: actions/upload-artifact@v6
       with:
         name: dependencies-sources
+        retention-days: 1
         path: |
           lua/
           miniaudio/
@@ -242,6 +243,7 @@ jobs:
       uses: actions/upload-artifact@v6
       with:
         name: dependencies-sources-static-link
+        retention-days: 1
         path: |
           event/
           freetype/
@@ -498,4 +500,5 @@ jobs:
       uses: actions/upload-artifact@v6
       with:
         name: YGOPro-Offline-Windows
+        retention-days: 7
         path: dist/YGOPro-Offline

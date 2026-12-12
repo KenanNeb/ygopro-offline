@@ -131,6 +131,13 @@ bool Game::Initialize() {
 		ErrorLog(errmsg.c_str());
 		return false;
 	}
+	if(std::strcmp(gameConf.language, "en")) {
+		// translated interface texts go first: a string already loaded is kept,
+		// so the English strings.conf only fills in what the translation lacks
+		char path[64];
+		mysnprintf(path, "locales/%s/strings.conf", gameConf.language);
+		dataManager.LoadStrings(path);
+	}
 	if(!dataManager.LoadStrings("strings.conf")) {
 		ErrorLog("Failed to load strings!");
 		return false;
