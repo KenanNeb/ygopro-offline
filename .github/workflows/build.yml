@@ -310,6 +310,9 @@ jobs:
         g++ -std=c++14 -Wall -I gframe -o tools/tests/server_list_test tools/tests/server_list_test.cpp gframe/server_list.cpp
         tools/tests/server_list_test
 
+    - name: Interface translation check
+      run: python3 tools/i18n/check_ui_strings.py
+
   build-windows:
     needs: [prepare, prepare-static-dependencies]
     strategy:
