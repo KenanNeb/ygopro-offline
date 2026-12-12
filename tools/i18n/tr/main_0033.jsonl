@@ -12,7 +12,7 @@
 {"id": 160024006, "desc": "[GEREKSİNİM]\nDestende 10 veya daha fazla kart varsa, Mezarlığından 1 kartı Desteye karıştır.\n[EFEKT]\nElinden 1 kartı Mezarlığa gönder. Ardından 1 kart çekebilirsin. Çekersen, Mezarlığından 1 \"Micronova Fusion\" eline ekleyebilirsin."}
 {"id": 160201012, "desc": "[GEREKSİNİM]\nElinden 1 kartı Mezarlığa gönder.\n[EFEKT]\nSahanda Seviyeleri birbiriyle aynı olan 2 açık canavar seç. O canavarlar bu tur Savunma Pozisyonundaki bir canavara saldırırsa, delici savaş hasarı ver (saldıran canavarın ATK'sı saldırı hedefinin DEF'ini aşarsa, farkı hasar olarak ver)."}
 {"id": 160201034, "desc": "Grubun en genç üyesi. Romic n' Roller ona sık sık takılsa da herkes yeteneğini kabul eder. Grup arkadaşlarıyla beşli olarak sahneye çıkacağı günün hayalini kurar."}
-{"id": 160211009, "desc": "[GEREKSİNİM]\nSahandan 1 kartı Mezarlığa gönder.\n[EFEKT]\nElinden 1 Siberse Tipi canavarı sahana açık olarak Özel Çağır."}
+{"id": 160211009, "desc": "[GEREKSİNİM]\nSahandan 1 kartı Mezarlığa gönder.\n[EFEKT]\nElinden 1 Cyberse Tipi canavarı sahana açık olarak Özel Çağır."}
 {"id": 160301006, "desc": "[GEREKSİNİM]\nElinden 1 Büyücü Tipi canavarı Mezarlığa gönder.\n[EFEKT]\n1 kart çek."}
 {"id": 160311013, "desc": "Daireler fırlatarak saldıran galaktik bir savaşçı. Igyah Du Zuwahi!"}
 {"id": 160311019, "desc": "Uzayda dolaşmak için asteroide benzeyen bir UFO'yu yöneten kozmik bir yaratık. Jubidogew Higewmei!"}

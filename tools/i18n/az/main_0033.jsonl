@@ -12,7 +12,7 @@
 {"id": 160024006, "desc": "[TƏLƏB]\nDestəndə 10 və ya daha çox kart varsa, Qəbiristanlığından 1 kartı Destəyə qarışdır.\n[EFFEKT]\nƏlindən 1 kartı Qəbiristanlığa göndər. Sonra 1 kart çəkə bilərsən. Belə etsən, Qəbiristanlığından 1 \"Micronova Fusion\" ələ əlavə edə bilərsən."}
 {"id": 160201012, "desc": "[TƏLƏB]\nƏlindən 1 kartı Qəbiristanlığa göndər.\n[EFFEKT]\nSahəndə Səviyyələri bir-biri ilə eyni olan 2 üzüyuxarı canavar seç. O canavarlar bu növbə Müdafiə Mövqeyindəki canavara hücum etsə, deşən döyüş zərəri vur (hücum edən canavarın ATK-sı hücum hədəfinin DEF-ini keçirsə, fərq qədər zərər vur)."}
 {"id": 160201034, "desc": "Qrupun ən gənc üzvü. Romic n' Roller onu tez-tez sataşsa da, hamı onun istedadını tanıyır. O, qrup yoldaşları ilə beşlik kimi səhnəyə çıxacağı günü xəyal edir."}
-{"id": 160211009, "desc": "[TƏLƏB]\nSahəndən 1 kartı Qəbiristanlığa göndər.\n[EFFEKT]\nƏlindən 1 Kiberse Tipli canavarı sahənə üzüyuxarı Xüsusi Çağırışla çağır."}
+{"id": 160211009, "desc": "[TƏLƏB]\nSahəndən 1 kartı Qəbiristanlığa göndər.\n[EFFEKT]\nƏlindən 1 Cyberse Tipli canavarı sahənə üzüyuxarı Xüsusi Çağırışla çağır."}
 {"id": 160301006, "desc": "[TƏLƏB]\nƏlindən 1 Sehrbaz Tipli canavarı Qəbiristanlığa göndər.\n[EFFEKT]\n1 kart çək."}
 {"id": 160311013, "desc": "Boşqablar ataraq hücum edən qalaktik döyüşçü. Igyah Du Zuwahi!"}
 {"id": 160311019, "desc": "Kosmosda hərəkət etmək üçün asteroidə bənzər UFO-nu idarə edən kosmik varlıq. Jubidogew Higewmei!"}
