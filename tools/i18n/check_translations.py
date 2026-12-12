@@ -16,7 +16,8 @@ import re
 import sys
 
 NUM = re.compile(r"\d+")
-QUOTED = re.compile(r'"([^"]+)"')
+# a name may hold a quoted name of its own, as in "World Legacy - "World Wand""
+QUOTED = re.compile(r'"([^"]*?- "[^"]+"|[^"]+)"')
 MARKERS = re.compile(r"[①②③④⑤⑥⑦⑧⑨⑩●]")
 
 
