@@ -1,0 +1,30 @@
+{"id": 160201006, "desc": "Arzulardan oluşan canlı bir top gibi: başkalarını eleştirir ama kendini asla. O öyle bir münzevi."}
+{"id": 160201018, "desc": "[GEREKSİNİM]\nRakibinin sahasında Seviyesi 7 veya daha yüksek açık bir canavar varsa, elinden 1 kartı Mezarlığa gönder.\n[EFEKT]\nRakibinin elinden rastgele 2'ye kadar kartı Mezarlığa gönder."}
+{"id": 160201020, "desc": "Karanlığın doğasını araştıran bir bilgin. Kıtayı fethetmek isteyen bir krala hizmet eder, ama gerçek amaçları bilinmez."}
+{"id": 160201024, "desc": "[GEREKSİNİM]\nMezarlığından 1 Seviye 1 İblis Tipi Normal Canavarı Desteye karıştır.\n[EFEKT]\nRakibinin sahasındaki Seviyesi 6 veya daha düşük 1 açık canavarı yok et. Öyle yaparsan, rakibin 1 kart çeker. Bu tur doğrudan saldıramazsın."}
+{"id": 160201029, "desc": "[GEREKSİNİM]\nSahanda bu kart dışında açık bir Psişik Tipi canavar varsa, 500 LP öde.\n[EFEKT]\nMezarlığından 1 Seviye 2 Psişik Tipi Normal Canavarı sahana açık olarak Özel Çağır."}
+{"id": 160201035, "desc": "Rüzgarla uçarken sürekli ses çıkaran bir kuş. Kanatlarının çıkardığı sesin dinleyenin kalbini yansıttığı söylenir. Bazılarına güzel bir şarkı gibi gelir, bazılarına ise uğursuz bir uğultu."}
+{"id": 160201037, "desc": "[GEREKSİNİM]\nSahanda açık bir Psişik Tipi canavar varsa, 500 LP öde.\n[EFEKT]\nRakibinin sahasındaki 1 Büyü/Tuzak Kartını sahibinin Destesinin üstüne koy."}
+{"id": 160201038, "desc": "[GEREKSİNİM]\n[Mezarlığındaki Psişik Tipi canavar sayısı] x 100 kadar LP öde.\n[EFEKT]\nSahandaki 1 açık Psişik Tipi canavar bu turun sonuna kadar [Mezarlığındaki Psişik Tipi canavar sayısı] x 100 kadar ATK kazanır."}
+{"id": 160202010, "desc": "[GEREKSİNİM]\nMaksimum Mod: Destenin en üstteki 3 kartını Mezarlığa gönder.\n[EFEKT]\nRakibinin sahasındaki Seviyesi 8 veya daha düşük 1 açık canavarı yok et."}
+{"id": 160202011, "desc": "MAKSİMUM ATK = 4000\nBu kartı \"Yggdrago the Sky Emperor [L]\" ve \"Yggdrago the Sky Emperor [R]\" ile birlikte Maksimum Çağırabilirsin.\n\n[GEREKSİNİM]\nMaksimum Mod\n[SÜREKLİ EFEKT]\nBu kart rakibinin Tuzak Kartı efektleriyle yok edilemez."}
+{"id": 160202012, "desc": "[GEREKSİNİM]\nMaksimum Mod: Destenin en üstteki 3 kartını Mezarlığa gönder.\n[EFEKT]\nRakibinin sahasındaki Savunma Pozisyonundaki 1 canavarı açık Saldırı Pozisyonuna değiştir."}
+{"id": 160202015, "desc": "[GEREKSİNİM]\nSahanda başka canavar yok ve Mezarlığında \"Femtron\" var.\n[EFEKT]\nBu kartı sahandan Mezarlığa gönder ve 1 kart çek."}
+{"id": 160202017, "desc": "[GEREKSİNİM]\nMezarlığından 1 \"Femtron\", 1 \"Attron\" ve 1 \"Zeptron\" kartını istediğin sırada Destenin en altına koy.\n[EFEKT]\nBu kartı sahandan Mezarlığa gönder ve 3 kart çek. Sonra, elinden 3 kartı Mezarlığa gönder."}
+{"id": 160202018, "desc": "[GEREKSİNİM]\nElinden aynı Seviyeye sahip, Seviyesi 5 veya daha düşük 2 Cyberse Tipi canavarı Mezarlığa gönder.\n[EFEKT]\nSahandaki 1 açık canavar bu turun sonuna kadar [gereksinimi karşılamak için Mezarlığa gönderilen canavarlardan 1'inin Seviyesi] x 400 kadar ATK kazanır."}
+{"id": 160202026, "desc": "Kırmızı gözlü kara bir kedi. Çevresindekilere kötü şans getirdiği söylenir."}
+{"id": 160202027, "desc": "Mavi gözlü beyaz bir kedi. İyi bakılırsa şans getirdiği söylenir."}
+{"id": 160202029, "desc": "[GEREKSİNİM]\nRakibinin bir canavarı saldırı ilan ettiğinde.\n[EFEKT]\nRakibin bir kart türü (Canavar, Büyü veya Tuzak) ilan eder ve Destesinin en üstteki kartını Mezarlığa gönderir. İlan edilen kart türü değilse, saldırıyı etkisiz kıl ve rakibe 300 hasar ver."}
+{"id": 160202030, "desc": "Arka planda duran, nazik ama güçlü ve güvenilir bir yaratık.\nUyum sağlayabileceği arkadaşlar bulacağına inanarak her gün seslerini yayar."}
+{"id": 160202031, "desc": "Çok yönlü bir ağabey tipi.\nUyum sağlayabileceği arkadaşlar bulacağına inanarak her gün seslerini yayar."}
+{"id": 160202032, "desc": "Popüler, benzersiz ve her zaman enerjik.\nUyum sağlayabileceği arkadaşlar bulacağına inanarak her gün seslerini yayar."}
+{"id": 160202046, "desc": "[GEREKSİNİM]\nYok\n[EFEKT]\nBu kart Alan Bölgesinde açık olduğu sürece, sahadaki Seviyesi 4 veya daha düşük açık canavarlar 300 ATK/DEF kaybeder."}
+{"id": 160202047, "desc": "[GEREKSİNİM]\nRakibin Seviyesi 5 veya daha yüksek bir canavarı açık olarak Normal veya Özel Çağırdığında.\n[EFEKT]\n[sahandaki 1 açık Ateşçi Tipi canavarın Seviyesi] x 200 kadar LP kazan. Sonra, onu sahibinin eline geri döndür."}
+{"id": 160202050, "desc": "[GEREKSİNİM]\nYok\n[EFEKT]\nElinden istediğin sayıda canavarı Mezarlığa gönder. [Bu efektle Mezarlığa gönderilen canavarların Seviyelerinin toplamı] 10 veya daha fazlaysa, 2 kart çekebilirsin."}
+{"id": 160203022, "desc": "Yaratılışın kaderini barındıran ejderha ağacının temel taşı. Mutlak sınırı aşarak daha önce görülmemiş yeni bir bölgeye ilerleyecek."}
+{"id": 160203030, "desc": "[GEREKSİNİM]\nRakibinin sahasında Seviyesi 7 veya daha yüksek açık bir canavar var.\n[EFEKT]\nBu kart Alan Bölgesinde açık olduğu sürece, her iki oyuncu da Seviyesi 7 veya daha yüksek Vurm Tipi canavarları yalnızca 1 Kurbanla Saldırı Pozisyonunda Kurbanlı Çağırabilir."}
+{"id": 160204006, "desc": "Gülümseme dışında hiçbir duygu ifadesi olmayan mekanik bir bebek. Ana enerji kaynağı seyircilerin duygusal tepkisidir."}
+{"id": 160204009, "desc": "Bir zamanlar güçlü bir ulusa hizmet etmiş usta bir kılıç ustası. Kalabalık nefesini tutarken kılıcı rakipsiz bir hassasiyetle süzülür."}
+{"id": 160204013, "desc": "[GEREKSİNİM]\nRakibin bir canavarı Normal veya Özel Çağırdığında ve Mezarlığında DEF'i 500 olan bir IŞIK Normal Canavar varsa.\n[EFEKT]\nSahandaki Saldırı Pozisyonundaki Seviyesi 8 veya daha yüksek 1 IŞIK canavarı açık Savunma Pozisyonuna değiştir, ardından rakibinin sahasındaki Tipi Mezarlığındaki bir Normal Canavarla aynı olan 1 açık canavarı yok edebilirsin."}
+{"id": 160204027, "desc": "[GEREKSİNİM]\nMezarlığından 3 canavarı Desteye karıştır.\n[EFEKT]\nSahandaki 1 açık canavar bu turun sonuna kadar 500 ATK/DEF kazanır."}
+{"id": 160204028, "desc": "[GEREKSİNİM]\nRakibinin bir canavarı saldırı ilan ettiğinde, Mezarlığından 1 canavarı Desteye karıştır.\n[EFEKT]\nSaldıran canavar bu turun sonuna kadar 400 ATK kaybeder."}
