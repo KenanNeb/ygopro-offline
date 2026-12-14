@@ -33,6 +33,8 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 			mainGame->wReplaySave->getParent()->bringToFront(mainGame->wReplaySave);
 			break;
 		}
+		if(mainGame->OnAvatarEditorEvent(event))
+			return true;
 		switch(event.GUIEvent.EventType) {
 		case irr::gui::EGET_BUTTON_CLICKED: {
 			if(id < 110)
@@ -702,7 +704,7 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 			}
 			case COMBOBOX_HP_CHARACTER: {
 				int c = mainGame->cbCharacterSelect->getSelected();
-				mainGame->gameConf.character = (c >= 0 && c <= 2) ? (uint8_t)c : 0;
+				mainGame->gameConf.character = (c >= 0 && c <= CHARACTER_MAX_ID) ? (uint8_t)c : 0;
 				DuelClient::SendCharacter();
 				break;
 			}

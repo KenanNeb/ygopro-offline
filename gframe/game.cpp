@@ -118,6 +118,15 @@ bool Game::Initialize() {
 	driver = device->getVideoDriver();
 	driver->setTextureCreationFlag(irr::video::ETCF_CREATE_MIP_MAPS, false);
 	driver->setTextureCreationFlag(irr::video::ETCF_OPTIMIZED_FOR_QUALITY, true);
+	if(std::strcmp(gameConf.language, "en")) {
+		// character editor texts in the chosen language; the English ones in strings.conf only fill gaps
+		char avatar_strings[64];
+		mysnprintf(avatar_strings, "locales/%s/avatar.conf", gameConf.language);
+		dataManager.LoadStrings(avatar_strings);
+	}
+	if(avatarArt.Load(driver))
+		ClampAvatar(&gameConf.avatar, avatarArt.Counts());
+	characterView.SetArt(&avatarArt);
 	imageManager.SetDevice(device);
 	if(!imageManager.Initial()) {
 		ErrorLog("Failed to load textures!");
@@ -244,7 +253,7 @@ bool Game::Initialize() {
 	//main menu
 	wchar_t strbuf[256];
 	myswprintf(strbuf, L"YGOPro Version:%X.0%X.%X", (PRO_VERSION & 0xf000U) >> 12, (PRO_VERSION & 0x0ff0U) >> 4, PRO_VERSION & 0x000fU);
-	wMainMenu = env->addWindow(irr::core::rect<irr::s32>(370, 165, 650, 450), false, strbuf);
+	wMainMenu = env->addWindow(irr::core::rect<irr::s32>(370, 165, 650, 485), false, strbuf);
 	wMainMenu->getCloseButton()->setVisible(false);
 	// Offline build: "Host Game" opens the room settings directly, "Join Game" opens the LAN window (IP + list).
 	btnQuickHost = env->addButton(irr::core::rect<irr::s32>(10, 30, 270, 60), wMainMenu, BUTTON_QUICK_HOST, dataManager.GetSysString(1265));
@@ -253,7 +262,9 @@ bool Game::Initialize() {
 	btnSingleMode = env->addButton(irr::core::rect<irr::s32>(10, 135, 270, 165), wMainMenu, BUTTON_SINGLE_MODE, dataManager.GetSysString(1201));
 	btnReplayMode = env->addButton(irr::core::rect<irr::s32>(10, 170, 270, 200), wMainMenu, BUTTON_REPLAY_MODE, dataManager.GetSysString(1202));
 	btnDeckEdit = env->addButton(irr::core::rect<irr::s32>(10, 205, 270, 235), wMainMenu, BUTTON_DECK_EDIT, dataManager.GetSysString(1204));
-	btnModeExit = env->addButton(irr::core::rect<irr::s32>(10, 240, 270, 270), wMainMenu, BUTTON_MODE_EXIT, dataManager.GetSysString(1210));
+	btnAvatar = env->addButton(irr::core::rect<irr::s32>(10, 240, 270, 270), wMainMenu, BUTTON_AVATAR, dataManager.GetSysString(AVATAR_STRING_MENU));
+	btnModeExit = env->addButton(irr::core::rect<irr::s32>(10, 275, 270, 305), wMainMenu, BUTTON_MODE_EXIT, dataManager.GetSysString(1210));
+	InitAvatarEditor();
 	//anime games: Series -> Character -> Deck, then host with that Deck
 	wAnimeGames = env->addWindow(irr::core::rect<irr::s32>(160, 90, 860, 540), false, dataManager.GetSysString(1800));
 	wAnimeGames->getCloseButton()->setVisible(false);
@@ -396,9 +407,9 @@ bool Game::Initialize() {
 	cbDeckSelect = env->addComboBox(irr::core::rect<irr::s32>(142, 230, 340, 255), wHostPrepare);
 	// character standing beside the field during the duel
 	cbCharacterSelect = env->addComboBox(irr::core::rect<irr::s32>(345, 230, 470, 255), wHostPrepare, COMBOBOX_HP_CHARACTER);
-	for(int i = 0; i < 3; ++i)
+	for(int i = 0; i <= CHARACTER_MAX_ID; ++i)
 		cbCharacterSelect->addItem(dataManager.GetSysString(1811 + i));
-	cbCharacterSelect->setSelected(gameConf.character < 3 ? gameConf.character : 0);
+	cbCharacterSelect->setSelected(gameConf.character <= CHARACTER_MAX_ID ? gameConf.character : 0);
 	cbDeckSelect->setMaxSelectionRows(10);
 	btnHostPrepReady = env->addButton(irr::core::rect<irr::s32>(170, 180, 270, 205), wHostPrepare, BUTTON_HP_READY, dataManager.GetSysString(1218));
 	btnHostPrepNotReady = env->addButton(irr::core::rect<irr::s32>(170, 180, 270, 205), wHostPrepare, BUTTON_HP_NOTREADY, dataManager.GetSysString(1219));
@@ -1817,7 +1828,9 @@ void Game::LoadConfig(const char* file) {
 				BufferIO::DecodeUTF8(valbuf, gameConf.lastcategory);
 			} else if (!std::strcmp(strbuf, "character")) {
 				int c = std::atoi(valbuf);
-				gameConf.character = (c >= 0 && c <= 2) ? (uint8_t)c : 0;
+				gameConf.character = (c >= 0 && c <= CHARACTER_MAX_ID) ? (uint8_t)c : 0;
+			} else if (!std::strcmp(strbuf, "avatar")) {
+				ParseAvatarConfig(valbuf, &gameConf.avatar);
 			} else if (!std::strcmp(strbuf, "lastdeck")) {
 				BufferIO::DecodeUTF8(valbuf, gameConf.lastdeck);
 			} else if(!std::strcmp(strbuf, "bot_deck_path")) {
@@ -1849,6 +1862,7 @@ void Game::SaveConfig() {
 	BufferIO::EncodeUTF8(gameConf.lastdeck, linebuf);
 	std::fprintf(fp, "lastdeck = %s\n", linebuf);
 	std::fprintf(fp, "character = %d\n", (int)gameConf.character);
+	std::fprintf(fp, "avatar = %s\n", FormatAvatarConfig(gameConf.avatar).c_str());
 	std::fprintf(fp, "language = %s\n", gameConf.language);
 	std::fprintf(fp, "textfont = %s %d\n", gameConf.textfont, gameConf.textfontsize);
 	std::fprintf(fp, "numfont = %s\n", gameConf.numfont);
@@ -2291,7 +2305,7 @@ void Game::OnResize() {
 			button->setImage(imageManager.tButtonFacedown[imgInfo.first]);
 	}
 
-	wMainMenu->setRelativePosition(ResizeWin(370, 165, 650, 450));
+	wMainMenu->setRelativePosition(ResizeWin(370, 165, 650, 485));
 	wAnimeGames->setRelativePosition(ResizeWin(160, 90, 860, 540));
 	wDeckEdit->setRelativePosition(Resize(309, 5, 605, 130));
 	cbDBDecks->setRelativePosition(Resize(80, 35, 220, 60));

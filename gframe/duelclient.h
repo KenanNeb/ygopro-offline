@@ -29,6 +29,7 @@ public:
 	static uint8_t room_characters[4];
 	// profile frames chosen in the room, by duelist position (0 = none, n = frame n-1)
 	static uint16_t room_borders[4];
+	static uint32_t room_avatars[4];
 	// tell the room which character I show (duelists only; safe to call when not connected)
 	static void SendCharacter();
 	// show the right characters on both sides (call from any thread)

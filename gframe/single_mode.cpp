@@ -104,11 +104,14 @@ void SingleMode::SinglePlayThread() {
 	mainGame->dInfo.isStarted = true;
 	mainGame->dInfo.isFinished = false;
 	mainGame->dInfo.isSingleMode = true;
+	mainGame->characterView.SetAvatar(0, PackAvatar(mainGame->gameConf.avatar));
 	mainGame->characterView.Request(0, mainGame->gameConf.character);
 	mainGame->border_shown[0] = mainGame->gameConf.border;
 	mainGame->border_shown[1] = -1;
 	mainGame->rank_shown[0] = mainGame->MyRank();
 	mainGame->rank_shown[1] = 0;
+	mainGame->avatar_shown[0] = PackAvatar(mainGame->gameConf.avatar);
+	mainGame->avatar_shown[1] = AVATAR_NONE;
 	mainGame->device->setEventReceiver(&mainGame->dField);
 	mainGame->gMutex.unlock();
 	std::vector<unsigned char> engineBuffer;
@@ -179,6 +182,7 @@ void SingleMode::SinglePlayThread() {
 		mainGame->characterView.Request(0, 0);
 		mainGame->border_shown[0] = -1;
 		mainGame->rank_shown[0] = 0;
+		mainGame->avatar_shown[0] = AVATAR_NONE;
 		mainGame->closeDoneSignal.Reset();
 		mainGame->closeSignal.Set();
 		mainGame->closeDoneSignal.Wait();

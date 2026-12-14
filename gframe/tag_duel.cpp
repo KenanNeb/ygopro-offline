@@ -85,6 +85,7 @@ void TagDuel::JoinGame(DuelPlayer* dp, unsigned char* pdata, bool is_creater) {
 		players[scpe.pos] = dp;
 		characters[scpe.pos] = 0;
 		borders[scpe.pos] = 0;
+		avatars[scpe.pos] = AVATAR_NONE;
 		dp->type = scpe.pos;
 		sctc.type |= scpe.pos;
 	} else {
@@ -141,6 +142,7 @@ void TagDuel::LeaveGame(DuelPlayer* dp) {
 			STOC_HS_PlayerChange scpc;
 			characters[dp->type] = 0;
 			borders[dp->type] = 0;
+			avatars[dp->type] = AVATAR_NONE;
 			players[dp->type] = 0;
 			ready[dp->type] = false;
 			scpc.status = (dp->type << 4) | PLAYERCHANGE_LEAVE;
@@ -174,6 +176,7 @@ void TagDuel::ToDuelist(DuelPlayer* dp) {
 		players[dp->type] = dp;
 		characters[dp->type] = 0;
 		borders[dp->type] = 0;
+		avatars[dp->type] = AVATAR_NONE;
 		scpe.pos = dp->type;
 		STOC_HS_WatchChange scwc;
 		scwc.watch_count = (unsigned short)observers.size();
@@ -208,8 +211,10 @@ void TagDuel::ToDuelist(DuelPlayer* dp) {
 		players[dptype] = dp;
 		characters[dptype] = 0;
 		borders[dptype] = 0;
+		avatars[dptype] = AVATAR_NONE;
 		characters[dp->type] = 0;
 		borders[dp->type] = 0;
+		avatars[dp->type] = AVATAR_NONE;
 		players[dp->type] = 0;
 		dp->type = dptype;
 	}
@@ -226,6 +231,7 @@ void TagDuel::ToObserver(DuelPlayer* dp) {
 		NetServer::SendPacketToPlayer(*pit, STOC_HS_PLAYER_CHANGE, scpc);
 	characters[dp->type] = 0;
 	borders[dp->type] = 0;
+	avatars[dp->type] = AVATAR_NONE;
 	players[dp->type] = 0;
 	ready[dp->type] = false;
 	dp->type = NETPLAYER_TYPE_OBSERVER;
@@ -1587,6 +1593,7 @@ void TagDuel::OnPlayerDisconnected(DuelPlayer* dp) {
 		if(players[i] == dp) {
 			characters[i] = 0;
 			borders[i] = 0;
+			avatars[i] = AVATAR_NONE;
 			players[i] = nullptr;
 			ready[i] = false;
 			surrender[i] = false;
@@ -1791,7 +1798,7 @@ void TagDuel::TimerTick() {
 	}
 }
 
-void TagDuel::SetCharacter(DuelPlayer* dp, uint8_t id, uint16_t border) {
+void TagDuel::SetCharacter(DuelPlayer* dp, uint8_t id, uint16_t border, uint32_t avatar) {
 	int pos = -1;
 	for(int i = 0; i < 4; ++i)
 		if(players[i] == dp)
@@ -1803,10 +1810,12 @@ void TagDuel::SetCharacter(DuelPlayer* dp, uint8_t id, uint16_t border) {
 	border = SanitizeProfile(border);
 	characters[pos] = id;
 	borders[pos] = border;
+	avatars[pos] = avatar;
 	STOC_Character scc;
 	scc.pos = (uint8_t)pos;
 	scc.id = id;
 	scc.border = border;
+	scc.avatar = avatar;
 	for(int i = 0; i < 4; ++i)
 		if(players[i])
 			NetServer::SendPacketToPlayer(players[i], STOC_CHARACTER, scc);
@@ -1816,12 +1825,13 @@ void TagDuel::SetCharacter(DuelPlayer* dp, uint8_t id, uint16_t border) {
 // the characters already chosen, for someone who just came into the room
 void TagDuel::SendCharacters(DuelPlayer* dp) {
 	for(int i = 0; i < 4; ++i) {
-		if(!players[i] || (!characters[i] && !borders[i]))
+		if(!players[i] || (!characters[i] && !borders[i] && avatars[i] == AVATAR_NONE))
 			continue;
 		STOC_Character scc;
 		scc.pos = (uint8_t)i;
 		scc.id = characters[i];
 		scc.border = borders[i];
+		scc.avatar = avatars[i];
 		NetServer::SendPacketToPlayer(dp, STOC_CHARACTER, scc);
 	}
 }

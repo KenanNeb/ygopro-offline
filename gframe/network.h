@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstring>
 #include <type_traits>
+#include "avatar.h"
 
 struct bufferevent;
 struct event;
@@ -196,9 +197,13 @@ struct STOC_Character {
 	// low 10 bits: profile frame, 0 none, n = textures/borders/<n-1>.png; high 6 bits: rank badge, 0 none, 1..21
 	// (older clients send/read only pos and id)
 	uint16_t border{};
+	// the player's own look from the character editor (PackAvatar in avatar.h), AVATAR_NONE when not sent
+	// (older servers stop after border)
+	uint32_t avatar{AVATAR_NONE};
 };
 check_trivially_copyable(STOC_Character);
-constexpr uint8_t CHARACTER_MAX_ID = 2;
+static_assert(sizeof(STOC_Character) == 8, "size mismatch: STOC_Character");
+constexpr uint8_t CHARACTER_MAX_ID = 3;  // 3 = the player's own avatar
 constexpr uint16_t BORDER_MAX_ID = 1000;
 constexpr uint16_t PROFILE_FRAME_MASK = 0x3ff;
 constexpr int PROFILE_RANK_SHIFT = 10;
@@ -263,7 +268,7 @@ public:
 	virtual void EndDuel() = 0;
 	virtual void OnPlayerDisconnected(DuelPlayer* dp) = 0;
 	// a duelist chose the character shown beside the field (cosmetic, relayed to everyone in the room)
-	virtual void SetCharacter(DuelPlayer* dp, uint8_t id, uint16_t border) {}
+	virtual void SetCharacter(DuelPlayer* dp, uint8_t id, uint16_t border, uint32_t avatar) {}
 
 public:
 	DuelPlayer* host_player{ nullptr };
@@ -306,7 +311,7 @@ public:
 #define CTOS_HS_KICK		0x24	// CTOS_Kick
 #define CTOS_HS_START		0x25	// no data
 #define CTOS_REQUEST_FIELD	0x30
-#define CTOS_CHARACTER		0x31	// uint8_t character id (0 none, 1 Kai Valen, 2 Nyra Vex), then optional uint16_t profile frame
+#define CTOS_CHARACTER		0x31	// uint8_t character id (0 none, 1 Kai Valen, 2 Nyra Vex, 3 own avatar), then optional uint16_t profile frame, then optional uint32_t avatar
 
 #define STOC_GAME_MSG		0x1		// byte array
 #define STOC_ERROR_MSG		0x2		// STOC_ErrorMsg

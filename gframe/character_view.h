@@ -5,14 +5,22 @@
 #include <atomic>
 #include <mutex>
 #include "character_anim.h"
+#include "avatar_view.h"
 
 namespace ygo {
 
 // The duelists' characters standing beside the field (side 0 = you, 1 = opponent).
 // Frames are pre-rendered sprite sheets in characters/<folder>/; a missing or broken
-// character is simply not drawn.
+// character is simply not drawn. Character AVATAR_CHARACTER_ID is the duelist's own look from the
+// character editor, drawn from the avatar layers (see SetAvatar).
+constexpr uint8_t AVATAR_CHARACTER_ID = 3;
+
 class CharacterView {
 public:
+	// The pictures used for AVATAR_CHARACTER_ID (set once at start-up).
+	void SetArt(AvatarArt* art) { art_ = art; }
+	// Any thread: the look (PackAvatar code, AVATAR_NONE = none) shown when a side uses AVATAR_CHARACTER_ID.
+	void SetAvatar(int side, uint32_t code);
 	// Any thread: ask for a character (0 = none); it is loaded at the next Draw on the render thread.
 	void Request(int side, uint8_t character_id);
 	// Render thread only (creates textures).
@@ -39,7 +47,10 @@ private:
 	std::mutex pending_mutex_;
 	uint8_t pending_[2]{};
 	bool has_pending_[2]{};
+	AvatarArt* art_{};
+	uint32_t avatar_code_[2]{AVATAR_NONE, AVATAR_NONE};  // guarded by pending_mutex_
 	void DrawSide(irr::video::IVideoDriver* driver, int side, uint32_t now_ms, const irr::core::recti& area, bool mirror);
+	void DrawAvatar(irr::video::IVideoDriver* driver, int side, uint32_t now_ms, const irr::core::recti& area, bool mirror);
 };
 
 }

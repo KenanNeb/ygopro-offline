@@ -293,6 +293,11 @@ jobs:
         ./premake5 gmake --no-audio
         make -C build YGOPro_Server config=release -j4
 
+    - name: Character editor data test
+      run: |
+        g++ -std=c++14 -Wall -I gframe -o tools/tests/avatar_test tools/tests/avatar_test.cpp gframe/avatar.cpp
+        tools/tests/avatar_test
+
     - name: LAN protocol tests
       run: python -m pytest tools/tests -v
 

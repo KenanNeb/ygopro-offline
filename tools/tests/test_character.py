@@ -108,3 +108,41 @@ def test_out_of_range_rank_and_frame_are_dropped_separately(server, clients):
     assert profile(guest.recv_until(STOC_CHARACTER)) == (0, 0, 5)
     host.send(CTOS_CHARACTER, bytes([0]) + struct.pack("<H", 1010 | (2 << 10)))  # frame 1010 does not exist
     assert profile(guest.recv_until(STOC_CHARACTER)) == (0, 0, 2 << 10)
+
+
+AVATAR_NONE = 0xFFFFFFFF
+
+
+def look(packet):
+    assert len(packet.data) >= 8
+    return struct.unpack("<BBHI", packet.data[:8])
+
+
+def test_own_avatar_relayed(server, clients):
+    # character 3 is the player's own look from the character editor, 4 bits per part
+    host = clients(server)
+    join(host, "Host")
+    guest = clients(server)
+    join(guest, "Guest")
+    code = 0x45441403
+    host.send(CTOS_CHARACTER, bytes([3]) + struct.pack("<HI", 2, code))
+    assert look(guest.recv_until(STOC_CHARACTER)) == (0, 3, 2, code)
+
+
+def test_older_client_without_avatar_relays_none(server, clients):
+    host = clients(server)
+    join(host, "Host")
+    guest = clients(server)
+    join(guest, "Guest")
+    host.send(CTOS_CHARACTER, bytes([1]) + struct.pack("<H", 4))
+    assert look(guest.recv_until(STOC_CHARACTER)) == (0, 1, 4, AVATAR_NONE)
+
+
+def test_late_joiner_gets_avatar(server, clients):
+    host = clients(server)
+    join(host, "Host")
+    host.send(CTOS_CHARACTER, bytes([0]) + struct.pack("<HI", 0, 0x11111111))
+    time.sleep(0.2)
+    guest = clients(server)
+    join(guest, "Guest")
+    assert look(guest.recv_until(STOC_CHARACTER)) == (0, 0, 0, 0x11111111)
