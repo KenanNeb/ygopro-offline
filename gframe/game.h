@@ -75,7 +75,8 @@ struct Config {
 	//path
 	wchar_t lastcategory[256]{};
 	wchar_t lastdeck[256]{};
-	uint8_t character{ 0 };	// 0 = none, 1 = Kai Valen, 2 = Nyra Vex
+	uint8_t character{ 0 };	// 0 = none, 1 = Kai Valen, 2 = Nyra Vex, 3 = my own avatar
+	AvatarParts avatar;	// the look from the character editor ("avatar = o,h,f,e,g,x,d,s")
 	int border{ -1 };	// profile frame: textures/borders/<n>.png, -1 = none
 	char textfont[256]{};
 	char numfont[256]{};
@@ -372,6 +373,31 @@ public:
 	int border_shown[2]{ -1, -1 };
 	// rank badges by the player names (0 = bottom/me, 1 = top/opponent), 0 = none
 	int rank_shown[2]{ 0, 0 };
+	// the duelists' own looks (PackAvatar codes) shown in the profile frames, AVATAR_NONE = none
+	uint32_t avatar_shown[2]{ AVATAR_NONE, AVATAR_NONE };
+	AvatarArt avatarArt;
+	//character editor
+	irr::gui::IGUIButton* btnAvatar{};
+	irr::gui::IGUIWindow* wAvatar{};
+	AvatarElement* avatarPreview{};
+	irr::gui::IGUIButton* btnAvatarTab[AVATAR_CATEGORY_COUNT]{};
+	static constexpr int AVATAR_GRID_CELLS = 10;
+	AvatarElement* avatarCell[AVATAR_GRID_CELLS]{};
+	irr::gui::IGUIButton* btnAvatarPrev{};
+	irr::gui::IGUIButton* btnAvatarNext{};
+	irr::gui::IGUIStaticText* stAvatarPage{};
+	irr::gui::IGUIButton* btnAvatarRandom{};
+	irr::gui::IGUIButton* btnAvatarSave{};
+	irr::gui::IGUIButton* btnAvatarCancel{};
+	AvatarParts avatarEditing;
+	int avatarTab{ 0 };
+	int avatarPage{ 0 };
+	void InitAvatarEditor();
+	void ShowAvatarEditor();
+	void RefreshAvatarEditor();
+	void CloseAvatarEditor(bool save);
+	bool OnAvatarEditorEvent(const irr::SEvent& event);
+	void DrawAvatarPortraits();
 	PlayerStats playerStats;
 	int MyRank() const { return RankFromWins(playerStats.wins); }
 	// counts a finished duel (result: 0 win, 1 loss, 2 draw) and saves it
@@ -1020,4 +1046,14 @@ extern Game* mainGame;
 #define AVAIL_RUSH					0x200
 
 #define MAX_LAYER_COUNT	6
+
+//character editor
+#define BUTTON_AVATAR				420
+#define BUTTON_AVATAR_TAB			421	// 421..428, one per AvatarCategory
+#define BUTTON_AVATAR_ITEM			430	// 430..439, the item grid
+#define BUTTON_AVATAR_PREV			445
+#define BUTTON_AVATAR_NEXT			446
+#define BUTTON_AVATAR_RANDOM		450
+#define BUTTON_AVATAR_SAVE			451
+#define BUTTON_AVATAR_CANCEL		452
 #endif // GAME_H

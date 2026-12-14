@@ -87,12 +87,14 @@ void SingleDuel::JoinGame(DuelPlayer* dp, unsigned char* pdata, bool is_creater)
 			players[0] = dp;
 			characters[0] = 0;
 			borders[0] = 0;
+			avatars[0] = AVATAR_NONE;
 			dp->type = NETPLAYER_TYPE_PLAYER1;
 			sctc.type |= NETPLAYER_TYPE_PLAYER1;
 		} else {
 			players[1] = dp;
 			characters[1] = 0;
 			borders[1] = 0;
+			avatars[1] = AVATAR_NONE;
 			dp->type = NETPLAYER_TYPE_PLAYER2;
 			sctc.type |= NETPLAYER_TYPE_PLAYER2;
 		}
@@ -162,6 +164,7 @@ void SingleDuel::LeaveGame(DuelPlayer* dp) {
 			STOC_HS_PlayerChange scpc;
 			characters[dp->type] = 0;
 			borders[dp->type] = 0;
+			avatars[dp->type] = AVATAR_NONE;
 			players[dp->type] = 0;
 			ready[dp->type] = false;
 			scpc.status = (dp->type << 4) | PLAYERCHANGE_LEAVE;
@@ -211,12 +214,14 @@ void SingleDuel::ToDuelist(DuelPlayer* dp) {
 		players[0] = dp;
 		characters[0] = 0;
 		borders[0] = 0;
+		avatars[0] = AVATAR_NONE;
 		dp->type = NETPLAYER_TYPE_PLAYER1;
 		scpe.pos = 0;
 	} else {
 		players[1] = dp;
 		characters[1] = 0;
 		borders[1] = 0;
+		avatars[1] = AVATAR_NONE;
 		dp->type = NETPLAYER_TYPE_PLAYER2;
 		scpe.pos = 1;
 	}
@@ -249,6 +254,7 @@ void SingleDuel::ToObserver(DuelPlayer* dp) {
 		NetServer::SendPacketToPlayer(*pit, STOC_HS_PLAYER_CHANGE, scpc);
 	characters[dp->type] = 0;
 	borders[dp->type] = 0;
+	avatars[dp->type] = AVATAR_NONE;
 	players[dp->type] = 0;
 	ready[dp->type] = false;
 	dp->type = NETPLAYER_TYPE_OBSERVER;
@@ -1485,6 +1491,7 @@ void SingleDuel::OnPlayerDisconnected(DuelPlayer* dp) {
 		if(players[i] == dp) {
 			characters[i] = 0;
 			borders[i] = 0;
+			avatars[i] = AVATAR_NONE;
 			players[i] = nullptr;
 			ready[i] = false;
 		}
@@ -1670,7 +1677,7 @@ void SingleDuel::TimerTick() {
 	}
 }
 
-void SingleDuel::SetCharacter(DuelPlayer* dp, uint8_t id, uint16_t border) {
+void SingleDuel::SetCharacter(DuelPlayer* dp, uint8_t id, uint16_t border, uint32_t avatar) {
 	int pos = -1;
 	for(int i = 0; i < 2; ++i)
 		if(players[i] == dp)
@@ -1682,10 +1689,12 @@ void SingleDuel::SetCharacter(DuelPlayer* dp, uint8_t id, uint16_t border) {
 	border = SanitizeProfile(border);
 	characters[pos] = id;
 	borders[pos] = border;
+	avatars[pos] = avatar;
 	STOC_Character scc;
 	scc.pos = (uint8_t)pos;
 	scc.id = id;
 	scc.border = border;
+	scc.avatar = avatar;
 	for(int i = 0; i < 2; ++i)
 		if(players[i])
 			NetServer::SendPacketToPlayer(players[i], STOC_CHARACTER, scc);
@@ -1695,12 +1704,13 @@ void SingleDuel::SetCharacter(DuelPlayer* dp, uint8_t id, uint16_t border) {
 // the characters already chosen, for someone who just came into the room
 void SingleDuel::SendCharacters(DuelPlayer* dp) {
 	for(int i = 0; i < 2; ++i) {
-		if(!players[i] || (!characters[i] && !borders[i]))
+		if(!players[i] || (!characters[i] && !borders[i] && avatars[i] == AVATAR_NONE))
 			continue;
 		STOC_Character scc;
 		scc.pos = (uint8_t)i;
 		scc.id = characters[i];
 		scc.border = borders[i];
+		scc.avatar = avatars[i];
 		NetServer::SendPacketToPlayer(dp, STOC_CHARACTER, scc);
 	}
 }

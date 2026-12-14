@@ -870,6 +870,7 @@ void Game::DrawMisc() {
 		if(turn)
 			driver->draw2DRectangle(0xffff8080, Resize(left, panelBottom[side] + 1, left + 303, panelBottom[side] + 3));
 	}
+	DrawAvatarPortraits();
 	if(lpframe) {
 		dInfo.lp[lpplayer] -= lpd;
 		myswprintf(dInfo.strLP[lpplayer], L"%d", dInfo.lp[lpplayer]);

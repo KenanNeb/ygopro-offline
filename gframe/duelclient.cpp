@@ -65,6 +65,7 @@ unsigned char DuelClient::duel_client_write[SIZE_NETWORK_BUFFER]{};
 unsigned char DuelClient::selftype = 0;
 uint8_t DuelClient::room_characters[4] = {};
 uint16_t DuelClient::room_borders[4] = {};
+uint32_t DuelClient::room_avatars[4] = {AVATAR_NONE, AVATAR_NONE, AVATAR_NONE, AVATAR_NONE};
 std::vector<HostPacket> DuelClient::hosts;
 
 int DuelClient::WriteBufferEvent(bufferevent* bufev, const void* data, size_t size) {
@@ -260,6 +261,7 @@ void DuelClient::ClientEvent(bufferevent* bev, short events, void* ctx) {
 		mainGame->characterView.Request(1, 0);
 		mainGame->border_shown[0] = mainGame->border_shown[1] = -1;
 		mainGame->rank_shown[0] = mainGame->rank_shown[1] = 0;
+		mainGame->avatar_shown[0] = mainGame->avatar_shown[1] = AVATAR_NONE;
 					mainGame->dInfo.isInDuel = false;
 					mainGame->dInfo.isFinished = false;
 					mainGame->is_building = false;
@@ -494,6 +496,8 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 	case STOC_JOIN_GAME: {
 		std::memset(room_characters, 0, sizeof room_characters);
 		std::memset(room_borders, 0, sizeof room_borders);
+		for(auto& code : room_avatars)
+			code = AVATAR_NONE;
 		if (len < 1 + sizeof(STOC_JoinGame))
 			return;
 		STOC_JoinGame packet;
@@ -681,14 +685,15 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 		break;
 	}
 	case STOC_CHARACTER: {
-		// pos and id always; the frame only from servers that know it
+		// pos and id always; the frame and the avatar only from servers that know them
 		if (len < 1 + 2)
 			return;
 		STOC_Character scc;
-		std::memcpy(&scc, pdata, len - 1 >= (int)sizeof scc ? sizeof scc : 2);
+		std::memcpy(&scc, pdata, std::min<size_t>(len - 1, sizeof scc));
 		if(scc.pos < 4) {
 			room_characters[scc.pos] = scc.id <= CHARACTER_MAX_ID ? scc.id : 0;
 			room_borders[scc.pos] = SanitizeProfile(scc.border);
+			room_avatars[scc.pos] = scc.avatar;
 			if(mainGame->dInfo.isStarted)
 				ApplyCharacters();
 		}
@@ -969,6 +974,7 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 		{
 			room_characters[pos] = 0;
 			room_borders[pos] = 0;
+			room_avatars[pos] = AVATAR_NONE;
 		}
 		mainGame->gMutex.lock();
 		if(state < 8) {
@@ -4352,10 +4358,11 @@ unsigned int DuelClient::ResolveHostName(const char* hostname, const char* port)
 void DuelClient::SendCharacter() {
 	if(!client_bev || selftype >= 4)
 		return;
-	unsigned char buf[3];
+	unsigned char buf[7];
 	auto* p = buf;
 	BufferIO::Write<uint8_t>(p, mainGame->gameConf.character);
 	BufferIO::Write<uint16_t>(p, PackProfile((uint16_t)(mainGame->gameConf.border + 1), (uint16_t)mainGame->MyRank()));
+	BufferIO::Write<uint32_t>(p, PackAvatar(mainGame->gameConf.avatar));
 	SendBufferToServer(CTOS_CHARACTER, buf, sizeof buf);
 }
 void DuelClient::ApplyCharacters() {
@@ -4369,8 +4376,12 @@ void DuelClient::ApplyCharacters() {
 		mine = room_characters[0];
 		opponent = mainGame->dInfo.isTag ? 2 : 1;
 	}
+	mainGame->characterView.SetAvatar(0, selftype < 4 ? PackAvatar(mainGame->gameConf.avatar) : room_avatars[0]);
+	mainGame->characterView.SetAvatar(1, room_avatars[opponent]);
 	mainGame->characterView.Request(0, mine);
 	mainGame->characterView.Request(1, room_characters[opponent]);
+	mainGame->avatar_shown[0] = selftype < 4 ? PackAvatar(mainGame->gameConf.avatar) : room_avatars[0];
+	mainGame->avatar_shown[1] = room_avatars[opponent];
 	mainGame->border_shown[0] = selftype < 4 ? mainGame->gameConf.border : ProfileFrame(room_borders[0]);
 	mainGame->border_shown[1] = ProfileFrame(room_borders[opponent]);
 	mainGame->rank_shown[0] = selftype < 4 ? mainGame->MyRank() : ProfileRank(room_borders[0]);
