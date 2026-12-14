@@ -96,6 +96,18 @@ yalnız Card/Effect/Group qəbul edir.
   (shim cədvəli effektin yanında saxlayır). Rush rejimində 3665/3668: qalan 3 kartın EDOPro-da da skripti yoxdur.
 - Legend kartlarında "L", Rush kartlarında "RUSH" nişanı (TDOANE `textures/legend.png`, `rush.png`).
 
+### Skriptsiz 3 "kart" (2026-12-12)
+
+`160022200` "OuTerverSe", `160027200` "The Legacy of Zeil", `160220000` "The Mysterious Liliputians"
+həqiqi kart deyil. BabelCDB-də onların `ot`-u 0x1200-dür: 0x1000 Project Ignis-in "gizli" (hidden) bayrağıdır.
+Bunlar yalnız addır: başqa kartlar Qəbiristanlıqda bu ada çevrilir (`EFFECT_CHANGE_CODE`) və effektlər bu adı
+axtarır (məs. "Knight of the Hollowed Grounds" Qəbiristanlıqdan 2 "The Legacy of Zeil" götürür). Ona görə
+skriptləri heç yerdə yoxdur (CardScripts `rush/`-da da 404) və lazım deyil: verilənlər bazasındakı ad yazısı kifayətdir.
+
+- Deste redaktoru bu yazıları göstərmir, deste yüklənəndə onları atır (`CardDataC::is_deckable`, EDOPro kimi).
+- Test: `tools/script_check/name_cards_test` (CI-da): 3 adın Qəbiristanlıqda tətbiq olunması və bu adları
+  axtaran effektlər (Knight of the Hollowed Grounds, The Connected Liliputians, OuTerverSe Acid Blob).
+
 ## Mühərrikdə çatışmayanlar
 
 EDOPro Rush rejimini duel bayraqları ilə qurur:

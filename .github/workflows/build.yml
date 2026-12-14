@@ -298,12 +298,19 @@ jobs:
     - name: LAN protocol tests
       run: python -m pytest tools/tests -v
 
+    - name: Official Clown Crew cards in a duel
+      run: |
+        g++ -O2 -std=c++17 -o tools/script_check/clowncrew_test tools/script_check/clowncrew_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
+        tools/script_check/clowncrew_test
+
     - name: Rush Duel rules test
       run: |
         g++ -O2 -std=c++17 -o tools/script_check/rush_test tools/script_check/rush_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src
         tools/script_check/rush_test
         g++ -O2 -std=c++17 -o tools/script_check/maximum_test tools/script_check/maximum_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
         tools/script_check/maximum_test
+        g++ -O2 -std=c++17 -o tools/script_check/name_cards_test tools/script_check/name_cards_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
+        tools/script_check/name_cards_test
 
     - name: Server list parser test
       run: |
