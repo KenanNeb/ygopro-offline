@@ -294,3 +294,63 @@ def test_rush_duel_uses_three_columns(server, clients):
             assert zones == RUSH_DISABLED_ZONES | (RUSH_DISABLED_ZONES << 16)
             return
     pytest.fail("no MSG_FIELD_DISABLED")
+
+
+# ---- Official "Clown Crew" cards (expansions/anime.cdb): Anime pool, and the pools Konami printed them in ----
+CLOWN_CREW_MAIN = [42759961, 20448151, 83232904]  # Flair, Rehearsal, Malabarisme: printed in the OCG and TCG
+CLOWN_CREW_EXTRA = [91237821, 93172951]  # Fiends (Xyz), Meteor (Synchro): OCG and TCG
+CLOWN_CREW_CAPPELLO = 19491080  # printed in the OCG only
+DECKERROR_OCGONLY = 0x2
+
+
+def clown_crew_deck(filler, cappello=True):
+    """9 (or 12 with Cappello) Clown Crew Main Deck cards, filler up to 40, and 4 Clown Crew Extra Deck cards."""
+    cc = CLOWN_CREW_MAIN * 3 + ([CLOWN_CREW_CAPPELLO] * 3 if cappello else [])
+    return cc + filler[: 40 - len(cc)] + CLOWN_CREW_EXTRA * 2
+
+
+def anime_filler():
+    """Normal Monsters of the Anime pool."""
+    db = sqlite3.connect(os.path.join(ROOT, "expansions", "anime.cdb"))
+    rows = db.execute("SELECT id FROM datas WHERE type=17 AND alias=0 AND ot=4 ORDER BY id LIMIT 14").fetchall()
+    db.close()
+    return ([r[0] for r in rows] * 3)[:40]
+
+
+def start_duel_with(port, clients, deck):
+    host = clients(port)
+    join(host, "Host")
+    guest = clients(port)
+    join(guest, "Guest")
+    for c in (host, guest):
+        c.update_deck(deck)
+        c.send(CTOS_HS_READY)
+    time.sleep(0.3)
+    host.send(CTOS_HS_START)
+    for c in (host, guest):
+        c.recv_until(STOC_DUEL_START)
+        c.recv_until(STOC_SELECT_HAND)
+
+
+@pytest.mark.parametrize("server", [["--cards", "ocg"]], indirect=True)
+def test_clown_crew_in_ocg_pool(server, clients):
+    start_duel_with(server, clients, clown_crew_deck(valid_deck()))
+
+
+@pytest.mark.parametrize("server", [["--cards", "noexcl"]], indirect=True)
+def test_clown_crew_in_ocg_tcg_pool(server, clients):
+    start_duel_with(server, clients, clown_crew_deck(valid_deck(), cappello=False))
+
+
+@pytest.mark.parametrize("server", [["--cards", "tcg"]], indirect=True)
+def test_tcg_pool_rejects_ocg_only_clown_crew(server, clients):
+    c = clients(server)
+    join(c, "TCG")
+    code = rejected(c, clown_crew_deck(valid_deck()))
+    assert code >> 28 == DECKERROR_OCGONLY
+    assert code & 0x0FFFFFFF == CLOWN_CREW_CAPPELLO
+
+
+@pytest.mark.parametrize("server", [["--cards", "custom"]], indirect=True)
+def test_clown_crew_still_in_anime_pool(server, clients):
+    start_duel_with(server, clients, clown_crew_deck(anime_filler()))

@@ -28,7 +28,10 @@ python3 tools/edopro_compat/build_rush.py <CardScripts> <BabelCDB>/cards-rush.cd
 
 `tools/edopro_compat/add_cards.py` adds the cards listed in `tools/edopro_compat/extra_cards.json`
 to `anime.cdb` (ot=4, card pool "Anime"); cards that `cards.cdb` already has are skipped.
-- official: Clown Crew (13) and the Sun God cards from "Immortal Phoenix" (Project Ignis pre-release IMPH)
+Official cards that Konami has printed also keep their OCG/TCG marks, so they are legal in the OCG, TCG
+and OCG/TCG card pools as well, as printed.
+- official: Clown Crew (13, printed: 12 in the OCG and TCG, "Clown Crew Cappello" in the OCG only) and the
+  Sun God cards from "Immortal Phoenix" (Project Ignis pre-release IMPH, Anime pool only until printed)
 - custom: Egyptian God support proposed by TeamSamuraiX1 (IDs 260000101-260000106, scripts in
   `tools/edopro_compat/custom/`)
 

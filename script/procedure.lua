@@ -2475,6 +2475,10 @@ G.Card.AddMonsterAttributeComplete=G.Card.AddMonsterAttributeComplete or noop
 G.Card.IsVirus=G.Card.IsVirus or no
 G.Card.IsPlusOrMinus=G.Card.IsPlusOrMinus or no
 G.Card.IsActionCard=G.Card.IsActionCard or no
+-- EDOPro's engine has Card.IsExactType (the card has all of the given type bits). utility.lua copies
+-- it into Card.IsCompositeType (IsRitualMonster, IsQuickPlaySpell, IsFusionMonster, ...) before it
+-- redefines IsExactType itself, so it must exist before utility.lua loads
+G.Card.IsExactType=G.Card.IsExactType or function(c,typ) return (c:GetType()&typ)==typ end
 -- EDOPro proc_workaround.lua sets it before Duel.MoveToField; our engine keeps the reason player itself
 G.Card.SetReasonPlayer=G.Card.SetReasonPlayer or noop
 -- EDOPro wrappers pass zone=nil explicitly; our engine reads a 7th argument nil as zone 0 (no zone)

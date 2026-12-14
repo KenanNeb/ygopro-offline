@@ -9,7 +9,9 @@ Reads tools/edopro_compat/extra_cards.json:
   "custom":   our own cards: data in the JSON, scripts in tools/edopro_compat/custom/ (our own Lua API,
               copied as they are).
 Cards that the repo's cards.cdb already has are skipped (they stay where they are).
-All added cards get ot=4, so they are in the "Anime" card pool.
+All added cards get ot=4, so they are in the "Anime" card pool. Official cards that Konami has printed
+(found in BabelCDB's cards.cdb, not in a pre-release database) also keep their OCG/TCG marks, so they are
+legal in the OCG, TCG and OCG/TCG card pools too, as printed (e.g. an OCG-only card stays OCG-only).
 Run it after build_bundle.py (which rewrites anime.cdb).
 """
 import glob
@@ -37,7 +39,7 @@ def find_rows(babel, code):
             d = t = None
         db.close()
         if d and t:
-            return list(d), list(t)
+            return list(d), list(t), os.path.basename(path)
     raise SystemExit("card %d not found in %s" % (code, babel))
 
 
@@ -50,8 +52,8 @@ def main():
     consts = card_constants(src)
     added = skipped = 0
 
-    def put(d, t):
-        d[1] = 4
+    def put(d, t, printed_ot=0):
+        d[1] = 4 | printed_ot
         anime.execute("insert or replace into datas values (%s)" % ",".join("?" * len(d)), d)
         anime.execute("insert or replace into texts values (%s)" % ",".join("?" * len(t)), t)
 
@@ -59,8 +61,8 @@ def main():
         if code in ours:
             skipped += 1
             continue
-        d, t = find_rows(babel, code)
-        put(d, t)
+        d, t, db_name = find_rows(babel, code)
+        put(d, t, d[1] & 3 if db_name == "cards.cdb" else 0)
         for sub in ("official", "pre-release"):
             path = os.path.join(src, sub, "c%d.lua" % code)
             if os.path.exists(path):
