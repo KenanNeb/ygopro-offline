@@ -43,11 +43,39 @@ bool ImageManager::Initial() {
 	tBackGround_deck = nullptr;
 	tField[0] = driver->getTexture("textures/field2.png");
 	tFieldTransparent[0] = driver->getTexture("textures/field-transparent2.png");
-	tField[1] = driver->getTexture("textures/field3.png");
-	tFieldTransparent[1] = driver->getTexture("textures/field-transparent3.png");
+	SetFieldStyle(FIELD_STYLE_STADIUM);
 	// ResizeTexture will be called by Game::OnResize() during initialization,
 	// it will initialize the other textures with the correct size.
 	return true;
+}
+/*
+ * TDOANE paints the duel field into textures/bg.jpg and only lays field3.png (the two Extra
+ * Monster Zones) over it; with a field spell it draws field-transparent3.png. That is the
+ * "stadium" style and the default. The other styles draw one of TDOANE's see-through field
+ * mats instead: field-transparent3.png, field-transparent.png (darker) or field.png (lighter,
+ * without the Extra Monster Zones, so field3.png goes on top). The mats let the field spell
+ * picture show through, so they are used with and without a field spell.
+ * Master Rule 3 keeps field2.png / field-transparent2.png, the only textures for that layout.
+ */
+void ImageManager::SetFieldStyle(int style) {
+	irr::video::ITexture* standard = driver->getTexture("textures/field-transparent3.png");
+	tFieldOverlay = nullptr;
+	if(style == FIELD_STYLE_STANDARD || style == FIELD_STYLE_DARK || style == FIELD_STYLE_LIGHT) {
+		irr::video::ITexture* mat = standard;
+		if(style == FIELD_STYLE_DARK)
+			mat = driver->getTexture("textures/field-transparent.png");
+		else if(style == FIELD_STYLE_LIGHT)
+			mat = driver->getTexture("textures/field.png");
+		if(mat) {
+			tField[1] = mat;
+			tFieldTransparent[1] = mat;
+			if(style == FIELD_STYLE_LIGHT)
+				tFieldOverlay = driver->getTexture("textures/field3.png");
+			return;
+		}
+	}
+	tField[1] = driver->getTexture("textures/field3.png");
+	tFieldTransparent[1] = standard;
 }
 void ImageManager::SetDevice(irr::IrrlichtDevice* dev) {
 	device = dev;

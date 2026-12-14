@@ -123,12 +123,20 @@ bool Game::Initialize() {
 		ErrorLog("Failed to load textures!");
 		return false;
 	}
+	imageManager.SetFieldStyle(gameConf.field_style);
 	dataManager.IrrFileSystem = device->getFileSystem();
 	if(!dataManager.LoadDB("cards.cdb")) {
 		std::string errmsg = "Failed to load card database (cards.cdb)! ";
 		errmsg.append(dataManager.errmsg);
 		ErrorLog(errmsg.c_str());
 		return false;
+	}
+	if(std::strcmp(gameConf.language, "en")) {
+		// translated interface texts go first: a string already loaded is kept,
+		// so the English strings.conf only fills in what the translation lacks
+		char path[64];
+		mysnprintf(path, "locales/%s/strings.conf", gameConf.language);
+		dataManager.LoadStrings(path);
 	}
 	if(!dataManager.LoadStrings("strings.conf")) {
 		ErrorLog("Failed to load strings!");
@@ -280,6 +288,11 @@ bool Game::Initialize() {
 	lstHostList = env->addListBox(irr::core::rect<irr::s32>(10, 60, 570, 320), wLanWindow, LISTBOX_LAN_HOST, true);
 	lstHostList->setItemHeight(18);
 	btnLanRefresh = env->addButton(irr::core::rect<irr::s32>(240, 325, 340, 350), wLanWindow, BUTTON_LAN_REFRESH, dataManager.GetSysString(1217));
+	// servers from the user's own list (Settings > Server list URL); picking one fills host and port
+	cbServerList = env->addComboBox(irr::core::rect<irr::s32>(10, 325, 230, 350), wLanWindow, COMBOBOX_SERVER_LIST);
+	cbServerList->setMaxSelectionRows(10);
+	btnServerList = env->addButton(irr::core::rect<irr::s32>(350, 325, 570, 350), wLanWindow, BUTTON_SERVER_LIST, dataManager.GetSysString(1541));
+	LoadServerListCache();
 	env->addStaticText(dataManager.GetSysString(1221), irr::core::rect<irr::s32>(10, 360, 220, 380), false, false, wLanWindow);
 	ebJoinHost = env->addEditBox(gameConf.lasthost, irr::core::rect<irr::s32>(110, 355, 350, 380), true, wLanWindow);
 	ebJoinHost->setTextAlignment(irr::gui::EGUIA_CENTER, irr::gui::EGUIA_CENTER);
@@ -596,6 +609,18 @@ bool Game::Initialize() {
 	stRank = env->addStaticText(L"", irr::core::rect<irr::s32>(posX + 60, posY, posX + 250, posY + 40), false, true, tabSystem);
 	RefreshRankInfo();
 	posY += 44;
+	// field background for Master Rule 4+ duels (TDOANE field textures)
+	env->addStaticText(dataManager.GetSysString(1498), irr::core::rect<irr::s32>(posX + 23, posY + 3, posX + 110, posY + 28), false, false, tabSystem);
+	cbFieldStyle = env->addComboBox(irr::core::rect<irr::s32>(posX + 115, posY, posX + 250, posY + 25), tabSystem, COMBOBOX_FIELD_STYLE);
+	for(int i = 0; i < FIELD_STYLE_COUNT; ++i)
+		cbFieldStyle->addItem(dataManager.GetSysString(1530 + i));
+	cbFieldStyle->setSelected(gameConf.field_style);
+	posY += 30;
+	imgFieldStyle = env->addImage(irr::core::rect<irr::s32>(posX + 23, posY, posX + 151, posY + 80), tabSystem);
+	imgFieldStyle->setScaleImage(true);
+	imgFieldStyle->setUseAlphaChannel(true);
+	ShowFieldStylePreview();
+	posY += 85;
 	chkResizePopupMenu = env->addCheckBox(gameConf.resize_popup_menu > 0, irr::core::rect<irr::s32>(posX, posY, posX + 110, posY + 25), tabSystem, CHECKBOX_RESIZE_POPUP_MENU, dataManager.GetSysString(1386));
 	scrResizePopupMenu = env->addScrollBar(true, irr::core::rect<irr::s32>(posX + 115, posY + 4, posX + 250, posY + 21), tabSystem, SCROLL_RESIZE_POPUP_MENU);
 	scrResizePopupMenu->setMax(5);
@@ -646,7 +671,12 @@ bool Game::Initialize() {
 				cbLanguage->setSelected(i);
 		}
 	}
-	elmTabSystemLast = cbLanguage;
+	posY += 30;
+	// address of the user's own server list, downloaded from the LAN window
+	env->addStaticText(dataManager.GetSysString(1499), irr::core::rect<irr::s32>(posX, posY + 4, posX + 110, posY + 25), false, false, tabSystem);
+	ebServerListUrl = env->addEditBox(gameConf.serverlist_url, irr::core::rect<irr::s32>(posX + 115, posY, posX + 250, posY + 25), true, tabSystem);
+	ebServerListUrl->setMax(255);
+	elmTabSystemLast = ebServerListUrl;
 	//
 	wHand = env->addWindow(irr::core::rect<irr::s32>(500, 450, 825, 605), false, L"");
 	wHand->getCloseButton()->setVisible(false);
@@ -1213,6 +1243,7 @@ void Game::MainLoop() {
 			soundManager.PlayBGM(BGM_MENU);
 			DrawBackImage(imageManager.tBackGround_menu);
 		}
+		PollServerList();
 		DrawGUI();
 		DrawSpec();
 		gMutex.unlock();
@@ -1761,6 +1792,11 @@ void Game::LoadConfig(const char* file) {
 		} else if(!std::strcmp(strbuf, "border")) {
 			int b = std::atoi(valbuf);
 			gameConf.border = (b >= 0 && b < BORDER_MAX_ID) ? b : -1;
+		} else if(!std::strcmp(strbuf, "field_style")) {
+			int style = std::atoi(valbuf);
+			gameConf.field_style = (style >= 0 && style < FIELD_STYLE_COUNT) ? style : FIELD_STYLE_STADIUM;
+		} else if(!std::strcmp(strbuf, "serverlist_url")) {
+			BufferIO::DecodeUTF8(valbuf, gameConf.serverlist_url);
 		} else if(!std::strcmp(strbuf, "skin_index")) {
 			gameConf.skin_index = std::strtol(valbuf, nullptr, 10);
 		} else if(!std::strcmp(strbuf, "fullscreen")) {
@@ -1896,6 +1932,13 @@ void Game::SaveConfig() {
 	std::fprintf(fp, "fullscreen = %d\n", (gameConf.fullscreen ? 1 : 0));
 	std::fprintf(fp, "#skin_index: folder skins/<n> with a skin.xml, -1 = no skin\n");
 	std::fprintf(fp, "skin_index = %d\n", gameConf.skin_index);
+	std::fprintf(fp, "#field_style: field background in Master Rule 4+ duels, 0 = stadium (bg.jpg), 1 = field-transparent3.png, 2 = field-transparent.png, 3 = field.png\n");
+	std::fprintf(fp, "field_style = %d\n", gameConf.field_style);
+	if(ebServerListUrl)
+		BufferIO::CopyWideString(ebServerListUrl->getText(), gameConf.serverlist_url);
+	BufferIO::EncodeUTF8(gameConf.serverlist_url, linebuf);
+	std::fprintf(fp, "#serverlist_url: your own server list (lines: name|host|port), loaded from the LAN window\n");
+	std::fprintf(fp, "serverlist_url = %s\n", linebuf);
 	std::fprintf(fp, "#border: profile frame textures/borders/<n>.png, -1 = none\n");
 	std::fprintf(fp, "border = %d\n", gameConf.border);
 	std::fprintf(fp, "window_width = %d\n", gameConf.window_width);
@@ -2276,6 +2319,7 @@ void Game::OnResize() {
 
 	imageManager.ClearTexture();
 	imageManager.ResizeTexture();
+	ShowFieldStylePreview();
 
 	for(auto& it : btnCardImgInfo) {
 		auto button = it.first;
@@ -2722,6 +2766,97 @@ void Game::RefreshRankInfo() {
 	myswprintf(line2, dataManager.GetSysString(1497), playerStats.wins, playerStats.losses, playerStats.draws);
 	myswprintf(buf, L"%ls\n%ls", line1, line2);
 	stRank->setText(buf);
+}
+void Game::ShowFieldStylePreview() {
+	if(!imgFieldStyle)
+		return;
+	// the stadium style has its field in the background picture
+	irr::video::ITexture* tex = gameConf.field_style == FIELD_STYLE_STADIUM ? imageManager.tBackGround : imageManager.tField[1];
+	imgFieldStyle->setImage(tex);
+	imgFieldStyle->setVisible(tex != nullptr);
+}
+void Game::ShowServerList(const std::vector<ServerEntry>& servers) {
+	serverList = servers;
+	cbServerList->clear();
+	wchar_t head[64];
+	myswprintf(head, dataManager.GetSysString(1540), (int)serverList.size());
+	cbServerList->addItem(head);
+	for(const auto& server : serverList) {
+		std::wstring item = server.name + L" (" + server.host + L":" + std::to_wstring(server.port) + L")";
+		cbServerList->addItem(item.c_str());
+	}
+	cbServerList->setSelected(0);
+}
+void Game::LoadServerListCache() {
+	std::string text;
+	FILE* fp = myfopen(SERVER_LIST_CACHE_FILE, "rb");
+	if(fp) {
+		char buf[4096];
+		size_t n;
+		while((n = std::fread(buf, 1, sizeof buf, fp)) > 0 && text.size() <= SERVER_LIST_MAX_BYTES)
+			text.append(buf, n);
+		std::fclose(fp);
+	}
+	ShowServerList(ParseServerList(text));
+}
+void Game::BeginServerListDownload() {
+	if(serverListJob)
+		return;
+	BufferIO::CopyWideString(ebServerListUrl->getText(), gameConf.serverlist_url);
+	std::wstring url = gameConf.serverlist_url;
+	while(!url.empty() && (url.back() == L' ' || url.back() == L'\t'))
+		url.pop_back();
+	while(!url.empty() && (url.front() == L' ' || url.front() == L'\t'))
+		url.erase(0, 1);
+	if(url.empty()) {
+		gMutex.lock();
+		soundManager.PlaySoundEffect(SOUND_INFO);
+		env->addMessageBox(L"", dataManager.GetSysString(1543));
+		gMutex.unlock();
+		return;
+	}
+	if(url.find(L"://") == std::wstring::npos)
+		url = L"http://" + url;
+	serverListJob = std::make_shared<ServerListDownload>();
+	btnServerList->setEnabled(false);
+	btnServerList->setText(dataManager.GetSysString(1542));
+	std::thread(RunServerListDownload, BufferIO::EncodeUTF8String(url), serverListJob).detach();
+}
+void Game::PollServerList() {
+	if(!serverListJob)
+		return;
+	bool ok;
+	std::string body, error;
+	{
+		std::lock_guard<std::mutex> lock(serverListJob->mtx);
+		if(!serverListJob->done)
+			return;
+		ok = serverListJob->ok;
+		body.swap(serverListJob->body);
+		error = serverListJob->error;
+	}
+	serverListJob.reset();
+	btnServerList->setEnabled(true);
+	btnServerList->setText(dataManager.GetSysString(1541));
+	wchar_t msg[512];
+	if(!ok) {
+		myswprintf(msg, dataManager.GetSysString(1544), BufferIO::DecodeUTF8String(error).c_str());
+	} else {
+		std::vector<ServerEntry> servers = ParseServerList(body);
+		if(servers.empty()) {
+			myswprintf(msg, L"%ls", dataManager.GetSysString(1545));
+		} else {
+			FILE* fp = myfopen(SERVER_LIST_CACHE_FILE, "wb");
+			if(fp) {
+				std::fwrite(body.data(), 1, body.size(), fp);
+				std::fclose(fp);
+			}
+			ShowServerList(servers);
+			myswprintf(msg, dataManager.GetSysString(1546), (int)servers.size());
+		}
+	}
+	soundManager.PlaySoundEffect(SOUND_INFO);
+	env->addMessageBox(L"", msg);
 }
 void Game::ShowBorderPreview() {
 	if(!imgBorder)

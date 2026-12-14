@@ -4,6 +4,7 @@
 #include "config.h"
 #include "character_view.h"
 #include "player_rank.h"
+#include "server_list.h"
 #include "mysignal.h"
 #include "client_field.h"
 #include "deck_con.h"
@@ -14,6 +15,7 @@
 #include <list>
 #include <mutex>
 #include <functional>
+#include <memory>
 #include <irrlicht.h>
 
 #ifdef _WIN32
@@ -116,6 +118,8 @@ struct Config {
 	bool window_maximized{ false };
 	bool fullscreen{ false };
 	int skin_index{ -1 };
+	int field_style{ 0 };	// FIELD_STYLE_*: field background in Master Rule 4+ duels
+	wchar_t serverlist_url[256]{};	// address of the user's own server list (http:// or https://)
 	int window_width{ GAME_WINDOW_WIDTH };
 	int window_height{ GAME_WINDOW_HEIGHT };
 	int resize_popup_menu{ 0 };
@@ -456,6 +460,10 @@ public:
 	irr::gui::IGUIStaticText* stRank{};
 	std::vector<int> border_indexes;
 	void ShowBorderPreview();
+	irr::gui::IGUIComboBox* cbFieldStyle{};
+	irr::gui::IGUIImage* imgFieldStyle{};
+	void ShowFieldStylePreview();
+	irr::gui::IGUIEditBox* ebServerListUrl{};
 	std::vector<int> skin_indexes;
 	irr::gui::IGUISkin* baseSkin{};
 	irr::video::SColor panelColor{ 0 };
@@ -507,6 +515,15 @@ public:
 	irr::gui::IGUIButton* btnJoinHost{};
 	irr::gui::IGUIButton* btnJoinCancel{};
 	irr::gui::IGUIButton* btnCreateHost{};
+	// server list downloaded from the user's own address (Settings > Server list URL)
+	irr::gui::IGUIComboBox* cbServerList{};
+	irr::gui::IGUIButton* btnServerList{};
+	std::vector<ServerEntry> serverList;
+	std::shared_ptr<ServerListDownload> serverListJob;
+	void LoadServerListCache();
+	void ShowServerList(const std::vector<ServerEntry>& servers);
+	void BeginServerListDownload();
+	void PollServerList(); // caller must hold gMutex
 	//create host
 	irr::gui::IGUIWindow* wCreateHost{};
 	irr::gui::IGUIComboBox* cbHostLFlist{};
@@ -966,6 +983,9 @@ extern Game* mainGame;
 #define CHECKBOX_AUTO_SEARCH		360
 #define CHECKBOX_FULLSCREEN			395
 #define COMBOBOX_BORDER				397
+#define COMBOBOX_FIELD_STYLE		398
+#define COMBOBOX_SERVER_LIST		399
+#define BUTTON_SERVER_LIST			400
 #define COMBOBOX_SKIN				396
 #define CHECKBOX_ENABLE_SOUND		361
 #define CHECKBOX_ENABLE_MUSIC		362

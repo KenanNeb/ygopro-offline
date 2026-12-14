@@ -6,7 +6,7 @@ Each translation line: {"id": 123, "desc": "..."}. Prints one line per problem; 
 Rules (they keep the effect the same, not the wording):
 - every number in the source appears the same number of times (ATK, Level, counts, LP)
 - every "quoted" card name stays exactly as in the source (names are not translated);
-  a quoted sentence (ends with . ! or ?) is another card's text and is translated
+  a quoted sentence (ends with . ! or ?, or 10+ words) is another card's text and is translated
 - effect markers (①②..., ●) are kept
 - the text is not empty and not left in English
 """
@@ -16,8 +16,14 @@ import re
 import sys
 
 NUM = re.compile(r"\d+")
-QUOTED = re.compile(r'"([^"]+)"')
+# a name may hold a quoted name of its own, as in "World Legacy - "World Wand""
+QUOTED = re.compile(r'"([^"]*?- "[^"]+"|[^"]+)"')
 MARKERS = re.compile(r"[①②③④⑤⑥⑦⑧⑨⑩●]")
+
+
+def is_sentence(q):
+    # a quoted sentence, or a long quoted effect text (10+ words), is translated, not kept as a name
+    return q.rstrip().endswith((".", "!", "?")) or len(q.split()) >= 10
 
 
 def problems(src, dst):
@@ -29,7 +35,7 @@ def problems(src, dst):
         return ["untranslated (same as the English text)"]
     if collections.Counter(NUM.findall(src)) != collections.Counter(NUM.findall(dst)):
         out.append(f"numbers differ: {sorted(NUM.findall(src))} vs {sorted(NUM.findall(dst))}")
-    names = lambda t: collections.Counter(q for q in QUOTED.findall(t) if not q.rstrip().endswith((".", "!", "?")))
+    names = lambda t: collections.Counter(q for q in QUOTED.findall(t) if not is_sentence(q))
     if names(src) != names(dst):
         missing = set(names(src)) - set(names(dst))
         out.append(f"quoted names differ: missing {sorted(missing)}")

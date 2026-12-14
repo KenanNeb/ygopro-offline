@@ -17,7 +17,9 @@ from check_translations import problems  # noqa: E402
 
 def main():
     lang = sys.argv[1]
-    src = {r["id"]: r for r in map(json.loads, open(os.path.join(HERE, "source_anime.jsonl"), encoding="utf-8"))}
+    src = {}
+    for f in sorted(glob.glob(os.path.join(HERE, "source_*.jsonl"))):
+        src.update((r["id"], r) for r in map(json.loads, open(f, encoding="utf-8")))
     rows = {}
     for f in sorted(glob.glob(os.path.join(HERE, lang, "*.jsonl"))):
         for line in open(f, encoding="utf-8"):
@@ -37,10 +39,18 @@ def main():
         os.remove(path)
     db = sqlite3.connect(path)
     db.execute("CREATE TABLE texts (id INTEGER PRIMARY KEY, name TEXT, desc TEXT)")
-    db.executemany("INSERT INTO texts VALUES (?, ?, ?)", [(cid, src[cid]["name"], d) for cid, d in sorted(rows.items())])
+    out = {cid: (src[cid]["name"], d) for cid, d in rows.items()}
+    # alternate artworks share their original card's text
+    for name in ("cards.cdb", "expansions/anime.cdb", "expansions/rush.cdb"):
+        cdb = sqlite3.connect(os.path.join(ROOT, name))
+        for cid, alias in cdb.execute("SELECT id, alias FROM datas WHERE alias != 0"):
+            if alias in rows and cid not in out:
+                out[cid] = (src[alias]["name"], rows[alias])
+        cdb.close()
+    db.executemany("INSERT INTO texts VALUES (?, ?, ?)", [(cid, n, d) for cid, (n, d) in sorted(out.items())])
     db.commit()
     db.close()
-    print(f"{lang}: {len(rows)}/{len(src)} cards -> {os.path.relpath(path, ROOT)}")
+    print(f"{lang}: {len(rows)}/{len(src)} cards (+{len(out) - len(rows)} alternate artworks) -> {os.path.relpath(path, ROOT)}")
     return 0
 
 

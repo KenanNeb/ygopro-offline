@@ -86,6 +86,7 @@ jobs:
       uses: actions/upload-artifact@v6
       with:
         name: dependencies-sources
+        retention-days: 1
         path: |
           lua/
           miniaudio/
@@ -242,6 +243,7 @@ jobs:
       uses: actions/upload-artifact@v6
       with:
         name: dependencies-sources-static-link
+        retention-days: 1
         path: |
           event/
           freetype/
@@ -309,6 +311,14 @@ jobs:
         tools/script_check/maximum_test
         g++ -O2 -std=c++17 -o tools/script_check/name_cards_test tools/script_check/name_cards_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
         tools/script_check/name_cards_test
+
+    - name: Server list parser test
+      run: |
+        g++ -std=c++14 -Wall -I gframe -o tools/tests/server_list_test tools/tests/server_list_test.cpp gframe/server_list.cpp
+        tools/tests/server_list_test
+
+    - name: Interface translation check
+      run: python3 tools/i18n/check_ui_strings.py
 
   build-windows:
     needs: [prepare, prepare-static-dependencies]
@@ -500,4 +510,5 @@ jobs:
       uses: actions/upload-artifact@v6
       with:
         name: YGOPro-Offline-Windows
+        retention-days: 7
         path: dist/YGOPro-Offline

@@ -334,6 +334,11 @@ void Game::DrawBackGround() {
 	matManager.mTexture.setTexture(0, drawField ? imageManager.tFieldTransparent[rule] : imageManager.tField[rule]);
 	driver->setMaterial(matManager.mTexture);
 	driver->drawVertexPrimitiveList(matManager.vField, 4, matManager.iRectangle, 2);
+	if(rule == 1 && imageManager.tFieldOverlay) {
+		matManager.mTexture.setTexture(0, imageManager.tFieldOverlay);
+		driver->setMaterial(matManager.mTexture);
+		driver->drawVertexPrimitiveList(matManager.vField, 4, matManager.iRectangle, 2);
+	}
 	//select field
 	driver->setMaterial(matManager.mOutLine);
 	if(dInfo.curMsg == MSG_SELECT_PLACE || dInfo.curMsg == MSG_SELECT_DISFIELD || dInfo.curMsg == MSG_HINT) {

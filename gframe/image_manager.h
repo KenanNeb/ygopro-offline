@@ -1,6 +1,13 @@
 #ifndef IMAGEMANAGER_H
 #define IMAGEMANAGER_H
 
+// field background for Master Rule 4+ duels (system.conf field_style)
+#define FIELD_STYLE_STADIUM		0	// the field painted in textures/bg.jpg + field3.png (Extra Monster Zones)
+#define FIELD_STYLE_STANDARD	1	// textures/field-transparent3.png
+#define FIELD_STYLE_DARK		2	// textures/field-transparent.png
+#define FIELD_STYLE_LIGHT		3	// textures/field.png + field3.png
+#define FIELD_STYLE_COUNT		4
+
 #include <unordered_map>
 #include <queue>
 #include <mutex>
@@ -85,6 +92,10 @@ public:
 	irr::video::ITexture* tBackGround_deck;
 	irr::video::ITexture* tField[2];
 	irr::video::ITexture* tFieldTransparent[2];
+	// drawn over the Master Rule 4+ field: field3.png (the Extra Monster Zones) for field.png, else none
+	irr::video::ITexture* tFieldOverlay{};
+	// FIELD_STYLE_*: which field texture Master Rule 4+ duels use
+	void SetFieldStyle(int style);
 };
 
 extern ImageManager imageManager;
