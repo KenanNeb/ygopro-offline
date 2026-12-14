@@ -4,7 +4,7 @@
 {"id": 511002529, "desc": "Hər növbədə bir dəfə: rəqibinin idarə etdiyi üzüyuxarı 1 canavarın ATK və ya DEF-ini yarıya endirə bilərsən."}
 {"id": 511002530, "desc": "Hər növbədə bir dəfə, idarə etdiyin canavar Müdafiə Mövqeyli canavara hücum edəndə deşən döyüş zərəri vur."}
 {"id": 511002531, "desc": "Hər iki oyunçu Qəbiristanlığındakı 1 canavarı hədəf ala bilər; onları üzüyuxarı Müdafiə Mövqeyində Xüsusi Çağırışla çağır."}
-{"id": 511002532, "desc": "Bu növbə ərzində bir dəfə hər oyunçu Destəsindən 1 QARANLIQ Sehrbaz Növlü canavarı Xüsusi Çağırışla çağırmaq üçün LP-sinin yarısını ödəyə bilər."}
+{"id": 511002532, "desc": "Bu növbə ərzində bir dəfə hər oyunçu Destesindən 1 QARANLIQ Sehrbaz Növlü canavarı Xüsusi Çağırışla çağırmaq üçün LP-sinin yarısını ödəyə bilər."}
 {"id": 511002533, "desc": "\"Elemental HERO Sparkman\" + \"Elemental HERO Clayman\"\nFüzyon Çağırışı ilə çağırılmalıdır və başqa yollarla Xüsusi Çağırışla çağırıla bilməz. Bu kart Füzyon Çağırışı ilə çağırılanda: sahədəki ilkin ATK-sı bu kartın ATK-sından az olan üzüyuxarı 1 canavarı hədəf al; onu məhv et."}
 {"id": 511002534, "desc": "Bu kartı idarə etdiyin 1 Əjdaha Növlü canavarı hədəf alaraq aktivləşdir. Heç bir oyunçu ATK-sı həmin hədəfin ilkin ATK-sından az və ya ona bərabər olan canavarları Xüsusi Çağırışla çağıra bilməz."}
 {"id": 511002535, "desc": "Bu kartı idarə etdiyin canavara təchiz et. Təchiz edilmiş canavar istisna olmaqla idarə etdiyin canavarların iştirak etdiyi döyüşlərdən döyüş zərəri almırsan. Rəqibinin canavarı təchiz edilmiş Müdafiə Mövqeyli canavara hücum edərsə, deşən döyüş zərəri al. Təchiz edilmiş canavar döyüşdə məhv ediləcəksə, əvəzində bu kartı məhv edə bilərsən."}
@@ -28,9 +28,9 @@
 {"id": 511002591, "desc": "2 Səviyyə 4 Sehrbaz Növlü canavar\nBu kartın ATK-sından az və ya ona bərabər olan istənilən effekt zərəri 0 olur. (Sürətli Effekt): Bu kartdan 1 Xyz Materialını ayıra, sonra sahədəki üzüyuxarı 1 canavarı hədəf ala bilərsən; o, bu növbə hər Döyüş Fazası zamanı ikinci hücum edə bilər. Döyüş Fazasının sonunda, o, ikinci hücum etməyibsə, onu məhv et."}
 {"id": 511002592, "desc": "Qara sehrbazın kuklası."}
 {"id": 511002595, "desc": "Üzərinə əjdaha həkk olunmuş polad yelpikdən istifadə edən döyüşçü. Sanki rəqs edirmiş kimi döyüşür."}
-{"id": 511002596, "desc": "Rəqibin Sehr/Tələ Kartı aktivləşdirəndə: 1 kart at; onun aktivləşməsini ləğv et və onu Destəyə qaytar."}
+{"id": 511002596, "desc": "Rəqibin Sehr/Tələ Kartı aktivləşdirəndə: 1 kart at; onun aktivləşməsini ləğv et və onu Desteyə qaytar."}
 {"id": 511002597, "desc": "● Hücum Mövqeyində ikən: Bu karta təchiz edilmiş 1 kartı Qəbiristanlığa göndərə bilərsən; rəqibinə 500 zərər vur. ● Müdafiə Mövqeyində ikən: Hər növbədə bir dəfə: rəqibinin idarə etdiyi üzüyuxarı Hücum Mövqeyli 1 canavarı hədəf ala bilərsən; onu bu karta təchiz et."}
-{"id": 511002598, "desc": "Gözləmə Fazan zamanı, bu kart Qəbiristanlığındadırsa: onun Səviyyəsini 1 artır. Destənin üstündən bu kartın Səviyyəsi qədər kartı Qəbiristanlığa göndərə bilərsən; bu kartı Qəbiristanlıqdan Xüsusi Çağırışla çağır."}
+{"id": 511002598, "desc": "Gözləmə Fazan zamanı, bu kart Qəbiristanlığındadırsa: onun Səviyyəsini 1 artır. Destenin üstündən bu kartın Səviyyəsi qədər kartı Qəbiristanlığa göndərə bilərsən; bu kartı Qəbiristanlıqdan Xüsusi Çağırışla çağır."}
 {"id": 511002603, "desc": "Üzüyuxarı Sinxro Canavarı idarə edirsənsə, bu kartı (əlindən) Xüsusi Çağırışla çağıra bilərsən."}
 {"id": 511002615, "desc": "Qılınc və qalxanla silahlanmış skelet döyüşçü. Zəif görünür, lakin cəld və iti zərbələrlə vurur."}
 {"id": 511002617, "desc": "Güclü qılınc ustası. Sadiqliyi ədalətə, borcu isə zəifləri qorumaqdır."}
@@ -43,7 +43,7 @@
 {"id": 511002635, "desc": "N/A"}
 {"id": 511002636, "desc": "N/A"}
 {"id": 511002652, "desc": "Bu kartı əlindən 1 kartı və Əlavə Destendən 2 \"Frightfur\" canavarını Qəbiristanlığa göndərərək aktivləşdir. İdarə etdiyin bütün Füzyon Canavarlarını \"Frightfur\" canavarları kimi qəbul edə bilərsən."}
-{"id": 511002654, "desc": "İdarə etdiyin \"Blackwing\" canavarı döyüşəndə, zərər hesablanması zamanı: LP-nin yarısını öd; bu döyüşdən döyüş zərəri almırsan. Gözləmə Fazan zamanı, bu kart Qəbiristanlığındadırsa: Qəbiristanlığından 1 \"Blackwing\" canavarını sürgün edə bilərsən; bu kartı Destənin üstünə qoy."}
+{"id": 511002654, "desc": "İdarə etdiyin \"Blackwing\" canavarı döyüşəndə, zərər hesablanması zamanı: LP-nin yarısını öd; bu döyüşdən döyüş zərəri almırsan. Gözləmə Fazan zamanı, bu kart Qəbiristanlığındadırsa: Qəbiristanlığından 1 \"Blackwing\" canavarını sürgün edə bilərsən; bu kartı Destenin üstünə qoy."}
 {"id": 511002659, "desc": "Əlindən, Destendən və ya Qəbiristanlığından 1 \"Performapal Hip Hippo\"-nu Xüsusi Çağırışla çağır, sonra mümkün qədər çox \"Hippo Tokens\" (Heyvan Növlü/TORPAQ/Səviyyə 1/ATK 0/DEF 0) Xüsusi Çağırışla çağır. Bu kart həll olunduqdan sonra həmin Tokenləri idarə etdiyin müddətcə rəqibin \"Hippo Tokens\" istisna olmaqla canavarları hücum üçün hədəf ala bilməz."}
 {"id": 511002673, "desc": "Bu kartı Qurbanla Çağırış üçün qurban versən, bu kart 2 qurban sayıla bilər."}
 {"id": 511002674, "desc": "Hər növbədə bir dəfə: Rəqibinin idarə etdiyi üzüqoylu 1 kartı hədəf ala bilərsən; onu məhv et."}

@@ -1,20 +1,20 @@
 {"id": 160201006, "desc": "Arzulardan ibarət canlı top kimidir: başqalarını tənqid edir, özünü isə yox. O, belə bir zahiddir."}
 {"id": 160201018, "desc": "[TƏLƏB]\nRəqibinin sahəsində Səviyyəsi 7 və ya yuxarı olan üzüyuxarı canavar varsa, əlindən 1 kartı Qəbiristanlığa göndər.\n[EFFEKT]\nRəqibinin əlindən təsadüfi 2-yə qədər kartı Qəbiristanlığa göndər."}
 {"id": 160201020, "desc": "Qaranlığın təbiətini araşdıran alim. Qitəni fəth etmək istəyən krala xidmət edir, amma əsl məqsədləri bilinmir."}
-{"id": 160201024, "desc": "[TƏLƏB]\nQəbiristanlığından 1 Səviyyə 1 Şeytan Tipli Adi Canavarı Destəyə qarışdır.\n[EFFEKT]\nRəqibinin sahəsindəki Səviyyəsi 6 və ya aşağı olan 1 üzüyuxarı canavarı məhv et. Belə etsən, rəqibin 1 kart çəkir. Bu növbə birbaşa hücum edə bilməzsən."}
+{"id": 160201024, "desc": "[TƏLƏB]\nQəbiristanlığından 1 Səviyyə 1 Şeytan Tipli Adi Canavarı Desteyə qarışdır.\n[EFFEKT]\nRəqibinin sahəsindəki Səviyyəsi 6 və ya aşağı olan 1 üzüyuxarı canavarı məhv et. Belə etsən, rəqibin 1 kart çəkir. Bu növbə birbaşa hücum edə bilməzsən."}
 {"id": 160201029, "desc": "[TƏLƏB]\nSahəndə bu kartdan başqa üzüyuxarı Psixik Tipli canavar varsa, 500 LP ödə.\n[EFFEKT]\nQəbiristanlığından 1 Səviyyə 2 Psixik Tipli Adi Canavarı sahənə üzüyuxarı Xüsusi Çağırışla çağır."}
 {"id": 160201035, "desc": "Küləklə uçarkən daim səs çıxaran quş. Deyirlər ki, qanadlarının səsi dinləyənin qəlbini əks etdirir. Bəzilərinə gözəl mahnı kimi gəlir, bəzilərinə isə qorxunc uğultu."}
-{"id": 160201037, "desc": "[TƏLƏB]\nSahəndə üzüyuxarı Psixik Tipli canavar varsa, 500 LP ödə.\n[EFFEKT]\nRəqibinin sahəsindəki 1 Sehr/Tələ Kartını sahibinin Destəsinin üstünə qoy."}
+{"id": 160201037, "desc": "[TƏLƏB]\nSahəndə üzüyuxarı Psixik Tipli canavar varsa, 500 LP ödə.\n[EFFEKT]\nRəqibinin sahəsindəki 1 Sehr/Tələ Kartını sahibinin Destesinin üstünə qoy."}
 {"id": 160201038, "desc": "[TƏLƏB]\n[Qəbiristanlığındakı Psixik Tipli canavarların sayı] x 100 qədər LP ödə.\n[EFFEKT]\nSahəndəki 1 üzüyuxarı Psixik Tipli canavar bu növbənin sonuna qədər [Qəbiristanlığındakı Psixik Tipli canavarların sayı] x 100 qədər ATK qazanır."}
-{"id": 160202010, "desc": "[TƏLƏB]\nMaksimum Rejim: Destənin üstündəki 3 kartı Qəbiristanlığa göndər.\n[EFFEKT]\nRəqibinin sahəsindəki Səviyyəsi 8 və ya aşağı olan 1 üzüyuxarı canavarı məhv et."}
+{"id": 160202010, "desc": "[TƏLƏB]\nMaksimum Rejim: Destenin üstündəki 3 kartı Qəbiristanlığa göndər.\n[EFFEKT]\nRəqibinin sahəsindəki Səviyyəsi 8 və ya aşağı olan 1 üzüyuxarı canavarı məhv et."}
 {"id": 160202011, "desc": "MAKSİMUM ATK = 4000\nBu kartı \"Yggdrago the Sky Emperor [L]\" və \"Yggdrago the Sky Emperor [R]\" ilə birlikdə Maksimum Çağırışla çağıra bilərsən.\n\n[TƏLƏB]\nMaksimum Rejim\n[DAVAMLI EFFEKT]\nBu kart rəqibinin Tələ Kartı effektləri ilə məhv edilə bilməz."}
-{"id": 160202012, "desc": "[TƏLƏB]\nMaksimum Rejim: Destənin üstündəki 3 kartı Qəbiristanlığa göndər.\n[EFFEKT]\nRəqibinin sahəsindəki Müdafiə Mövqeyində olan 1 canavarı üzüyuxarı Hücum Mövqeyinə keçir."}
+{"id": 160202012, "desc": "[TƏLƏB]\nMaksimum Rejim: Destenin üstündəki 3 kartı Qəbiristanlığa göndər.\n[EFFEKT]\nRəqibinin sahəsindəki Müdafiə Mövqeyində olan 1 canavarı üzüyuxarı Hücum Mövqeyinə keçir."}
 {"id": 160202015, "desc": "[TƏLƏB]\nSahəndə başqa canavar yoxdur və Qəbiristanlığında \"Femtron\" var.\n[EFFEKT]\nBu kartı sahəndən Qəbiristanlığa göndər və 1 kart çək."}
-{"id": 160202017, "desc": "[TƏLƏB]\nQəbiristanlığından 1 \"Femtron\", 1 \"Attron\" və 1 \"Zeptron\" kartını istədiyin sırada Destənin altına qoy.\n[EFFEKT]\nBu kartı sahəndən Qəbiristanlığa göndər və 3 kart çək. Sonra əlindən 3 kartı Qəbiristanlığa göndər."}
+{"id": 160202017, "desc": "[TƏLƏB]\nQəbiristanlığından 1 \"Femtron\", 1 \"Attron\" və 1 \"Zeptron\" kartını istədiyin sırada Destenin altına qoy.\n[EFFEKT]\nBu kartı sahəndən Qəbiristanlığa göndər və 3 kart çək. Sonra əlindən 3 kartı Qəbiristanlığa göndər."}
 {"id": 160202018, "desc": "[TƏLƏB]\nƏlindən Səviyyəsi eyni olan, Səviyyəsi 5 və ya aşağı 2 Cyberse Tipli canavarı Qəbiristanlığa göndər.\n[EFFEKT]\nSahəndəki 1 üzüyuxarı canavar bu növbənin sonuna qədər [tələbi ödəmək üçün Qəbiristanlığa göndərilən canavarlardan 1-nin Səviyyəsi] x 400 qədər ATK qazanır."}
 {"id": 160202026, "desc": "Qırmızı gözlü qara pişik. Deyirlər, ətrafındakılara bədbəxtlik gətirir."}
 {"id": 160202027, "desc": "Mavi gözlü ağ pişik. Deyirlər, ona yaxşı baxsan, uğur gətirir."}
-{"id": 160202029, "desc": "[TƏLƏB]\nRəqibin canavarı hücum elan edəndə.\n[EFFEKT]\nRəqibin kart növü (Canavar, Sehr və ya Tələ) elan edir və Destəsinin üst kartını Qəbiristanlığa göndərir. O, elan edilən kart növü deyildisə, hücumu ləğv et və rəqibə 300 zərər vur."}
+{"id": 160202029, "desc": "[TƏLƏB]\nRəqibin canavarı hücum elan edəndə.\n[EFFEKT]\nRəqibin kart növü (Canavar, Sehr və ya Tələ) elan edir və Destesinin üst kartını Qəbiristanlığa göndərir. O, elan edilən kart növü deyildisə, hücumu ləğv et və rəqibə 300 zərər vur."}
 {"id": 160202030, "desc": "Arxa planda dayanan mülayim, amma güclü və etibarlı canlı.\nHəmahəng ola biləcəyi dostlar tapacağına inanaraq hər gün öz səslərini yayır."}
 {"id": 160202031, "desc": "Çoxşaxəli böyük qardaş tipi.\nHəmahəng ola biləcəyi dostlar tapacağına inanaraq hər gün öz səslərini yayır."}
 {"id": 160202032, "desc": "Məşhur, bənzərsiz və həmişə enerjili.\nHəmahəng ola biləcəyi dostlar tapacağına inanaraq hər gün öz səslərini yayır."}
@@ -26,5 +26,5 @@
 {"id": 160204006, "desc": "Təbəssümdən başqa heç bir emosiya ifadəsi olmayan mexaniki kukla. Əsas enerji mənbəyi tamaşaçıların emosional reaksiyasıdır."}
 {"id": 160204009, "desc": "Bir vaxtlar qüdrətli dövlətə xidmət etmiş mahir qılıncbaz. Camaat nəfəsini tutduqca qılıncı misilsiz dəqiqliklə süzülür."}
 {"id": 160204013, "desc": "[TƏLƏB]\nRəqibin canavarı Adi və ya Xüsusi Çağırışla çağıranda və Qəbiristanlığında DEF-i 500 olan İŞIQ Adi Canavar varsa.\n[EFFEKT]\nSahəndəki Hücum Mövqeyində olan Səviyyəsi 8 və ya yuxarı 1 İŞIQ canavarı üzüyuxarı Müdafiə Mövqeyinə keçir, sonra rəqibinin sahəsindəki Tipi Qəbiristanlığındakı Adi Canavarınkı ilə eyni olan 1 üzüyuxarı canavarı məhv edə bilərsən."}
-{"id": 160204027, "desc": "[TƏLƏB]\nQəbiristanlığından 3 canavarı Destəyə qarışdır.\n[EFFEKT]\nSahəndəki 1 üzüyuxarı canavar bu növbənin sonuna qədər 500 ATK/DEF qazanır."}
-{"id": 160204028, "desc": "[TƏLƏB]\nRəqibin canavarı hücum elan edəndə, Qəbiristanlığından 1 canavarı Destəyə qarışdır.\n[EFFEKT]\nHücum edən canavar bu növbənin sonuna qədər 400 ATK itirir."}
+{"id": 160204027, "desc": "[TƏLƏB]\nQəbiristanlığından 3 canavarı Desteyə qarışdır.\n[EFFEKT]\nSahəndəki 1 üzüyuxarı canavar bu növbənin sonuna qədər 500 ATK/DEF qazanır."}
+{"id": 160204028, "desc": "[TƏLƏB]\nRəqibin canavarı hücum elan edəndə, Qəbiristanlığından 1 canavarı Desteyə qarışdır.\n[EFFEKT]\nHücum edən canavar bu növbənin sonuna qədər 400 ATK itirir."}

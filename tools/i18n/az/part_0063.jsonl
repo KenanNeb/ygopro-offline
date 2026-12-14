@@ -4,7 +4,7 @@
 {"id": 511010533, "desc": "Bu kartı qurban verərək 1 kart çəkib göstərə bilərsən. Həmin kart Canavar Kartıdırsa, daha 1 kart çək."}
 {"id": 511010535, "desc": "İdarə etdiyin canavar(lar) sahədəki düz 1 canavarı məhv edən kart effekti ilə hədəf alınanda: Həmin effekti ləğv et və rəqibinin idarə etdiyi Hücum Mövqeyindəki bütün canavarları məhv et."}
 {"id": 511010536, "desc": "Bu kart Sinxro Çağırışı üçün Sinxro Materialı kimi Qəbiristanlığa göndəriləndə: Qəbiristanlığındakı 1 digər Sinxro Materialını hədəf ala bilərsən; onu əlinə əlavə et."}
-{"id": 511010537, "desc": "İdarə etdiyin üzüyuxarı 1 Sinxro Canavarını Əlavə Destəyə qaytararaq Qəbiristanlığından Səviyyələrinin cəmi həmin Sinxro Canavarının Səviyyəsinə bərabər olan Tüner canavar(lar)ı seç və Xüsusi Çağırışla çağır. "}
+{"id": 511010537, "desc": "İdarə etdiyin üzüyuxarı 1 Sinxro Canavarını Əlavə Desteyə qaytararaq Qəbiristanlığından Səviyyələrinin cəmi həmin Sinxro Canavarının Səviyyəsinə bərabər olan Tüner canavar(lar)ı seç və Xüsusi Çağırışla çağır. "}
 {"id": 511010700, "desc": "Hər Döyüş Fazası zamanı rəqibinin idarə etdiyi canavarlardan yalnız 1-i hücum edə bilər."}
 {"id": 511010701, "desc": "Bu kart onu hədəf almayan Sehr effektləri ilə məhv edilə bilməz. Döyüşdə məhv edilə bilməz."}
 {"id": 511010702, "desc": "Qəbiristanlığındakı Səviyyəsi 4 və ya aşağı olan 1 canavarı hədəf alaraq bu kartı aktivləşdir; həmin hədəfi Xüsusi Çağırışla çağır və bu kartı ona təchiz et. Təchiz edilmiş canavarın Səviyyəsini 1, ATK və DEF-ini 100 artır. Bu kart sahəni tərk edəndə təchiz edilmiş canavarı məhv et. Hər növbədə bir dəfə, Gözləmə Fazan zamanı: 1000 zərər al."}
@@ -62,7 +62,7 @@
 {"id": 511018011, "desc": "Əsas Faza 2 zamanı, bu növbə idarə etdiyin canavar rəqibinin canavarına hücum edibsə, lakin rəqibin canavarı məhv edilməyibsə: Rəqibinin məhv edilməmiş canavarlarının sayı qədər kart çək."}
 {"id": 511018012, "desc": "Hər növbədə bir dəfə, Gözləmə Fazaların zamanı: 1000 zərər al. Hər növbədə bir dəfə: Destendən Səviyyəsi 4 və ya aşağı olan 1 \"D/D\" canavarını əlinə əlavə edə bilərsən."}
 {"id": 511018013, "desc": "Rəqibinin canavarı birbaşa hücum elan edəndə bu kartı aktivləşdir: Hücumu ləğv et və belə etsən, Destendən ATK-sı 800 və ya az olan 1 \"Performapal\" canavarını Xüsusi Çağırışla çağır, lakin onun effektləri ləğv olunur. İdarə etdiyin canavar rəqibinin canavarı ilə döyüşəndə: Bu üzüyuxarı kartı Sehr və Tələ Zonandan Qəbiristanlığa göndərə bilərsən; istənilən oyunçunun bu döyüşdən aldığı istənilən döyüş zərərini yarıya endir."}
-{"id": 511018014, "desc": "Hər növbədə bir dəfə: Destənin üst kartını qazıya bilərsən və o, Sehrdirsə, onu əlinə əlavə et, əks halda onu Destənin altına yerləşdir."}
+{"id": 511018014, "desc": "Hər növbədə bir dəfə: Destenin üst kartını qazıya bilərsən və o, Sehrdirsə, onu əlinə əlavə et, əks halda onu Destenin altına yerləşdir."}
 {"id": 511018015, "desc": "Gözləmə Fazan zamanı: Destendən ATK-sı 1000 və ya az olan 1 canavarı Xüsusi Çağırışla çağır. Bu kartı aktivləşdirdiyin növbə Döyüş Fazanı keçirə bilməzsən."}
 {"id": 511018019, "desc": "Bu kartın məhv edildiyi növbə Döyüş Zərəri almırsan."}
 {"id": 511018024, "desc": "Hər növbədə bir dəfə, Gözləmə Fazan zamanı: Qəbiristanlığındakı əvvəlki növbə döyüşdə məhv edilmiş 1 \"Destiny HERO\" canavarını hədəf ala bilərsən; onu Xüsusi Çağırışla çağır."}
