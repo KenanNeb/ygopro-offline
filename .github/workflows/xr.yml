@@ -1,0 +1,54 @@
+name: XR prototype
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+on:
+  push:
+    paths:
+      - 'xr/**'
+      - 'textures/avatar/**'
+      - '.github/workflows/xr.yml'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'xr/**'
+      - 'textures/avatar/**'
+      - '.github/workflows/xr.yml'
+  workflow_dispatch:
+
+jobs:
+  build-xr:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: xr
+
+    steps:
+    - uses: actions/checkout@v6
+
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+        cache-dependency-path: xr/package-lock.json
+
+    - name: Install
+      run: npm ci
+
+    - name: Test
+      run: npm test
+
+    - name: Build
+      run: npm run build
+
+    - name: Upload
+      uses: actions/upload-artifact@v6
+      with:
+        name: ygopro-xr
+        path: xr/dist/
+        retention-days: 7

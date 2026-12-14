@@ -1,0 +1,18 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { strings, pickLanguage, LANGUAGES } from '../src/i18n.js';
+
+test('every language has every word', () => {
+  const keys = Object.keys(strings('az')).sort();
+  for (const l of LANGUAGES) {
+    assert.deepEqual(Object.keys(strings(l)).sort(), keys, l);
+    assert.equal(strings(l).phases.length, 6);
+    assert.deepEqual(Object.keys(strings(l).errors).sort(), Object.keys(strings('az').errors).sort(), l);
+  }
+});
+
+test('language comes from ?lang, then the browser, else az', () => {
+  assert.equal(pickLanguage('?lang=ru', 'en-US'), 'ru');
+  assert.equal(pickLanguage('', 'tr-TR'), 'tr');
+  assert.equal(pickLanguage('', 'de-DE'), 'az');
+});

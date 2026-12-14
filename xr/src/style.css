@@ -1,0 +1,16 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0f14; font-family: system-ui, sans-serif; color: #f3f3f3; }
+canvas { display: block; touch-action: none; }
+#hud { position: fixed; inset: 0; pointer-events: none; display: flex; flex-direction: column; }
+#hud > * { pointer-events: auto; }
+#status { align-self: center; margin-top: 8px; padding: 6px 12px; border-radius: 8px; background: rgba(0,0,0,.55); font-size: 14px; }
+#message { align-self: center; margin-top: 6px; padding: 6px 12px; border-radius: 8px; background: rgba(160,40,40,.85); font-size: 14px; }
+#info { position: absolute; top: 48px; right: 8px; width: min(300px, 45vw); max-height: 45vh; overflow: auto; padding: 8px 10px; border-radius: 8px; background: rgba(0,0,0,.65); font-size: 12px; line-height: 1.35; }
+#info b { font-size: 14px; }
+#buttons { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 8px; }
+#buttons button { padding: 9px 12px; }
+#buttons button.action { background: #2d5fb8; }
+#buttons button.on { background: #c98a1b; }
+#start { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); display: flex; flex-direction: column; gap: 10px; align-items: center; }
+button { font: inherit; font-size: 14px; color: #fff; background: rgba(40,44,56,.9); border: 1px solid rgba(255,255,255,.25); border-radius: 8px; cursor: pointer; }
+button.big { font-size: 18px; padding: 14px 26px; background: #2d5fb8; }
+#no-xr { padding: 6px 12px; border-radius: 8px; background: rgba(0,0,0,.55); font-size: 13px; }
