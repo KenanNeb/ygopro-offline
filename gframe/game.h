@@ -992,14 +992,6 @@ extern Game* mainGame;
 #define CHECKBOX_AUTO_SEARCH		360
 #define CHECKBOX_FULLSCREEN			395
 #define COMBOBOX_BORDER				397
-#define BUTTON_AVATAR				420
-#define BUTTON_AVATAR_TAB			421	// 421..428, one per AvatarCategory
-#define BUTTON_AVATAR_ITEM			430	// 430..439, the item grid
-#define BUTTON_AVATAR_PREV			445
-#define BUTTON_AVATAR_NEXT			446
-#define BUTTON_AVATAR_RANDOM		450
-#define BUTTON_AVATAR_SAVE			451
-#define BUTTON_AVATAR_CANCEL		452
 #define COMBOBOX_SKIN				396
 #define CHECKBOX_ENABLE_SOUND		361
 #define CHECKBOX_ENABLE_MUSIC		362
@@ -1034,4 +1026,14 @@ extern Game* mainGame;
 #define AVAIL_RUSH					0x200
 
 #define MAX_LAYER_COUNT	6
+
+//character editor
+#define BUTTON_AVATAR				420
+#define BUTTON_AVATAR_TAB			421	// 421..428, one per AvatarCategory
+#define BUTTON_AVATAR_ITEM			430	// 430..439, the item grid
+#define BUTTON_AVATAR_PREV			445
+#define BUTTON_AVATAR_NEXT			446
+#define BUTTON_AVATAR_RANDOM		450
+#define BUTTON_AVATAR_SAVE			451
+#define BUTTON_AVATAR_CANCEL		452
 #endif // GAME_H
