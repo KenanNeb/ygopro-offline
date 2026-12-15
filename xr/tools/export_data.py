@@ -3,6 +3,9 @@
 
 - data/game.json: two sample decks and the data of every card in them (name and text in
   English and in each translated locale).
+- data/core.json: what the duel rules engine (ocgcore, built to WebAssembly) reads while it
+  runs: the engine's data of every card in the decks and of the cards their scripts name
+  (tokens, for example), and the Lua scripts of those cards plus the shared ones.
 - avatar/: the character editor's part pictures and parts.conf, so the figure beside the
   table looks like the one in the desktop client.
 
@@ -10,6 +13,7 @@ Run from anywhere: python3 xr/tools/export_data.py [deck1.ydk deck2.ydk]
 """
 import json
 import os
+import re
 import shutil
 import sqlite3
 import sys
@@ -63,6 +67,91 @@ def card_rows(db, codes):
         con.close()
 
 
+TYPE_TOKEN = 0x4000
+TYPE_LINK = 0x4000000
+ARTWORK_OFFSET = 20
+SHARED_SCRIPTS = ["constant.lua", "utility.lua", "procedure.lua"]
+
+
+def core_rows(db, codes):
+    """The engine's card_data for each code, as the desktop client's DataManager builds it."""
+    if not codes or not os.path.exists(db):
+        return {}
+    con = sqlite3.connect(db)
+    try:
+        tables = {r[0] for r in con.execute("select name from sqlite_master where type='table'")}
+        if "datas" not in tables:
+            return {}
+        marks = ",".join("?" * len(codes))
+        out = {}
+        for code, alias, setcode, type_, atk, def_, level, race, attr in con.execute(
+                f"select id, alias, setcode, type, atk, def, level, race, attribute "
+                f"from datas where id in ({marks})", list(codes)):
+            sets = []
+            if isinstance(setcode, bytes):
+                sets = [setcode[2 * i] | (setcode[2 * i + 1] << 8) for i in range(len(setcode) // 2)]
+            else:
+                v = int(setcode or 0) & 0xFFFFFFFFFFFFFFFF
+                while v:
+                    if v & 0xFFFF:
+                        sets.append(v & 0xFFFF)
+                    v >>= 16
+            sets = (sets + [0] * 16)[:16]
+            type_ = int(type_ or 0)
+            level = int(level or 0) & 0xFFFFFFFF
+            link = 0
+            if type_ & TYPE_LINK:
+                link, def_ = int(def_ or 0), 0
+            alias = int(alias or 0)
+            rule = 0
+            alternative = alias and alias < code + ARTWORK_OFFSET and code < alias + ARTWORK_OFFSET
+            if code == 5405695 or (alias and not type_ & TYPE_TOKEN and not alternative):
+                rule, alias = alias, 0
+            out[code] = [code, alias] + sets + [
+                type_, level & 0xFF, int(attr or 0), int(race or 0), int(atk or 0), int(def_ or 0),
+                (level >> 24) & 0xFF, (level >> 16) & 0xFF, link, rule]
+        return out
+    finally:
+        con.close()
+
+
+def read_script(name):
+    path = os.path.join(ROOT, "script", name)
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
+def export_core(dbs, deck_codes):
+    """Card data and scripts for the rules engine: the deck cards, then every card code their
+    scripts mention that is in the databases (tokens and the like), one level deep."""
+    codes = set(deck_codes)
+    scripts = {}
+    for code in sorted(deck_codes):
+        text = read_script(f"c{code}.lua")
+        if text is None:
+            continue
+        scripts[f"c{code}.lua"] = text
+        codes.update(int(m) for m in re.findall(r"(?<![\w.])(\d{4,9})(?![\w.])", text))
+    data = {}
+    for db in dbs:
+        for code, row in core_rows(db, sorted(codes - set(data))).items():
+            data.setdefault(code, row)
+    for code in sorted(data):
+        if code not in deck_codes:
+            text = read_script(f"c{code}.lua")
+            if text is not None:
+                scripts[f"c{code}.lua"] = text
+    for row in data.values():
+        alias, type_, rule = row[1], row[18], row[27]
+        if alias and not rule and not type_ & TYPE_TOKEN and alias in data:
+            row[27] = data[alias][27]
+    for name in SHARED_SCRIPTS:
+        scripts[name] = read_script(name)
+    return {"cards": {str(c): r for c, r in sorted(data.items())}, "scripts": scripts}
+
+
 def main():
     deck_paths = sys.argv[1:3] if len(sys.argv) >= 3 else DEFAULT_DECKS
     decks = [read_deck(p) for p in deck_paths]
@@ -101,13 +190,18 @@ def main():
     with open(os.path.join(OUT, "data", "game.json"), "w", encoding="utf-8") as f:
         json.dump({"decks": decks, "cards": cards}, f, ensure_ascii=False, separators=(",", ":"))
 
+    core = export_core(dbs, {int(c) for c in cards})
+    with open(os.path.join(OUT, "data", "core.json"), "w", encoding="utf-8") as f:
+        json.dump(core, f, ensure_ascii=False, separators=(",", ":"))
+
     src = os.path.join(ROOT, "textures", "avatar")
     dst = os.path.join(OUT, "avatar")
     if os.path.isdir(dst):
         shutil.rmtree(dst)
     shutil.copytree(src, dst, ignore=shutil.ignore_patterns("check.png"))
 
-    print(f"exported {len(cards)} cards, decks: " + ", ".join(f"{d['name']} ({len(d['main'])}+{len(d['extra'])})" for d in decks))
+    print(f"exported {len(cards)} cards ({len(core['cards'])} for the rules engine, "
+          f"{len(core['scripts'])} scripts), decks: " + ", ".join(f"{d['name']} ({len(d['main'])}+{len(d['extra'])})" for d in decks))
 
 
 if __name__ == "__main__":

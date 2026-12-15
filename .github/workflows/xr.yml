@@ -12,12 +12,14 @@ on:
     paths:
       - 'xr/**'
       - 'textures/avatar/**'
+      - 'ocgcore/**'
       - '.github/workflows/xr.yml'
   pull_request:
     branches: [ "main" ]
     paths:
       - 'xr/**'
       - 'textures/avatar/**'
+      - 'ocgcore/**'
       - '.github/workflows/xr.yml'
   workflow_dispatch:
 
@@ -31,6 +33,29 @@ jobs:
     steps:
     - uses: actions/checkout@v6
 
+    - name: Download lua
+      id: lua
+      uses: mercury233/action-cache-download-file@42a33307a0e00b163efaf26f29149a62d7bbd37d
+      with:
+        url: https://www.lua.org/ftp/lua-5.4.8.tar.gz
+        sha256: 4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae
+
+    - name: Extract lua
+      working-directory: .
+      run: tar xf ${{ steps.lua.outputs.filepath }}
+
+    - name: Install Emscripten
+      working-directory: ${{ runner.temp }}
+      run: |
+        git clone --depth 1 https://github.com/emscripten-core/emsdk.git
+        ./emsdk/emsdk install 3.1.74
+        ./emsdk/emsdk activate 3.1.74
+
+    - name: Build the rules engine to WebAssembly
+      run: |
+        source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+        bash core/build.sh ../lua-5.4.8/src
+
     - uses: actions/setup-node@v4
       with:
         node-version: 22
@@ -40,7 +65,12 @@ jobs:
     - name: Install
       run: npm ci
 
+    - name: Export card data and scripts
+      run: npm run data
+
     - name: Test
+      env:
+        XR_REQUIRE_CORE: '1'
       run: npm test
 
     - name: Build
