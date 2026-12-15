@@ -3,8 +3,11 @@
 Oyunun VR (Meta Quest, PC VR) və telefonla AR versiyası. Brauzerdə WebXR və three.js ilə işləyir,
 kart bazası (`cards.cdb`, `locales/*/cards.cdb`) və personaj şəkilləri (`textures/avatar/`) əsas oyundan götürülür.
 
-Bu prototipdə duel qaydası yoxdur: kartları əl ilə çəkir, qoyur, çevirir və köçürürsünüz, real stoldakı kimi.
-Həqiqi duel nüvəsi (ocgcore) WebAssembly ilə növbəti mərhələdə qoşulacaq.
+Duel həqiqi qayda mühərriki ilə gedir: masaüstü oyunun nüvəsi (ocgcore) və Lua kart skriptləri WebAssembly-yə
+yığılıb brauzerdə işləyir. Siz kompüter rəqibinə qarşı oynayırsınız. Kartı seçəndə onunla nə etmək olar
+(çağırmaq, gizli qoymaq, aktivləşdirmək, hücum) düymə kimi görünür; kart seçilməyəndə fazanı dəyişən düymələr
+görünür. Hədəf, zona, mövqe kimi digər seçimləri hələlik oyun özü sadə qaydayla edir; onların ekranları
+növbəti mərhələdədir.
 
 ## İşə salmaq
 
@@ -13,8 +16,13 @@ Node.js 20+ və Python 3 lazımdır.
 ```
 cd xr
 npm install
+npm run data
 npm run dev
 ```
+
+Qayda mühərrikinin WebAssembly faylları (`public/core/`) GitHub Actions-da yığılır: "XR prototype" iş
+axınının `ygopro-xr` artefaktında hazır sayt var. Özünüz yığmaq üçün Emscripten SDK və Lua 5.4 mənbəyi lazımdır:
+`bash core/build.sh /yol/lua-5.4.8/src`. Mühərrik faylları olmayanda sərbəst masa açılır.
 
 Brauzerdə göstərilən ünvanı açın. Siçanla masanı fırladın, karta toxunub seçin, sonra zonaya toxunub qoyun.
 
@@ -41,11 +49,17 @@ Eyni ünvanı Quest brauzerində açıb **VR-a gir** düyməsinə basın. Kartla
 - `?lang=az|ru|tr|en` — dil (standart: brauzerin dili, yoxdursa az)
 - `?avatar=o,h,f,e,g,x,d,s` — personaj, `system.conf`-dakı `avatar =` dəyəri ilə eyni format
 - `?seed=123` — eyni qarışdırma
+- `?opp=human` — kompüter yerinə iki nəfər bir cihazda növbə ilə oynayır
+- `?mode=free` — qaydasız sərbəst masa: kartları əl ilə çəkir, qoyur və köçürürsünüz
 
 Başqa destələr üçün: `python3 tools/export_data.py birinci.ydk ikinci.ydk`, sonra `npx vite`.
+Bu həm kart məlumatını, həm də mühərrikin lazım olan Lua skriptlərini (`public/data/core.json`) çıxarır.
 
 ## Sınaqlar
 
 ```
 npm test
 ```
+
+Mühərrik yığılıbsa, sınaqlar həqiqi duel də oynayır: iki kompüter oyunçusu üç duel oynayır və skript xətası
+olmadığı yoxlanır.

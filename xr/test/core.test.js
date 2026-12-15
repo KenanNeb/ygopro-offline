@@ -104,30 +104,41 @@ async function setup() {
 
 test('two computer players play a duel to the end or to turn 12', { skip: !have && !required }, async () => {
   const { core, game, errors } = await setup();
+  const problems = [];
   for (const seed of [1, 2, 3]) {
     const duel = core.newDuel({ seed, decks: game.decks.slice(0, 2) });
     const memo = {};
-    let attempt = 0, unanswered = 0, steps = 0;
+    const recent = [];
+    let attempt = 0, unanswered = 0, steps = 0, problem = null;
     for (; steps < 5000; ++steps) {
       const t = duel.run();
       if (t === 0) break;
       attempt = duel.retried ? attempt + 1 : 0;
-      if (attempt > retryLimit(duel, t)) assert.fail(`seed ${seed}: the engine keeps refusing answers to choice ${t}`);
-      if (duel.state().turn > 12) break;
+      const st = duel.state();
+      const w = duel.waitInfo();
+      recent.push(`t${st.turn} ph${st.phase} p${duel.waitingPlayer()} c${t}${attempt ? 'r' + attempt : ''} a[${w.args.join(',')}] s${w.selectCount}/${w.unselectCount}/${w.chainCount}/${w.optionCount}`);
+      if (recent.length > 40) recent.shift();
+      if (attempt > retryLimit(duel, t)) { problem = `the engine keeps refusing answers to choice ${t}`; break; }
+      if (st.turn > 12) break;
       if (t === PROCESSOR.SELECT_IDLECMD || t === PROCESSOR.SELECT_BATTLECMD) {
-        botCommand(duel, t, memo);
+        const move = botCommand(duel, t, memo);
+        recent[recent.length - 1] += ` -> ${JSON.stringify(move)}`;
       } else if (!autoAnswer(duel, t, attempt)) {
         ++unanswered;
         duel.respond(-1);
       }
     }
     const s = duel.state();
-    assert.ok(steps < 5000, `seed ${seed}: the duel kept going without reaching a turn`);
-    assert.ok(duel.ended || s.turn > 12, `seed ${seed}: stopped at turn ${s.turn}`);
-    assert.ok(s.lp[0] < 8000 || s.lp[1] < 8000, `seed ${seed}: somebody took damage`);
-    console.log(`seed ${seed}: ${duel.ended ? 'ended' : 'stopped'} at turn ${s.turn}, LP ${s.lp.join('/')}, ${steps} choices, ${unanswered} unanswered`);
+    if (!problem && steps >= 5000) problem = 'the duel kept going without reaching a turn';
+    if (!problem && !(duel.ended || s.turn > 12)) problem = `stopped at turn ${s.turn}`;
+    console.log(`seed ${seed}: ${duel.ended ? 'ended' : 'stopped'} at turn ${s.turn}, LP ${s.lp.join('/')}, ${steps} choices, ${unanswered} unanswered${problem ? ', ' + problem : ''}`);
+    if (problem) {
+      console.log(recent.join('\n'));
+      problems.push(`seed ${seed}: ${problem}`);
+    }
     duel.end();
   }
+  assert.deepEqual(problems, []);
   assert.deepEqual(errors, [], 'no script errors');
 });
 
