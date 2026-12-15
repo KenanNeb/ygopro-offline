@@ -1,0 +1,40 @@
+{"id": 511009121, "desc": "Ruhu ilə ödəyən kəsə düşmənləri bir zərbədə məğlub edən çəkmə gücü bəxş ediləcək."}
+{"id": 511009122, "desc": "Deyilənə görə, o, öz dövrünün ən böyük divasıdır. Deyilənə görə, onun səsi mələkləri valeh edir."}
+{"id": 511009123, "desc": "(Bu kart həmişə \"Priestess\" kartı sayılır.)\nBu kartı Qurban vermədən Adi Çağırışla çağıra bilərsən, lakin onun ATK-sı 0 olur."}
+{"id": 511009124, "desc": "\"Priestess\" canavarı idarə edirsənsə, bu kartı (əlindən) Xüsusi Çağırışla çağıra bilərsən, lakin o, bu növbə hücum edə bilməz."}
+{"id": 511009125, "desc": "Düşmənləri ayaqlayıb əzməyi sevir."}
+{"id": 511009128, "desc": "Qəbiristanlığında 3 \"Decago Knight\" varsa: Qəbiristanlığındakı bütün \"Decago Knight\" kartlarını Desteyə qarışdıra bilərsən."}
+{"id": 511009130, "desc": "Bu kart məhv edilib Qəbiristanlığa göndərildikdə: rəqibinin Sehr və Tələ Zonasındakı bütün kartları məhv et."}
+{"id": 511009131, "desc": "Bu kart məhv edilib Qəbiristanlığa göndərildikdə, rəqibinin idarə etdiyi bütün canavarları məhv et."}
+{"id": 511009132, "desc": "Bu kart məhv edilib Qəbiristanlığa göndərildikdə, rəqibinin əlindəki bütün kartları məhv et."}
+{"id": 511009137, "desc": "Yalnız rəqibin canavar idarə edirsə, bu kartı (əlindən) Xüsusi Çağırışla çağıra bilərsən. Rəqibin bu kartdan yüksək ATK-ya malik canavar idarə edirsə, bu kartı məhv et."}
+{"id": 511009138, "desc": "Sən 2 və ya daha çox \"Cipher\" canavarı idarə etdikcə, idarə etdiyin \"Cipher\" canavarları döyüşdə məhv edilə bilməz, həmçinin effekt zərəri almırsan."}
+{"id": 511009139, "desc": "Bu kart hücum üçün hədəf alındıqda: Hücum edən canavarı bu karta təchiz edə bilərsən. Həmin təchiz edilmiş kartların ATK-ları cəmi qədər ATK qazanır."}
+{"id": 511009141, "desc": "Qəbiristanlığında 5 və ya daha çox \"Doll\" canavarı olduqca: 1 üzüyuxarı Müdafiə Mövqeyindəki canavarı məhv et."}
+{"id": 511009144, "desc": "Sahəndən 1 Əjdaha Tipli və ya \"Power Tool\" canavarını Qəbiristanlığa göndər; idarə etdiyin bütün qoyulmuş Sehr/Tələləri yenidən üzüaşağı qoy."}
+{"id": 511009146, "desc": "Yalnız Balıq Tipli və ya Dəniz İlanı Tipli canavara təchiz et. O, 500 ATK qazanır."}
+{"id": 511009147, "desc": "Yoxdur"}
+{"id": 511009149, "desc": "Yoxdur"}
+{"id": 511009153, "desc": "Əlindən 1 kart at; 2 \"Junk Tokens\" (Döyüşçü Tipli/TORPAQ/Səviyyə 2/ATK 0/DEF 0) Xüsusi Çağırışla çağır."}
+{"id": 511009154, "desc": "\"Junk Ball\" effekti ilə çağırılır."}
+{"id": 511009156, "desc": "Bu kart döyüşdə məhv edilərsə: Rəqibinə 200 zərər vur."}
+{"id": 511009157, "desc": "Zərər Mərhələsinin başlanğıcında, bu kart rəqibin canavarı ilə döyüşərsə: Hər iki canavarı ələ qaytara bilərsən (zərər hesablanması olmadan)."}
+{"id": 511009159, "desc": "İdarə etdiyin 1 üzüyuxarı canavarı hədəf al; bu kartı həmin hədəfə təchiz et. O, 1000 ATK qazanır. Bu kartı aktivləşdirdiyin növbə idarə etdiyin digər canavarlar hücum edə bilməz."}
+{"id": 511009160, "desc": "Təchiz edilmiş canavar 300 ATK qazanır. Bu kart sahədə olduqca bütün Tokenləri məhv et və təchiz edilmiş canavar onların ATK-sı qədər ATK qazanır."}
+{"id": 511009166, "desc": "Növbədə bir dəfə, Son Faza zamanı: Növbə sahibi istifadə edilməyən Canavar Zonalarından 1-ni seçir və həmin Zona istifadə edilə bilməz. Zərər Mərhələsi zamanı, idarə etdiyin canavar döyüşdükdə (Sürətli Effekt): Həyat Xalının yarısını ödəyə, sonra həmin canavarı hədəf ala bilərsən; bütün istifadə edilməyən Canavar Zonaların istifadə edilə bilməz və hədəf alınmış canavar həmin Zonaların hər biri üçün 800 ATK qazanır, lakin o, Zərər Mərhələsinin sonunda məhv edilir, belə etsən, rəqibinin idarə etdiyi bütün canavarları Müdafiə Mövqeyinə keçir. Döyüş Fazasının sonunda: Hər oyunçu bu kartın effekti ilə istifadə edilə bilməyən Canavar Zonalarının sayı x 500 qədər zərər alır. Bu kart sahəni tərk edərsə: Bu kartın effekti ilə istifadə edilə bilməyən bütün Canavar Zonaları yenidən istifadə edilə bilər."}
+{"id": 511009168, "desc": "Yalnız \"Destiny HERO\" canavarına təchiz et. O, döyüşdə məhv edilə bilməz. Təchiz edilmiş canavar rəqibin canavarını döyüşdə məhv edərsə: Rəqibinin idarə etdiyi, Səviyyəsi məhv edilmiş canavarınkına bərabər və ya ondan az olan 1 canavarı məhv edə, sonra rəqibinə 500 zərər vura bilərsən. (Sürətli Effekt): Canavara təchiz edilmiş bu kartı Qəbiristanlığa göndərə bilərsən; bu kartla təchiz edilmiş canavar bu növbənin sonunadək döyüşdə və ya kart effektləri ilə məhv edilə bilməz."}
+{"id": 511009181, "desc": "Qəbiristanlığında düz 2 \"Yomi\" canavarı varsa: Destendən 1 \"Yomi\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511009182, "desc": "Bu kartın döyüşdə məhv edildiyi növbənin Son Fazası zamanı əlindən və ya Destendən təsadüfi olaraq 1 \"Mystic Baby Dragon\", \"Mystic Baby Knight\" və ya \"Mystic Baby Magician\" Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511009183, "desc": "Adi Çağırışla çağırıla/qoyula bilməz. Bu kart \"Mystic Egg\" istisna olmaqla Xüsusi Çağırışla çağırıla bilməz. Bu kartı \"Mystic Revolution\" effekti üçün Qurban versən, \"Mystic Dragon\" çağırılır."}
+{"id": 511009186, "desc": "Adi Çağırışla çağırıla/qoyula bilməz. Bu kart yalnız \"Mystic Revolution\" ilə Xüsusi Çağırışla çağırıla bilər."}
+{"id": 511009189, "desc": "İdarə etdiyin 1 üzüyuxarı \"Mystic Baby Dragon\", \"Mystic Baby Knight\" və ya \"Mystic Baby Magician\" Qurban ver. Əlindən, Destendən və ya Qəbiristanlığından seçilmiş kartın mətnində yazılmış 1 canavarı Çağırış şərtlərinə məhəl qoymadan Xüsusi Çağırışla çağır."}
+{"id": 511009190, "desc": "İdarə etdiyin 1 canavarı hədəf al; bu növbənin sonunadək o, Pəri Tipli olur, həmçinin onun Səviyyəsini 1 artır. Hədəf alınmış canavarı Xyz Materialı kimi istifadə edərək çağırılan Pəri Tipli Xyz Canavarı bu effekti qazanır.\n● Xyz Çağırışı ilə çağırılarsa: Bu effekti aktivləşdirə bilərsən; o, 500 ATK qazanır, həmçinin döyüşdə məhv edilə bilməz."}
+{"id": 511009198, "desc": "1 \"Galaxy-Eyes\" canavarını Qurban ver, sonra Qəbiristanlığındakı 1 \"Galaxy-Eyes\" canavarını hədəf al; onu Xüsusi Çağırışla çağır."}
+{"id": 511009200, "desc": "Bu kart çağırıldıqda, əlindəki bütün kartları Qəbiristanlığa göndər."}
+{"id": 511009202, "desc": "Silinəcək - dəstək dayandırılıb"}
+{"id": 511009203, "desc": "Təchiz edilmiş canavar 300 ATK qazanır. Zərər Mərhələsinin sonunda, təchiz edilmiş canavar rəqibin canavarını döyüşdə məhv edibsə, onun ATK-sını Döyüş Fazasının sonunadək yarıya endirə bilərsən və o, ardıcıl olaraq bir daha hücum edə bilər."}
+{"id": 511009204, "desc": "Heç bir canavar idarə etmirsənsə: Destendən 1 \"Strain\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511009208, "desc": "Həyat Xalının yarısını ödə, sonra rəqibinin idarə etdiyi 1 Effektli Canavarı hədəf al; bu növbə həmin canavarın effektlərini və həmin effektlərin aktivləşdirilməsini ləğv et."}
+{"id": 511009209, "desc": "Növbədə bir dəfə, oyunçu Maşın Tipli canavarı Adi Çağırışla çağırdıqda: O, əlindən 1 \"Super Defense Robot\" canavarını Xüsusi Çağırışla çağıra bilər."}
+{"id": 511009210, "desc": "Zərər hesablanmasından sonra, rəqibin canavarı döyüşdükdə: 600 Həyat Xalı ödəyə bilərsən; rəqibin əlindən 1 kartı Qəbiristanlığa göndərir."}
+{"id": 511009212, "desc": "Rəqibinin Kart Çəkmə Fazasının başlanğıcında: Rəqibin adi kart çəkmək əvəzinə Destesindən 1 Sehri əlinə əlavə edir."}
