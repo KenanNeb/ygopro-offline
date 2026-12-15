@@ -1,0 +1,40 @@
+{"id": 511002453, "desc": "Rəqibin 2 və ya daha çox canavar idarə edərkən hücum elan etdikdə: Rəqibin ən aşağı ATK-ya malik canavarının nəzarətini ələ keçir (bərabərlik olarsa, sən seçirsən), belə etsən, o, yeni hücum hədəfi olur."}
+{"id": 511002454, "desc": "Rəqibinin Döyüş Fazası zamanı: Sahənin hər tərəfində Hücum Mövqeyindəki 1 canavarı hədəf al; hər oyunçuya onun rəqibinin idarə etdiyi hədəf canavarın ATK-sı qədər zərər vur, lakin rəqibinin idarə etdiyi həmin hədəf canavar bu Döyüş Fazası hücum edə bilməz."}
+{"id": 511002455, "desc": "Faktiki effekt tətbiq edilə bilməz\n\"Activate only during your opponent's Battle Phase. Two or more of your opponent's monsters engage friendly fire.\" (Yalnız rəqibinin Döyüş Fazası zamanı aktivləşdir. Rəqibinin iki və ya daha çox canavarı bir-birinə hücum edir.)"}
+{"id": 511002456, "desc": "Sahənin öz tərəfində yalnız 1 canavar idarə etdikdə, həmin canavarı rəqibinin idarə etdiyi canavarların sayı qədər eyni canavara böl. Orijinal canavarın ATK və DEF-i bölünmüş canavarlar arasında bərabər paylanır."}
+{"id": 511002457, "desc": "Səviyyələri 1, 2 və 3 olan düz 3 üzüyuxarı canavar idarə edərkən (başqa canavar olmadan) rəqibin canavar çağırdıqda: Həmin Çağırışı ləğv et və onu məhv et."}
+{"id": 511002458, "desc": "Üzüyuxarı SU canavarı idarə edirsənsə: 1 \"Crimson Token\" (Su canlısı Tipli/SU/Səviyyə 2/ATK 1000/DEF 1000) Xüsusi Çağırışla çağır."}
+{"id": 511002459, "desc": "\"Divine Chalice\" effekti ilə çağırılır."}
+{"id": 511002460, "desc": "İdarə etdiyin canavar hücum üçün hədəf alındıqda: Həmin hücumu birbaşa hücuma çevir."}
+{"id": 511002465, "desc": "Zərər Mərhələsinin başlanğıcında, bu karta rəqibin canavarı hücum edərsə: Həmin canavarı məhv et."}
+{"id": 511002468, "desc": "Növbədə bir dəfə: Hazırda idarə etdiyin bütün üzüyuxarı canavarların Səviyyələrini iki qat artıra bilərsən."}
+{"id": 511002469, "desc": "İdarə etdiyin 1 üzüyuxarı Səviyyə 2 və ya daha aşağı canavarı hədəf al; əlindən həmin hədəflə eyni ada malik 2 canavarı Xüsusi Çağırışla çağır."}
+{"id": 511002472, "desc": "Növbədə bir dəfə, rəqibin canavarı hücum elan etdikdə: Həmin hücumu ləğv edə bilərsən. Rəqibin canavarının effektindən zərər alacaqsansa: Bu kartı əlindən aktivləşdirə bilərsən; həmin zərər 0 olur, həmçinin hazırda idarə etdiyin bütün canavarları üzüyuxarı Müdafiə Mövqeyinə keçir."}
+{"id": 511002473, "desc": "ATK-sı sənin Həyat Xalından yüksək olan rəqib canavarı birbaşa hücum elan etdikdə: 1 kart çək və onu göstər. Tələ Kartıdırsa, hücumu ləğv et, belə etsən, həmin Tələ Kartını aktivləşdirə bilərsən."}
+{"id": 511002474, "desc": "Zərər alacaqsansa: İdarə etdiyin, ATK-sı alacağın zərərdən çox olan 1 üzüyuxarı Xyz Canavarını hədəf al; həmin hədəf alacağın zərər qədər ATK itirir, belə olarsa, həmin zərər 0 olur, sonra bu kartı ona Xyz Materialı kimi birləşdir."}
+{"id": 511002475, "desc": "Canavarın hücumu ləğv edildikdə: Rəqibinin hazırda idarə etdiyi bütün canavarların effektlərini ləğv et, həmçinin rəqibinin hazırda idarə etdiyi bütün canavarlar 800 ATK itirir. Bu effektlər bu növbənin sonunadək davam edir."}
+{"id": 511002478, "desc": "İdarə etdiyin 1 \"Flower Cardian\" canavarını hədəf al; o, Səviyyə 2 olur, sonra 1 kart çək."}
+{"id": 511002491, "desc": "Rəqibin kart effektindən zərər alacaqsa: Həmin zərəri yarıya endir, həmçinin sən də həmin miqdarda zərər al."}
+{"id": 511002492, "desc": "Rəqibin canavarı hücum elan etdikdə: Döyüş Fazasını bitir və rəqibinin idarə etdiyi hər üzüyuxarı Hücum Mövqeyindəki canavar üçün 1 \"Ambush Token\" (Döyüşçü Tipli/TORPAQ/Səviyyə 1/ATK 100/DEF 100) Xüsusi Çağırışla çağır. Sonra istənilən sayda \"Ambush Tokens\" Qurban verə və Qurban verilən hər Token üçün rəqibinə 500 zərər vura bilərsən."}
+{"id": 511002493, "desc": "\"Back Attack Ambush\" effekti ilə çağırılır."}
+{"id": 511002494, "desc": "Rəqibinin idarə etdiyi canavarın ATK-sı canavar effekti ilə dəyişdirildikdə aktivləşdir. İdarə etdiyin bütün Döyüşçü Tipli canavarların ATK-sını iki qat artır. Canavar(lar) Qəbiristanlığa göndərildikdə: Bu kartı məhv et."}
+{"id": 511002495, "desc": "Yalnız Döyüşçü Tipli canavara təchiz et. Həyat Xalın rəqibinkindən az olduqca, təchiz edilmiş canavarın ATK-sı iki qat artır. Həyat Xalın rəqibinkindən çox olduqca, təchiz edilmiş canavarın ATK-sı yarıya enir."}
+{"id": 511002496, "desc": "Birbaşa hücumdan döyüş zərəri aldıqda: Destendən 1 Səviyyə 3 və ya daha aşağı \"Pixie\" və ya \"Fairy\" canavarını üzüyuxarı Hücum Mövqeyində Xüsusi Çağırışla çağır."}
+{"id": 511002497, "desc": "\"Crashbug X\", \"Crashbug Y\" və \"Crashbug Z\" Qəbiristanlığındadırsa: İdarə etdiyin 1 üzüyuxarı Müdafiə Mövqeyindəki canavarı hədəf al; onu Hücum Mövqeyinə keçir, belə etsən, əlindən, Destendən və ya Qəbiristanlığından 1 \"Super Crashbug\" kartını Çağırış şərtlərinə məhəl qoymadan üzüyuxarı Müdafiə Mövqeyində Xüsusi Çağırışla çağır."}
+{"id": 511002498, "desc": "Əlindən 1 \"Raccoon\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511002510, "desc": "Dənizin dibi ilə sürünən su ilanı. Ovunu görəndə qəfildən peyda olub hücum edir."}
+{"id": 511002512, "desc": "Düşməninin boynuna nəfəs alan heyvan-döyüşçü. Diksinən düşmən bu çevik varlıq tərəfindən parça-parça edilir."}
+{"id": 511002522, "desc": "Bu kart məhv edilərsə: İdarə etdiyin bütün \"Strain\" kartlarını məhv et, belə etsən, rəqibinə 2000 zərər vur."}
+{"id": 511002536, "desc": "İdarə etdiyin 1 üzüyuxarı canavarı hədəf al; onun Səviyyəsini 3 artır."}
+{"id": 511002537, "desc": "İdarə etdiyin 1 canavar Son Fazayadək hər iki oyunçunun əlindəki hər kart üçün 500 ATK qazanır."}
+{"id": 511002538, "desc": "Rəqibin canavarı kart effekti ilə məhv edildikdə: Rəqibinə 500 zərər vur."}
+{"id": 511002550, "desc": "İdarə etdiyin Şeytan Tipli \"Knight\" canavarının məhv edildiyi növbənin Son Fazası zamanı: Həmin canavarı üzüyuxarı Müdafiə Mövqeyində Xüsusi Çağırışla çağır.\n\n(\"White Knight\", \"Fossil Knight\", \"Phantom Knights\", \"Noble Knight\", \"Legendary Knight\" və \"Gaia the Fierce Knight\" kartları xüsusi göstərilmədikcə \"Knight\" kartı sayılmır.)"}
+{"id": 511002555, "desc": "Gözləmə Fazan zamanı: Hər iki oyunçu 1000 zərər alır.\n\n(Bu kart heç vaxt \"Forest\" kartı sayılmır.)"}
+{"id": 511002556, "desc": "Oyunçu heç bir canavar idarə etmədiyi halda kart(lar) çəkdikdə: Rəqibinə onun əlindəki hər kart üçün 300 zərər vur."}
+{"id": 511002557, "desc": "İdarə etdiyin 1 üzüyuxarı canavarı hədəf almaq üçün Qəbiristanlığındakı 1 \"Hand\" canavarını sürgün et; onun ATK-sı bu növbənin sonunadək iki qat artır."}
+{"id": 511002558, "desc": "Rəqibin canavarı hücum elan etdikdə, \"Hand\" canavarı idarə edirsənsə: Hücum edən canavarı hədəf al; hücumu ləğv et, belə etsən, rəqibinə onun ATK-sı qədər zərər vur."}
+{"id": 511002559, "desc": "İdarə etdiyin canavar eyni növbədə ikinci hücumunu elan etdikdə: Həmin canavarın ATK-sı yalnız Zərər Mərhələsi zamanı iki qat artır."}
+{"id": 511002560, "desc": "Canavar(lar)ın döyüş mövqeyi kart effekti ilə dəyişdirildikdə: Həmin canavarların hər biri üçün rəqibinə 400 zərər vur."}
+{"id": 511002561, "desc": "Bu kartı Xyz Materialı kimi istifadə edərək canavar Xyz Çağırışı ilə çağırdıqda: Rəqibinə 400 zərər vur.\n\n(Bu kart həmişə \"Motor\" kartı sayılır və heç vaxt \"Djinn\" kartı sayılmır.)"}
+{"id": 511002562, "desc": "İdarə etdiyin 1 canavarın nəzarəti rəqibinə keçdikdə və həmin canavar Qurban verildikdə: Rəqibinin idarə etdiyi 1 Sehr/Tələni hədəf al; onu məhv et."}
+{"id": 511002563, "desc": "Rəqibin canavarı hücum elan etdikdə: Rəqibinin idarə etdiyi Müdafiə Mövqeyindəki 1 canavarı hədəf al; hücum edən canavarı Müdafiə Mövqeyinə, hədəfi isə Hücum Mövqeyinə keçir. (Bu zaman Çevirmə Effektləri aktivləşmir.)"}
