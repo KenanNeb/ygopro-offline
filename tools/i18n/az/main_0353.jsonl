@@ -1,0 +1,40 @@
+{"id": 100100091, "desc": "Bu kartı 1 \"Gate Blocker\" kartını Qurban verərək (əlindən) Xüsusi Çağırışla çağıra bilərsən. Rəqibin \"Speed World\" kartının effekti ilə Sürət Sayğacı qazana bilməz."}
+{"id": 100100102, "desc": "4 Sürət Sayğacını götür; 2 kart çək, sonra əlindən 1 kartı Qəbiristanlığa göndər.\n\n(Bu kart heç vaxt \"Angel\" kartı sayılmır.)"}
+{"id": 100100104, "desc": "8 Sürət Sayğacını götür; sahədəki bütün canavarları məhv et və hər oyunçuya onun Qəbiristanlığa göndərilmiş hər məhv edilmiş canavarı üçün 300 zərər vur."}
+{"id": 100100105, "desc": "3 Sürət Sayğacını götür və əlindən 1 kartı Qəbiristanlığa göndər; 1 kart çək. Bu növbə ərzində rəqibin heç bir canavar Xüsusi Çağırışla çağıra bilməz.\n\n(Bu kart həmişə \"Rose\" kartı sayılır.)"}
+{"id": 100100106, "desc": "1 Sürət Sayğacını götür. İdarə etdiyin hədəf canavar Son Fazayadək sahib olduğun Sürət Sayğaclarının sayı x200 qədər ATK qazanır."}
+{"id": 100100108, "desc": "Rəqibinin növbəti 2 növbəsi ərzində rəqibin öz Gözləmə Fazalarında Sürət Sayğacı qoya bilməz."}
+{"id": 100100109, "desc": "4 və ya daha çox Sürət Sayğacın olduqca: Növbəti növbənin Gözləmə Fazasınadək idarə etdiyin kartlar rəqibinin Sehr/Tələ Kartlarının effektləri ilə məhv edilə bilməz."}
+{"id": 100100110, "desc": "1 Sürət Sayğacını götür, sonra idarə etdiyin 1 canavarı hədəf seç; o, Son Fazayadək 1000 ATK qazanır."}
+{"id": 100100111, "desc": "İdarə etdiyin 1 canavarı hədəf seçmək üçün 2 Sürət Sayğacını götür; rəqibinə onun ATK-sının yarısı qədər zərər vur."}
+{"id": 100100112, "desc": "12 Sürət Sayğacın olduqca və rəqibinin 5 və ya daha az Sürət Sayğacı olduqca: 2 kart çək."}
+{"id": 100100113, "desc": "2 və ya daha çox Sürət Sayğacın olduqca: Rəqibinin 6 Sürət Sayğacını götür."}
+{"id": 100100116, "desc": "2 Sürət Sayğacını götür; Qəbiristanlığından bu növbə məhv edilmiş 1 canavarı Hücum Mövqeyində Xüsusi Çağırışla çağır, lakin onun ATK-sı 0 olur."}
+{"id": 100100120, "desc": "5 və ya daha çox Sürət Sayğacın olduqda: 2 Sürət Sayğacını götür, sonra idarə etdiyin 1 canavarı hədəf seç; onun ATK-sını ikiqat artır, lakin o, birbaşa hücum edə bilməz və Son Fazanda məhv edilir."}
+{"id": 100100124, "desc": "3 və ya daha çox Sürət Sayğacın olduqda: Rəqibinin idarə etdiyi 1 canavarın ATK-sını yarıya endir və endirsən, itirilən ATK qədər Həyat Xalı qazan."}
+{"id": 100100125, "desc": "2 və ya daha çox Sürət Sayğacın olduqca: İdarə etdiyin 1 canavarı hədəf seç; rəqibinə onun ATK-sının yarısı qədər zərər vur. O, bu növbə hücum edə bilməz."}
+{"id": 100100126, "desc": "Bu kartın aktivləşdirildiyi növbə ərzində rəqibinə vurduğun hər 300 xal zərər üçün rəqibinin 1 Sürət Sayğacını götür."}
+{"id": 100100128, "desc": "2 Sürət Sayğacını götür; Qəbiristanlığından Səviyyəsi 2 və ya daha aşağı 1 canavarı Xüsusi Çağırışla çağır. Son Faza zamanı onu məhv et."}
+{"id": 100100129, "desc": "2 və ya daha çox Sürət Sayğacın olduqda: Sehr və Tələ Zonandakı 1 digər kartı hədəf seç; onu məhv et. Sonra rəqibinin idarə etdiyi bütün canavarların döyüş mövqelərini dəyiş."}
+{"id": 100100132, "desc": "4 və ya daha çox Sürət Sayğacın varsa: Rəqibinə 1000 zərər vur. Gözləmə Fazanda, bu kart Qəbiristanlığındadırsa: 3 Sürət Sayğacını götürə bilərsən; bu kartı Qəbiristanlığından əlinə əlavə et."}
+{"id": 100100133, "desc": "8 Sürət Sayğacını götürə bilərsən; Əlavə Destendəki Səviyyəsi 8 və ya daha aşağı 1 Sinxro canavarını seç. Qəbiristanlığındakı Səviyyələrinin cəmi həmin Sinxro canavarının Səviyyəsinə bərabər olan 1 Tüner canavarı və 1 qeyri-Tüner canavarı sürgün et və onu Xüsusi Çağırışla çağır. Son Faza zamanı onu sürgün et."}
+{"id": 100100150, "desc": "Rəqibin \"Speed Spell\" Sehr Kartı aktivləşdirdikdə: 6 Sürət Sayğacı qazan."}
+{"id": 100100151, "desc": "Aşağıdakı effektlər Sürət Sayğacların rəqibininkini keçdikdə aktivləşir:\n● Rəqibin növbəsi: Hər növbədə bir dəfə, rəqibinin canavarlarının hücumunu ləğv edə bilərsən.\n● Sənin Növbən: Hər növbədə bir dəfə, rəqibinə Sürət Sayğacları arasındakı fərq × 100 qədər zərər vura bilərsən."}
+{"id": 100100152, "desc": "Gözləmə Fazanda, rəqibindən çox Sürət Sayğacın varsa, Sürət Sayğaclarının sayı arasındakı fərq x 200 qədər zərər vur. Yalnız 1 \"Speed Edge\" idarə edə bilərsən."}
+{"id": 100100153, "desc": "Hər oyunçunun Gözləmə Fazası zamanı Sürət Sayğaclarını 1 artır."}
+{"id": 100100155, "desc": "Rəqibin zərər aldıqda: Aldığı hər 1000 zərər üçün rəqibinin idarə etdiyi 1 Sürət Sayğacını götür."}
+{"id": 100100156, "desc": "Döyüş zərəri aldıqda: Aldığın hər 300 zərər üçün öz sahənə 1 Sürət Sayğacı qoy."}
+{"id": 100100500, "desc": "2 və ya daha çox Sürət Sayğacın olduqca rəqibin sahədəki canavar(lar)ı məhv edəcək Sehr/Tələ Kartı və ya canavar effekti aktivləşdirdikdə (Zərər Mərhələsi istisna olmaqla): 1500 Həyat Xalı ödə; aktivləşdirməni ləğv et və ləğv etsən, onu məhv et."}
+{"id": 100100501, "desc": "1 və ya daha çox Sürət Sayğacın olduqca: Əlindəki bütün kartları Destenə əlavə et və onu qarışdır. Sonra Destenə əlavə etdiyin kartların sayı qədər kart çək."}
+{"id": 100100502, "desc": "6 Sürət Sayğacını götür; bu növbənin sonunadək hazırda idarə etdiyin bütün Maşın Tipli canavarların ATK-sını ikiqat artır. Bu növbənin Son Fazası zamanı həmin canavarları məhv et."}
+{"id": 100100503, "desc": "2 Sürət Sayğacını götür, sonra sahədəki 1 Birləşmə Canavarını hədəf seç; həmin hədəfi Əlavə Desteyə qaytar, sonra həmin hədəfin üzərində qeyd olunan və onun Birləşmə Çağırışı üçün istifadə edilmiş bütün Birləşmə Materialları Qəbiristanlığındadırsa, onların hamısını Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 100100504, "desc": "2 Sürət Sayğacını götür; Qəbiristanlığından Səviyyəsi 2 və ya daha aşağı istənilən sayda Psixik Tipli canavarı Xüsusi Çağırışla çağır. Həmin canavarların Səviyyələrinin cəmi x 300 qədər zərər al."}
+{"id": 100100505, "desc": "2 və ya daha çox Sürət Sayğacın olduqda, rəqibin Sehr və Tələ Zonasında 3 və ya daha çox kart idarə etdikcə: Rəqibinin Sehr və Tələ Zonasındakı 1 kartı məhv et."}
+{"id": 100100506, "desc": "2 Sürət Sayğacını götür, sonra sahədəki 1 üzü açıq canavarı hədəf seç; həmin hədəfi üzü bağlı Müdafiə Mövqeyinə keçir."}
+{"id": 100100507, "desc": "2 və ya daha çox Sürət Sayğacın olduqca: 500 Həyat Xalı ödə, sonra sahədəki 1 üzü açıq Sehr/Tələni hədəf seç; həmin hədəfi məhv et."}
+{"id": 100100508, "desc": "2 Sürət Sayğacını götür: Yalnız Zəncir Halqası 2 və ya daha yüksək olaraq aktivləşdir; rəqibinə bu kartın Zəncir Halqası nömrəsinə vurulmuş 400 zərər vur. Həmin Zəncirdə eyni ada malik bir neçə kart/effekt varsa, bu kartı aktivləşdirə bilməzsən."}
+{"id": 100100509, "desc": "2 Sürət Sayğacını götür və 1 üzü açıq Qanadlı Heyvan Tipli canavarı Qurban ver; Destendən Qurban verilmiş canavarın sahədə malik olduğu Səviyyə ilə eyni Səviyyəyə malik 1 Qanadlı Heyvan Tipli canavarı Xüsusi Çağırışla çağır."}
+{"id": 100100510, "desc": "4 Sürət Sayğacını götür; Müdafiə Mövqeyində 4 \"Sheep Tokens\" (Heyvan Tipli/TORPAQ/Səviyyə 1/ATK 0/DEF 0) Xüsusi Çağırışla çağır. Bu Tokenlər Qurbanlı Çağırış üçün Qurban verilə bilməz. Bu kartı aktivləşdirdiyin növbə digər canavarları Çağıra bilməzsən."}
+{"id": 100100511, "desc": "2 və ya daha çox Sürət Sayğacın olduqca: İdarə etdiyin 1 \"Scrap\" canavarını hədəf seç; Destendən 1 \"Scrap\" canavarını Qəbiristanlığa göndər, sonra 1 kart çək, sonra həmin canavarı məhv et."}
+{"id": 100100512, "desc": "2 Sürət Sayğacını götür, sonra sahədəki 1 üzü açıq canavarı hədəf seç; bu növbənin sonunadək həmin canavarın orijinal ATK-sı yarıya enir."}
+{"id": 100100513, "desc": "2 Sürət Sayğacını götür; Müdafiə Mövqeyində 2 \"Doomsday Tokens\" (Şeytan Tipli/QARANLIQ/Səviyyə 1/ATK 0/DEF 0) Xüsusi Çağırışla çağır. QARANLIQ canavar üçün olmadıqca, bu Tokenlər Qurbanlı Çağırış üçün Qurban verilə bilməz. Bu kartı aktivləşdirdiyin növbə digər canavarları Çağıra bilməzsən."}
