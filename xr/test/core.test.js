@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { loadCore, PROCESSOR, LOCATION, PHASE, IDLE, POS } from '../src/core.js';
+import { loadCore, autoAnswer, botCommand, openPlaces, PROCESSOR, LOCATION, PHASE, IDLE, POS } from '../src/core.js';
 
 const pub = fileURLToPath(new URL('../public/', import.meta.url));
 const modulePath = pub + 'core/ocgcore.mjs';
@@ -89,4 +89,51 @@ test('the rules engine plays the opening turns of a duel', { skip: !have && !req
   assert.equal(duel.state().turn, 5);
   assert.deepEqual(errors, [], 'no script errors');
   duel.end();
+});
+
+async function setup() {
+  const { default: createOcgcore } = await import(pathToFileURL(modulePath).href);
+  const coreData = JSON.parse(readFileSync(pub + 'data/core.json', 'utf8'));
+  const game = JSON.parse(readFileSync(pub + 'data/game.json', 'utf8'));
+  const errors = [];
+  const core = await loadCore(createOcgcore, coreData, {
+    onMessage: (type, text) => { if (type === 1) errors.push(text); },
+  });
+  return { core, game, errors };
+}
+
+test('two computer players play a duel to the end or to turn 12', { skip: !have && !required }, async () => {
+  const { core, game, errors } = await setup();
+  for (const seed of [1, 2, 3]) {
+    const duel = core.newDuel({ seed, decks: game.decks.slice(0, 2) });
+    const memo = {};
+    let attempt = 0, unanswered = 0, steps = 0;
+    for (; steps < 5000; ++steps) {
+      const t = duel.run();
+      if (t === 0) break;
+      attempt = duel.retried ? attempt + 1 : 0;
+      if (attempt > 20) assert.fail(`seed ${seed}: the engine keeps refusing answers to choice ${t}`);
+      if (duel.state().turn > 12) break;
+      if (t === PROCESSOR.SELECT_IDLECMD || t === PROCESSOR.SELECT_BATTLECMD) {
+        botCommand(duel, t, memo);
+      } else if (!autoAnswer(duel, t, attempt)) {
+        ++unanswered;
+        duel.respond(-1);
+      }
+    }
+    const s = duel.state();
+    assert.ok(steps < 5000, `seed ${seed}: the duel kept going without reaching a turn`);
+    assert.ok(duel.ended || s.turn > 12, `seed ${seed}: stopped at turn ${s.turn}`);
+    assert.ok(s.lp[0] < 8000 || s.lp[1] < 8000, `seed ${seed}: somebody took damage`);
+    console.log(`seed ${seed}: ${duel.ended ? 'ended' : 'stopped'} at turn ${s.turn}, LP ${s.lp.join('/')}, ${steps} choices, ${unanswered} unanswered`);
+    duel.end();
+  }
+  assert.deepEqual(errors, [], 'no script errors');
+});
+
+test('open places follow the flag of SELECT_PLACE', () => {
+  // everything closed except own Monster Zone 2 and opponent's Spell & Trap Zone 0
+  const flag = ~((1 << 2) | (1 << 24)) >>> 0;
+  assert.deepEqual(openPlaces(0, flag), [[0, LOCATION.MZONE, 2], [1, LOCATION.SZONE, 0]]);
+  assert.deepEqual(openPlaces(1, flag), [[1, LOCATION.MZONE, 2], [0, LOCATION.SZONE, 0]]);
 });

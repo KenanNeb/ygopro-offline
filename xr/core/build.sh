@@ -49,7 +49,7 @@ for src in "$ROOT"/ocgcore/*.cpp "$HERE/glue.cpp"; do
 done
 for pid in "${pids[@]}"; do wait "$pid"; done
 
-EXPORTS='["_malloc","_free","_xr_init","_xr_wait_type","_xr_wait_player","_xr_free_zone","_xr_state","_create_duel","_start_duel","_preset_duel_options","_end_duel","_set_player_info","_get_log_message","_get_message","_process","_new_card","_query_card","_query_field_count","_query_field_card","_query_field_info","_set_responsei","_set_responseb"]'
+EXPORTS='["_malloc","_free","_xr_init","_xr_wait_type","_xr_wait_player","_xr_free_zone","_xr_state","_xr_cards","_xr_list","_xr_wait_info","_create_duel","_start_duel","_preset_duel_options","_end_duel","_set_player_info","_get_log_message","_get_message","_process","_new_card","_query_card","_query_field_count","_query_field_card","_query_field_info","_set_responsei","_set_responseb"]'
 
 em++ "${FLAGS[@]}" "$OBJ"/*.o -o "$OUT/ocgcore.mjs" \
 	-sMODULARIZE=1 -sEXPORT_ES6=1 -sEXPORT_NAME=createOcgcore \

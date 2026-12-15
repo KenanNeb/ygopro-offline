@@ -63,6 +63,14 @@ export const IDLE = {
   TO_BATTLE: 6, TO_END: 7, SHUFFLE: 8,
 };
 
+// Answers to SELECT_BATTLECMD: (index << 16) | command.
+export const BATTLE = { ACTIVATE: 0, ATTACK: 1, TO_MAIN2: 2, TO_END: 3 };
+
+// Lists of what the engine offers, for Duel.list(kind).
+export const LIST = { SUMMON: 0, SPSUMMON: 1, REPOSITION: 2, MSET: 3, SSET: 4, ACTIVATE: 5, ATTACK: 6 };
+
+const MSG_RETRY = 1;
+
 export const MASTER_RULE_2020 = 5;
 const MESSAGE_CAP = 0x20000;
 
@@ -101,6 +109,9 @@ export async function loadCore(factory, data, { onMessage } = {}) {
   module._xr_init();
   const msg = module._malloc(MESSAGE_CAP);
   const ints = module._malloc(16 * 4);
+  const LIST_CAP = 512;
+  const listBuf = module._malloc(LIST_CAP * 5 * 4);
+  const readInts = (ptr, n) => Array.from(module.HEAP32.subarray(ptr >> 2, (ptr >> 2) + n));
 
   class Duel {
     constructor({ seed = 1, decks, lp = 8000, hand = 5, draw = 1, rule = MASTER_RULE_2020, options = 0 }) {
@@ -126,12 +137,15 @@ export async function loadCore(factory, data, { onMessage } = {}) {
       for (let guard = 0; guard < 100000; ++guard) {
         const r = module._process(this.ptr) >>> 0;
         const len = module._get_message(this.ptr, msg);
-        if (onBatch && len > 0) onBatch(module.HEAPU8.slice(msg, msg + len));
+        const batch = len > 0 ? module.HEAPU8.slice(msg, msg + len) : new Uint8Array(0);
+        if (onBatch && len > 0) onBatch(batch);
         if (r & PROCESSOR.END) {
           this.ended = true;
           return 0;
         }
         if (r & PROCESSOR.WAITING) {
+          // The engine says MSG_RETRY when it did not accept the last answer.
+          this.retried = batch.length > 0 && batch[0] === MSG_RETRY;
           const type = module._xr_wait_type(this.ptr);
           return type < 0 ? 0 : type;
         }
@@ -172,6 +186,38 @@ export async function loadCore(factory, data, { onMessage } = {}) {
       };
     }
 
+    // The cards of a player in a location: [{ id, code, sequence, position, overlays }].
+    cards(player, location) {
+      const n = module._xr_cards(this.ptr, player, location, listBuf, LIST_CAP);
+      const v = readInts(listBuf, n * 5);
+      const out = [];
+      for (let i = 0; i < n; ++i) {
+        const o = v.slice(i * 5, i * 5 + 5);
+        out.push({ id: o[0] >>> 0, code: o[1] >>> 0, sequence: o[2], position: o[3], overlays: o[4] });
+      }
+      return out;
+    }
+
+    // What the choice the engine waits on offers, by LIST kind: [{ id, code, desc }] in the
+    // engine's own order, so an entry's place in the list is its answer index.
+    list(kind) {
+      const n = module._xr_list(this.ptr, kind, listBuf, LIST_CAP);
+      const v = readInts(listBuf, n * 4);
+      const out = [];
+      for (let i = 0; i < n; ++i) out.push({ id: v[i * 4] >>> 0, code: v[i * 4 + 1] >>> 0, desc: v[i * 4 + 2] >>> 0 });
+      return out;
+    }
+
+    // The choice the engine waits on: its type, its arguments and the sizes of what it offers.
+    waitInfo() {
+      module._xr_wait_info(this.ptr, ints);
+      const v = readInts(ints, 12);
+      return {
+        type: v[0], args: [v[1] >>> 0, v[2] >>> 0, v[3] >>> 0, v[4] >>> 0],
+        selectCount: v[5], unselectCount: v[6], chainCount: v[7], optionCount: v[8],
+      };
+    }
+
     count(player, location) {
       return module._query_field_count(this.ptr, player, location);
     }
@@ -188,4 +234,121 @@ export async function loadCore(factory, data, { onMessage } = {}) {
     missingScripts: missing,
     newDuel: (opts) => new Duel(opts),
   };
+}
+
+// Places that a SELECT_PLACE / SELECT_DISFIELD flag leaves open, in the order a player would
+// usually want them: own Main Monster Zones, own Spell & Trap Zones, Extra Monster Zones, then
+// the opponent's. Each is [player, location, sequence].
+export function openPlaces(player, flag) {
+  const out = [];
+  const add = (bit, p, loc, seq) => { if (!(flag & (1 << bit))) out.push([p, loc, seq]); };
+  for (let s = 0; s < 5; ++s) add(s, player, LOCATION.MZONE, s);
+  for (let s = 0; s < 5; ++s) add(8 + s, player, LOCATION.SZONE, s);
+  for (const s of [5, 6]) add(s, player, LOCATION.MZONE, s);
+  add(13, player, LOCATION.SZONE, 5);
+  for (let s = 0; s < 5; ++s) add(16 + s, 1 - player, LOCATION.MZONE, s);
+  for (let s = 0; s < 5; ++s) add(24 + s, 1 - player, LOCATION.SZONE, s);
+  for (const s of [5, 6]) add(16 + s, 1 - player, LOCATION.MZONE, s);
+  return out;
+}
+
+function lowestBits(mask, count) {
+  let out = 0;
+  for (let b = 0; b < 32 && count > 0; ++b) {
+    if (mask & (1 << b)) { out |= 1 << b; --count; }
+  }
+  return out >>> 0;
+}
+
+// Answers a choice that the front end does not ask the player about yet with a simple default
+// (the first cards, the first free zone, face-up Attack Position, yes to optional effects, no
+// to chaining). attempt counts the engine's refusals in a row, so each retry tries the next
+// candidate. Returns false for choices it can't answer (naming a card, sums, counters).
+export function autoAnswer(duel, type, attempt = 0) {
+  const w = duel.waitInfo();
+  const [a1, a2, a3] = w.args;
+  const pickCards = (min, size) => {
+    const k = Math.min(Math.max(min, 1), size);
+    const idx = [];
+    for (let i = 0; i < k; ++i) idx.push((attempt + i) % size);
+    return [k, ...idx];
+  };
+  switch (type) {
+    case PROCESSOR.SELECT_CHAIN: duel.respond(attempt === 0 ? -1 : (attempt - 1) % Math.max(w.chainCount, 1)); return true;
+    case PROCESSOR.SELECT_EFFECTYN:
+    case PROCESSOR.SELECT_YESNO: duel.respond(attempt % 2 === 0 ? 1 : 0); return true;
+    case PROCESSOR.SELECT_OPTION: duel.respond(attempt % Math.max(w.optionCount, 1)); return true;
+    case PROCESSOR.SELECT_CARD:
+    case PROCESSOR.SELECT_TRIBUTE:
+    case PROCESSOR.SELECT_RELEASE:
+    case PROCESSOR.SELECT_TRIBUTE_P:
+      if (w.selectCount === 0) { duel.respond(-1); return true; }
+      duel.respondBytes(pickCards(a2 & 0xff, w.selectCount));
+      return true;
+    case PROCESSOR.SELECT_UNSELECT_CARD: {
+      const finishable = a3 & 0xff;
+      const total = w.selectCount + w.unselectCount;
+      if ((finishable && attempt === 0) || total === 0) { duel.respond(-1); return true; }
+      duel.respondBytes([1, attempt % total]);
+      return true;
+    }
+    case PROCESSOR.SELECT_PLACE:
+    case PROCESSOR.SELECT_DISFIELD: {
+      const player = a1 & 0xff, count = Math.max(a3 & 0xff, 1);
+      const places = openPlaces(player, a2);
+      if (places.length === 0) return false;
+      const bytes = [];
+      for (let i = 0; i < count; ++i) bytes.push(...places[(attempt + i) % places.length]);
+      duel.respondBytes(bytes);
+      return true;
+    }
+    case PROCESSOR.SELECT_POSITION: {
+      const prefs = [POS.FACEUP_ATTACK, POS.FACEUP_DEFENSE, POS.FACEDOWN_DEFENSE, POS.FACEDOWN_ATTACK].filter(p => a2 & p);
+      duel.respond(prefs.length ? prefs[attempt % prefs.length] : POS.FACEUP_ATTACK);
+      return true;
+    }
+    case PROCESSOR.SORT_CARD: duel.respondBytes([0xff]); return true;
+    case PROCESSOR.ANNOUNCE_RACE:
+    case PROCESSOR.ANNOUNCE_ATTRIB: duel.respond(lowestBits(a2, Math.max(a1 >>> 16, 1))); return true;
+    case PROCESSOR.ANNOUNCE_NUMBER: duel.respond(attempt); return true;
+    case PROCESSOR.ANNOUNCE_COIN: duel.respond(attempt % 2 === 0 ? 1 : 0); return true;
+    case PROCESSOR.ROCK_PAPER_SCISSORS: duel.respond(1 + (attempt % 3)); return true;
+    default: return false;
+  }
+}
+
+// A plain computer opponent for tests and for playing alone: in Main Phase it summons, sets
+// and activates what it can (a few actions a turn), attacks with everything in Battle Phase,
+// then ends the turn. Returns the answer it gave, for the log.
+export function botCommand(duel, type, memo) {
+  const s = duel.state();
+  if (memo.turn !== s.turn) { memo.turn = s.turn; memo.actions = 0; memo.attacks = 0; memo.tried = new Set(); }
+  if (type === PROCESSOR.SELECT_IDLECMD) {
+    if (memo.actions < 6) {
+      for (const kind of [IDLE.SUMMON, IDLE.SPSUMMON, IDLE.MSET, IDLE.ACTIVATE, IDLE.SSET]) {
+        const items = duel.list(kind);
+        const i = items.findIndex(e => !memo.tried.has(`${kind}:${e.id}:${e.desc}`));
+        if (i >= 0) {
+          memo.tried.add(`${kind}:${items[i].id}:${items[i].desc}`);
+          ++memo.actions;
+          duel.respond((i << 16) | kind);
+          return { kind, card: items[i].code };
+        }
+      }
+    }
+    if (s.phase === PHASE.MAIN1 && s.toBattle) { duel.respond(IDLE.TO_BATTLE); return { kind: 'battle' }; }
+    duel.respond(IDLE.TO_END);
+    return { kind: 'end' };
+  }
+  if (type === PROCESSOR.SELECT_BATTLECMD) {
+    const attackers = duel.list(LIST.ATTACK);
+    if (attackers.length > 0 && memo.attacks < 5) {
+      ++memo.attacks;
+      duel.respond(BATTLE.ATTACK);
+      return { kind: 'attack', card: attackers[0].code };
+    }
+    duel.respond(s.toEnd ? BATTLE.TO_END : BATTLE.TO_MAIN2);
+    return { kind: 'end' };
+  }
+  return null;
 }

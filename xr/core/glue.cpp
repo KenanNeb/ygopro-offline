@@ -15,6 +15,8 @@
 #include "card_data.h"
 #include "duel.h"
 #include "field.h"
+#include "card.h"
+#include "effect.h"
 
 EM_JS(int, host_read_script, (const char* name, uint8_t* buf, int cap), {
 	var s = "";
@@ -148,6 +150,108 @@ EMSCRIPTEN_KEEPALIVE void xr_state(intptr_t pduel, int32_t* out) {
 	out[13] = f->core.to_m2;
 	out[14] = f->core.to_ep;
 	out[15] = 0;
+}
+
+// The cards of one player in one location, five integers each: card id (stable for the whole
+// duel), code, sequence, position and the number of Xyz Materials under it. Empty Monster and
+// Spell & Trap Zones are skipped. Returns how many cards were written.
+EMSCRIPTEN_KEEPALIVE int32_t xr_cards(intptr_t pduel, int32_t player, int32_t location, int32_t* out, int32_t cap) {
+	field* f = field_of(pduel);
+	if (player < 0 || player > 1)
+		return 0;
+	auto& pl = f->player[player];
+	const card_vector* list = nullptr;
+	switch (location) {
+	case LOCATION_DECK: list = &pl.list_main; break;
+	case LOCATION_HAND: list = &pl.list_hand; break;
+	case LOCATION_MZONE: list = &pl.list_mzone; break;
+	case LOCATION_SZONE: list = &pl.list_szone; break;
+	case LOCATION_GRAVE: list = &pl.list_grave; break;
+	case LOCATION_REMOVED: list = &pl.list_remove; break;
+	case LOCATION_EXTRA: list = &pl.list_extra; break;
+	default: return 0;
+	}
+	int32_t n = 0;
+	for (size_t i = 0; i < list->size() && n < cap; ++i) {
+		card* pcard = (*list)[i];
+		if (!pcard)
+			continue;
+		int32_t* o = out + n * 5;
+		o[0] = (int32_t)(uint32_t)pcard->cardid;
+		o[1] = (int32_t)pcard->data.code;
+		o[2] = (int32_t)pcard->current.sequence;
+		o[3] = (int32_t)pcard->current.position;
+		o[4] = (int32_t)pcard->xyz_materials.size();
+		++n;
+	}
+	return n;
+}
+
+// What the engine offers in the choice it waits on, four integers per entry: card id, code,
+// a description (the effect's text id for activations, 0 otherwise) and 0. kind: 0 Normal
+// Summon, 1 Special Summon, 2 change position, 3 set a monster, 4 set a Spell/Trap,
+// 5 activate an effect (in the same order the engine numbers them), 6 attack.
+EMSCRIPTEN_KEEPALIVE int32_t xr_list(intptr_t pduel, int32_t kind, int32_t* out, int32_t cap) {
+	field* f = field_of(pduel);
+	const card_vector* list = nullptr;
+	switch (kind) {
+	case 0: list = &f->core.summonable_cards; break;
+	case 1: list = &f->core.spsummonable_cards; break;
+	case 2: list = &f->core.repositionable_cards; break;
+	case 3: list = &f->core.msetable_cards; break;
+	case 4: list = &f->core.ssetable_cards; break;
+	case 6: list = &f->core.attackable_cards; break;
+	case 5: {
+		int32_t n = 0;
+		for (const auto& ch : f->core.select_chains) {
+			if (n >= cap)
+				break;
+			card* pcard = ch.triggering_effect ? ch.triggering_effect->get_handler() : nullptr;
+			int32_t* o = out + n * 4;
+			o[0] = pcard ? (int32_t)(uint32_t)pcard->cardid : 0;
+			o[1] = pcard ? (int32_t)pcard->data.code : 0;
+			o[2] = (int32_t)ch.triggering_effect->description;
+			o[3] = 0;
+			++n;
+		}
+		return n;
+	}
+	default: return 0;
+	}
+	int32_t n = 0;
+	for (card* pcard : *list) {
+		if (n >= cap)
+			break;
+		int32_t* o = out + n * 4;
+		o[0] = (int32_t)(uint32_t)pcard->cardid;
+		o[1] = (int32_t)pcard->data.code;
+		o[2] = 0;
+		o[3] = 0;
+		++n;
+	}
+	return n;
+}
+
+// The choice the engine waits on, as it keeps it: out[0] processor type (-1 for none),
+// out[1..4] its arguments, then the sizes of the card lists it chooses from (select, unselect),
+// of the effects it offers and of the options.
+EMSCRIPTEN_KEEPALIVE void xr_wait_info(intptr_t pduel, int32_t* out) {
+	field* f = field_of(pduel);
+	std::memset(out, 0, 12 * sizeof(int32_t));
+	if (f->core.units.empty()) {
+		out[0] = -1;
+		return;
+	}
+	const auto& u = *f->core.units.begin();
+	out[0] = u.type;
+	out[1] = (int32_t)u.arg1;
+	out[2] = (int32_t)u.arg2;
+	out[3] = (int32_t)u.arg3;
+	out[4] = (int32_t)u.arg4;
+	out[5] = (int32_t)f->core.select_cards.size();
+	out[6] = (int32_t)f->core.unselect_cards.size();
+	out[7] = (int32_t)f->core.select_chains.size();
+	out[8] = (int32_t)f->core.select_options.size();
 }
 
 } // extern "C"
