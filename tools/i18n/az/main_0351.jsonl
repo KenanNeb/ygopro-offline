@@ -1,0 +1,40 @@
+{"id": 100100005, "desc": "2 və ya daha çox Sürət Sayğacın olduqca: 1 Heyvan Tipli və ya Heyvan-Döyüşçü Tipli canavarı hədəf seç; o, bu növbənin sonunadək öz DEF-i qədər ATK qazanır, lakin Son Faza zamanı onu məhv et."}
+{"id": 100100006, "desc": "8 Sürət Sayğacını götür və 1 canavarı Qurban ver; Əlavə Destendən Qurban verilmiş canavarla eyni Səviyyəyə malik 1 Birləşmə Canavarını Xüsusi Çağırışla çağır."}
+{"id": 100100007, "desc": "3 Sürət Sayğacını götürə bilərsən; sahəndən və ya Qəbiristanlığından üzərində qeyd olunan Birləşmə Materiallarını sürgün edərək Əlavə Destendən 1 \"Elemental HERO\" Birləşmə Canavarını Birləşmə Çağırışı ilə çağır."}
+{"id": 100100008, "desc": "2 Sürət Sayğacını götürə bilərsən; sahəndən və ya Qəbiristanlığından üzərində qeyd olunan Birləşmə Materiallarını sürgün edərək Əlavə Destendən Birləşmə Materialı kimi Sinxro Canavarını qeyd edən 1 Birləşmə Canavarını Birləşmə Çağırışı ilə çağır. Qoyulmuş bu kart rəqibin kart effekti ilə məhv edilib Qəbiristanlığa göndərilərsə: 1 kart çək."}
+{"id": 100100009, "desc": "2 Sürət Sayğacını götürə bilərsən; Müdafiə Mövqeyində 2 \"Lamb Tokens\" (Heyvan Tipli/TORPAQ/Səviyyə 1/ATK 0/DEF 0) Xüsusi Çağırışla çağır. Bu kartı aktivləşdirdiyin növbə Çağırış edə bilməzsən."}
+{"id": 100100010, "desc": "3 Sürət Sayğacını götürüb 1 üzü bağlı canavarı hədəf seçə bilərsən; onu məhv et və məhv etsən, onu Qəbiristanlığa göndərmək əvəzinə sürgün et. Həmçinin o, ÇEVİRMƏ Effektli canavardırsa, hər iki oyunçunun Destesindən həmin canavarla eyni ada malik bütün canavarları sürgün et."}
+{"id": 100100011, "desc": "5 Sürət Sayğacını götür, sonra Qəbiristanlığındakı 1 Əjdaha Tipli Sinxro Canavarını hədəf seç; Qəbiristanlığındakı Səviyyələrinin cəmi həmin canavarın Səviyyəsinə bərabər olan digər canavarları sürgün et və onu Qəbiristanlığından Xüsusi Çağırışla çağır."}
+{"id": 100100012, "desc": "2 Sürət Sayğacını götürə bilərsən; sahədəki 1 üzü bağlı Sehr/Tələni hədəf seç; həmin hədəfi məhv et və məhv etsən, onu sürgün et, sonra o, Tələ Kartı idisə, hər oyunçu öz Əsas Destesini göstərir, sonra ondan həmin kartın adına malik bütün kartları sürgün edir."}
+{"id": 100100013, "desc": "3 və ya daha çox Sürət Sayğacın olduqca: 1 kartı at, sonra sahədəki 1 canavarı hədəf seç; onu sahibinin Destesinin üstünə qaytar."}
+{"id": 100100014, "desc": "2 və ya daha çox Sürət Sayğacın olduqda: 1 kartı at, sonra sahədəki 1 üzü açıq canavarı hədəf seç; onu sürgün et."}
+{"id": 100100015, "desc": "2 və ya daha çox Sürət Sayğacın olduqda: 1 canavarı Qurban ver; Destendən Səviyyəsi Qurban verilmiş canavarınkından 1 yüksək olan 1 Həşərat Tipli canavarı Xüsusi Çağırışla çağır."}
+{"id": 100100016, "desc": "2 Sürət Sayğacını götür, sonra sahədəki 2 canavarı hədəf seç; Son Fazayadək birinci hədəfin ATK-sını yarıya endir və ikinci hədəf o qədər ATK qazanır."}
+{"id": 100100017, "desc": "3 Sürət Sayğacını götürə bilərsən; Destendən 1 kartı sürgün et. Bu kartın aktivləşdirilməsindən sonrakı ikinci Gözləmə Fazanda həmin kartı əlinə əlavə et."}
+{"id": 100100018, "desc": "4 Sürət Sayğacını götür və Destenin üstündəki 3 kartı Qəbiristanlığa göndər; Destendən Səviyyəsi 4 və ya daha aşağı 1 \"Lightsworn\" canavarını əlinə əlavə et."}
+{"id": 100100019, "desc": "2 Sürət Sayğacını götür; sahədəki ən yüksək ATK-ya malik 1 Hücum Mövqeyindəki canavarı məhv et (bərabərlik olarsa, sənin seçimin)."}
+{"id": 100100020, "desc": "4 Sürət Sayğacını götür; sahədəki bütün Sehr/Tələləri ələ qaytar."}
+{"id": 100100021, "desc": "2 və ya daha çox Sürət Sayğacın olduqca: Qəbiristanlığından ATK-sı 1500 və ya daha az olan 2 İldırım Tipli canavarı əlinə əlavə et."}
+{"id": 100100022, "desc": "12 Sürət Sayğacını götür; rəqibinin idarə etdiyi bütün Sehr/Tələləri məhv et."}
+{"id": 100100023, "desc": "2 və ya daha çox Sürət Sayğacın olduqca: 1 kart çək, sonra rəqibin 1000 Həyat Xalı qazanır."}
+{"id": 100100024, "desc": "2 Sürət Sayğacını götür, sonra Qəbiristanlığındakı 5 canavarı hədəf seç; 5-ni də Desteyə qaytarıb qarışdır, sonra 2 kart çək."}
+{"id": 100100025, "desc": "2 və ya daha çox Sürət Sayğacın olduqca: 1 Səviyyə 8 canavarı at; 2 kart çək."}
+{"id": 100100026, "desc": "2 və ya daha çox Sürət Sayğacın olduqda: Sahədəki Xüsusi Çağırışla çağırılmış 1 canavarı Qəbiristanlığa göndər və göndərsən, əlindən Səviyyəsi 4 və ya daha aşağı 1 Adi Canavarı Xüsusi Çağırışla çağır."}
+{"id": 100100027, "desc": "3 Sürət Sayğacını götür, sonra hər oyunçu öz Qəbiristanlığındakı bir canavarı hədəf seçir; onları öz sahələrinə üzü bağlı Müdafiə Mövqeyində Xüsusi Çağırışla çağırırlar."}
+{"id": 100100028, "desc": "8 Sürət Sayğacını götür və 1000 Həyat Xalı ödə; rəqibin təsadüfi 1 kartı atır və əlindən 1 kart atır."}
+{"id": 100100029, "desc": "2 və ya daha çox Sürət Sayğacın olduqca: Əlindən Səviyyəsi 5 və ya daha yüksək 1 Adi canavarı Xüsusi Çağırışla çağır."}
+{"id": 100100030, "desc": "3 və ya daha çox Sürət Sayğacın olduqca: 1000 Həyat Xalı ödə; Əlavə Destendən Səviyyəsi 5 və ya daha aşağı 1 Birləşmə Canavarını Xüsusi Çağırışla çağır. (Bu Xüsusi Çağırış Birləşmə Çağırışı sayılır.) O, hücum edə bilməz və Son Faza zamanı məhv edilir. Hər növbədə yalnız 1 \"Speed Spell - Instant Fusion\" aktivləşdirə bilərsən."}
+{"id": 100100031, "desc": "2 və ya daha çox Sürət Sayğacın olduqca: Əlindən istənilən sayda kartı Desteyə qaytarıb qarışdır, sonra o qədər kart çək."}
+{"id": 100100032, "desc": "2 Sürət Sayğacını götür; Destendən 1 canavarı Qəbiristanlığa göndər."}
+{"id": 100100033, "desc": "2 və ya daha çox Sürət Sayğacın olduqda: Qəbiristanlığından 1 Adi canavarı Xüsusi Çağırışla çağır, lakin Son Faza zamanı onu məhv et."}
+{"id": 100100034, "desc": "2 və ya daha çox Sürət Sayğacın olduqda: Sehr və Tələ Zonasındakı 1 qoyulmuş kartı hədəf seç; həmin hədəfi göstər, Tələ Kartıdırsa, onu məcburi aktivləşdir, sonra aktivləşdirmə vaxtı düzgün deyilsə, onun effektini ləğv et və ləğv etsən, onu məhv et. (Tələ Kartı deyilsə, onu üzü bağlı qaytar.) Bu kart həll olunduqda, onu Qəbiristanlığa göndərmək əvəzinə Desteyə qaytarıb qarışdır.\n\n(Bu kart heç vaxt \"Doll\" kartı sayılmır.)"}
+{"id": 100100035, "desc": "3 Sürət Sayğacını götür; sahəndən və ya Qəbiristanlığından üzərində qeyd olunan Birləşmə Materiallarını sürgün edərək Əlavə Destendən 1 QARANLIQ Maşın Tipli Birləşmə Canavarını Birləşmə Çağırışı ilə çağır."}
+{"id": 100100036, "desc": "6 Sürət Sayğacını götür; sahədəki bütün Sehr/Tələləri məhv et."}
+{"id": 100100037, "desc": "7 Sürət Sayğacını götür və 1000 Həyat Xalı ödə; rəqibinin əlinə bax və onun əlindən 1 kartı atdır."}
+{"id": 100100038, "desc": "9000 və ya daha çox Həyat Xalın varsa: 2000 Həyat Xalı ödəyib 1 Sürət Sayğacını götürə bilərsən; 2 kart çək."}
+{"id": 100100039, "desc": "2 və ya daha çox Sürət Sayğacın olduqda: İdarə etdiyin Səviyyəsi 5 və ya daha yüksək 1 Əjdaha Tipli canavarı ələ qaytar və qaytarsan, sahədəki bütün Sehr/Tələləri məhv et."}
+{"id": 100100040, "desc": "3 Sürət Sayğacını götür; hər oyunçu idarə etdiyi 1 canavarı seçir və həmin canavarların idarəsini bir-biri ilə dəyişir. Bu növbənin qalanında həmin canavarlar döyüş mövqelərini dəyişə bilməz."}
+{"id": 100100041, "desc": "2 və ya daha çox Sürət Sayğacın olduqda: Destendən Səviyyəsi 7 və ya daha aşağı 1 Ritual Canavarını əlinə əlavə et, sonra Qəbiristanlığından 1 Ritual Sehrini ələ əlavə edə bilərsən."}
+{"id": 100100042, "desc": "(Bu kart \"Fusion\" kartı sayılmır.)\n2 və ya daha çox Sürət Sayğacın olduqda: 1000 Həyat Xalı ödə, sonra idarə etdiyin Səviyyəsi 7 və ya daha yüksək 1 Sehrbaz Tipli canavarı hədəf seç; bu növbə yalnız həmin canavar hücum edə bilər və o, rəqibinin idarə etdiyi bütün canavarlara hər birinə bir dəfə hücum etməlidir. Bu hücumlarla məhv edilən Effekt Canavarlarının effektləri aktivləşmir və ləğv edilir."}
+{"id": 100100043, "desc": "2 və ya daha çox Sürət Sayğacın olduqda və 7 və ya daha çox sürgün edilmiş kartın varsa: Sahədəki bütün canavarları məhv et."}
+{"id": 100100044, "desc": "1 və ya daha çox Sürət Sayğacın olduqda: Rəqibinə 1000 zərər vur və 500 zərər al.\n\n(Bu kart həmişə \"Earth\" kartı sayılır.)"}
