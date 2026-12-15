@@ -137,3 +137,32 @@ test('open places follow the flag of SELECT_PLACE', () => {
   assert.deepEqual(openPlaces(0, flag), [[0, LOCATION.MZONE, 2], [1, LOCATION.SZONE, 0]]);
   assert.deepEqual(openPlaces(1, flag), [[1, LOCATION.MZONE, 2], [0, LOCATION.SZONE, 0]]);
 });
+
+test('a rules-engine duel against the computer through the table interface', { skip: !have && !required }, async () => {
+  const { RulesGame } = await import('../src/rules.js');
+  const { core, game, errors } = await setup();
+  const info = new Map(Object.values(game.cards).map(c => [c.code, c]));
+  const [a, b] = game.decks;
+  const g = new RulesGame(core, [a, b], info, { seed: 11, bot: true });
+  const total = a.main.length + a.extra.length + b.main.length + b.extra.length;
+  assert.equal(g.placements().length, total, 'every card is on the table');
+  assert.equal(g.turn, 1);
+  assert.equal(g.waitingFor, 0, 'player 1 chooses first');
+  assert.equal(g.side(0).hand.length, 5);
+  assert.equal(g.phase, 2, 'Main Phase 1');
+  for (const uid of g.side(0).hand) assert.ok(info.has(g.card(uid).code), 'hand cards have data');
+
+  const summonable = g.side(0).hand.map(uid => [uid, g.cardActions(uid).find(x => x.key === 'summon')]).find(([, x]) => x);
+  if (summonable) {
+    g.perform(summonable[1].response);
+    assert.equal(g.side(0).mzone.filter(x => x !== null).length, 1, 'the monster is on the field');
+    assert.equal(g.side(0).hand.length, 4);
+  }
+  const end = g.phaseActions().find(x => x.key === 'endTurn');
+  assert.ok(end, 'the turn can be ended');
+  const events = g.perform(end.response);
+  assert.equal(g.turn, 3, 'the computer played turn 2 and it is player 1 again');
+  assert.equal(g.waitingFor, 0);
+  assert.ok(events.some(e => e.type === 'bot'), 'the computer did something in its turn');
+  assert.deepEqual(errors, []);
+});

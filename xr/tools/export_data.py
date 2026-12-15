@@ -163,6 +163,11 @@ def main():
     exp = os.path.join(ROOT, "expansions")
     if os.path.isdir(exp):
         dbs += [os.path.join(exp, n) for n in sorted(os.listdir(exp)) if n.endswith(".cdb")]
+    # The rules engine's cards first: they add the tokens and other cards the scripts name,
+    # which the table has to be able to draw too.
+    core = export_core(dbs, set(codes))
+    deck_codes = set(codes)
+    codes = sorted(deck_codes | {int(c) for c in core["cards"]})
     base = {}
     for db in dbs:
         for code, row in card_rows(db, codes).items():
@@ -172,7 +177,8 @@ def main():
     for code in codes:
         row = base.get(code)
         if not row:
-            print(f"warning: card {code} not found", file=sys.stderr)
+            if code in deck_codes:
+                print(f"warning: card {code} not found", file=sys.stderr)
             continue
         _, type_, atk, def_, level, race, attr, name, desc = row
         cards[str(code)] = {
@@ -192,7 +198,6 @@ def main():
     with open(os.path.join(OUT, "data", "game.json"), "w", encoding="utf-8") as f:
         json.dump({"decks": decks, "cards": cards}, f, ensure_ascii=False, separators=(",", ":"))
 
-    core = export_core(dbs, {int(c) for c in cards})
     with open(os.path.join(OUT, "data", "core.json"), "w", encoding="utf-8") as f:
         json.dump(core, f, ensure_ascii=False, separators=(",", ":"))
 

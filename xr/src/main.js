@@ -1,4 +1,7 @@
 // VR / phone AR / desktop front end for the duel table (prototype).
+// By default the duel is run by the real rules engine (ocgcore in WebAssembly) against a
+// computer opponent; ?opp=human lets two people take turns on one device, and ?mode=free opens
+// the rules-free table where cards are moved by hand.
 // The same scene runs three ways:
 //   - desktop browser: mouse, orbit camera (for testing without a headset)
 //   - immersive-vr (Meta Quest browser, PC VR): table in front of you, controller or pinch to pick
@@ -7,13 +10,19 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Sandbox, PHASES } from './sandbox.js';
+import { loadCore } from './core.js';
+import { RulesGame } from './rules.js';
 import { allZones, zonePosition, handPositions, matSize, CARD_W, CARD_H, CARD_T, PILE_ZONES } from './layout.js';
 import { drawFace, drawBack } from './cardface.js';
 import { parseParts, parseAvatar, clampAvatar, randomAvatar, drawAvatar } from './avatar.js';
 import { pickLanguage, strings } from './i18n.js';
 import { isMonster, isTrap } from './cardtypes.js';
 
+const params = new URLSearchParams(location.search);
 const lang = pickLanguage(location.search, navigator.language);
+const freeTable = params.get('mode') === 'free';
+const hotseat = params.get('opp') === 'human';
+let rules = false;
 const T = strings(lang);
 document.documentElement.lang = lang;
 
@@ -192,7 +201,9 @@ let setMode = false;
 
 // Puts every card's target where the game state says it is.
 function layoutCards() {
+  const placed = new Set();
   for (const p of game.placements()) {
+    placed.add(p.uid);
     const inst = game.card(p.uid);
     const m = meshFor(p.uid);
     const t = m.userData.target;
@@ -208,7 +219,10 @@ function layoutCards() {
       m.userData.faceDown = !inst.faceUp;
       orientation({ rot: z.rot, spin: inst.defense ? Math.PI / 2 : 0, faceDown: m.userData.faceDown }, t.quat);
     }
+    m.visible = true;
   }
+  for (const [uid, m] of cardMeshes) if (!placed.has(uid)) m.visible = false;
+  if (selected !== null && !placed.has(selected)) selected = null;
   if (selected !== null) {
     const m = cardMeshes.get(selected);
     m.add(highlight);
@@ -296,10 +310,54 @@ function moveSelected(to, opts) {
   if (report(game.move(selected, to, opts))) selected = null;
 }
 
+// What a rules-engine duel lets the player do now: the selected card's actions, or the phase
+// moves when no card is selected.
+function rulesButtons() {
+  const out = [];
+  if (selected !== null) {
+    for (const a of game.cardActions(selected)) {
+      const label = T.actions[a.key] + (a.n ? ` ${a.n + 1}` : '');
+      out.push({ id: a.key, label, action: true, run: () => act(a.response) });
+    }
+    out.push({ id: 'cancel', label: T.cancel, action: true, run: () => { selected = null; } });
+  } else {
+    for (const a of game.phaseActions()) out.push({ id: a.key, label: T.actions[a.key], run: () => act(a.response) });
+    out.push({ id: 'swap', label: T.swap, run: () => { viewSide = 1 - viewSide; tableRoot.rotation.y += Math.PI; } });
+  }
+  return out;
+}
+
+function act(response) {
+  selected = null;
+  announce(game.perform(response));
+  // Two people on one device: turn the table to whoever chooses next.
+  if (hotseat && game.waitingFor >= 0 && game.waitingFor !== viewSide) {
+    viewSide = game.waitingFor;
+    tableRoot.rotation.y += Math.PI;
+  }
+}
+
+// Tells the player what the engine did without asking: the computer's moves and the choices
+// answered with a default.
+function announce(events) {
+  if (game.ended) {
+    const w = game.winner();
+    say(w === null ? T.duelOver : `${T.duelOver}: ${w === viewSide ? T.youWin : T.youLose}`);
+    return;
+  }
+  const lines = [];
+  for (const e of events) {
+    if (e.type === 'bot') lines.push(`${T.opponent}: ${T.actions[e.kind] ?? e.kind} — ${cardText(e.code).name}`);
+  }
+  if (events.some(e => e.type === 'auto')) lines.push(T.autoChose);
+  say(lines.slice(-2).join(' · '));
+}
+
 function buttons() {
   const out = [];
   if (mode === 'ar' && !arPlaced) return out;
-  if (selected !== null) {
+  if (rules) out.push(...rulesButtons());
+  else if (selected !== null) {
     const uid = selected, owner = game.card(uid).owner, at = game.locate(uid);
     const onField = ['mzone', 'szone', 'field', 'emz'].includes(at?.zone);
     if (at?.zone === 'hand') out.push({ id: 'set', label: T.set, on: setMode, run: () => { setMode = !setMode; } });
@@ -311,7 +369,7 @@ function buttons() {
     out.push({ id: 'deck', label: T.toDeck, run: () => moveSelected({ player: owner, zone: game.canMove(uid, { player: owner, zone: 'deck' }) ? 'extra' : 'deck' }, { faceUp: false }) });
     out.push({ id: 'cancel', label: T.cancel, run: () => { selected = null; } });
     out.forEach(b => { b.action = true; });
-  } else {
+  } else if (!rules) {
     out.push({ id: 'draw', label: T.draw, run: () => report(game.draw(viewSide)) });
     out.push({ id: 'phase', label: T.phase, run: () => report(game.nextPhase()) });
     out.push({ id: 'swap', label: T.swap, run: () => { viewSide = 1 - viewSide; tableRoot.rotation.y += Math.PI; } });
@@ -432,6 +490,19 @@ function handleHit(hit) {
   const uid = hit.object.userData.uid;
   const at = uid !== undefined ? game.locate(uid) : hit.object.userData.zone;
   if (uid !== undefined && uid === selected) { selected = null; refresh(); return; }
+
+  if (rules) {
+    // The engine moves the cards; tapping one only selects it to show its actions and text.
+    if (uid === undefined) return;
+    if (at.zone === 'hand' && at.player !== viewSide) return;
+    if (at.zone === 'deck') return;
+    if (PILE_ZONES.has(at.zone)) {
+      const pile = game.side(at.player)[at.zone];
+      selected = pile[pile.length - 1];
+    } else selected = uid;
+    refresh();
+    return;
+  }
 
   if (selected !== null) {
     // A card or zone was chosen as the destination.
@@ -648,9 +719,27 @@ async function main() {
   const data = await (await fetch('data/game.json')).json();
   cardInfo = new Map(Object.values(data.cards).map(c => [c.code, c]));
   const decks = data.decks.slice(0, 2);
-  const seed = Number(new URLSearchParams(location.search).get('seed')) || Date.now();
-  game = new Sandbox(decks, cardInfo, seed);
-  game.onChange(() => {});
+  const seed = Number(params.get('seed')) || Date.now();
+  if (!freeTable) {
+    try {
+      const url = new URL('core/ocgcore.mjs', location.href).href;
+      const [{ default: createOcgcore }, coreData] = await Promise.all([
+        import(/* @vite-ignore */ url),
+        fetch('data/core.json').then(r => r.json()),
+      ]);
+      const core = await loadCore(createOcgcore, coreData);
+      game = new RulesGame(core, decks, cardInfo, { seed, bot: !hotseat });
+      rules = true;
+    } catch (err) {
+      console.error(err);
+      game = null;
+    }
+  }
+  if (!game) {
+    game = new Sandbox(decks, cardInfo, seed);
+    game.onChange(() => {});
+    if (!freeTable) say(T.noRules);
+  }
   refresh();
   setupXrButtons();
   addFigures();
