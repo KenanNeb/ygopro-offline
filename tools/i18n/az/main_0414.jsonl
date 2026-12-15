@@ -1,0 +1,40 @@
+{"id": 511000343, "desc": "2 Əjdaha Tipli canavarı Qurban ver; əlindən 1 Səviyyə 7 və ya daha yüksək Əjdaha Tipli canavarı Xüsusi Çağırışla çağır."}
+{"id": 511000344, "desc": "Əlində kart olmadıqda: Qəbiristanlığındakı bütün kartları Desteyə qaytar, belə etsən, 2 kart çək."}
+{"id": 511000345, "desc": "Qəbiristanlığındakı 1 Əjdaha Tipli canavarı və ya sürgün edilmiş 1 Əjdaha Tipli canavarını hədəf al; onu Xüsusi Çağırışla çağır."}
+{"id": 511000346, "desc": "Qəbiristanlığındakı 2 canavarı hədəf al; həmin canavarların Səviyyələrinin cəmi x 100 Həyat Xalı ödə və onları Xüsusi Çağırışla çağır.\n\n(Bu kart həmişə \"Earth\" kartı sayılır.)"}
+{"id": 511000347, "desc": "İdarə etdiyin 1 Əjdaha Tipli canavarı hədəf al; o, sahədə üzüyuxarı olduqca 1000 ATK itirir və döyüşdə məhv edilə bilməz."}
+{"id": 511000348, "desc": "Sahədəki 1 canavarı hədəf al; onun ATK/DEF-i orijinal dəyərlərinə qayıdır, həmçinin ona təchiz edilmiş bütün Təchizat kartlarını məhv et."}
+{"id": 511000350, "desc": "Əlindən 1 kartı Qəbiristanlığa göndər; Canavar Zonandakı 1\"Dragonic Warrior\" və 1 \"Armed Dragon, the Armored Dragon\" kartlarını Qəbiristanlığa göndər, belə etsən, 1 \"Dragonic Knight\" Xüsusi Çağırışla çağır."}
+{"id": 511000351, "desc": "Bu növbə ərzində idarə etdiyin Əjdaha Tipli canavar rəqibinin idarə etdiyi Müdafiə Mövqeyindəki canavara hücum etdikdə deşici zərər vur."}
+{"id": 511000352, "desc": "İdarə etdiyin Əjdaha Tipli canavar rəqibin canavarını döyüşdə məhv etdikdə: 1 kart çək və həmin kart Əjdaha Tipli canavardırsa, onu Adi Çağırışla çağıra bilərsən."}
+{"id": 511000353, "desc": "Sahədən idarə etdiyin Əjdaha Tipli canavarların sayı qədər Sehr/Tələni məhv et."}
+{"id": 511000354, "desc": "Rəqib 2 və ya daha çox canavar idarə etdikcə: Əlindən 1 Əjdaha Tipli canavarı Xüsusi Çağırışla çağır."}
+{"id": 511000355, "desc": "Təchiz edilmiş canavar idarə etdiyin hər Əjdaha Tipli canavar üçün 400 ATK/DEF qazanır."}
+{"id": 511000357, "desc": "İdarə etdiyin Əjdaha Tipli canavar Qəbiristanlığa göndərildikdə: Qəbiristanlığındakı 1 \"Light and Darkness Dragon\" kartını sürgün et; əlindən 1 İŞIQ və ya QARANLIQ Əjdaha Tipli canavarı Xüsusi Çağırışla çağır."}
+{"id": 511000358, "desc": "Əjdaha Tipli canavar məhv edildikdə: Destendən 2 Sehr/Tələni öz sahə tərəfinə qoy."}
+{"id": 511000360, "desc": "Əlindən 2 Əjdaha Tipli canavarı Qəbiristanlığa göndər; Destendən 1 İŞIQ Əjdaha Tipli canavarı Xüsusi Çağırışla çağır."}
+{"id": 511000361, "desc": "İdarə etdiyin 1 Səviyyə 4 və ya daha aşağı Əjdaha Tipli canavarı hədəf al; əlindən hədəf alınan canavarla eyni Səviyyəli 1 Əjdaha Tipli canavarı Xüsusi Çağırışla çağır."}
+{"id": 511000363, "desc": "Bu kart məhv edilərsə: Onu məhv edən canavar 300 ATK itirir."}
+{"id": 511000365, "desc": "Bu kart məhv edildikdə: Onu məhv edən oyunçuya 500 zərər vur."}
+{"id": 511000367, "desc": "1 canavarı Qurban verə, sonra rəqibinin idarə etdiyi 1 üzüaşağı kartı hədəf ala bilərsən; onu məhv et."}
+{"id": 511000371, "desc": "\"Natural Selection\" kartının effekti ilə çağırılır."}
+{"id": 511000374, "desc": "Sahədə \"Umi\" varsa: Bu növbə Adi Çağırış/Qoyuluşuna əlavə olaraq 1 Səviyyə 3 və ya daha aşağı canavarı Adi Çağırışla çağıra bilərsən."}
+{"id": 511000379, "desc": "Bu kart sahədən Qəbiristanlığa göndərildikdə: Destendən 1 \"Forbidden Mantra\" kartını əlinə əlavə et."}
+{"id": 511000380, "desc": "\"Forbidden Beast\" canavarları öz effektlərini qazanır."}
+{"id": 511000384, "desc": "\"Forbidden Mantra\" kart effektləri ilə məhv edilə bilməz."}
+{"id": 511000385, "desc": "\"Forbidden Beast\" canavar(lar)ı məhv edildikdə: Destendən 1 \"Forbidden Mantra\" kartını əlinə əlavə et."}
+{"id": 511000386, "desc": "İdarə etdiyin \"Forbidden Beast\" canavarı hücum üçün hədəf alındıqda: Hücum edən canavarı məhv et, həmçinin Destendən 1 \"Forbidden Mantra\" kartını əlinə əlavə et."}
+{"id": 511000387, "desc": "Sahədə \"Forbidden Mantra\" olduqca: Qəbiristanlığındakı hər \"Forbidden Beast\" canavarı üçün 1 kart çək."}
+{"id": 511000388, "desc": "Zərər Mərhələsinin sonunda, \"Forbidden Mantra\" kartının effekti tətbiq olunarkən bu kart döyüşübsə: Onunla döyüşən canavarı məhv et."}
+{"id": 511000389, "desc": "\"Forbidden Mantra\" kartının effekti tətbiq olunduqca bu kart digər kart effektlərindən təsirlənmir."}
+{"id": 511000390, "desc": "Hər növbədə bir dəfə, \"Forbidden Mantra\" kartının effekti tətbiq olunursa: Rəqibinin idarə etdiyi 1 Sehr/Tələni hədəf ala bilərsən; onu məhv et."}
+{"id": 511000391, "desc": "Bu kart çağırıldıqda: Qəbiristanlığından 1 \"Forbidden Beast\" canavarını Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511000392, "desc": "\"Forbidden Mantra\" kartının effekti tətbiq olunursa, bu kartı (əlindən) Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511000393, "desc": "Bu kart \"Forbidden Mantra\" kartının effekti tətbiq olunarkən döyüşdə məhv edilərsə: Qəbiristanlığındakı 2 Səviyyə 3 və ya daha aşağı \"Forbidden Beast\" canavarını hədəf al; onları əlinə qaytar."}
+{"id": 511000395, "desc": "Rəqibinin idarə etdiyi 1 Birləşmə Canavarını hədəf al; onu məhv et, belə etsən, həmin Birləşmə Canavarında göstərilən və onun Birləşmə Çağırışı üçün istifadə edilmiş bütün Birləşmə Materiallarını rəqibin Qəbiristanlığından onun sahə tərəfinə Xüsusi Çağırışla çağır. Bu yolla Xüsusi Çağırışla çağırılan hər canavarın üzərinə 1 Buz Sayğacı qoy.\n\n(Üzərində Buz Sayğacı olan canavarlar döyüş mövqeyini dəyişə bilməz.)"}
+{"id": 511000396, "desc": "Sahədəki üzərində Buz Sayğacı olan canavarlar hücum edə bilməz və 500 ATK itirir."}
+{"id": 511000397, "desc": "İdarə etdiyin Səviyyə 3 və ya daha aşağı SU canavarları döyüşdə və ya kart effektləri ilə məhv edilə bilməz və kart effektlərindən təsirlənmir."}
+{"id": 511000401, "desc": "Əlindən 1 canavarı Qəbiristanlığa göndər; rəqibin Sehr və Tələ Zonasındakı 1 qoyulmuş karta bax."}
+{"id": 511000402, "desc": "Canavar hücum elan edərsə, \"Assassin\" canavarı istisna olmaqla: Hücumu ləğv et, belə etsən, həmin canavarı məhv et. Sahədə \"Assassin\" canavarı yoxdursa, bu kartı məhv et."}
+{"id": 511000403, "desc": "Hər dəfə Əks Tələ Kartı aktivləşdirildikdə bu kartın üzərinə 1 Yük Sayğacı qoy. Gözləmə Fazan zamanı bu üzüyuxarı kartı sürgün edərək bu kartın üzərindəki hər Yük Sayğacı üçün rəqibinə 1000 zərər vura bilərsən."}
+{"id": 511000404, "desc": "Döyüş Fazası zamanı Sehr/Tələ Kartı və ya canavar effekti aktivləşdirildikdə: Onun aktivləşdirilməsini ləğv et, belə etsən, həmin kartı məhv et."}
