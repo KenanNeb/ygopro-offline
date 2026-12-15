@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { defaultPicks } from '../src/prompt.js';
 import { loadCore, makeAnswerer, botCommand, openPlaces, PROCESSOR, LOCATION, PHASE, IDLE, POS } from '../src/core.js';
 
 const pub = fileURLToPath(new URL('../public/', import.meta.url));
@@ -39,6 +40,16 @@ function advance(duel) {
     }
   }
   throw new Error('no decision reached');
+}
+
+// Answers whatever the rules-engine game asks the player (the first answer with pick, then
+// the default) until a Main Phase or Battle Phase choice is reached.
+function settle(g, events = [], pick = null) {
+  for (let i = 0; g.prompt && i < 500; ++i) {
+    events.push(...g.answer(pick && i === 0 ? pick(g.prompt) : defaultPicks(g.prompt)));
+  }
+  assert.equal(g.prompt, null, 'the questions came to an end');
+  return events;
 }
 
 test('the rules engine plays the opening turns of a duel', { skip: !have && !required }, async () => {
@@ -167,14 +178,61 @@ test('a rules-engine duel against the computer through the table interface', { s
   const summonable = g.side(0).hand.map(uid => [uid, g.cardActions(uid).find(x => x.key === 'summon')]).find(([, x]) => x);
   if (summonable) {
     g.perform(summonable[1].response);
+    // Five free Main Monster Zones: the player is asked which one.
+    assert.equal(g.prompt?.kind, 'place', 'the player picks the zone');
+    assert.equal(g.side(0).mzone.filter(x => x !== null).length, 0);
+    const zone = g.prompt.places.find(([, loc, seq]) => loc === LOCATION.MZONE && seq === 2);
+    assert.ok(zone, 'the middle zone is open');
+    settle(g, [], () => [zone]);
+    assert.equal(g.side(0).mzone[2] !== null, true, 'the monster went to the zone picked');
     assert.equal(g.side(0).mzone.filter(x => x !== null).length, 1, 'the monster is on the field');
     assert.equal(g.side(0).hand.length, 4);
   }
   const end = g.phaseActions().find(x => x.key === 'endTurn');
   assert.ok(end, 'the turn can be ended');
-  const events = g.perform(end.response);
+  const events = settle(g, g.perform(end.response));
   assert.equal(g.turn, 3, 'the computer played turn 2 and it is player 1 again');
   assert.equal(g.waitingFor, 0);
   assert.ok(events.some(e => e.type === 'bot'), 'the computer did something in its turn');
+  assert.deepEqual(errors, []);
+});
+
+test('a player against the computer answers every question through prompts', { skip: !have && !required }, async () => {
+  const { RulesGame } = await import('../src/rules.js');
+  const { core, game, errors } = await setup();
+  const info = new Map(Object.values(game.cards).map(c => [c.code, c]));
+  for (const seed of [21, 22, 23]) {
+    const g = new RulesGame(core, game.decks.slice(0, 2), info, { seed, bot: true });
+    const kinds = new Set();
+    const tried = new Set();
+    for (let step = 0; step < 3000 && !g.ended && !g.stuck && g.turn <= 12; ++step) {
+      if (g.prompt) {
+        kinds.add(g.prompt.kind);
+        g.answer(defaultPicks(g.prompt));
+        continue;
+      }
+      assert.equal(g.waitingFor, 0, 'only the player is asked');
+      // Plays like the computer does: everything once per turn, then attack, then end.
+      const options = [];
+      for (const p of [0, 1]) for (const zone of ['hand', 'mzone', 'szone', 'field', 'grave', 'banished', 'extra']) for (const uid of [].concat(g.side(p)[zone])) {
+        if (uid === null || uid === undefined) continue;
+        for (const a of g.cardActions(uid)) options.push({ ...a, uid });
+      }
+      const next = options.find(a => a.key !== 'reposition' && !tried.has(`${g.turn}:${a.key}:${a.uid}:${a.n}`));
+      if (next) {
+        tried.add(`${g.turn}:${next.key}:${next.uid}:${next.n}`);
+        g.perform(next.response);
+        continue;
+      }
+      const phases = g.phaseActions();
+      const move = phases.find(a => a.key === 'toBattle') ?? phases.find(a => a.key === 'endTurn') ?? phases[0];
+      assert.ok(move, `seed ${seed}: there is always a way on (turn ${g.turn})`);
+      g.perform(move.response);
+    }
+    assert.ok(!g.stuck, `seed ${seed}: the duel did not get stuck`);
+    assert.ok(g.ended || g.turn > 12, `seed ${seed}: the duel went on (turn ${g.turn})`);
+    assert.ok(kinds.has('place'), `seed ${seed}: the player picked zones (${[...kinds]})`);
+    console.log(`seed ${seed}: turn ${g.turn}, ended ${g.ended}, winner ${g.winner()}, asked: ${[...kinds].join(', ')}`);
+  }
   assert.deepEqual(errors, []);
 });

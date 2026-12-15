@@ -12,6 +12,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Sandbox, PHASES } from './sandbox.js';
 import { loadCore } from './core.js';
 import { RulesGame } from './rules.js';
+import { defaultPicks } from './prompt.js';
+import { PromptView, describeText } from './promptui.js';
 import { allZones, zonePosition, handPositions, matSize, CARD_W, CARD_H, CARD_T, PILE_ZONES } from './layout.js';
 import { drawFace, drawBack } from './cardface.js';
 import { parseParts, parseAvatar, clampAvatar, randomAvatar, drawAvatar } from './avatar.js';
@@ -157,12 +159,33 @@ const highlight = new THREE.Mesh(new THREE.PlaneGeometry(CARD_W * 1.18, CARD_H *
 highlight.rotation.x = -Math.PI / 2;
 highlight.visible = false;
 
-let game, cardInfo;
+let game, cardInfo, systemStrings = {};
 
 function cardText(code) {
   const c = cardInfo.get(code);
   const t = c?.texts?.[lang];
   return { ...c, name: t?.name || c?.name || '?', desc: t?.desc || c?.desc || '' };
+}
+
+// An effect or hint description in words (see describeText in promptui.js).
+function describe(desc, args = []) {
+  return describeText(desc, {
+    system: d => systemStrings[lang]?.[d] ?? systemStrings.en?.[d],
+    fallback: d => `#${d}`,
+    cardName: code => cardText(code).name,
+    cardStrs: code => cardInfo.get(code)?.texts?.[lang]?.strs ?? cardInfo.get(code)?.strs,
+  }, args);
+}
+
+// The screen for the choice the rules engine asks the player now, if any.
+let view = null;
+function promptView() {
+  if (!rules || !game?.prompt) { view = null; return null; }
+  if (!view || view.p !== game.prompt) {
+    view = new PromptView(game.prompt, { T, viewer: viewSide, cardName: code => cardText(code).name, describe });
+    panelPage = 0;
+  }
+  return view;
 }
 
 function faceMaterial(code) {
@@ -223,6 +246,7 @@ function layoutCards() {
   }
   for (const [uid, m] of cardMeshes) if (!placed.has(uid)) m.visible = false;
   if (selected !== null && !placed.has(selected)) selected = null;
+  showMarks(placed);
   if (selected !== null) {
     const m = cardMeshes.get(selected);
     m.add(highlight);
@@ -234,10 +258,44 @@ function layoutCards() {
 }
 
 function showLegalZones() {
+  const v = promptView();
+  const open = v ? v.zones().map(z => z.spot) : [];
   for (const zt of zoneTargets) {
-    const ok = selected !== null && game.canMove(selected, zoneOf(zt.userData.zone)) === null;
-    zt.material.opacity = ok ? 0.28 : 0;
+    const z = zt.userData.zone;
+    const ok = rules
+      ? open.some(o => o.player === z.player && o.zone === z.zone && (o.index ?? 0) === (z.index ?? 0))
+      : selected !== null && game.canMove(selected, zoneOf(z)) === null;
+    zt.material.opacity = ok ? (rules ? 0.4 : 0.28) : 0;
   }
+}
+
+// Cards the player can pick to answer a choice get a green frame, picked ones a yellow one.
+const markGeo = new THREE.PlaneGeometry(CARD_W * 1.14, CARD_H * 1.1);
+const markMats = {
+  can: new THREE.MeshBasicMaterial({ color: 0x55ff88, transparent: true, opacity: 0.75, depthWrite: false, side: THREE.DoubleSide }),
+  picked: new THREE.MeshBasicMaterial({ color: 0xffd34d, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide }),
+};
+const markPool = [];
+function showMarks(placed) {
+  const v = promptView();
+  const { can, picked } = v ? v.marks() : { can: new Set(), picked: new Set() };
+  let n = 0;
+  for (const id of new Set([...can, ...picked])) {
+    const m = cardMeshes.get(id);
+    if (!m || !placed.has(id)) continue;
+    let mark = markPool[n];
+    if (!mark) {
+      mark = new THREE.Mesh(markGeo, markMats.can);
+      mark.rotation.x = -Math.PI / 2;
+      markPool.push(mark);
+    }
+    mark.material = picked.has(id) ? markMats.picked : markMats.can;
+    m.add(mark);
+    mark.position.y = (m.userData.faceDown ? 1 : -1) * CARD_T * 0.6;
+    mark.visible = true;
+    ++n;
+  }
+  for (let i = n; i < markPool.length; ++i) markPool[i].visible = false;
 }
 
 // The EMZ pick targets carry player -1; the game stores them the same way.
@@ -288,6 +346,7 @@ const statusEl = document.getElementById('status');
 const messageEl = document.getElementById('message');
 const infoEl = document.getElementById('info');
 const buttonsEl = document.getElementById('buttons');
+const promptEl = document.getElementById('prompt');
 let messageTimer = 0;
 let mode = 'desktop'; // desktop | vr | ar
 let arPlaced = false;
@@ -314,6 +373,12 @@ function moveSelected(to, opts) {
 // moves when no card is selected.
 function rulesButtons() {
   const out = [];
+  const v = promptView();
+  if (v) {
+    for (const b of v.buttons()) out.push({ ...b, run: () => { const r = b.run(); if (r) answer(r.picks); } });
+    if (!game.prompt.forced) out.push({ id: 'auto', label: T.prompt.chooseForMe, run: () => answer(defaultPicks(game.prompt)) });
+    return out;
+  }
   if (selected !== null) {
     for (const a of game.cardActions(selected)) {
       const label = T.actions[a.key] + (a.n ? ` ${a.n + 1}` : '');
@@ -329,11 +394,22 @@ function rulesButtons() {
 
 function act(response) {
   selected = null;
-  announce(game.perform(response));
+  after(game.perform(response));
+}
+
+function answer(picks) {
+  selected = null;
+  after(game.answer(picks));
+}
+
+function after(events) {
+  announce(events);
+  if (game.rejected && game.prompt) say(T.prompt.notAccepted);
   // Two people on one device: turn the table to whoever chooses next.
   if (hotseat && game.waitingFor >= 0 && game.waitingFor !== viewSide) {
     viewSide = game.waitingFor;
     tableRoot.rotation.y += Math.PI;
+    view = null;
   }
 }
 
@@ -387,6 +463,7 @@ function buttons() {
 }
 
 function press(button) {
+  if (button.disabled) return;
   button.run();
   refresh();
 }
@@ -400,11 +477,15 @@ function statusText() {
 function refresh() {
   layoutCards();
   statusEl.textContent = mode === 'ar' && !arPlaced ? T.place : statusText();
+  const v = promptView();
+  promptEl.textContent = v ? v.title() : '';
+  promptEl.hidden = !v || (mode === 'ar' && !arPlaced);
   buttonsEl.replaceChildren(...buttons().map(b => {
     const el = document.createElement('button');
     el.textContent = b.label;
     if (b.action) el.classList.add('action');
     if (b.on) el.classList.add('on');
+    if (b.disabled) el.disabled = true;
     el.addEventListener('click', e => { e.stopPropagation(); press(b); });
     return el;
   }));
@@ -431,6 +512,8 @@ const panel = new THREE.Mesh(new THREE.PlaneGeometry(PANEL_W, PANEL_H), new THRE
 panel.visible = false;
 scene.add(panel);
 let panelButtons = [];
+let panelPage = 0;
+const PANEL_SLOTS = 15;
 
 function drawPanel() {
   if (!panel.visible || !game) return;
@@ -445,29 +528,51 @@ function drawPanel() {
   ctx.fillText(statusText(), 28, 22);
   ctx.font = '26px sans-serif';
   let line2 = messageEl.hidden ? '' : messageEl.textContent;
+  const v = promptView();
+  if (!line2 && v) line2 = v.title();
   if (!line2 && selected !== null) {
     const c = cardText(game.card(selected).code);
     line2 = isMonster(c) ? `${c.name} — ATK ${c.atk} / DEF ${c.def}` : c.name;
   }
   ctx.fillStyle = messageEl.hidden ? '#ffd34d' : '#ff8080';
-  ctx.fillText(line2, 28, 66);
+  ctx.fillText(fitText(ctx, line2, W - 56), 28, 66);
   panelButtons = [];
-  const list = buttons();
+  let list = buttons();
+  // Long lists (cards to choose from, card names) go page by page.
+  if (list.length > PANEL_SLOTS) {
+    const per = PANEL_SLOTS - 2;
+    const pages = Math.ceil(list.length / per);
+    panelPage = Math.min(panelPage, pages - 1);
+    const pageList = list.slice(panelPage * per, panelPage * per + per);
+    if (panelPage > 0) pageList.push({ id: 'back', label: T.prompt.back, run: () => { panelPage--; } });
+    if (panelPage < pages - 1) pageList.push({ id: 'more', label: `${T.prompt.more} (${panelPage + 1}/${pages})`, run: () => { panelPage++; } });
+    list = pageList;
+  }
   const cols = 3, bw = (W - 28 * 2 - 16 * (cols - 1)) / cols, bh = 70;
   list.forEach((b, i) => {
     const x = 28 + (i % cols) * (bw + 16), y = 116 + Math.floor(i / cols) * (bh + 14);
-    ctx.fillStyle = b.on ? '#c98a1b' : b.action ? '#2d5fb8' : '#2c3140';
+    ctx.fillStyle = b.disabled ? '#1c1f28' : b.on ? '#c98a1b' : b.action ? '#2d5fb8' : '#2c3140';
     ctx.beginPath(); ctx.roundRect(x, y, bw, bh, 14); ctx.fill();
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 28px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(b.label, x + bw / 2, y + bh / 2);
+    ctx.font = `bold ${b.label.length > 18 ? 20 : 28}px sans-serif`;
+    ctx.fillStyle = b.disabled ? '#777' : '#fff';
+    ctx.fillText(fitText(ctx, b.label, bw - 16), x + bw / 2, y + bh / 2);
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     panelButtons.push({ ...b, x: x / W, y: y / H, w: bw / W, h: bh / H });
   });
   panelTex.needsUpdate = true;
+}
+
+// Shortens a line with an ellipsis until it fits the width.
+function fitText(ctx, text, width) {
+  if (ctx.measureText(text).width <= width) return text;
+  let t = text;
+  while (t.length > 1 && ctx.measureText(t + '…').width > width) t = t.slice(0, -1);
+  return t + '…';
 }
 
 function pressPanel(uv) {
@@ -493,6 +598,16 @@ function handleHit(hit) {
   if (uid !== undefined && uid === selected) { selected = null; refresh(); return; }
 
   if (rules) {
+    // A choice is open: taps on the cards and zones it offers answer it.
+    const v = promptView();
+    if (v) {
+      let r = null;
+      if (v.p.kind === 'place') r = v.tapZone(uid !== undefined ? at : hit.object.userData.zone);
+      else if (uid !== undefined && v.marks().can.has(uid)) r = v.tapCard(uid);
+      else if (uid === undefined) return;
+      if (r) answer(r.picks);
+      if (r || v.p.kind === 'place' || v.marks().can.has(uid)) { refresh(); return; }
+    }
     // The engine moves the cards; tapping one only selects it to show its actions and text.
     if (uid === undefined) return;
     if (at.zone === 'hand' && at.player !== viewSide) return;
@@ -719,6 +834,7 @@ renderer.setAnimationLoop((time, frame) => {
 async function main() {
   const data = await (await fetch('data/game.json')).json();
   cardInfo = new Map(Object.values(data.cards).map(c => [c.code, c]));
+  systemStrings = data.strings ?? {};
   const decks = data.decks.slice(0, 2);
   const seed = Number(params.get('seed')) || Date.now();
   if (!freeTable) {

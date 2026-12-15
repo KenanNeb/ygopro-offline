@@ -2,10 +2,12 @@
 // code uses for the rules-free Sandbox (placements, card, side, locate, phase, turn ...).
 //
 // The player chooses what to do in Main Phase and Battle Phase (summon, set, activate, attack,
-// change phase). Every other choice the engine asks for (targets, zones, positions, chains,
-// yes/no) is answered with a simple default for now; screens for those choices come with the
-// next stage. With bot on, player 2 is played by the computer.
+// change phase), and answers every other choice the engine asks for (targets, zones,
+// positions, chains, yes/no ...) through game.prompt and game.answer(picks); see prompt.js.
+// Choices with a single possible answer are answered without asking. With bot on, player 2 is
+// played by the computer.
 import { PROCESSOR, LOCATION, PHASE, IDLE, BATTLE, LIST, botCommand, makeAnswerer } from './core.js';
+import { readPrompt, answerPrompt, answerTrivial } from './prompt.js';
 
 const PILES = [
   ['hand', LOCATION.HAND], ['deck', LOCATION.DECK], ['extra', LOCATION.EXTRA],
@@ -33,7 +35,9 @@ export class RulesGame {
     this.cards = cards;
     this.bot = bot;
     this.memo = {};
-    this.answer = makeAnswerer();
+    this.autoAnswer = makeAnswerer();
+    this.prompt = null;
+    this.rejected = false;
     this.duel = core.newDuel({ seed: seed >>> 0, decks });
     this.instances = new Map();
     this.sides = [emptySide(8000), emptySide(8000)];
@@ -45,17 +49,21 @@ export class RulesGame {
     this.advance();
   }
 
-  // Runs the engine until a human player has a Main Phase or Battle Phase choice, or the duel
-  // ends. Returns what happened on the way: { type: 'bot', kind, code } for the computer's
-  // moves and { type: 'auto', player } for choices answered with a default.
+  // Runs the engine until a human player has a choice to make, or the duel ends. A Main Phase
+  // or Battle Phase choice shows through cardActions() and phaseActions(); any other choice is
+  // in this.prompt. Returns what happened on the way: { type: 'bot', kind, code } for the
+  // computer's moves and { type: 'auto', player } for choices answered with a default because
+  // there is no screen for them.
   advance() {
     const events = [];
+    this.prompt = null;
     for (let i = 0; i < 5000; ++i) {
       const t = this.duel.run();
       if (t === 0) { this.ended = true; break; }
       const p = this.duel.waitingPlayer();
+      const human = !(this.bot && p === 1);
       const command = t === PROCESSOR.SELECT_IDLECMD || t === PROCESSOR.SELECT_BATTLECMD;
-      if (command && !(this.bot && p === 1)) {
+      if (command && human) {
         this.waiting = t;
         this.waitingFor = p;
         break;
@@ -65,9 +73,20 @@ export class RulesGame {
         if (move && move.card) events.push({ type: 'bot', kind: move.kind, code: move.card });
         continue;
       }
-      const result = this.answer(this.duel, t);
+      if (human) {
+        const prompt = readPrompt(this.duel, t);
+        this.rejected = this.duel.retried;
+        if (!this.rejected && answerTrivial(this.duel, prompt)) continue;
+        if (prompt.kind !== 'unknown') {
+          this.prompt = prompt;
+          this.waiting = t;
+          this.waitingFor = p;
+          break;
+        }
+      }
+      const result = this.autoAnswer(this.duel, t);
       if (result === 'stuck') { this.stuck = true; break; }
-      if (!(this.bot && p === 1) && t !== PROCESSOR.SELECT_CHAIN) events.push({ type: 'auto', player: p, choice: t });
+      if (human) events.push({ type: 'auto', player: p, choice: t });
     }
     this.sync();
     this.events = events;
@@ -149,7 +168,7 @@ export class RulesGame {
   // action (summon, spsummon, reposition, mset, sset, activate, attack) and n numbers a card's
   // second and later effects.
   cardActions(uid) {
-    if (this.ended || this.waitingFor < 0) return [];
+    if (this.ended || this.waitingFor < 0 || this.prompt) return [];
     const out = [];
     const add = (kind, key, encode) => {
       let n = 0;
@@ -173,7 +192,7 @@ export class RulesGame {
 
   // Phase moves the player can make now: [{ key, response }].
   phaseActions() {
-    if (this.ended || this.waitingFor < 0) return [];
+    if (this.ended || this.waitingFor < 0 || this.prompt) return [];
     const s = this.state;
     const out = [];
     if (this.waiting === PROCESSOR.SELECT_IDLECMD) {
@@ -189,7 +208,7 @@ export class RulesGame {
   // Cards that have something to do now, to mark them on the table.
   activeCards() {
     const ids = new Set();
-    if (this.ended || this.waitingFor < 0) return ids;
+    if (this.ended || this.waitingFor < 0 || this.prompt) return ids;
     const kinds = this.waiting === PROCESSOR.SELECT_IDLECMD
       ? [LIST.SUMMON, LIST.SPSUMMON, LIST.MSET, LIST.SSET, LIST.REPOSITION, LIST.ACTIVATE]
       : [LIST.ATTACK, LIST.ACTIVATE];
@@ -198,9 +217,19 @@ export class RulesGame {
   }
 
   perform(response) {
-    if (this.ended || this.waitingFor < 0) return [];
+    if (this.ended || this.waitingFor < 0 || this.prompt) return [];
     this.waitingFor = -1;
     this.duel.respond(response);
+    return this.advance();
+  }
+
+  // Answers this.prompt with the player's picks (see prompt.js for what each kind takes).
+  answer(picks) {
+    if (this.ended || !this.prompt) return [];
+    const p = this.prompt;
+    this.prompt = null;
+    this.waitingFor = -1;
+    answerPrompt(this.duel, p, picks);
     return this.advance();
   }
 

@@ -14,3 +14,7 @@ canvas { display: block; touch-action: none; }
 button { font: inherit; font-size: 14px; color: #fff; background: rgba(40,44,56,.9); border: 1px solid rgba(255,255,255,.25); border-radius: 8px; cursor: pointer; }
 button.big { font-size: 18px; padding: 14px 26px; background: #2d5fb8; }
 #no-xr { padding: 6px 12px; border-radius: 8px; background: rgba(0,0,0,.55); font-size: 13px; }
+#prompt { align-self: center; margin-top: auto; padding: 6px 12px; border-radius: 8px; background: rgba(201,138,27,.9); font-size: 15px; font-weight: 600; max-width: 92vw; text-align: center; }
+#prompt:not([hidden]) + #buttons { margin-top: 0; }
+#buttons { max-height: 38vh; overflow-y: auto; }
+#buttons button:disabled { opacity: .45; cursor: default; }

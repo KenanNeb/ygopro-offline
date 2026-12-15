@@ -115,7 +115,14 @@ EMSCRIPTEN_KEEPALIVE int32_t xr_wait_player(intptr_t pduel) {
 	field* f = field_of(pduel);
 	if (f->core.units.empty())
 		return -1;
-	return (int32_t)f->core.units.begin()->arg1 & 0xff;
+	const auto& u = *f->core.units.begin();
+	// Sums keep the player in arg2 (arg1 is the total to reach).
+	if (u.type == PROCESSOR_SELECT_SUM)
+		return (int32_t)u.arg2 & 0xff;
+	// Rock paper scissors asks player 0 at step 0 and player 1 at step 1.
+	if (u.type == PROCESSOR_ROCK_PAPER_SCISSORS)
+		return u.step ? 1 : 0;
+	return (int32_t)u.arg1 & 0xff;
 }
 
 // The first zone (0 to 4) of the player's Main Monster Zone or Spell & Trap Zone that a card
@@ -252,6 +259,84 @@ EMSCRIPTEN_KEEPALIVE void xr_wait_info(intptr_t pduel, int32_t* out) {
 	out[6] = (int32_t)f->core.unselect_cards.size();
 	out[7] = (int32_t)f->core.select_chains.size();
 	out[8] = (int32_t)f->core.select_options.size();
+}
+
+// The cards of the choice the engine waits on, eight integers each: card id, code, controller,
+// location, sequence, position, a number that depends on the choice and a group:
+//   group 0: a card to choose (number: how many tributes it counts as for tributes, its value
+//            for sums, its counters for removing counters)
+//   group 1: a card already chosen that can be taken back (select/unselect choices)
+//   group 2: a card that is part of a sum whatever is chosen
+//   group 3: the card whose effect a yes/no question is about
+//   group 4: an effect that can be activated in a chain, by its card (number: the effect's
+//            description; position holds 1 when the effect must be activated)
+// In the engine's own order within each group, so an entry's place is its answer index.
+EMSCRIPTEN_KEEPALIVE int32_t xr_choice_cards(intptr_t pduel, int32_t* out, int32_t cap) {
+	field* f = field_of(pduel);
+	if (f->core.units.empty())
+		return 0;
+	const auto& u = *f->core.units.begin();
+	int32_t n = 0;
+	auto put = [&](card* pcard, int32_t param, int32_t group, int32_t pos) {
+		if (!pcard || n >= cap)
+			return;
+		int32_t* o = out + n * 8;
+		o[0] = (int32_t)(uint32_t)pcard->cardid;
+		o[1] = (int32_t)pcard->data.code;
+		o[2] = pcard->current.controler;
+		o[3] = (int32_t)pcard->current.location;
+		o[4] = pcard->current.sequence;
+		o[5] = pos;
+		o[6] = param;
+		o[7] = group;
+		++n;
+	};
+	switch (u.type) {
+	case PROCESSOR_SELECT_EFFECTYN:
+		put((card*)u.ptarget, 0, 3, ((card*)u.ptarget)->current.position);
+		break;
+	case PROCESSOR_SELECT_CHAIN:
+		for (const auto& ch : f->core.select_chains) {
+			effect* peffect = ch.triggering_effect;
+			put(peffect->get_handler(), (int32_t)peffect->description, 4, (ch.flag & CHAIN_FORCED) ? 1 : 0);
+		}
+		break;
+	case PROCESSOR_SELECT_SUM:
+		for (card* pcard : f->core.must_select_cards)
+			put(pcard, (int32_t)pcard->sum_param, 2, pcard->current.position);
+		for (card* pcard : f->core.select_cards)
+			put(pcard, (int32_t)pcard->sum_param, 0, pcard->current.position);
+		break;
+	case PROCESSOR_SELECT_COUNTER:
+		for (card* pcard : f->core.select_cards)
+			put(pcard, pcard->get_counter((uint16_t)u.arg2), 0, pcard->current.position);
+		break;
+	case PROCESSOR_SELECT_TRIBUTE_P:
+		for (card* pcard : f->core.select_cards)
+			put(pcard, pcard->release_param, 0, pcard->current.position);
+		break;
+	default:
+		for (card* pcard : f->core.select_cards)
+			put(pcard, 1, 0, pcard->current.position);
+		if (u.type == PROCESSOR_SELECT_UNSELECT_CARD)
+			for (card* pcard : f->core.unselect_cards)
+				put(pcard, 1, 1, pcard->current.position);
+		break;
+	}
+	return n;
+}
+
+// The options of the choice the engine waits on (descriptions for an option choice, numbers for
+// announcing a number, card filters for naming a card). Returns how many were written.
+EMSCRIPTEN_KEEPALIVE int32_t xr_choice_options(intptr_t pduel, int32_t* out, int32_t cap) {
+	field* f = field_of(pduel);
+	int32_t n = 0;
+	for (auto v : f->core.select_options) {
+		if (n >= cap)
+			break;
+		out[n++] = (int32_t)v;
+	}
+	return n;
 }
 
 } // extern "C"

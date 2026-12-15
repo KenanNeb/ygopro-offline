@@ -9,6 +9,15 @@ const STRINGS = {
     phases: ['Çəkmə', 'Hazırlıq', 'Əsas 1', 'Döyüş', 'Əsas 2', 'Son'],
     actions: { summon: 'Çağır', spsummon: 'Xüsusi çağır', mset: 'Gizli qoy', sset: 'Gizli qoy', reposition: 'Mövqeyi dəyiş', activate: 'Aktivləşdir', attack: 'Hücum et', toBattle: 'Döyüş fazası', toMain2: 'Əsas faza 2', endTurn: 'Növbəni bitir' },
     opponent: 'Rəqib', autoChose: 'Seçimi indilik özüm etdim', waitTurn: 'Rəqibin növbəsidir', duelOver: 'Duel bitdi', youWin: 'Siz qazandınız', youLose: 'Rəqib qazandı', stuck: 'Duel bu seçimdə dayandı: bu kartın seçimi hələ dəstəklənmir', noRules: 'Qayda mühərriki yüklənmədi, sərbəst masa açıldı',
+    zones: { hand: 'Əl', mzone: 'Canavar zonası', szone: 'Sehr/Tələ zonası', field: 'Sahə zonası', emz: 'Əlavə canavar zonası', grave: 'Qəbir', banished: 'Sürgün', extra: 'Əlavə destə', deck: 'Destə', overlay: 'Material', theirs: 'rəqib' },
+    prompt: {
+      yesno: 'Bəli, yoxsa xeyr?', option: 'Birini seçin', chain: 'Zəncirə effekt əlavə edirsiniz?', chainForced: 'Bu effekt aktivləşməlidir', cards: 'Kart seçin', tribute: 'Qurban seçin',
+      place: 'Kart üçün zona seçin', disfield: 'Zona seçin', position: 'Mövqe seçin', sum: 'Cəmi tamamlayan kartları seçin', counter: 'Götürüləcək sayğacları seçin', sort: 'Kartları sıraya düzün',
+      race: 'Tip seçin', attribute: 'Atribut seçin', number: 'Rəqəm seçin', name: 'Kart adı seçin', rps: 'Daş, qayçı, kağız',
+      confirm: 'Təsdiqlə', yes: 'Bəli', no: 'Xeyr', pass: 'Zəncir qurma', finish: 'Bitir', reset: 'Sıfırla', anyOrder: 'Fərq etməz', more: 'Daha çox', back: 'Geri',
+      positions: { 1: 'Açıq hücum', 2: 'Gizli hücum', 4: 'Açıq müdafiə', 8: 'Gizli müdafiə' }, hands: ['Qayçı', 'Daş', 'Kağız'],
+      notAccepted: 'Bu seçim qəbul olunmadı, başqasını seçin', chooseForMe: 'Mənim əvəzimə seç', waitOther: 'Növbəti seçim 2-ci oyunçunundur',
+    },
     errors: { occupied: 'Bu zona doludur', 'not-monster': 'Bura yalnız canavar qoyulur', 'not-spell-trap': 'Bura sehr və tələ qoyulur', 'not-field-spell': 'Bura sahə sehri qoyulur', 'not-extra': 'Bu kart əlavə destəyə getmir', 'extra-card': 'Əlavə destə kartı ora getmir', 'not-owner': 'Bu kart rəqibindir', 'deck-empty': 'Destə boşdur' },
   },
   ru: {
@@ -20,6 +29,15 @@ const STRINGS = {
     phases: ['Взятие', 'Ожидание', 'Основная 1', 'Битва', 'Основная 2', 'Конец'],
     actions: { summon: 'Призвать', spsummon: 'Особый призыв', mset: 'Скрыто', sset: 'Скрыто', reposition: 'Сменить позицию', activate: 'Активировать', attack: 'Атаковать', toBattle: 'Фаза битвы', toMain2: 'Основная фаза 2', endTurn: 'Закончить ход' },
     opponent: 'Соперник', autoChose: 'Этот выбор пока сделан автоматически', waitTurn: 'Ход соперника', duelOver: 'Дуэль окончена', youWin: 'Вы победили', youLose: 'Соперник победил', stuck: 'Дуэль остановилась: этот выбор карты пока не поддерживается', noRules: 'Движок правил не загрузился, открыт свободный стол',
+    zones: { hand: 'Рука', mzone: 'Зона монстров', szone: 'Зона заклинаний/ловушек', field: 'Зона поля', emz: 'Доп. зона монстров', grave: 'Кладбище', banished: 'Изгнанные', extra: 'Доп. колода', deck: 'Колода', overlay: 'Материал', theirs: 'соперник' },
+    prompt: {
+      yesno: 'Да или нет?', option: 'Выберите вариант', chain: 'Добавить эффект в цепь?', chainForced: 'Этот эффект нужно активировать', cards: 'Выберите карту', tribute: 'Выберите жертву',
+      place: 'Выберите зону для карты', disfield: 'Выберите зону', position: 'Выберите позицию', sum: 'Выберите карты на нужную сумму', counter: 'Выберите счётчики для снятия', sort: 'Расставьте карты по порядку',
+      race: 'Выберите тип', attribute: 'Выберите атрибут', number: 'Выберите число', name: 'Выберите название карты', rps: 'Камень, ножницы, бумага',
+      confirm: 'Подтвердить', yes: 'Да', no: 'Нет', pass: 'Без цепи', finish: 'Готово', reset: 'Сбросить', anyOrder: 'Любой порядок', more: 'Ещё', back: 'Назад',
+      positions: { 1: 'Открытая атака', 2: 'Закрытая атака', 4: 'Открытая защита', 8: 'Закрытая защита' }, hands: ['Ножницы', 'Камень', 'Бумага'],
+      notAccepted: 'Этот выбор не принят, выберите другой', chooseForMe: 'Выбрать за меня', waitOther: 'Следующий выбор за игроком 2',
+    },
     errors: { occupied: 'Зона занята', 'not-monster': 'Только монстры', 'not-spell-trap': 'Только заклинания и ловушки', 'not-field-spell': 'Только полевое заклинание', 'not-extra': 'Карта не идёт в доп. колоду', 'extra-card': 'Карта доп. колоды туда не идёт', 'not-owner': 'Это карта соперника', 'deck-empty': 'Колода пуста' },
   },
   tr: {
@@ -31,6 +49,15 @@ const STRINGS = {
     phases: ['Çekme', 'Hazırlık', 'Ana 1', 'Savaş', 'Ana 2', 'Bitiş'],
     actions: { summon: 'Çağır', spsummon: 'Özel çağır', mset: 'Kapalı koy', sset: 'Kapalı koy', reposition: 'Pozisyon değiştir', activate: 'Etkinleştir', attack: 'Saldır', toBattle: 'Savaş fazı', toMain2: 'Ana faz 2', endTurn: 'Turu bitir' },
     opponent: 'Rakip', autoChose: 'Bu seçim şimdilik otomatik yapıldı', waitTurn: 'Rakibin turu', duelOver: 'Düello bitti', youWin: 'Kazandınız', youLose: 'Rakip kazandı', stuck: 'Düello bu seçimde durdu: bu kartın seçimi henüz desteklenmiyor', noRules: 'Kural motoru yüklenemedi, serbest masa açıldı',
+    zones: { hand: 'El', mzone: 'Canavar bölgesi', szone: 'Büyü/Tuzak bölgesi', field: 'Alan bölgesi', emz: 'Ekstra canavar bölgesi', grave: 'Mezarlık', banished: 'Sürgün', extra: 'Ekstra deste', deck: 'Deste', overlay: 'Materyal', theirs: 'rakip' },
+    prompt: {
+      yesno: 'Evet mi, hayır mı?', option: 'Birini seçin', chain: 'Zincire etki ekliyor musunuz?', chainForced: 'Bu etki etkinleşmeli', cards: 'Kart seçin', tribute: 'Kurban seçin',
+      place: 'Kart için bölge seçin', disfield: 'Bölge seçin', position: 'Pozisyon seçin', sum: 'Toplamı tamamlayan kartları seçin', counter: 'Kaldırılacak sayaçları seçin', sort: 'Kartları sıraya koyun',
+      race: 'Tür seçin', attribute: 'Nitelik seçin', number: 'Sayı seçin', name: 'Kart adı seçin', rps: 'Taş, kağıt, makas',
+      confirm: 'Onayla', yes: 'Evet', no: 'Hayır', pass: 'Zincir yok', finish: 'Bitir', reset: 'Sıfırla', anyOrder: 'Fark etmez', more: 'Daha fazla', back: 'Geri',
+      positions: { 1: 'Açık saldırı', 2: 'Kapalı saldırı', 4: 'Açık savunma', 8: 'Kapalı savunma' }, hands: ['Makas', 'Taş', 'Kağıt'],
+      notAccepted: 'Bu seçim kabul edilmedi, başka seçin', chooseForMe: 'Benim yerime seç', waitOther: 'Sıradaki seçim 2. oyuncunun',
+    },
     errors: { occupied: 'Bölge dolu', 'not-monster': 'Sadece canavar', 'not-spell-trap': 'Sadece büyü ve tuzak', 'not-field-spell': 'Sadece alan büyüsü', 'not-extra': 'Bu kart ekstra desteye gitmez', 'extra-card': 'Ekstra deste kartı oraya gitmez', 'not-owner': 'Bu kart rakibin', 'deck-empty': 'Deste boş' },
   },
   en: {
@@ -42,6 +69,15 @@ const STRINGS = {
     phases: ['Draw', 'Standby', 'Main 1', 'Battle', 'Main 2', 'End'],
     actions: { summon: 'Summon', spsummon: 'Special Summon', mset: 'Set', sset: 'Set', reposition: 'Change position', activate: 'Activate', attack: 'Attack', toBattle: 'Battle Phase', toMain2: 'Main Phase 2', endTurn: 'End turn' },
     opponent: 'Opponent', autoChose: 'This choice was made automatically for now', waitTurn: "Opponent's turn", duelOver: 'Duel over', youWin: 'You won', youLose: 'Your opponent won', stuck: 'The duel stopped at a choice this card needs, which is not supported yet', noRules: 'The rules engine did not load, so the free table is open',
+    zones: { hand: 'Hand', mzone: 'Monster Zone', szone: 'Spell/Trap Zone', field: 'Field Zone', emz: 'Extra Monster Zone', grave: 'GY', banished: 'Banished', extra: 'Extra Deck', deck: 'Deck', overlay: 'Material', theirs: 'opponent' },
+    prompt: {
+      yesno: 'Yes or no?', option: 'Choose one', chain: 'Add an effect to the chain?', chainForced: 'This effect has to be activated', cards: 'Choose cards', tribute: 'Choose Tributes',
+      place: 'Choose a zone for the card', disfield: 'Choose a zone', position: 'Choose a position', sum: 'Choose cards that make the total', counter: 'Choose counters to remove', sort: 'Put the cards in order',
+      race: 'Declare a Type', attribute: 'Declare an Attribute', number: 'Choose a number', name: 'Declare a card name', rps: 'Rock, paper, scissors',
+      confirm: 'Confirm', yes: 'Yes', no: 'No', pass: 'No chain', finish: 'Finish', reset: 'Reset', anyOrder: 'Any order', more: 'More', back: 'Back',
+      positions: { 1: 'Face-up Attack', 2: 'Face-down Attack', 4: 'Face-up Defense', 8: 'Face-down Defense' }, hands: ['Scissors', 'Rock', 'Paper'],
+      notAccepted: 'That choice was not accepted, pick another', chooseForMe: 'Choose for me', waitOther: 'The next choice is player 2\'s',
+    },
     errors: { occupied: 'Zone is taken', 'not-monster': 'Monsters only', 'not-spell-trap': 'Spells and traps only', 'not-field-spell': 'Field spells only', 'not-extra': 'Not an Extra Deck card', 'extra-card': 'Extra Deck cards cannot go there', 'not-owner': "That is your opponent's card", 'deck-empty': 'Deck is empty' },
   },
 };

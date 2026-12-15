@@ -67,6 +67,43 @@ def card_rows(db, codes):
         con.close()
 
 
+def card_strs(db, codes):
+    """The effect texts (str1..str16) of each card, the words a choice or a yes/no question shows."""
+    if not codes or not os.path.exists(db):
+        return {}
+    con = sqlite3.connect(db)
+    try:
+        cols = {r[1] for r in con.execute("pragma table_info(texts)")}
+        if "str1" not in cols:
+            return {}
+        marks = ",".join("?" * len(codes))
+        names = ", ".join(f"str{i}" for i in range(1, 17))
+        out = {}
+        for row in con.execute(f"select id, {names} from texts where id in ({marks})", codes):
+            strs = [s or "" for s in row[1:]]
+            while strs and not strs[-1]:
+                strs.pop()
+            if strs:
+                out[row[0]] = strs
+        return out
+    finally:
+        con.close()
+
+
+def system_strings(path):
+    """The !system lines of a strings.conf: prompts, hints, race and attribute names."""
+    out = {}
+    if not os.path.exists(path):
+        return out
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            if line.startswith("!system "):
+                parts = line.rstrip("\n").split(" ", 2)
+                if len(parts) == 3 and parts[1].isdigit():
+                    out[parts[1]] = parts[2]
+    return out
+
+
 TYPE_TOKEN = 0x4000
 TYPE_LINK = 0x4000000
 ARTWORK_OFFSET = 20
@@ -186,9 +223,23 @@ def main():
             "race": race, "attribute": attr, "name": name, "desc": desc, "texts": {},
         }
     for lang in LANGS:
-        for code, row in card_rows(os.path.join(ROOT, "locales", lang, "cards.cdb"), codes).items():
+        db = os.path.join(ROOT, "locales", lang, "cards.cdb")
+        for code, row in card_rows(db, codes).items():
             if str(code) in cards and row[7]:
                 cards[str(code)]["texts"][lang] = {"name": row[7], "desc": row[8]}
+        for code, strs in card_strs(db, codes).items():
+            if str(code) in cards and lang in cards[str(code)]["texts"]:
+                cards[str(code)]["texts"][lang]["strs"] = strs
+    found = {}
+    for db in dbs:
+        for code, strs in card_strs(db, [c for c in codes if c not in found]).items():
+            found.setdefault(code, strs)
+    for code, strs in found.items():
+        if str(code) in cards:
+            cards[str(code)]["strs"] = strs
+    strings = {"en": system_strings(os.path.join(ROOT, "strings.conf"))}
+    for lang in LANGS:
+        strings[lang] = system_strings(os.path.join(ROOT, "locales", lang, "strings.conf"))
 
     for d in decks:
         d["main"] = [c for c in d["main"] if str(c) in cards]
@@ -196,7 +247,7 @@ def main():
 
     os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
     with open(os.path.join(OUT, "data", "game.json"), "w", encoding="utf-8") as f:
-        json.dump({"decks": decks, "cards": cards}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"decks": decks, "cards": cards, "strings": strings}, f, ensure_ascii=False, separators=(",", ":"))
 
     with open(os.path.join(OUT, "data", "core.json"), "w", encoding="utf-8") as f:
         json.dump(core, f, ensure_ascii=False, separators=(",", ":"))

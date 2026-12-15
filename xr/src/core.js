@@ -70,7 +70,9 @@ export const BATTLE = { ACTIVATE: 0, ATTACK: 1, TO_MAIN2: 2, TO_END: 3 };
 export const LIST = { SUMMON: 0, SPSUMMON: 1, REPOSITION: 2, MSET: 3, SSET: 4, ACTIVATE: 5, ATTACK: 6 };
 
 const MSG_RETRY = 1;
+const MSG_HINT = 2;
 const MSG_WIN = 5;
+const HINT_SELECTMSG = 3;
 
 export const MASTER_RULE_2020 = 5;
 const MESSAGE_CAP = 0x20000;
@@ -112,13 +114,15 @@ export async function loadCore(factory, data, { onMessage } = {}) {
   const msg = module._malloc(MESSAGE_CAP);
   const ints = module._malloc(16 * 4);
   const LIST_CAP = 512;
-  const listBuf = module._malloc(LIST_CAP * 5 * 4);
+  const listBuf = module._malloc(LIST_CAP * 8 * 4);
   const readInts = (ptr, n) => Array.from(module.HEAP32.subarray(ptr >> 2, (ptr >> 2) + n));
 
   class Duel {
     constructor({ seed = 1, decks, lp = 8000, hand = 5, draw = 1, rule = MASTER_RULE_2020, options = 0 }) {
       this.ptr = module._create_duel(seed >>> 0);
       this.ended = false;
+      // The last "select the card to ..." hint each player got, as a description number.
+      this.hints = [0, 0];
       this.codes = knownCodes;
       const random = rng(seed ^ 0x5bd1e995);
       for (const p of [0, 1]) {
@@ -142,6 +146,8 @@ export async function loadCore(factory, data, { onMessage } = {}) {
         const len = module._get_message(this.ptr, msg);
         const batch = len > 0 ? module.HEAPU8.slice(msg, msg + len) : new Uint8Array(0);
         if (onBatch && len > 0) onBatch(batch);
+        if (batch.length >= 7 && batch[0] === MSG_HINT && batch[1] === HINT_SELECTMSG && batch[2] < 2)
+          this.hints[batch[2]] = (batch[3] | (batch[4] << 8) | (batch[5] << 16) | (batch[6] << 24)) >>> 0;
         // The engine writes MSG_WIN (winner, reason) as the first message of its own step and
         // then carries on; the host is the one that stops the duel there.
         if (batch.length >= 3 && batch[0] === MSG_WIN) {
@@ -227,6 +233,27 @@ export async function loadCore(factory, data, { onMessage } = {}) {
         type: v[0], args: [v[1] >>> 0, v[2] >>> 0, v[3] >>> 0, v[4] >>> 0],
         selectCount: v[5], unselectCount: v[6], chainCount: v[7], optionCount: v[8],
       };
+    }
+
+    // The cards of the choice the engine waits on: [{ id, code, controller, location,
+    // sequence, position, param, group, forced, desc }]; see xr_choice_cards in glue.cpp.
+    choiceCards() {
+      const n = module._xr_choice_cards(this.ptr, listBuf, LIST_CAP);
+      const v = readInts(listBuf, n * 8);
+      const out = [];
+      for (let i = 0; i < n; ++i) {
+        const o = v.slice(i * 8, i * 8 + 8);
+        const e = { id: o[0] >>> 0, code: o[1] >>> 0, controller: o[2], location: o[3], sequence: o[4], position: o[5], param: o[6] >>> 0, group: o[7] };
+        if (e.group === 4) Object.assign(e, { forced: o[5] === 1, desc: o[6] >>> 0, position: 0 });
+        out.push(e);
+      }
+      return out;
+    }
+
+    // The options of the choice the engine waits on (effect descriptions, or numbers).
+    choiceOptions() {
+      const n = module._xr_choice_options(this.ptr, listBuf, LIST_CAP);
+      return readInts(listBuf, n).map(v => v >>> 0);
     }
 
     count(player, location) {
