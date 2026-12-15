@@ -17,6 +17,7 @@ import { PromptView, describeText } from './promptui.js';
 import { allZones, zonePosition, handPositions, matSize, CARD_W, CARD_H, CARD_T, PILE_ZONES } from './layout.js';
 import { drawFace, drawBack } from './cardface.js';
 import { parseParts, parseAvatar, clampAvatar, randomAvatar, drawAvatar } from './avatar.js';
+import { registerOffline, watchInstall } from './offline.js';
 import { pickLanguage, strings } from './i18n.js';
 import { isMonster, isTrap } from './cardtypes.js';
 
@@ -782,6 +783,7 @@ let arPanel = false;
 
 function startSession(session) {
   document.getElementById('start').hidden = true;
+  document.getElementById('offline').style.visibility = 'hidden';
   controls.enabled = false;
   session.addEventListener('end', () => {
     mode = 'desktop';
@@ -800,6 +802,7 @@ function startSession(session) {
     tableRoot.rotation.set(0, viewSide * Math.PI, 0);
     controls.enabled = true;
     document.getElementById('start').hidden = false;
+    document.getElementById('offline').style.visibility = '';
     refresh();
   });
 }
@@ -862,3 +865,32 @@ async function main() {
   addFigures();
 }
 main().catch(err => say(String(err)));
+
+// ---------- offline package (built version only; the dev server has no service worker) ----------
+const offlineEl = document.getElementById('offline');
+const offlineText = offlineEl.querySelector('span');
+const offlineAction = document.getElementById('offline-action');
+const installButton = document.getElementById('install');
+let offlineTimer = 0;
+function showOffline(text, action) {
+  clearTimeout(offlineTimer);
+  offlineText.textContent = text;
+  offlineText.hidden = !text;
+  offlineAction.hidden = !action;
+  offlineAction.onclick = action ?? null;
+  offlineEl.hidden = !text && installButton.hidden;
+  if (text && !action) offlineTimer = setTimeout(() => showOffline('', null), 6000);
+}
+offlineAction.textContent = T.offline.reload;
+installButton.textContent = T.offline.install;
+if (import.meta.env.PROD) {
+  registerOffline({
+    onReady: () => showOffline(T.offline.ready, null),
+    onUpdate: apply => showOffline(T.offline.update, () => { offlineAction.disabled = true; apply(); }),
+  });
+  watchInstall(window, run => {
+    installButton.hidden = !run;
+    installButton.onclick = run ? async () => { await run(); installButton.hidden = true; showOffline('', null); } : null;
+    offlineEl.hidden = offlineText.hidden && installButton.hidden;
+  });
+}

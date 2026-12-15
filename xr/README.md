@@ -6,8 +6,8 @@ kart bazası (`cards.cdb`, `locales/*/cards.cdb`) və personaj şəkilləri (`te
 Duel həqiqi qayda mühərriki ilə gedir: masaüstü oyunun nüvəsi (ocgcore) və Lua kart skriptləri WebAssembly-yə
 yığılıb brauzerdə işləyir. Siz kompüter rəqibinə qarşı oynayırsınız. Kartı seçəndə onunla nə etmək olar
 (çağırmaq, gizli qoymaq, aktivləşdirmək, hücum) düymə kimi görünür; kart seçilməyəndə fazanı dəyişən düymələr
-görünür. Hədəf, zona, mövqe kimi digər seçimləri hələlik oyun özü sadə qaydayla edir; onların ekranları
-növbəti mərhələdədir.
+görünür. Duel hədəf, zona, mövqe, zəncirə cavab, bəli/xeyr kimi bir seçim istəyəndə sual yuxarıda yazılır,
+seçilə bilən kartlar və zonalar masada işıqlanır, cavab düymələri aşağıda (VR-da paneldə) çıxır.
 
 ## İşə salmaq
 
@@ -38,6 +38,23 @@ npm run dev:phone
 Terminalda çıxan `https://192.168...` ünvanını telefonda Chrome ilə açın, sertifikat xəbərdarlığını keçin
 (öz kompüterinizin sertifikatıdır), **AR-ı aç** düyməsinə basın. Kameranı stola tutun, sarı halqa görünəndə
 stola toxunun: duel masası ora qoyulur.
+
+## Oflayn paket (internetsiz)
+
+Yığılmış versiya (`npm run build`) bir dəfə HTTPS ünvandan açılanda bütün faylları (kart bazası, skriptlər,
+mühərrik, şəkillər) cihazda saxlayır və sonra internetsiz də açılır. Bu bir dəfə olanda solda aşağıda
+"Oyun cihazda saxlandı" yazılır. Android Chrome-da **Quraşdır** düyməsi oyunu ana ekrana tətbiq kimi əlavə edir.
+Yeni versiya çıxanda **Yenilə** düyməsi görünür; duel ortasında özbaşına dəyişmir.
+
+Telefonda yoxlamaq üçün:
+
+```
+cd xr
+npm run build
+npm run preview:phone
+```
+
+`dev` rejimində oflayn saxlama işləmir, yalnız yığılmış versiyada işləyir.
 
 ## VR (Meta Quest)
 

@@ -1,6 +1,7 @@
 // Interface words of the XR front end. Card names and texts come from the locale card databases.
 const STRINGS = {
   az: {
+    offline: { ready: 'Oyun cihazda saxlandı: internetsiz də açılır', update: 'Yeni versiya hazırdır', reload: 'Yenilə', install: 'Quraşdır' },
     enterVR: 'VR-a gir', enterAR: 'AR-ı aç (telefon)', noXR: 'Bu cihazda VR/AR yoxdur, siçanla sınayın',
     draw: 'Kart çək', phase: 'Növbəti faza', swap: 'Tərəfi dəyiş', lpMe: 'Mənim LP −500', lpOpp: 'Rəqib LP −500', lpUp: 'LP +500',
     flip: 'Çevir', position: 'Mövqe', toGrave: 'Qəbirə', banish: 'Sürgün', toHand: 'Ələ', toDeck: 'Destəyə', set: 'Gizli qoy', cancel: 'Ləğv',
@@ -21,6 +22,7 @@ const STRINGS = {
     errors: { occupied: 'Bu zona doludur', 'not-monster': 'Bura yalnız canavar qoyulur', 'not-spell-trap': 'Bura sehr və tələ qoyulur', 'not-field-spell': 'Bura sahə sehri qoyulur', 'not-extra': 'Bu kart əlavə destəyə getmir', 'extra-card': 'Əlavə destə kartı ora getmir', 'not-owner': 'Bu kart rəqibindir', 'deck-empty': 'Destə boşdur' },
   },
   ru: {
+    offline: { ready: 'Игра сохранена на устройстве: откроется и без интернета', update: 'Готова новая версия', reload: 'Обновить', install: 'Установить' },
     enterVR: 'Войти в VR', enterAR: 'Открыть AR (телефон)', noXR: 'VR/AR нет на этом устройстве, попробуйте мышью',
     draw: 'Взять карту', phase: 'Следующая фаза', swap: 'Сменить сторону', lpMe: 'Мои LP −500', lpOpp: 'LP соперника −500', lpUp: 'LP +500',
     flip: 'Перевернуть', position: 'Позиция', toGrave: 'В кладбище', banish: 'Изгнать', toHand: 'В руку', toDeck: 'В колоду', set: 'Скрыто', cancel: 'Отмена',
@@ -41,6 +43,7 @@ const STRINGS = {
     errors: { occupied: 'Зона занята', 'not-monster': 'Только монстры', 'not-spell-trap': 'Только заклинания и ловушки', 'not-field-spell': 'Только полевое заклинание', 'not-extra': 'Карта не идёт в доп. колоду', 'extra-card': 'Карта доп. колоды туда не идёт', 'not-owner': 'Это карта соперника', 'deck-empty': 'Колода пуста' },
   },
   tr: {
+    offline: { ready: 'Oyun cihaza kaydedildi: internetsiz de açılır', update: 'Yeni sürüm hazır', reload: 'Yenile', install: 'Yükle' },
     enterVR: "VR'ye gir", enterAR: "AR'yi aç (telefon)", noXR: 'Bu cihazda VR/AR yok, fareyle deneyin',
     draw: 'Kart çek', phase: 'Sonraki faz', swap: 'Taraf değiştir', lpMe: 'LP\'m −500', lpOpp: 'Rakip LP −500', lpUp: 'LP +500',
     flip: 'Çevir', position: 'Pozisyon', toGrave: 'Mezarlığa', banish: 'Sürgün', toHand: 'Ele', toDeck: 'Desteye', set: 'Kapalı koy', cancel: 'İptal',
@@ -61,6 +64,7 @@ const STRINGS = {
     errors: { occupied: 'Bölge dolu', 'not-monster': 'Sadece canavar', 'not-spell-trap': 'Sadece büyü ve tuzak', 'not-field-spell': 'Sadece alan büyüsü', 'not-extra': 'Bu kart ekstra desteye gitmez', 'extra-card': 'Ekstra deste kartı oraya gitmez', 'not-owner': 'Bu kart rakibin', 'deck-empty': 'Deste boş' },
   },
   en: {
+    offline: { ready: 'The game is saved on this device and opens without internet', update: 'A new version is ready', reload: 'Reload', install: 'Install' },
     enterVR: 'Enter VR', enterAR: 'Start AR (phone)', noXR: 'No VR/AR on this device, try with the mouse',
     draw: 'Draw', phase: 'Next phase', swap: 'Swap side', lpMe: 'My LP −500', lpOpp: 'Opponent LP −500', lpUp: 'LP +500',
     flip: 'Flip', position: 'Position', toGrave: 'To GY', banish: 'Banish', toHand: 'To hand', toDeck: 'To deck', set: 'Set', cancel: 'Cancel',

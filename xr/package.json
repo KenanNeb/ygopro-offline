@@ -9,7 +9,8 @@
     "dev": "npm run data && vite",
     "dev:phone": "npm run data && vite --host --mode phone",
     "build": "npm run data && vite build",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "preview:phone": "vite preview --host --mode phone"
   },
   "dependencies": {
     "three": "0.170.0"

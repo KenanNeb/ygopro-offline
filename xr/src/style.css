@@ -18,3 +18,6 @@ button.big { font-size: 18px; padding: 14px 26px; background: #2d5fb8; }
 #prompt:not([hidden]) + #buttons { margin-top: 0; }
 #buttons { max-height: 38vh; overflow-y: auto; }
 #buttons button:disabled { opacity: .45; cursor: default; }
+#offline { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 8px; background: rgba(0,0,0,.65); font-size: 12px; max-width: 60vw; }
+#offline button { padding: 5px 10px; font-size: 12px; }
+#offline button#offline-action { background: #2d5fb8; }

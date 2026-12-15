@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>YGOPro XR</title>
+  <meta name="theme-color" content="#0d0f14">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
   <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
@@ -18,6 +22,7 @@
       <button id="enter-ar" class="big" hidden></button>
       <div id="no-xr" hidden></div>
     </div>
+    <div id="offline" hidden><span></span><button id="offline-action" hidden></button><button id="install" hidden></button></div>
   </div>
   <script type="module" src="./src/main.js"></script>
 </body>

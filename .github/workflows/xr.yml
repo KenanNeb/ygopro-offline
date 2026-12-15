@@ -76,6 +76,14 @@ jobs:
     - name: Build
       run: npm run build
 
+    - name: Check the offline package
+      run: |
+        test -f dist/sw.js
+        test -f dist/manifest.webmanifest
+        for f in core/ocgcore.mjs core/ocgcore.wasm data/game.json data/core.json index.html icons/icon-512.png; do
+          grep -q "\"$f\"" dist/sw.js || { echo "sw.js does not keep $f"; exit 1; }
+        done
+
     - name: Upload
       uses: actions/upload-artifact@v6
       with:
