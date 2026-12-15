@@ -5,7 +5,7 @@
 // change phase). Every other choice the engine asks for (targets, zones, positions, chains,
 // yes/no) is answered with a simple default for now; screens for those choices come with the
 // next stage. With bot on, player 2 is played by the computer.
-import { PROCESSOR, LOCATION, PHASE, IDLE, BATTLE, LIST, autoAnswer, botCommand } from './core.js';
+import { PROCESSOR, LOCATION, PHASE, IDLE, BATTLE, LIST, autoAnswer, botCommand, retryLimit } from './core.js';
 
 const PILES = [
   ['hand', LOCATION.HAND], ['deck', LOCATION.DECK], ['extra', LOCATION.EXTRA],
@@ -66,7 +66,7 @@ export class RulesGame {
         if (move && move.card) events.push({ type: 'bot', kind: move.kind, code: move.card });
         continue;
       }
-      if (attempt > 20 || !autoAnswer(this.duel, t, attempt)) this.duel.respond(-1);
+      if (attempt > retryLimit(this.duel, t) || !autoAnswer(this.duel, t, attempt)) this.duel.respond(-1);
       else if (attempt === 0 && !(this.bot && p === 1)) events.push({ type: 'auto', player: p, choice: t });
     }
     this.sync();

@@ -89,6 +89,7 @@ export async function loadCore(factory, data, { onMessage } = {}) {
   const scripts = data.scripts || {};
   const cards = data.cards || {};
   const missing = new Set();
+  const knownCodes = Object.keys(cards).map(Number);
   const module = await factory({
     readScript(name) {
       const key = name.replace(/^.*[\\/]/, '');
@@ -117,6 +118,7 @@ export async function loadCore(factory, data, { onMessage } = {}) {
     constructor({ seed = 1, decks, lp = 8000, hand = 5, draw = 1, rule = MASTER_RULE_2020, options = 0 }) {
       this.ptr = module._create_duel(seed >>> 0);
       this.ended = false;
+      this.codes = knownCodes;
       const random = rng(seed ^ 0x5bd1e995);
       for (const p of [0, 1]) {
         module._set_player_info(this.ptr, p, lp, hand, draw);
@@ -312,9 +314,19 @@ export function autoAnswer(duel, type, attempt = 0) {
     case PROCESSOR.ANNOUNCE_ATTRIB: duel.respond(lowestBits(a2, Math.max(a1 >>> 16, 1))); return true;
     case PROCESSOR.ANNOUNCE_NUMBER: duel.respond(attempt); return true;
     case PROCESSOR.ANNOUNCE_COIN: duel.respond(attempt % 2 === 0 ? 1 : 0); return true;
+    case PROCESSOR.ANNOUNCE_CARD:
+      // Names the cards the engine knows one by one until it accepts one.
+      if (attempt >= duel.codes.length) return false;
+      duel.respond(duel.codes[attempt]);
+      return true;
     case PROCESSOR.ROCK_PAPER_SCISSORS: duel.respond(1 + (attempt % 3)); return true;
     default: return false;
   }
+}
+
+// How many refusals in a row to accept before giving up on a choice.
+export function retryLimit(duel, type) {
+  return type === PROCESSOR.ANNOUNCE_CARD ? duel.codes.length + 1 : 20;
 }
 
 // A plain computer opponent for tests and for playing alone: in Main Phase it summons, sets

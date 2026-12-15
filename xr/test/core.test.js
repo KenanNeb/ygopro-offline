@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { loadCore, autoAnswer, botCommand, openPlaces, PROCESSOR, LOCATION, PHASE, IDLE, POS } from '../src/core.js';
+import { loadCore, autoAnswer, botCommand, openPlaces, retryLimit, PROCESSOR, LOCATION, PHASE, IDLE, POS } from '../src/core.js';
 
 const pub = fileURLToPath(new URL('../public/', import.meta.url));
 const modulePath = pub + 'core/ocgcore.mjs';
@@ -112,7 +112,7 @@ test('two computer players play a duel to the end or to turn 12', { skip: !have 
       const t = duel.run();
       if (t === 0) break;
       attempt = duel.retried ? attempt + 1 : 0;
-      if (attempt > 20) assert.fail(`seed ${seed}: the engine keeps refusing answers to choice ${t}`);
+      if (attempt > retryLimit(duel, t)) assert.fail(`seed ${seed}: the engine keeps refusing answers to choice ${t}`);
       if (duel.state().turn > 12) break;
       if (t === PROCESSOR.SELECT_IDLECMD || t === PROCESSOR.SELECT_BATTLECMD) {
         botCommand(duel, t, memo);
