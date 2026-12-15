@@ -21,3 +21,9 @@ button.big { font-size: 18px; padding: 14px 26px; background: #2d5fb8; }
 #offline { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 8px; background: rgba(0,0,0,.65); font-size: 12px; max-width: 60vw; }
 #offline button { padding: 5px 10px; font-size: 12px; }
 #offline button#offline-action { background: #2d5fb8; }
+#online { display: flex; flex-direction: column; gap: 8px; min-width: min(320px, 86vw); padding: 14px 16px; border-radius: 12px; background: rgba(0,0,0,.72); }
+#online[hidden] { display: none; }
+#online h2 { margin: 0 0 4px; font-size: 18px; text-align: center; }
+#online label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: #cfd3dc; }
+#online input, #online select { font: inherit; font-size: 15px; padding: 7px 8px; color: #fff; background: rgba(40,44,56,.95); border: 1px solid rgba(255,255,255,.25); border-radius: 6px; }
+#online input[type=file] { font-size: 13px; }

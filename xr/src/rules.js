@@ -25,13 +25,56 @@ export function phaseIndex(phase) {
   return 3;
 }
 
-function emptySide(lp) {
+export function emptySide(lp) {
   return { lp, hand: [], deck: [], extra: [], grave: [], banished: [], mzone: Array(5).fill(null), szone: Array(5).fill(null), field: [null] };
 }
 
-export class RulesGame {
+// What the table drawing code reads from a duel run by the rules engine, here or on a server:
+// where each card is, and what it is. Subclasses fill this.sides, this.emz, this.instances
+// and this.state.
+export class DuelTable {
+  get turn() { return this.state.turn; }
+  get turnPlayer() { return this.state.turnPlayer; }
+  get phase() { return phaseIndex(this.state.phase); }
+
+  card(uid) { return this.instances.get(uid); }
+  data(uid) { return this.cards.get(this.instances.get(uid)?.code) ?? { code: 0, name: '?', type: 0 }; }
+  side(p) { return this.sides[p]; }
+  onChange() { return () => {}; }
+  canMove() { return 'rules'; }
+
+  locate(uid) {
+    for (let i = 0; i < 2; i++) if (this.emz[i] === uid) return { player: -1, zone: 'emz', index: i };
+    for (let p = 0; p < 2; p++) {
+      const s = this.sides[p];
+      for (const zone of ['hand', 'deck', 'extra', 'grave', 'banished', 'mzone', 'szone', 'field']) {
+        const index = s[zone].indexOf(uid);
+        if (index >= 0) return { player: p, zone, index };
+      }
+    }
+    return null;
+  }
+
+  placements() {
+    const out = [];
+    for (let p = 0; p < 2; p++) {
+      const s = this.sides[p];
+      for (const zone of ['hand', 'deck', 'extra', 'grave', 'banished']) {
+        s[zone].forEach((uid, index) => out.push({ uid, player: p, zone, index, count: s[zone].length }));
+      }
+      for (const zone of ['mzone', 'szone', 'field']) {
+        s[zone].forEach((uid, index) => { if (uid !== null) out.push({ uid, player: p, zone, index, count: 1 }); });
+      }
+    }
+    this.emz.forEach((uid, index) => { if (uid !== null) out.push({ uid, player: -1, zone: 'emz', index, count: 1 }); });
+    return out;
+  }
+}
+
+export class RulesGame extends DuelTable {
   // core: from loadCore; decks: [{ main, extra }, ...]; cards: Map code -> card info
   constructor(core, decks, cards, { seed = Date.now(), bot = true } = {}) {
+    super();
     this.cards = cards;
     this.bot = bot;
     this.memo = {};
@@ -125,43 +168,6 @@ export class RulesGame {
     const inst = this.instances.get(c.id) ?? { uid: c.id };
     Object.assign(inst, { code: c.code, owner, faceUp, defense, overlays: c.overlays });
     this.instances.set(c.id, inst);
-  }
-
-  get turn() { return this.state.turn; }
-  get turnPlayer() { return this.state.turnPlayer; }
-  get phase() { return phaseIndex(this.state.phase); }
-
-  card(uid) { return this.instances.get(uid); }
-  data(uid) { return this.cards.get(this.instances.get(uid)?.code) ?? { code: 0, name: '?', type: 0 }; }
-  side(p) { return this.sides[p]; }
-  onChange() { return () => {}; }
-  canMove() { return 'rules'; }
-
-  locate(uid) {
-    for (let i = 0; i < 2; i++) if (this.emz[i] === uid) return { player: -1, zone: 'emz', index: i };
-    for (let p = 0; p < 2; p++) {
-      const s = this.sides[p];
-      for (const zone of ['hand', 'deck', 'extra', 'grave', 'banished', 'mzone', 'szone', 'field']) {
-        const index = s[zone].indexOf(uid);
-        if (index >= 0) return { player: p, zone, index };
-      }
-    }
-    return null;
-  }
-
-  placements() {
-    const out = [];
-    for (let p = 0; p < 2; p++) {
-      const s = this.sides[p];
-      for (const zone of ['hand', 'deck', 'extra', 'grave', 'banished']) {
-        s[zone].forEach((uid, index) => out.push({ uid, player: p, zone, index, count: s[zone].length }));
-      }
-      for (const zone of ['mzone', 'szone', 'field']) {
-        s[zone].forEach((uid, index) => { if (uid !== null) out.push({ uid, player: p, zone, index, count: 1 }); });
-      }
-    }
-    this.emz.forEach((uid, index) => { if (uid !== null) out.push({ uid, player: -1, zone: 'emz', index, count: 1 }); });
-    return out;
   }
 
   // What the player can do with this card now: [{ key, response, n }] where key names the

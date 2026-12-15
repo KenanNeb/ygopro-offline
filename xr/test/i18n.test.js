@@ -8,6 +8,9 @@ test('every language has every word', () => {
     assert.deepEqual(Object.keys(strings(l)).sort(), keys, l);
     assert.equal(strings(l).phases.length, 6);
     assert.deepEqual(Object.keys(strings(l).errors).sort(), Object.keys(strings('az').errors).sort(), l);
+    assert.deepEqual(Object.keys(strings(l).online).sort(), Object.keys(strings('az').online).sort(), l);
+    assert.deepEqual(Object.keys(strings(l).online.errors).sort(), Object.keys(strings('az').online.errors).sort(), l);
+    assert.ok(strings(l).prompt.goFirst, l);
   }
 });
 

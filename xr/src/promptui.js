@@ -57,7 +57,7 @@ export class PromptView {
     const p = this.p;
     const hint = p.hint ? describe(p.hint) : '';
     switch (p.kind) {
-      case 'yesno': return describe(p.desc, p.card ? [cardName(p.card.code)] : []) || T.prompt.yesno;
+      case 'yesno': return (p.textKey && T.prompt[p.textKey]) || describe(p.desc, p.card ? [cardName(p.card.code)] : []) || T.prompt.yesno;
       case 'option': return hint || T.prompt.option;
       case 'chain': return p.forced ? T.prompt.chainForced : T.prompt.chain;
       case 'cards': {

@@ -67,4 +67,6 @@ test('positions and yes/no questions', () => {
   assert.deepEqual(p.buttons().map(b => [b.label, b.run().picks]), [['Açıq hücum', POS.FACEUP_ATTACK], ['Açıq müdafiə', POS.FACEUP_DEFENSE]]);
   const y = new PromptView({ kind: 'yesno', desc: 95, card: card(1), player: 0 }, ctx);
   assert.deepEqual(y.buttons().map(b => b.run().picks), [true, false]);
+  const first = new PromptView({ kind: 'yesno', desc: 0, textKey: 'goFirst', player: 0 }, ctx);
+  assert.equal(first.title(), 'Duelə birinci siz başlayırsınız?');
 });

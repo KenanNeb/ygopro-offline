@@ -12,6 +12,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Sandbox, PHASES } from './sandbox.js';
 import { loadCore } from './core.js';
 import { RulesGame } from './rules.js';
+import { RemoteGame } from './remote.js';
+import { Connection, serverUrl, parseYdk } from './net.js';
 import { defaultPicks } from './prompt.js';
 import { PromptView, describeText } from './promptui.js';
 import { allZones, zonePosition, handPositions, matSize, CARD_W, CARD_H, CARD_T, PILE_ZONES } from './layout.js';
@@ -25,6 +27,8 @@ const params = new URLSearchParams(location.search);
 const lang = pickLanguage(location.search, navigator.language);
 const freeTable = params.get('mode') === 'free';
 const hotseat = params.get('opp') === 'human';
+// Online: a duel against another person on the game's server (?online, or ?server=host:port).
+const online = params.has('online') || params.has('server');
 let rules = false;
 const T = strings(lang);
 document.documentElement.lang = lang;
@@ -201,6 +205,7 @@ function meshFor(uid) {
     // BoxGeometry face order: +x, -x, +y (front), -y (back), +z, -z
     m = new THREE.Mesh(cardGeo, [edgeMat, edgeMat, faceMaterial(inst.code), backMat, edgeMat, edgeMat]);
     m.userData.uid = uid;
+    m.userData.code = inst.code;
     m.userData.target = { pos: new THREE.Vector3(), quat: new THREE.Quaternion() };
     const start = zonePosition(inst.owner, 'deck');
     m.position.set(start.x, 0.02, start.z);
@@ -230,6 +235,11 @@ function layoutCards() {
     placed.add(p.uid);
     const inst = game.card(p.uid);
     const m = meshFor(p.uid);
+    // Online, a card's name is learned only when it is shown (drawn, revealed, played).
+    if (m.userData.code !== inst.code) {
+      m.userData.code = inst.code;
+      m.material[2] = faceMaterial(inst.code);
+    }
     const t = m.userData.target;
     if (p.zone === 'hand') {
       const h = handPositions(p.player, p.count)[p.index];
@@ -388,6 +398,7 @@ function rulesButtons() {
     out.push({ id: 'cancel', label: T.cancel, action: true, run: () => { selected = null; } });
   } else {
     for (const a of game.phaseActions()) out.push({ id: a.key, label: T.actions[a.key], run: () => act(a.response) });
+    if (online && game.lobby.stage === 'duel' && !game.ended) out.push({ id: 'surrender', label: T.online.surrender, run: () => game.surrender() });
     out.push({ id: 'swap', label: T.swap, run: () => { viewSide = 1 - viewSide; tableRoot.rotation.y += Math.PI; } });
   }
   return out;
@@ -470,12 +481,25 @@ function press(button) {
 }
 
 function statusText() {
+  if (online) {
+    const l = game.lobby;
+    if (l.stage !== 'duel') {
+      if (l.stage === 'connecting' || l.stage === 'joining') return T.online.connecting;
+      return l.opponent === null ? T.online.waitingOpponent : `${T.online.opponent}: ${l.opponent}`;
+    }
+  }
   const s0 = game.side(viewSide), s1 = game.side(1 - viewSide);
   const phase = T.phases[game.phase] ?? PHASES[game.phase];
-  return `${T.turn} ${game.turn} · ${T.player} ${game.turnPlayer + 1} · ${phase} — LP ${s0.lp} / ${s1.lp}`;
+  const turn = online ? (game.turnPlayer === 0 ? T.online.yourTurn : T.online.theirTurn) : `${T.player} ${game.turnPlayer + 1}`;
+  return `${T.turn} ${game.turn} · ${turn} · ${phase} — LP ${s0.lp} / ${s1.lp}`;
 }
 
 function refresh() {
+  if (!game) {
+    statusEl.textContent = online ? T.online.title : '';
+    buttonsEl.replaceChildren();
+    return;
+  }
   layoutCards();
   statusEl.textContent = mode === 'ar' && !arPlaced ? T.place : statusText();
   const v = promptView();
@@ -840,6 +864,13 @@ async function main() {
   systemStrings = data.strings ?? {};
   const decks = data.decks.slice(0, 2);
   const seed = Number(params.get('seed')) || Date.now();
+  if (online) {
+    setupOnline(decks);
+    refresh();
+    setupXrButtons();
+    addFigures();
+    return;
+  }
   if (!freeTable) {
     try {
       const url = new URL('core/ocgcore.mjs', location.href).href;
@@ -865,6 +896,84 @@ async function main() {
   addFigures();
 }
 main().catch(err => say(String(err)));
+
+// ---------- online duel ----------
+function setupOnline(decks) {
+  const form = document.getElementById('online');
+  const O = T.online;
+  form.querySelector('h2').textContent = O.title;
+  const field = (name, label, value) => {
+    const input = form.elements[name];
+    input.closest('label').firstChild.textContent = label;
+    if (value !== undefined) input.value = value;
+    return input;
+  };
+  const server = field('server', O.server, params.get('server') ?? localStorage.getItem('ygo-server') ?? `${location.hostname || 'localhost'}:7911`);
+  const name = field('name', O.name, params.get('name') ?? localStorage.getItem('ygo-name') ?? '');
+  const password = field('password', O.password);
+  const deckSelect = field('deck', O.deck);
+  const file = form.elements.ydk;
+  deckSelect.replaceChildren(...decks.map((d, i) => new Option(d.name ?? `${O.deck} ${i + 1}`, String(i))), new Option(O.fromFile, 'file'));
+  deckSelect.onchange = () => { file.hidden = deckSelect.value !== 'file'; };
+  file.hidden = true;
+  form.querySelector('button').textContent = O.join;
+  form.hidden = false;
+  form.onsubmit = async e => {
+    e.preventDefault();
+    let deck = decks[Number(deckSelect.value)];
+    if (deckSelect.value === 'file') {
+      if (!file.files[0]) { say(O.pickFile); return; }
+      deck = parseYdk(await file.files[0].text());
+      if (!deck.main.length) { say(O.badFile); return; }
+    }
+    const who = name.value.trim() || 'Duelist';
+    localStorage.setItem('ygo-server', server.value.trim());
+    localStorage.setItem('ygo-name', who);
+    form.hidden = true;
+    joinOnline(serverUrl(server.value, location.protocol === 'https:'), who, deck, password.value, () => { form.hidden = false; });
+  };
+}
+
+// Joins the room on the server. back() shows the form again when the room turns the player
+// away before the duel (full room, refused deck, no server).
+function joinOnline(url, name, deck, password, back) {
+  let conn = null;
+  let ended = false;
+  game = new RemoteGame(cardInfo, { name, deck: { main: deck.main, extra: deck.extra ?? [] }, password, send: b => conn?.send(b) });
+  rules = true;
+  game.listen(events => {
+    view = null;
+    const O = T.online;
+    const lines = [];
+    for (const e of events) {
+      if (e.type === 'hands') lines.push(`${O.hands}: ${T.prompt.hands[e.mine - 1] ?? '?'} / ${T.prompt.hands[e.theirs - 1] ?? '?'}`);
+      if (e.type === 'bot') lines.push(`${T.opponent}: ${T.actions[e.kind] ?? e.kind} — ${cardText(e.code).name}`);
+    }
+    if (game.lobby.error && (lines.length || game.ended || game.lobby.stage !== 'duel')) {
+      const err = O.errors[game.lobby.error] ?? O.errors.other;
+      say(game.lobby.error === 'deck' && game.lobby.errorCode ? `${err} (${game.lobby.errorCode})` : err);
+      game.lobby.error = null;
+      if (game.lobby.stage !== 'duel') {
+        conn.close();
+        game = null;
+        rules = false;
+        back();
+      }
+    } else if (game.ended && !ended) {
+      ended = true;
+      const w = game.winner();
+      say(w === null ? T.duelOver : `${T.duelOver}: ${w === 0 ? T.youWin : T.youLose}`);
+    } else if (game.rejected && game.prompt) say(T.prompt.notAccepted);
+    else if (lines.length) say(lines.slice(-2).join(' · '));
+    refresh();
+  });
+  conn = new Connection(url, {
+    onOpen: () => game.start(),
+    onPacket: (type, data) => game.receive(type, data),
+    onClose: () => game.disconnected(),
+  });
+  refresh();
+}
 
 // ---------- offline package (built version only; the dev server has no service worker) ----------
 const offlineEl = document.getElementById('offline');

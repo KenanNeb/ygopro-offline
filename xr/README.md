@@ -56,6 +56,25 @@ npm run preview:phone
 
 `dev` rejimində oflayn saxlama işləmir, yalnız yığılmış versiyada işləyir.
 
+## Onlayn duel (başqa oyunçuya qarşı)
+
+Qayda mühərriki burada serverdə işləyir: oyunun öz serveri (`ygopro_server`) indi brauzerdən gələn
+WebSocket bağlantılarını da eyni portda qəbul edir, ona görə masaüstü oyunçular və brauzer oyunçuları
+eyni otağa girə bilir.
+
+1. Serveri işə salın (oyunun qovluğunda): `bin/release/ygopro_server --port 7911`
+   (destədə anime kartları varsa `--no-check-deck` əlavə edin).
+2. Hər iki oyunçu səhifəni `?online` ilə açır, məsələn `https://.../?online` və ya `?server=192.168.1.5:7911`.
+3. Server ünvanını, adı və destəni (nümunə destələr və ya `.ydk` faylı) seçib **Qoşul** basın. Birinci girən
+   otağın sahibidir; ikinci oyunçu girəndə duel özü başlayır: daş-qayçı-kağız, sonra kim birinci başlayır.
+
+Qeydlər:
+- Səhifə HTTPS ilə açılıbsa, brauzer yalnız `wss://` ünvanına qoşulur; bunun üçün serverin qarşısında TLS
+  verən proksi (məsələn nginx və ya Caddy) lazımdır. Yerli şəbəkədə `http://` ilə açılan səhifə `ws://` ilə işləyir.
+- Kartın adı və şəkli brauzerdə yalnız `public/data/game.json`-da olan kartlar üçün görünür; qalanları `?`
+  kimi görünür (duel düzgün gedir, sadəcə adı yazılmır).
+- Masaüstü oyun və brauzer eyni serverdə eyni protokolla oynayır (versiya `0x1362`).
+
 ## VR (Meta Quest)
 
 Eyni ünvanı Quest brauzerində açıb **VR-a gir** düyməsinə basın. Kartları nəzarətçinin tətiyi və ya barmaqla
@@ -68,6 +87,7 @@ Eyni ünvanı Quest brauzerində açıb **VR-a gir** düyməsinə basın. Kartla
 - `?seed=123` — eyni qarışdırma
 - `?opp=human` — kompüter yerinə iki nəfər bir cihazda növbə ilə oynayır
 - `?mode=free` — qaydasız sərbəst masa: kartları əl ilə çəkir, qoyur və köçürürsünüz
+- `?online` və ya `?server=host:port&name=Ad` — serverdə başqa oyunçuya qarşı onlayn duel
 
 Başqa destələr üçün: `python3 tools/export_data.py birinci.ydk ikinci.ydk`, sonra `npx vite`.
 Bu həm kart məlumatını, həm də mühərrikin lazım olan Lua skriptlərini (`public/data/core.json`) çıxarır.
@@ -80,3 +100,10 @@ npm test
 
 Mühərrik yığılıbsa, sınaqlar həqiqi duel də oynayır: iki kompüter oyunçusu üç duel oynayır və skript xətası
 olmadığı yoxlanır.
+
+Onlayn duelin tam sınağı (iki brauzer oyunçusu serverdə duel oynayır, CI-də də işləyir):
+
+```
+YGOPRO_SERVER=bin/release/ygopro_server YGOPRO_TEST_DECK=xr/public/data/game.json \
+  YGOPRO_SERVER_ARGS="--no-check-deck --lp 8000" node --test xr/test/online.e2e.test.js
+```
