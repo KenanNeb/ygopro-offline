@@ -1,0 +1,40 @@
+{"id": 511008502, "desc": "Eyni ada malik 2 və ya daha çox canavar idarə etdikcə, hər növbə sahədəki hər canavar ilk dəfə döyüşdə və ya kart effekti ilə məhv ediləcəkdə, o, məhv edilmir."}
+{"id": 511008505, "desc": "Yalnız \"Gladiator Beast\" canavarı idarə edirsənsə aktivləşdir. Kart(lar) döyüşdə və ya kart effekti ilə məhv edilərsə, onun nəzarətçisi məhv edilən hər kart üçün 500 zərər alır."}
+{"id": 511008510, "desc": "Sinxro Çağırışı ləğv edildikdə: Rəqibinin idarə etdiyi 1 canavarı məhv et."}
+{"id": 511009003, "desc": "Yoxdur"}
+{"id": 511009004, "desc": "[ Pendulum Effekti ]\nHeç bir canavar idarə etmirsənsə: Pendulum Zonalarındakı mümkün qədər çox kartı məhv edə bilərsən, belə etsən, əlindən 1 Pendulum Canavarını Xüsusi Çağırışla çağır.\n----------------------------------------\n[ Təsvir Mətni ]\nYoxdur\n\n(Bu kart heç vaxt \"Hell\" kartı sayılmır.)"}
+{"id": 511009005, "desc": "Bu kart Xüsusi Çağırışla çağırılarsa: Rəqibinə 600 zərər vur."}
+{"id": 511009006, "desc": "Növbədə bir dəfə: Bu kart daxil olmaqla idarə etdiyin canavarları Füzyon Materialı kimi istifadə edərək Əlavə Destendən 1 Füzyon Canavarını Füzyon Çağırışı ilə çağıra bilərsən."}
+{"id": 511009007, "desc": "Növbədə bir dəfə: Bu kartın Səviyyəsini 2 azalda bilərsən və idarə etdiyin bütün digər canavarlar Səviyyə 1 olur."}
+{"id": 511009009, "desc": "Növbədə bir dəfə, bu kart Füzyon Çağırışı üçün material kimi istifadə edilərsə: Həyat Xalının yarısını ödəyirsən; həmin Füzyon Çağırışı üçün istifadə edilmiş bütün Füzyon Materiallarını Qəbiristanlıqdan Xüsusi Çağırışla çağır. Növbədə bir dəfə, bu kart Sinxro Çağırışı üçün material kimi istifadə edilərsə: Həyat Xalının yarısını ödəyirsən; həmin Sinxro Çağırışı üçün istifadə edilmiş bütün Sinxro Materiallarını Qəbiristanlıqdan Xüsusi Çağırışla çağır."}
+{"id": 511009010, "desc": "Bu kart aktivləşdirildikdə: Sahədəki hər üzüyuxarı canavarın üzərinə onun Səviyyəsi qədər Həyat Ulduzu Sayğacı yerləşdir. Canavar(lar) çağırıldıqda və ya üzüyuxarı çevrildikdə, həmin canavar(lar)ın üzərinə onun Səviyyəsi qədər Həyat Ulduzu Sayğacı yerləşdir. Hər Son Faza zamanı: Sahədəki hər üzüyuxarı canavardan 1 Həyat Ulduzu Sayğacını götür. Canavarın üzərində Həyat Ulduzu Sayğacı yoxdursa, onu məhv et."}
+{"id": 511009011, "desc": "Əsas Fazan zamanı bu kartdan 1 Həyat Ulduzu Sayğacını götürürsən; digər 1 üzüyuxarı canavara 1 Həyat Ulduzu Sayğacı əlavə et."}
+{"id": 511009012, "desc": "Bu kart Qəbiristanlığa göndərildikdə: Bu kartın üzərində olan Həyat Ulduzu Sayğaclarının sayı qədər Həyat Ulduzu Sayğacını paylaya bilərsən."}
+{"id": 511009015, "desc": "Nəzarətdən çıxmış genetik təcrübə."}
+{"id": 511009019, "desc": "Əsl canavar kartı deyil"}
+{"id": 511009023, "desc": "Əlavə Canavar Zonasında \"Gouki\" Link Canavarı idarə edirsənsə, Əsas Canavar Zonalarındakı \"Gouki\" canavarları döyüşdə və ya kart effektləri ilə məhv edilə bilməz, həmçinin sənin \"Gouki\" canavarının və rəqibin canavarının iştirak etdiyi hücumlardan döyüş zərəri almırsan. Həyat Xalın rəqibinkindən çoxdursa, bu kartı məhv et."}
+{"id": 511009031, "desc": "\"Shadow Guardsmen\" effekti ilə çağırılır"}
+{"id": 511009032, "desc": "Yalnız \"Mantis\" canavarı idarə edirsənsə aktivləşdir. Növbədə bir dəfə, Gözləmə Fazan zamanı: 1 \"Baby Mantis Token\" (Həşərat Tipli/TORPAQ/Səviyyə 1/ATK 500/DEF 500) Xüsusi Çağırışla çağır."}
+{"id": 511009033, "desc": "Bu kart \"Baby Mantis Token\" kimi istifadə edilə bilər.\n\n*Başqa Token üçün istifadə edilərsə, həmin Tokenin Tip/Atribut/Səviyyə/ATK/DEF dəyərlərini tətbiq et."}
+{"id": 511009035, "desc": "Qəbiristanlığından 1 \"Destiny HERO\" canavarını sürgün et, sonra idarə etdiyin 1 \"Destiny HERO\" canavarını hədəf al; o, bu növbənin sonunadək sürgün edilmiş canavarın ATK-sı qədər ATK qazanır."}
+{"id": 511009040, "desc": "1 \"Performapal\" canavarının ATK-sını iki qat artır."}
+{"id": 511009042, "desc": "Yalnız \"Ancient Gear\" canavarına təchiz et. O, 1200 DEF qazanır, həmçinin döyüşdə məhv edilə bilməz."}
+{"id": 511009052, "desc": "Bu növbə \"Destiny HERO\" canavarını Adi Çağırışla çağırmısansa: Həmin canavarlardan 1-ni hədəf al; əlindən ATK-sı həmin canavarınkına bərabər və ya ondan az olan 1 \"Destiny HERO\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511009060, "desc": "Əlindən eyni ada malik 2 Səviyyə 4 və ya daha aşağı \"White\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511009063, "desc": "Bu kart Adi Çağırışla çağırıldıqda, əlindən 1 Səviyyə 3 və ya daha aşağı Döyüşçü Tipli canavarı Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511009070, "desc": "Sən \"Gutsmaster\" canavarı idarə etdikcə, hər oyunçu əlini açıq saxlayaraq oynamalıdır. Bu kart sahəni tərk edərsə: İdarə etdiyin bütün kartları məhv et."}
+{"id": 511009075, "desc": "1 Sinxro Canavarını Qurban ver; rəqibinin idarə etdiyi bütün canavarları Müdafiə Mövqeyinə keçir, belə etsən, həmin canavarların hər biri üçün rəqibinə 200 zərər vur."}
+{"id": 511009085, "desc": "Növbədə bir dəfə, sahədə eyni ada malik 2 və ya daha çox canavar varsa və onlardan 1-i hücum elan edərsə: Hücumu ləğv edə bilərsən."}
+{"id": 511009093, "desc": "İdarə etdiyin ATK-sı 3000 və ya daha çox olan 1 \"Cipher\" canavarının ATK-sını 0-a dəyiş, sonra idarə etdiyin digər 1 \"Cipher\" canavarını hədəf al; bu növbə həmin hədəfdən başqa canavarlar hücum edə bilməz, həmçinin həmin hədəf hər Döyüş Fazası zamanı 3-ədək hücum edə bilər."}
+{"id": 511009094, "desc": "Növbədə bir dəfə, rəqibin canavarı hücum elan etdikdə: İdarə etdiyin 1 \"Destiny HERO\" canavarını hədəf ala bilərsən; o, 100 ATK qazanır."}
+{"id": 511009098, "desc": "Növbədə bir dəfə, Əsas Faza 1 zamanı: İdarə etdiyin digər 1 canavarı Qurban verə bilərsən; bu kart bu növbə birbaşa hücum edə bilər."}
+{"id": 511009099, "desc": "1 Döyüşçü Tipli canavarı ata bilərsən; bu kartı əlindən Xüsusi Çağırışla çağır."}
+{"id": 511009100, "desc": "Bu canavar döyüşdə məhv edilib Qəbiristanlığa göndərildikdə, Destendən ATK-sı 1000 və ya daha aşağı olan canavarı Hücum Mövqeyində Xüsusi Çağırışla çağır."}
+{"id": 511009108, "desc": "Təchiz edilmiş canavar Səviyyəsi təchiz edilmiş canavarınkına bərabər və ya ondan az olan rəqib canavarı ilə döyüşdə məhv edilə bilməz. Hücum edən təchiz edilmiş canavar Səviyyəsi təchiz edilmiş canavarınkına bərabər və ya ondan az olan rəqib canavarını döyüşdə məhv edərsə: Bu effekti aktivləşdirə bilərsən; təchiz edilmiş canavar bu Döyüş Fazası zamanı ikinci hücum edə bilər."}
+{"id": 511009113, "desc": "Yoxdur"}
+{"id": 511009114, "desc": "Yoxdur"}
+{"id": 511009115, "desc": "Yoxdur"}
+{"id": 511009117, "desc": "Yoxdur"}
+{"id": 511009118, "desc": "Yoxdur"}
+{"id": 511009119, "desc": "Yoxdur"}
+{"id": 511009120, "desc": "Yoxdur"}
