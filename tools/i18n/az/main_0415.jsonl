@@ -1,0 +1,40 @@
+{"id": 511000406, "desc": "İdarə etdiyin 1 canavarı hədəf alan Tələ Kartının effektini rəqibinin idarə etdiyi başqa uyğun hədəfə yönəlt."}
+{"id": 511000407, "desc": "Rəqib Tələ Kartı aktivləşdirdikdə: Onun effektini ləğv et, belə etsən, bu kartın effektini ləğv edilmiş effekt kimi aktivləşdir."}
+{"id": 511000418, "desc": "Rəqibinin idarə etdiyi 1 canavarı Qəbiristanlığa göndər."}
+{"id": 511000437, "desc": "Bu kart Adi və ya Xüsusi Çağırışla çağırıldıqda: Sahədəki 1 üzüyuxarı Heyvan və ya Heyvan-Döyüşçü Tipli canavarı hədəf ala bilərsən; onu sürgün et."}
+{"id": 511000438, "desc": "Bu kart Adi və ya Çevirmə Çağırışı ilə çağırıldıqda: Rəqibinin idarə etdiyi 1 üzüyuxarı Heyvan Tipli canavarı məhv et, belə etsən, rəqibinə məhv edilən canavarın ATK-sı qədər zərər vur."}
+{"id": 511000447, "desc": "Canavar başqa canavarı döyüşdə məhv edərsə: Məhv edən canavarı Müdafiə Mövqeyinə keçir."}
+{"id": 511000448, "desc": "Rəqibinin idarə etdiyi 1 canavarın ATK/DEF-ini orijinal ATK/DEF-inə qaytar."}
+{"id": 511000458, "desc": "Rəqibin Döyüş Fazası zamanı, canavar idarə edirsənsə, rəqibinin idarə etdiyi bütün üzüyuxarı Hücum Mövqeyindəki canavarlar mümkünsə hücum etməlidir."}
+{"id": 511000469, "desc": "Bu növbə döyüşdə məhv edilmiş 1 canavarı sahibinin əlinə qaytar."}
+{"id": 511000470, "desc": "Bu kart Adi Çağırışla çağırıldıqda: Əlindən istənilən sayda kartı (təsadüfi ardıcıllıqla) Destenin altına qaytara bilərsən, belə etsən, bu kart qaytarılan hər kart üçün 500 ATK/DEF qazanır. Bu kart Hücum Mövqeyindəki canavarı döyüşdə məhv edərsə, məhv edilən canavarı Qəbiristanlığa göndərmək əvəzinə Destenin altına yerləşdir."}
+{"id": 511000471, "desc": "Bir kart adı elan et. Rəqib 1 kart çəkir və onu göstərir. Elan edilən kartdırsa, rəqib əlindəki və sahə tərəfindəki bütün kartları Desteyə qaytarmalıdır."}
+{"id": 511000472, "desc": "Hər Çəkmə Fazan zamanı, adi çəkilişini etməzdən əvvəl bir kart adı elan edə bilərsən. Sonra çəkdiyin kartı göstər. Düzgün təxmin etmisənsə, rəqibinə 1000 zərər vur. Etməmisənsə, 1000 zərər al."}
+{"id": 511000476, "desc": "Hər oyunçu idarə etdiyi ATK-sı ən yüksək olan 1 canavarı seçir və seçilmiş canavarlar arasında döyüş keçirilir."}
+{"id": 511000478, "desc": "Hər oyunçunun Çəkmə Fazası zamanı növbə sahibi əvəzinə onun rəqibi kart çəkir."}
+{"id": 511000479, "desc": "Oyunçu hər dəfə Həyat Xalı itirdikdə onun idarə etdiyi bütün canavarlar eyni miqdarda ATK itirir."}
+{"id": 511000481, "desc": "Rəqibin canavarı hücum elan etdikdə: 1000 Həyat Xalı ödə; sahədəki bütün canavarları məhv et, belə etsən, rəqib məhv edilən hər canavar üçün 500 zərər alır."}
+{"id": 511000482, "desc": "Gözləmə Fazan zamanı, bu kart Hücum Mövqeyindədirsə: 500 Həyat Xalı ödəyə bilərsən; Destendən 1 \"Fiend Slime Mold\" Xüsusi Çağırışla çağır."}
+{"id": 511000498, "desc": "İdarə etdiyin OD canavarı rəqibinə döyüş zərəri vurduqda: Rəqibinə onun ATK-sı qədər zərər vur."}
+{"id": 511000499, "desc": "İdarə etdiyin \"Elemental HERO\" canavarı rəqibin canavarını döyüşdə məhv etdikdə: Destendən ATK-sı 1000 və ya daha az olan 1 \"Elemental HERO\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511000502, "desc": "Əlindən 1 Səviyyə 3 və ya daha aşağı canavarı sürgün et; 2 kart çək."}
+{"id": 511000504, "desc": "Destendən 1 Sehri əlinə əlavə et."}
+{"id": 511000505, "desc": "Qəbiristanlığından 1 OD canavarını əlinə əlavə et."}
+{"id": 511000506, "desc": "Hər iki oyunçu 3 kart çəkir."}
+{"id": 511000507, "desc": "Yoxdur"}
+{"id": 511000510, "desc": "Bu kart Rank 4 Xyz Canavarının Xyz Çağırışı üçün Xyz Materialı kimi istifadə oluna bilər."}
+{"id": 511000511, "desc": "Qəbiristanlığından bu növbə məhv edilmiş 1 Xyz Canavarını sürgün et; Əlavə Destendən sürgün edilən Xyz Canavarından 2 Rank yüksək olan 1 Xyz Canavarını Çağırış şərtlərinə məhəl qoymadan Xüsusi Çağırışla çağır."}
+{"id": 511000520, "desc": "Bu kart məhv edildikdə Destendən 1 Səviyyə 3 və ya daha aşağı Həşərat Tipli canavarı Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511000522, "desc": "Sahədəki bütün Həşərat Tipli canavarları Müdafiə Mövqeyinə keçir."}
+{"id": 511000523, "desc": "Rəqibin canavarı hücum elan etdikdə Qəbiristanlığından mümkün qədər çox Səviyyə 3 və ya daha aşağı Həşərat Tipli canavarı Xüsusi Çağırışla çağır."}
+{"id": 511000524, "desc": "Üzüyuxarı Sürünən Tipli canavar idarə etdikcə bu növbənin sonunadək rəqibin bütün canavarlarının effektlərini ləğv et."}
+{"id": 511000525, "desc": "İdarə etdiyin hücum edən Sürünən Tipli canavarla Müdafiə Mövqeyindəki canavar arasındakı döyüş zamanı deşici zərər vur."}
+{"id": 511000526, "desc": "Rəqibin Qəbiristanlığındakı 1 canavarı sürgün et; sahədəki eyni Tipli və Səviyyəsi sürgün edilən canavarınkına bərabər və ya ondan az olan 1 canavarı məhv et."}
+{"id": 511000531, "desc": "1 canavar Tipi elan et. Elan edilən Tipə aid olub əldən və ya sahədən Qəbiristanlığa göndərilən istənilən canavar bunun əvəzinə sürgün edilir."}
+{"id": 511000533, "desc": "Yalnız Qanadlı Heyvan Tipli canavara təchiz et. O, 300 ATK qazanır, həmçinin rəqibin Sehr/Tələ effektlərindən təsirlənmir."}
+{"id": 511000534, "desc": "Bu kartı idarə etdiyin Səviyyəsi olan 1 SU canavarını hədəf alaraq aktivləşdir; bu kartı həmin hədəflə eyni Tip, Atribut və Səviyyəyə malik Adi Canavar (ATK 0/DEF 0) kimi Xüsusi Çağırışla çağır. (Bu kart həmçinin hələ də Sehrdir.)"}
+{"id": 511000535, "desc": "Bu kart aktivləşdirildikdə: Əlindən 1 Səviyyə 4 və ya daha aşağı SU canavarını Xüsusi Çağırışla çağır. Bu kart sahəni tərk etdikdə həmin canavarı məhv et. Həmin canavar sahəni tərk etdikdə bu kartı məhv et."}
+{"id": 511000536, "desc": "SU canavarı idarə edirsənsə: Son Fazayadək rəqibinin idarə etdiyi canavar(lar)ın ATK-sı müəyyən miqdarda dəyişəcəksə, həmin miqdar iki qat artırılır."}
+{"id": 511000537, "desc": "Xyz Materialı olmayan 1 Xyz Canavarını hədəf al; onun ATK-sı 0 olur."}
+{"id": 511000538, "desc": "Bu kart məhv edildikdə: Qəbiristanlığındakı 1 SU Xyz Canavarını hədəf al; həmin hədəfi üzüyuxarı Hücum Mövqeyində Xüsusi Çağırışla çağır. Onun ATK/DEF-i 0 olur, həmçinin o, Rankından 1 yüksək Səviyyəyə malik sayılır."}
+{"id": 511000550, "desc": "Yalnız \"Insect Princess\" kartına təchiz et. Hər növbədə bir dəfə, təchiz edilmiş canavar canavarı döyüşdə məhv edərsə: Bu effekti aktivləşdirə bilərsən; rəqibinin idarə etdiyi 1 üzüyuxarı Həşərat Tipli canavar bu Döyüş Fazasında təchiz edilmiş canavarla döyüşməlidir."}
