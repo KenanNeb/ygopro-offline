@@ -17,8 +17,8 @@
 {"id": 160307004, "desc": "[TƏLƏB]\nBu kartın Adi Çağırışla çağırıldığı növbə.\n[EFFEKT]\nQəbiristanlığından 1 Səviyyə 3 Şeytan Tipli Adi Canavarı sahənə üzü açıq Xüsusi Çağırışla çağır."}
 {"id": 160307009, "desc": "Pis bir səmavi varlığın gücü ilə dolmuş bir şəxs. Echeclus the Star Knight-a özünə müəllim kimi baxır."}
 {"id": 160307026, "desc": "[TƏLƏB]\nRəqibin Çəkmə Fazasında adi çəkilişini etdikdə.\n[EFFEKT]\nQəbiristanlığından Səviyyələri fərqli olan 2 və ya 3 Şeytan Tipli Adi Canavarı əlinə əlavə et."}
-{"id": 160308005, "desc": "[TƏLƏB]\nQəbiristanlığından 2 canavarı Desteyə qarışdır.\n[EFFEKT]\nRəqibinin sahəsindəki 1 üzü açıq canavar bu növbənin sonunadək [sahəndəki üzü açıq Kiberse Tipli canavarların sayı] x 300 qədər ATK itirir."}
-{"id": 160308015, "desc": "[TƏLƏB]\nSahəndə üzü açıq Kiberse Tipli canavar var.\n[EFFEKT]\nRəqibinin sahəsindəki 1 Sehr/Tələ Kartını məhv et."}
+{"id": 160308005, "desc": "[TƏLƏB]\nQəbiristanlığından 2 canavarı Desteyə qarışdır.\n[EFFEKT]\nRəqibinin sahəsindəki 1 üzü açıq canavar bu növbənin sonunadək [sahəndəki üzü açıq Cyberse Tipli canavarların sayı] x 300 qədər ATK itirir."}
+{"id": 160308015, "desc": "[TƏLƏB]\nSahəndə üzü açıq Cyberse Tipli canavar var.\n[EFFEKT]\nRəqibinin sahəsindəki 1 Sehr/Tələ Kartını məhv et."}
 {"id": 160309011, "desc": "[TƏLƏB]\nSahəndəki 1 üzü açıq Sahə Sehri Kartını sahibinin Destesinə qarışdır.\n[EFFEKT]\nRəqibinə 600 zərər vur."}
 {"id": 160309017, "desc": "[TƏLƏB]\nBu kartı Adi Çağırışla çağırdığın növbə.\n[EFFEKT]\nDestenin üstündəki kartı üzə çıxar və onu ya Destenin üstünə, ya da altına yerləşdir."}
 {"id": 160309021, "desc": "Yaxınlaşan hər şeyi geri itələyə bilən gözlənilmədən güclü armadil. Tırtıllarından istifadə edərək məharətlə torpaq qaza bilir."}
