@@ -1,0 +1,40 @@
+{"id": 511000797, "desc": "İdarə etdiyin canavar məhv edildikdə: Əlindən Səviyyəsi məhv edilən canavarınkından aşağı olan 1 Həşərat Tipli canavarı Xüsusi Çağırışla çağır."}
+{"id": 511000798, "desc": "1 Tüner + 1 qeyri-Tüner canavar\nSinxro olmayan canavarlar hücum edə bilməz. Bu kart döyüşərsə, yalnız Zərər Mərhələsində onun ATK-sını iki qat artır."}
+{"id": 511000800, "desc": "Oyunçu canavar(lar)ı Sinxro Çağırışı ilə çağırdıqda: O, 1 kart çəkə bilər."}
+{"id": 511000801, "desc": "Hər növbədə bir dəfə rəqibinə sahədəki canavarların sayı x100 qədər zərər vura bilərsən."}
+{"id": 511000803, "desc": "Sinxro Canavarı başqa Sinxro Canavarı ilə döyüşdə məhv edildikdə: Əlindən eyni adlı mümkün qədər çox Səviyyə 2 canavarı Hücum Mövqeyində Xüsusi Çağırışla çağır. Bu növbənin Son Fazası zamanı onları məhv et, belə etsən, rəqibinə həmin məhv edilən canavarların ATK-sı qədər zərər vur."}
+{"id": 511000805, "desc": "İdarə etdiyin canavar məhv edildikdə: Əlindən 1 Sehr/Tələni qoy."}
+{"id": 511000808, "desc": "Üzüyuxarı Əjdaha Tipli canavarlar kart effektləri ilə məhv edilə bilməz. Hər növbədə bir dəfə: Hücumu ləğv edə bilərsən."}
+{"id": 511000809, "desc": "Qəbiristanlığındakı 1 QARANLIQ canavarı sürgün edə bilərsən; bu kart sahədə olduqca idarə etdiyin bu kart istisna olmaqla kartlar kart effektlərindən təsirlənmir."}
+{"id": 511000810, "desc": "Bu kartı \"Jester Puppet Circus\" ilə Ritual Çağırışla çağıra bilərsən. Bu kartın ATK-sı döyüşdüyü rəqib canavarının ATK-sına bərabər olur. Sinxro Canavarı ilə döyüşdə məhv edilə bilməz."}
+{"id": 511000811, "desc": "Bu kart \"Jester Puppet King Pantomime\" kartını Ritual Çağırışla çağırmaq üçün istifadə olunur. Həmçinin sahədən və ya əlindən Səviyyələrinin cəmi 7 və ya daha çox olan canavarları Qurban verməlisən."}
+{"id": 511000812, "desc": "Bütün əlini ata bilərsən, belə etsən, atılan hər kart üçün rəqibinə 500 zərər vur."}
+{"id": 511000813, "desc": "Rəqib hər dəfə hücum elan etdikdə 1 kart atmalıdır."}
+{"id": 511000814, "desc": "Əlavə Destendəki Birləşmə canavarlarını Birləşmə Materialı kimi istifadə edərək Əlavə Destendən 1 Birləşmə Canavarını Birləşmə Çağırışı ilə çağır."}
+{"id": 511000827, "desc": "Sahədəki canavar hücum elan etdikdə: Hücumu ləğv etmək üçün əlindən 1 kartı Qəbiristanlığa göndərə bilərsən. Bu kart üzüyuxarı Müdafiə Mövqeyində olduqca rəqibinə birbaşa hücum edə bilər."}
+{"id": 511000828, "desc": "Rəqibin Döyüş Fazası zamanı: 1 canavarı Qurban ver və ya əlindən 1 canavarı Qəbiristanlığa göndər; Son Fazayadək idarə etdiyin bütün Döyüşçü Tipli canavarların ATK-sını iki qat artır."}
+{"id": 511000829, "desc": "Qəbiristanlığındakı 1 Xyz Canavarını hədəf al, sonra Qəbiristanlığında həmin hədəfi Xyz Çağırışı ilə çağırmaq üçün tələb olunan canavarların sayı qədər eyni Səviyyəli canavarları hədəf al; yalnız ikinci hədəflərdən istifadə edərək Qəbiristanlıqdakı həmin canavarı Xyz Çağırışı ilə çağır."}
+{"id": 511000830, "desc": "Rəqib Xyz Canavarını Xüsusi Çağırışla çağırdıqda, əlində kart yoxdursa: Rəqibinin idarə etdiyi 1 üzüyuxarı canavara birləşdirilmiş hər Xyz Materialı üçün 1 kart çək."}
+{"id": 511000832, "desc": "Döyüş Fazası zamanı, oyunçulardan biri 2 və ya daha çox canavar idarə edirsə, bu kartı məhv et. Canavar başqa canavarla döyüşərsə, hər iki oyunçunun həmin döyüşdən aldığı istənilən döyüş zərəri 1000 artır."}
+{"id": 511000833, "desc": "Təchiz edilmiş canavar döyüşdə məhv edilə bilməz. Təchiz edilmiş canavarı idarə edən oyunçunun Gözləmə Fazası zamanı, təchiz edilmiş canavarın ATK-sı orijinal ATK-sından fərqlidirsə, onu idarə edən oyunçu 300 zərər alır."}
+{"id": 511000834, "desc": "Rəqib İŞIQ canavarı çağırdıqda: Rəqib Destesinin üstündəki 5 kartı Qəbiristanlığa göndərir, sonra 1 kart çəkir və onu göstərir. Son Faza zamanı, həmin kart və ya eyni adlı kart bu növbə oynanılmayıbsa, o, 2000 zərər alır."}
+{"id": 511000835, "desc": "Təchiz edilmiş canavar məhv edildikdə rəqibinə təchiz edilmiş canavarın orijinal ATK-sının yarısı qədər zərər vur."}
+{"id": 511000836, "desc": "1 canavar adı elan et; həmin kart rəqibin Əlavə Destesindədirsə, rəqibinə həmin canavarın ATK-sının yarısı qədər zərər vur."}
+{"id": 511000845, "desc": "\"Ultimate Flare\" ilə Xüsusi Çağırışla çağırılır. Bu kart məhv edildikdə rəqibinə 800 zərər vur."}
+{"id": 511000853, "desc": "Rəqibin əlində kart olmadıqda bu kartın ATK-sını iki qat artır."}
+{"id": 511000854, "desc": "Qəbiristanlıqdan Xyz Materialı olmuş 2 canavarı Xüsusi Çağırışla çağır."}
+{"id": 511000866, "desc": "İdarə etdiyin 1 Rank 4 və ya daha aşağı Xyz Canavarını hədəf al; onun Rankı qədər kart çək."}
+{"id": 511000879, "desc": "\"Magical Pigeon\" kartının effekti ilə çağırılır."}
+{"id": 511000882, "desc": "\"Tank Corps\" ilə çağırılır."}
+{"id": 511000884, "desc": "Rəqibinin idarə etdiyi bütün üzüyuxarı Sehr/Tələləri qoyulmuş vəziyyətə keçir."}
+{"id": 511000885, "desc": "Rəqib idarə etdiyin canavarın sahəni tərk etməsinə səbəb olacaq kart effekti aktivləşdirdikdə: Həmin kartın effekt(lər)ini ləğv et, belə etsən, onu məhv et."}
+{"id": 511000891, "desc": "\"Cell Division\" ilə çağırılır. Onun orijinal Səviyyəsi, Tipi, Atributu, ATK və DEF-i \"Cell Division\" tərəfindən seçilmiş canavarınkı ilə eynidir."}
+{"id": 511000893, "desc": "Anime effekti məlum deyil, nə istifadə olunub, nə də oxunaqlı mətni var"}
+{"id": 511000901, "desc": "1500 və ya daha çox döyüş zərəri alacaqsansa: Həmin döyüş zərərini yarıya endir. Bu növbənin Döyüş Fazasının sonunda əlindən 1 Səviyyə 1 canavarı Xüsusi Çağırışla çağıra bilərsən, lakin onun effektləri ləğv edilir."}
+{"id": 511000908, "desc": "Bu kart Adi Çağırışla çağırıldıqda: Destendən 1 \"Debugger Z\" Xüsusi Çağırışla çağıra bilərsən. Bu effekti aktivləşdirmək və həll etmək üçün üzüyuxarı \"Debugger Y\" idarə etməlisən."}
+{"id": 511000909, "desc": "Bu kart Adi Çağırışla çağırıldıqda: Destendən 1 \"Debugger X\" Xüsusi Çağırışla çağıra bilərsən. Bu effekti aktivləşdirmək və həll etmək üçün üzüyuxarı \"Debugger Z\" idarə etməlisən."}
+{"id": 511000910, "desc": "Bu kart Adi Çağırışla çağırıldıqda: Destendən 1 \"Debugger Y\" Xüsusi Çağırışla çağıra bilərsən. Bu effekti aktivləşdirmək və həll etmək üçün üzüyuxarı \"Debugger X\" idarə etməlisən."}
+{"id": 511000917, "desc": "Bu kart Adi Çağırışla çağırıldıqda Qəbiristanlığındakı 1 \"Magic Mirror Spirit Nayuta\" kartını hədəf alıb onu Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511000918, "desc": "Bu kart Adi Çağırışla çağırıldıqda Qəbiristanlığındakı 1 \"Magic Mirror Spirit Asogi\" kartını hədəf alıb onu Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511000920, "desc": "Rəqib Sehr Kartı aktivləşdirdikdə: Onun effektini ləğv et, belə etsən, bu kartın effektini ləğv edilmiş effekt kimi aktivləşdir."}
+{"id": 511000924, "desc": "Sahədəki 1 üzüyuxarı canavarı hədəf al. Son Fazayadək onun ATK-sını iki qat artır."}
