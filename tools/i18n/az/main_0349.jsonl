@@ -1,0 +1,40 @@
+{"id": 100000341, "desc": "Bu kart Xüsusi Çağırışla çağırılarsa: Rəqibinə 300 zərər vur."}
+{"id": 100000342, "desc": "Hər növbədə bir dəfə: Əlindən Səviyyəsi 4 və ya daha aşağı 1 Heyvan Tipli canavarı Xüsusi Çağırışla çağıra bilərsən. Bu effekti aktivləşdirdiyin növbə Döyüş Fazanı keçirə bilməzsən."}
+{"id": 100000344, "desc": "Hər növbədə bir dəfə: Sahədən 1 Sahə Sehrini ələ qaytara bilərsən."}
+{"id": 100000345, "desc": "Sahə Sehri aktivləşdirildikdə: Rəqibinin idarə etdiyi 1 kartı məhv edə bilərsən."}
+{"id": 100000346, "desc": "Hər növbədə bir dəfə: Əlindən 1 Sahə Sehrini Desteyə qaytara bilərsən və qaytarsan, Destendən 1 digər Sahə Sehrini əlinə əlavə et."}
+{"id": 100000347, "desc": "Bu kart Adi Çağırışla çağırıldıqda: Qəbiristanlığındakı 1 \"Forest\" canavarını hədəf seçə bilərsən; həmin hədəfi Xüsusi Çağırışla çağır."}
+{"id": 100000348, "desc": "Hər növbədə bir dəfə, Son Faza zamanı, bu kart bu növbə Sinxro Materialı kimi oraya göndərildiyi üçün Qəbiristanlıqdadırsa: Qəbiristanlığındakı həmin Sinxro Çağırışı üçün material kimi istifadə edilmiş 1 digər canavarı hədəf seçə bilərsən; onu əlinə əlavə et."}
+{"id": 100000349, "desc": "Eyni Səviyyəyə və Tipə malik 2 canavar idarə edirsənsə: Qəbiristanlığındakı həmin canavarlarla eyni Tipə malik 1 canavarı hədəf seç; həmin hədəfi Xüsusi Çağırışla çağır və onun Səviyyəsini 1 artır."}
+{"id": 100000350, "desc": "SU canavarı Xyz Çağırışı üçün istifadə edilərsə, 2 canavar sayıla bilər."}
+{"id": 100000351, "desc": "İdarə etdiyin Xyz Materialı olmayan 1 Xyz Canavarını hədəf seç; bu kartı və rəqibinin Sehr və Tələ Zonasındakı 1 qoyulmuş kartı Xyz Materialı kimi həmin hədəfə bərkit. Bu kartı aktivləşdirdiyin növbə Adi və ya Xüsusi Çağırış edə bilməzsən."}
+{"id": 100000360, "desc": "Bu kart döyüşdə məhv edilib Qəbiristanlığa göndərilərsə: Hər iki oyunçuya 600 zərər vur."}
+{"id": 100000361, "desc": "Bu kart rəqibinə döyüş zərəri vurarsa: Rəqibinin idarə etdiyi 1 Sehr/Tələni hədəf seç; həmin hədəfi məhv et."}
+{"id": 100000363, "desc": "İdarə etdiyin ATK-sı 1000 və ya daha az olan 1 \"Shining\" canavarını hədəf seç; bu növbə o, birbaşa hücum edə bilər."}
+{"id": 100000380, "desc": "SU canavar(lar)ı Çağırıldıqda: İstənilən oyunçu həmin canavar(lar)ı məhv edə bilər."}
+{"id": 100000381, "desc": "Hər növbədə bir dəfə, növbə sahibi olan oyunçunun canavar Adi Çağırışla, Xüsusi Çağırışla çağırmadığı və ya Qoymadığı növbənin Son Fazası zamanı: Həmin oyunçuya 1000 zərər vur."}
+{"id": 100000382, "desc": "Oyunçu Xyz Çağırışı etdikdə: O, 1 kart çəkir."}
+{"id": 100000383, "desc": "Canavar Hücum Mövqeyində Adi və ya Xüsusi Çağırışla çağırılarsa, YA DA canavar hücum elan edərsə: Həmin canavarı idarə edən oyunçu 200 zərər alır."}
+{"id": 100000384, "desc": "Döyüş Fazasının əvvəlində, oyunçu(lar) 2 və ya daha çox canavar idarə edirsə: Həmin oyunçu(lar) idarə etdiyi 1 canavarı hədəf seçir; hədəf(lər) istisna olmaqla onların idarə etdiyi bütün canavarları məhv et. Canavarlar birbaşa hücum edə bilməz. Canavar döyüşdə məhv edilərsə: Həmin canavarı idarə edən oyunçu 300 zərər alır."}
+{"id": 100000390, "desc": "Qəbiristanlığından üzərində qeyd olunan \"roid\" Birləşmə Materiallarını sürgün edərək Əlavə Destendən 1 \"roid\" Birləşmə Canavarını Birləşmə Çağırışı ilə çağır."}
+{"id": 100000391, "desc": "\"roid\" canavarı hücum üçün hədəf seçildikdə: Destendən 1 \"roid\" canavarını əlinə əlavə et."}
+{"id": 100000413, "desc": "Rəqibin canavarı hücum elan etdikdə: Qəbiristanlığından 1 \"Rose\" canavarını sürgün et; rəqibinin idarə etdiyi bütün Hücum Mövqeyindəki canavarları məhv et."}
+{"id": 100000431, "desc": "Sən \"Earthbound Immortal\" canavarı idarə edərkən rəqibin canavar effekti aktivləşdirdikdə: Aktivləşdirməni ləğv et və onu məhv et."}
+{"id": 100000470, "desc": "1000 Həyat Xalı ödə; Qəbiristanlığından üzərində qeyd olunan Birləşmə Materiallarını sürgün edərək Əlavə Destendən 1 Birləşmə Canavarını Birləşmə Çağırışı ilə çağır."}
+{"id": 100000473, "desc": "İdarə etdiyin canavarları Birləşmə Materialı kimi istifadə edərək Əlavə Destendən 1 Birləşmə Canavarını Birləşmə Çağırışı ilə çağır. Son Faza zamanı onu məhv et."}
+{"id": 100000474, "desc": "Destenin üstündəki 5 kartı Qəbiristanlığa göndər; aralarında Birləşmə Materialları varsa, Əlavə Destendən göndərilmiş Birləşmə Materiallarını qeyd edən 1 Birləşmə Canavarını Xüsusi Çağırışla çağır. (Bu Xüsusi Çağırış Birləşmə Çağırışı sayılır.)"}
+{"id": 100000475, "desc": "Əlindəki canavarları Birləşmə Materialı kimi istifadə edərək Əlavə Destendən 1 canavarı Birləşmə Çağırışı ilə çağır. Bu kartın aktivləşdirilməsindən sonrakı 2-ci növbəndə: Bu kartı Qəbiristanlığından əlinə əlavə edə bilərsən."}
+{"id": 100000480, "desc": "Yoxdur"}
+{"id": 100000481, "desc": "\"Celestial\" canavarı idarə edirsənsə, bu kartı (əlindən) Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 100000490, "desc": "Hər iki oyunçunun sahəsindəki istənilən sayda üzü açıq canavarı hədəf seç (hər birindən min.1); bu effekt həll olunduqdan dərhal sonra həmin canavarları Material kimi istifadə edərək Xyz Çağırışı et."}
+{"id": 100000498, "desc": "2 Səviyyə 4 Heyvan Tipli canavar\nRəqibin Tələ Kartı aktivləşdirildikdə: Bu kartdan 1 Xyz Materialı ayıra bilərsən; aktivləşdirməni ləğv et və ləğv etsən, onu məhv et."}
+{"id": 100000503, "desc": "İdarə etdiyin canavar hücum üçün hədəf seçildikdə: Hədəfi idarə etdiyin 1 \"Vision HERO\" canavarına dəyiş."}
+{"id": 100000504, "desc": "Yalnız \"Vision HERO\" canavarı idarə edərkən aktivləşdir. Rəqibinin idarə etdiyi 1 canavarı hədəf seçə bilərsən; onun ATK-sını yarıya endir. Eyni zamanda yalnız 1 canavarı hədəf seçə bilərsən."}
+{"id": 100000514, "desc": "Yoxdur"}
+{"id": 100000515, "desc": "Yoxdur"}
+{"id": 100000516, "desc": "Yoxdur"}
+{"id": 100000517, "desc": "Yoxdur"}
+{"id": 100000518, "desc": "Yoxdur"}
+{"id": 100000520, "desc": "İdarə etdiyin \"Masked HERO\" canavarı məhv edildikdə: Destendən Səviyyəsi 4 və ya daha aşağı 1 \"Masked HERO\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 100000523, "desc": "Qəbiristanlığındakı 1 \"Masked HERO\" canavarını hədəf seç; onu Xüsusi Çağırışla çağır, lakin Son Faza zamanı onu məhv et."}
+{"id": 100000524, "desc": "Rəqibinin idarə etdiyi 1 canavarı hədəf seç; sən \"Masked HERO\" canavarı idarə etdikcə, onun effektləri aktivləşdirilə bilməz."}
