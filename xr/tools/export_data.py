@@ -116,11 +116,13 @@ def core_rows(db, codes):
 
 
 def read_script(name):
-    path = os.path.join(ROOT, "script", name)
-    if not os.path.exists(path):
-        return None
-    with open(path, encoding="utf-8", errors="replace") as f:
-        return f.read()
+    """A script as the desktop client finds it: script/ first, then expansions/script/."""
+    for folder in (os.path.join(ROOT, "script"), os.path.join(ROOT, "expansions", "script")):
+        path = os.path.join(folder, name)
+        if os.path.exists(path):
+            with open(path, encoding="utf-8", errors="replace") as f:
+                return f.read()
+    return None
 
 
 def export_core(dbs, deck_codes):
