@@ -340,6 +340,7 @@ function act(response) {
 // Tells the player what the engine did without asking: the computer's moves and the choices
 // answered with a default.
 function announce(events) {
+  if (game.stuck) { say(T.stuck); return; }
   if (game.ended) {
     const w = game.winner();
     say(w === null ? T.duelOver : `${T.duelOver}: ${w === viewSide ? T.youWin : T.youLose}`);

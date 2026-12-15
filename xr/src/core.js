@@ -70,6 +70,7 @@ export const BATTLE = { ACTIVATE: 0, ATTACK: 1, TO_MAIN2: 2, TO_END: 3 };
 export const LIST = { SUMMON: 0, SPSUMMON: 1, REPOSITION: 2, MSET: 3, SSET: 4, ACTIVATE: 5, ATTACK: 6 };
 
 const MSG_RETRY = 1;
+const MSG_WIN = 5;
 
 export const MASTER_RULE_2020 = 5;
 const MESSAGE_CAP = 0x20000;
@@ -141,6 +142,14 @@ export async function loadCore(factory, data, { onMessage } = {}) {
         const len = module._get_message(this.ptr, msg);
         const batch = len > 0 ? module.HEAPU8.slice(msg, msg + len) : new Uint8Array(0);
         if (onBatch && len > 0) onBatch(batch);
+        // The engine writes MSG_WIN (winner, reason) as the first message of its own step and
+        // then carries on; the host is the one that stops the duel there.
+        if (batch.length >= 3 && batch[0] === MSG_WIN) {
+          this.ended = true;
+          this.winner = batch[1];
+          this.winReason = batch[2];
+          return 0;
+        }
         if (r & PROCESSOR.END) {
           this.ended = true;
           return 0;
@@ -324,9 +333,30 @@ export function autoAnswer(duel, type, attempt = 0) {
   }
 }
 
-// How many refusals in a row to accept before giving up on a choice.
+// How many tries in a row to make before giving up on a choice.
 export function retryLimit(duel, type) {
-  return type === PROCESSOR.ANNOUNCE_CARD ? duel.codes.length + 1 : 20;
+  return type === PROCESSOR.ANNOUNCE_CARD ? duel.codes.length + 1 : 40;
+}
+
+// Keeps track of repeated choices for autoAnswer. A choice the engine refused (it says
+// MSG_RETRY) is tried with the next candidate. So is a choice that comes back exactly the same
+// after it was accepted (a card that asks "pick an option" until a certain option is picked),
+// except chain questions, which come up the same way many times in a row on purpose.
+// answer() returns 'ok', 'unsupported' (answered with a cancel) or 'stuck'.
+export function makeAnswerer() {
+  let lastKey = null, repeat = 0, retries = 0;
+  return function answer(duel, type) {
+    const w = duel.waitInfo();
+    const key = `${type}:${w.args.join(',')}:${w.selectCount},${w.unselectCount},${w.chainCount},${w.optionCount}`;
+    repeat = key === lastKey ? repeat + 1 : 0;
+    retries = duel.retried ? retries + 1 : 0;
+    lastKey = key;
+    const attempt = type === PROCESSOR.SELECT_CHAIN ? retries : repeat;
+    if (attempt > retryLimit(duel, type)) return 'stuck';
+    if (autoAnswer(duel, type, attempt)) return 'ok';
+    duel.respond(-1);
+    return 'unsupported';
+  };
 }
 
 // A plain computer opponent for tests and for playing alone: in Main Phase it summons, sets

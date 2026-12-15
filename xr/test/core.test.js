@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { loadCore, autoAnswer, botCommand, openPlaces, retryLimit, PROCESSOR, LOCATION, PHASE, IDLE, POS } from '../src/core.js';
+import { loadCore, makeAnswerer, botCommand, openPlaces, PROCESSOR, LOCATION, PHASE, IDLE, POS } from '../src/core.js';
 
 const pub = fileURLToPath(new URL('../public/', import.meta.url));
 const modulePath = pub + 'core/ocgcore.mjs';
@@ -109,29 +109,30 @@ test('two computer players play a duel to the end or to turn 12', { skip: !have 
     const duel = core.newDuel({ seed, decks: game.decks.slice(0, 2) });
     const memo = {};
     const recent = [];
-    let attempt = 0, unanswered = 0, steps = 0, problem = null;
+    const answer = makeAnswerer();
+    let unanswered = 0, steps = 0, problem = null;
     for (; steps < 5000; ++steps) {
       const t = duel.run();
       if (t === 0) break;
-      attempt = duel.retried ? attempt + 1 : 0;
       const st = duel.state();
       const w = duel.waitInfo();
-      recent.push(`t${st.turn} ph${st.phase} p${duel.waitingPlayer()} c${t}${attempt ? 'r' + attempt : ''} a[${w.args.join(',')}] s${w.selectCount}/${w.unselectCount}/${w.chainCount}/${w.optionCount}`);
+      recent.push(`t${st.turn} ph${st.phase} p${duel.waitingPlayer()} c${t}${duel.retried ? ' retry' : ''} a[${w.args.join(',')}] s${w.selectCount}/${w.unselectCount}/${w.chainCount}/${w.optionCount}`);
       if (recent.length > 40) recent.shift();
-      if (attempt > retryLimit(duel, t)) { problem = `the engine keeps refusing answers to choice ${t}`; break; }
       if (st.turn > 12) break;
       if (t === PROCESSOR.SELECT_IDLECMD || t === PROCESSOR.SELECT_BATTLECMD) {
         const move = botCommand(duel, t, memo);
         recent[recent.length - 1] += ` -> ${JSON.stringify(move)}`;
-      } else if (!autoAnswer(duel, t, attempt)) {
-        ++unanswered;
-        duel.respond(-1);
+      } else {
+        const r = answer(duel, t);
+        if (r === 'unsupported') ++unanswered;
+        if (r === 'stuck') { problem = `no answer to choice ${t} was accepted`; break; }
       }
     }
     const s = duel.state();
     if (!problem && steps >= 5000) problem = 'the duel kept going without reaching a turn';
     if (!problem && !(duel.ended || s.turn > 12)) problem = `stopped at turn ${s.turn}`;
-    console.log(`seed ${seed}: ${duel.ended ? 'ended' : 'stopped'} at turn ${s.turn}, LP ${s.lp.join('/')}, ${steps} choices, ${unanswered} unanswered${problem ? ', ' + problem : ''}`);
+    if (duel.ended) assert.ok([0, 1, 2].includes(duel.winner), 'the engine names a winner');
+    console.log(`seed ${seed}: ${duel.ended ? `won by player ${duel.winner + 1}` : 'stopped'} at turn ${s.turn}, LP ${s.lp.join('/')}, ${steps} choices, ${unanswered} unanswered${problem ? ', ' + problem : ''}`);
     if (problem) {
       console.log(recent.join('\n'));
       problems.push(`seed ${seed}: ${problem}`);

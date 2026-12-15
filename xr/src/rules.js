@@ -5,7 +5,7 @@
 // change phase). Every other choice the engine asks for (targets, zones, positions, chains,
 // yes/no) is answered with a simple default for now; screens for those choices come with the
 // next stage. With bot on, player 2 is played by the computer.
-import { PROCESSOR, LOCATION, PHASE, IDLE, BATTLE, LIST, autoAnswer, botCommand, retryLimit } from './core.js';
+import { PROCESSOR, LOCATION, PHASE, IDLE, BATTLE, LIST, botCommand, makeAnswerer } from './core.js';
 
 const PILES = [
   ['hand', LOCATION.HAND], ['deck', LOCATION.DECK], ['extra', LOCATION.EXTRA],
@@ -33,6 +33,7 @@ export class RulesGame {
     this.cards = cards;
     this.bot = bot;
     this.memo = {};
+    this.answer = makeAnswerer();
     this.duel = core.newDuel({ seed: seed >>> 0, decks });
     this.instances = new Map();
     this.sides = [emptySide(8000), emptySide(8000)];
@@ -49,11 +50,9 @@ export class RulesGame {
   // moves and { type: 'auto', player } for choices answered with a default.
   advance() {
     const events = [];
-    let attempt = 0;
     for (let i = 0; i < 5000; ++i) {
       const t = this.duel.run();
       if (t === 0) { this.ended = true; break; }
-      attempt = this.duel.retried ? attempt + 1 : 0;
       const p = this.duel.waitingPlayer();
       const command = t === PROCESSOR.SELECT_IDLECMD || t === PROCESSOR.SELECT_BATTLECMD;
       if (command && !(this.bot && p === 1)) {
@@ -66,8 +65,9 @@ export class RulesGame {
         if (move && move.card) events.push({ type: 'bot', kind: move.kind, code: move.card });
         continue;
       }
-      if (attempt > retryLimit(this.duel, t) || !autoAnswer(this.duel, t, attempt)) this.duel.respond(-1);
-      else if (attempt === 0 && !(this.bot && p === 1)) events.push({ type: 'auto', player: p, choice: t });
+      const result = this.answer(this.duel, t);
+      if (result === 'stuck') { this.stuck = true; break; }
+      if (!(this.bot && p === 1) && t !== PROCESSOR.SELECT_CHAIN) events.push({ type: 'auto', player: p, choice: t });
     }
     this.sync();
     this.events = events;
@@ -207,6 +207,7 @@ export class RulesGame {
   // 0 or 1 when a player has won, null otherwise.
   winner() {
     if (!this.ended) return null;
+    if (this.duel.winner === 0 || this.duel.winner === 1) return this.duel.winner;
     const [a, b] = this.state.lp;
     if (a <= 0 && b > 0) return 1;
     if (b <= 0 && a > 0) return 0;
