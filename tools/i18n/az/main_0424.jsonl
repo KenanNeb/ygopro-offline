@@ -1,0 +1,40 @@
+{"id": 511001228, "desc": "1000 və ya daha az ATK-sı olan idarə etdiyin bütün canavarların ATK-sını Son Fazayadək iki qat artır."}
+{"id": 511001230, "desc": "Rəqibinin Əsas Fazası zamanı, növbədə bir dəfə: Rəqibinin idarə etdiyi 1 Müdafiə Mövqeyindəki canavarı hədəf ala bilərsən; onu üzüyuxarı Hücum Mövqeyinə keçir."}
+{"id": 511001231, "desc": "Çəkmə Fazan istisna olmaqla və ya \"Schrödinger's Cat\" effekti ilə olmayaraq kart(lar) çəkdikdə, çəkilən kart(lar)ı göstərib Destenə qaytara bilərsən. Sonra qaytarılan kartların sayı qədər kart çək.\n\n(Bu kart həmişə \"Neko\" kartı sayılır və heç vaxt \"Cat\" kartı sayılmır.)"}
+{"id": 511001234, "desc": "İdarə etdiyin 1 canavarı, bir Davamlı Sehri və bir Davamlı Tələni sürgün et; əlindən və ya Destendən 1 \"Brain Dragon\" Xüsusi Çağırışla çağır."}
+{"id": 511001235, "desc": "Çəkmə Fazan zamanı adi çəkilişinə əlavə olaraq 2 kart daha çəkə bilərsən. Sonra əlindən 2 kartı istədiyin sırada Destenin üstünə yerləşdir."}
+{"id": 511001236, "desc": "Yalnız 1000 Həyat Xalı ödəməklə aktivləşdir. Canavar(lar) çağırıldıqda: Onun nəzarətçisi Destesinin üstündən çağırılan canavar(lar)ın Səviyyə(lər)i qədər kartı Qəbiristanlığa göndərir."}
+{"id": 511001237, "desc": "Rəqibin canavarı birbaşa hücum elan etdikdə: Həmin canavarı hədəf al; hücumu ləğv et və onun ATK-sı qədər Həyat Xalı qazan."}
+{"id": 511001238, "desc": "Rəqibin 2 və ya daha çox canavar idarə edirsə və sən heç bir canavar idarə etmirsənsə: Rəqibinin idarə etdiyi ən yüksək DEF-ə malik 1 üzüyuxarı canavarın nəzarətini ələ al (bərabərlik olarsa, seçimi rəqib edir)."}
+{"id": 511001239, "desc": "Kart effektindən zərər alacaqsansa: Həmin zərər 0 olur, həmçinin idarə etdiyin 1 üzüyuxarı canavar 800 ATK qazanır."}
+{"id": 511001240, "desc": "İdarə etdiyin ən yüksək Səviyyəli 1 üzüyuxarı canavarı hədəf al; hazırda idarə etdiyin bütün digər üzüyuxarı canavarların Səviyyəsi Son Fazayadək həmin canavarın hazırkı Səviyyəsinə bərabər olur."}
+{"id": 511001241, "desc": "Öz növbən zamanı, kart effektindən zərər alacağın zaman: Bunun əvəzinə eyni miqdarda Həyat Xalı qazan."}
+{"id": 511001242, "desc": "Döyüş Fazası zamanı: Əlindəki 1 kartı hədəf al; onu başqa oyunçunun əlinə əlavə et, sonra Döyüş Fazasını bitir."}
+{"id": 511001243, "desc": "Rəqibin Xyz Canavarı hücum elan etdikdə: Hücum edən canavarın ATK-sı qədər Həyat Xalı ödə; Döyüş Fazasını bitir."}
+{"id": 511001244, "desc": "Qəbiristanlığındakı 1 \"Ninja\" canavarını hədəf al; həmin hədəfi Xüsusi Çağırışla çağır."}
+{"id": 511001246, "desc": "İdarə etdiyin 1 üzüyuxarı \"Ninja\" canavarını hədəf al; əlindən ATK-sı hədəfin ATK-sından az və ya ona bərabər olan 1 \"Ninja\" canavarını Xüsusi Çağırışla çağır. Bu növbə ərzində hədəf və bu effektlə Xüsusi Çağırışla çağırılan canavar hücum elan edə bilməz."}
+{"id": 511001248, "desc": "İdarə etdiyin SU Xyz Canavarı döyüşdə məhv edilib Qəbiristanlığa göndərildikdə: Həmin canavarı və onun Xyz Çağırışı üçün istifadə edilmiş bütün canavarları (maks. 2) Qəbiristanlığından Xüsusi Çağırışla çağır. Onların effektləri ləğv edilir."}
+{"id": 511001249, "desc": "Bu kartı idarə etdiyin 1 \"Gagaga\" canavarını hədəf alaraq aktivləşdir; bu kartı həmin hədəflə eyni ad, Tip, Atribut, Səviyyə, ATK və DEF-ə malik Adi Canavar kimi Xüsusi Çağırışla çağır. (Bu kart həmçinin hələ də Sehrdir.) Həmin hədəf sahəni tərk etdikdə bu kartı məhv et."}
+{"id": 511001250, "desc": "Sahədəki 1 üzüyuxarı Sahə Sehrini məhv et, belə etsən, hazırda sahədə olan bütün SU canavarları bu növbənin sonunadək 500 ATK qazanır."}
+{"id": 511001261, "desc": "Əlindən Səviyyələri rəqibinin idarə etdiyi bütün canavarların Səviyyələri cəminə bərabər və ya ondan az olan mümkün qədər çox \"Royal Cookpal\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511001262, "desc": "Bu növbə canavar(lar) \"Royal Cookpal\" canavarının effekti ilə məhv edilibsə: Onların nəzarətçilərinə \"Royal Cookpal\" canavarının effekti ilə məhv edilmiş canavarlarının ümumi ATK-sı qədər zərər vur."}
+{"id": 511001263, "desc": "Sən \"Cookpal\" canavarı idarə edərkən rəqibin canavar(lar)ı sahəni tərk edərsə: Həmin canavarların hər biri üçün rəqibinin sahə tərəfinə 1 \"Monster Pie Token\" (Sehrbaz Tipli/QARANLIQ/Səviyyə 3/ATK 1000/DEF 1000) Xüsusi Çağırışla çağır. \"Monster Pie Token\" məhv edildikdə rəqibinə 1000 zərər vur."}
+{"id": 511001264, "desc": "\"Monster Pie\" effekti ilə çağırılır."}
+{"id": 511001267, "desc": "Rəqibin Xyz Canavarı idarə etdiyin üzüyuxarı Xyz Canavarını hücum üçün hədəf aldıqda, sənin Xyz Canavarının Rankı rəqibin canavarınınkından yüksəkdirsə: Hücumu ləğv et, belə etsən, Döyüş Fazasını bitir."}
+{"id": 511001271, "desc": "Rank 8 və ya daha yüksək \"Number\" canavarı məhv edildikdə: Bütün əlini ata bilərsən; Əlavə Destendən mümkün qədər çox \"Number\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511001280, "desc": "Zərər alacağın zaman: Həmin zərəri 1000 artır, sonra 1 kart çək."}
+{"id": 511001281, "desc": "Rəqibinə idarə etdiyin bütün üzüyuxarı canavarların Səviyyələri cəmi x100 qədər zərər vur."}
+{"id": 511001296, "desc": "Canavar ələ qaytarıldıqda: Onun ATK-sının yarısı qədər Həyat Xalı qazan."}
+{"id": 511001298, "desc": "Yalnız Döyüşçü Tipli canavara təchiz et. O, Son Fazayadək 500 ATK qazanır. Təchiz edilmiş canavar döyüşdə məhv ediləcəksə, bunun əvəzinə bu kartı məhv et. Bu kart bu effektlə məhv edildikdə: Rəqibinə 500 zərər vur."}
+{"id": 511001302, "desc": "\"Gadget Box\" effekti ilə çağırılır. Bu token Qurbanla Çağırış üçün Qurban verilə bilməz."}
+{"id": 511001309, "desc": "Əlindən 5 kart at; sahədəki bütün canavarları məhv et."}
+{"id": 511001316, "desc": "Rəqibinin Döyüş Fazası zamanı: Döyüş Fazasını bitir."}
+{"id": 511001317, "desc": "Bu növbə rəqibinin canavarının hücumu zamanı heç bir zərər almırsan."}
+{"id": 511001318, "desc": "Sürətli hərəkətləri ilə göz qamaşdırır, Şoqunun tabeçiliyindədir."}
+{"id": 511001319, "desc": "Şoquna tabe olan bir neçə nindzadan biri."}
+{"id": 511001320, "desc": "Bu kart üzüyuxarı Hücum Mövqeyində çağırıldıqda: Əlindən 1 \"Kunoichi Ayame the Ninja Girl\" kartını üzüyuxarı Hücum Mövqeyində Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511001321, "desc": "Bu kart üzüyuxarı Hücum Mövqeyində çağırıldıqda: Əlindən 1 \"Ninja Soldier Katana\" kartını üzüyuxarı Hücum Mövqeyində Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511001322, "desc": "Bu kart yalnız Qəbiristanlığında \"Ninja Commander Ikusa\" və \"Ninja Soldier Katana\" olduqda çağırıla bilər. Bu kart çağırıldıqda: Destendən 1 \"Ninja Soldier Katana\" və 1 \"Ninja Commando Kabuki\" kartını üzüyuxarı Hücum Mövqeyində Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511001323, "desc": "Yalnız \"Ninja Master Shogun\" kartına təchiz et. Təchiz edilmiş canavarı hədəf alan digər Sehr/Tələ effektlərini ləğv et. Təchiz edilmiş canavar hücum üçün hədəf alına bilməz, lakin bu, rəqibinin sənə birbaşa hücum etməsinə mane olmur. Təchiz edilmiş canavar istisna olmaqla 1 canavarı Qurban verə bilərsən; təchiz edilmiş canavar bu növbə birbaşa hücum edə bilər.\n\n(Bu kart həmişə \"Sky\" kartı sayılır və heç vaxt \"Ninja\" kartı sayılmır.)"}
+{"id": 511001327, "desc": "Qəbiristanlığındakı 1 SU canavarını hədəf almaq üçün 1 SU canavarını at; həmin canavarı Xüsusi Çağırışla çağır."}
+{"id": 511001328, "desc": "Qəbiristanlığındakı bu növbə Qəbiristanlığa göndərilmiş 1 canavarı hədəf al; hər iki oyunçu əllərindən və Destelərindən onunla eyni adlı bütün kartları Qəbiristanlığa göndərməlidir."}
