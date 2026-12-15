@@ -1,0 +1,40 @@
+{"id": 511000156, "desc": "Bu kart sahəni tərk edərsə: Sahədəki hər kart üçün rəqibinə 300 zərər vur."}
+{"id": 511000178, "desc": "Bu kart \"Necro Wall Token\" kimi istifadə oluna bilər.\n\n*Başqa Token üçün istifadə edilərsə, həmin Tokenin Tip/Atribut/Səviyyə/ATK/DEF dəyərlərini tətbiq et."}
+{"id": 511000181, "desc": "Rəqibinin idarə etdiyi bütün Müdafiə Mövqeyindəki Maşın Tipli canavarları Hücum Mövqeyinə keçir. (Bu zaman Çevirmə Effektləri aktivləşmir.) Rəqibin növbəti növbəsinin sonunadək həmin canavarlar döyüş mövqeyini dəyişə, hücum elan edə və ya effektlərini aktivləşdirə bilməz."}
+{"id": 511000185, "desc": "Zərər hesablanması zamanı, döyüş zərəri alacaqsansa: Bu kartı aktivləşdir; heç bir oyunçu bu döyüşdən döyüş zərəri almır. Bu kart sahəni tərk edərsə: Hər iki oyunçuya bu kartın aktivləşdirilməsi zamanı alacağın döyüş zərəri qədər zərər vur."}
+{"id": 511000189, "desc": "Bu kart Rank 4 Xyz Canavarının Xyz Çağırışı üçün Xyz Materialı kimi istifadə oluna bilər."}
+{"id": 511000190, "desc": "İdarə etdiyin 1 canavarı hədəf al; o, bu növbə hər Döyüş Fazası zamanı ikinci hücum edə bilər, həmçinin rəqibinin idarə etdiyi 1 canavar 1000 ATK itirir."}
+{"id": 511000197, "desc": "Təchiz edilmiş canavar Müdafiə Mövqeyindəki canavara hücum edərsə, rəqibinə yarım deşici döyüş zərəri vur və vurulan döyüş zərəri qədər Həyat Xalı qazan."}
+{"id": 511000203, "desc": "Canavar başqa canavarla döyüşdükdə: Yalnız bu Döyüş Fazası zamanı həmin iki canavarın ATK-sını yarıya endir, həmçinin onlar həmin döyüşdə məhv edilə bilməz."}
+{"id": 511000204, "desc": "2 kart çək. Bu kartı aktivləşdirdiyin növbə başqa Sehr Kartlarını aktivləşdirə və ya kart qoya bilməzsən."}
+{"id": 511000205, "desc": "Yalnız rəqibin canavar, o cümlədən Xüsusi Çağırışla çağırılmış canavar idarə edirsə: 2 kart çək."}
+{"id": 511000206, "desc": "Rəqibinin idarə etdiyi bütün canavarların Səviyyələrinin cəmi sənin idarə etdiyin bütün canavarların Səviyyələrinin cəmindən azdırsa, rəqibin canavarları hücum elan edə bilməz."}
+{"id": 511000207, "desc": "Qəbiristanlığındakı 3 Sehri sürgün et; 2 kart çək."}
+{"id": 511000219, "desc": "Yalnız \"Gradius\" kartına təchiz et. O, rəqibin Müdafiə Mövqeyindəki canavarına hücum edərsə, yalnız zərər hesablanması zamanı onun ATK-sı həmin canavarın DEF-i +100 olur."}
+{"id": 511000222, "desc": "Bu kart \"Spirit Token\" kimi istifadə oluna bilər.\n\n*Başqa Token üçün istifadə edilərsə, həmin Tokenin Tip/Atribut/Səviyyə/ATK/DEF dəyərlərini tətbiq et."}
+{"id": 511000225, "desc": "İdarə etdiyin \"Number\" Xyz Canavarı məhv edilib Qəbiristanlığa göndərildikdə: Qəbiristanlıqdakı həmin canavarı hədəf al; onu Xyz Materialı kimi istifadə edərək Əlavə Destendən Qəbiristanlıqdakı həmin canavardan aşağı Ranklı 1 Xyz Canavarını Xüsusi Çağırışla çağır. (Bu Xüsusi Çağırış Xyz Çağırışı sayılır.)"}
+{"id": 511000227, "desc": "Bu kartı rəqib döyüş zərəri aldıqda aktivləşdir. Bu kart aktivləşdirildikdən sonrakı növbəti Gözləmə Fazan zamanı: Bu kartı Qəbiristanlığa göndərə bilərsən; rəqibinə həmin döyüş zərəri qədər zərər vur."}
+{"id": 511000237, "desc": "Oyunçu 1000 Həyat Xalı ödəyərsə, Ra ATK və ya DEF-indən asılı olmayaraq rəqibin sahəsindəki bütün canavarları dərhal yandırıb kül edir. Bu formada Ra-ya qarşı heç bir hücum işləmir."}
+{"id": 511000244, "desc": "Qəbiristanlıqdan aktivləşdirilməlidir. Əlində və ya Qəbiristanlığında 5 fərqli \"Forbidden One\" kartı olduqca: Əlindəki bütün \"Forbidden One\" kartlarını (varsa) göstər; Qəbiristanlığındakı bütün \"Forbidden One\" kartlarını Desteyə qaytar, həmçinin əlindən 2 \"Forbidden One\" kartını Qəbiristanlığa göndər və əlindən və ya Destendən 1 \"Exodius the Ultimate Forbidden Lord\" Xüsusi Çağırışla çağır. Bu kart Qəbiristanlıqda olduqca və sən \"Exodius the Ultimate Forbidden Lord\" idarə etdikcə, \"Forbidden One\" kart(lar)ı \"Exodius the Ultimate Forbidden Lord\" kartının effekti istisna olmaqla kart effekti ilə Qəbiristanlığa göndərildikdə onları Desteyə qaytar."}
+{"id": 511000266, "desc": "Qəbiristanlıqda aktivləşən kartların effektlərini ləğv et. Bu kart məhv edildikdə: Onu məhv edən oyunçuya 500 zərər vur."}
+{"id": 511000267, "desc": "Sahədəki \"Curse of Thorns\" kartını Qurban ver; Destendən 1 \"Thorn Princess\" Xüsusi Çağırışla çağır."}
+{"id": 511000268, "desc": "Adi Çağırışla çağırıla/Qoyula bilməz. \"100-Year Awakening\" ilə Xüsusi Çağırışla çağırılmalıdır və başqa üsullarla Xüsusi Çağırışla çağırıla bilməz. Bu kart Xüsusi Çağırışla çağırılarsa: Rəqibinin idarə etdiyi 1 canavarı hədəf al; onun nəzarətini ələ keçir."}
+{"id": 511000269, "desc": "Bu növbə Sehr/Tələ məhv edilibsə: Məhv edilən kart(lar)ın sahib(lər)inə 1000 zərər vur."}
+{"id": 511000272, "desc": "İdarə etdiyin Təchizat Sehri ilə təchiz olunmuş Döyüşçü Tipli canavar hücum edərkən rəqib Sehr/Tələ Kartı aktivləşdirdikdə: Onun aktivləşdirilməsini ləğv et, belə etsən, onu məhv et."}
+{"id": 511000280, "desc": "Təchiz edilmiş canavarın effekti ilə vurulan hər hansı effekt zərərini iki qat artır."}
+{"id": 511000281, "desc": "Oyunçu hücum elan etdikdə: Onun rəqibi həmin hücumu ləğv edə bilər. Hər oyunçu bu effekti hər növbədə Sehr və Tələ Zonasındakı qoyulmuş kartların sayı qədər aktivləşdirə bilər."}
+{"id": 511000285, "desc": "\"Metal Reflect Slime\" + \"Revival Jam\"\nBu kart sahədə olduqca adı \"Revival Jam\" olur. Onun ATK/DEF-i Birləşmə Çağırışı üçün istifadə edilən \"Metal Reflect Slime\" kartının DEF-inə bərabər olur. Bu kart döyüşdə məhv edilib Qəbiristanlığa göndərildikdə: Onun əvvəlki idarəçisi onu öz sahə tərəfinə üzüyuxarı Müdafiə Mövqeyində Xüsusi Çağırışla çağıra bilər."}
+{"id": 511000290, "desc": "Döyüş zərəri aldığın növbənin Son Fazası zamanı: Bu kartı əlindən Xüsusi Çağırışla çağıra bilərsən. Bu kart birbaşa hücumla rəqibinə Döyüş Zərəri vurarsa: Bu üzüyuxarı kartı Qəbiristanlığa göndərə bilərsən; Qəbiristanlığından 1 \"Dark World\" kartını əlinə əlavə et."}
+{"id": 511000297, "desc": "Rəqibin canavarı hücum elan etdikdə: İdarə etdiyin 1 canavarı hədəf al; Son Fazayadək onun ATK-sı 0 olur və o, döyüşdə məhv edilə bilməz."}
+{"id": 511000298, "desc": "Hazırda idarə etdiyin bütün Maşın Tipli canavarların Səviyyələrini 1 artır."}
+{"id": 511000303, "desc": "Kart effektindən zərər alacaqsansa və \"Photon\" canavarı idarə edirsənsə: Həmin effektdən zərər almırsan."}
+{"id": 511000304, "desc": "Yalnız \"Photon\" canavarına təchiz et. Hər növbədə bir dəfə: İdarə etdiyin 1 Xyz Canavarını hədəf ala bilərsən; onun bütün Xyz Materiallarını ayır və Son Fazayadək təchiz edilmiş canavar həmin hədəfin Rankı x 200 qədər ATK qazanır. Bu effekti aktivləşdirdiyin növbə təchiz edilmiş canavar birbaşa hücum edə bilər."}
+{"id": 511000305, "desc": "Döyüş Fazan zamanı, idarə etdiyin canavar rəqibin canavarı ilə döyüşdə rəqibinə döyüş zərəri vurub, lakin həmin canavarı döyüşdə məhv etmədikdə: Rəqibinə 1000 zərər vur, sonra 1 kart çək."}
+{"id": 511000316, "desc": "Canavar(lar) Xüsusi Çağırışla çağırıldıqda: Həmin canavarlardan 1-ni məhv et."}
+{"id": 511000317, "desc": "Bu növbə \"HERO\" canavarın məhv edilibsə və Həyat Xalın 0 olarsa: 100 Həyat Xalı qazan."}
+{"id": 511000337, "desc": "Səviyyə 4 və ya daha aşağı Əjdaha Tipli canavar məhv edildikdə: Destendən 1 Səviyyə 4 və ya daha aşağı Əjdaha Tipli canavarı Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511000338, "desc": "İdarə etdiyin Əjdaha Tipli canavar məhv edildikdə: Əlindən eyni Səviyyəli 1 Əjdaha Tipli canavarı Xüsusi Çağırışla çağır."}
+{"id": 511000339, "desc": "Əlindən 1 Səviyyə 4 və ya daha aşağı Əjdaha Tipli canavarı Xüsusi Çağırışla çağır."}
+{"id": 511000340, "desc": "İdarə etdiyin 1 Əjdaha Tipli canavarı hədəf al; onu ələ qaytar, belə etsən, əlindən eyni Səviyyəli 1 Əjdaha Tipli canavarı Xüsusi Çağırışla çağır, lakin o, bu növbə hücum edə bilməz.\n\n(Bu kart heç vaxt \"Shining\" kartı sayılmır.)"}
+{"id": 511000341, "desc": "1 Əjdaha Tipli canavarı Qurban ver; əlindən Qurban verilən canavardan 1 Səviyyə yüksək olan 1 Əjdaha Tipli canavarı Xüsusi Çağırışla çağır."}
+{"id": 511000342, "desc": "Əjdaha Tipli canavar idarə etdikcə rəqib Sehr/Tələ Kartı aktivləşdirdikdə: Onun aktivləşdirilməsini ləğv et, belə etsən, onu məhv et."}
