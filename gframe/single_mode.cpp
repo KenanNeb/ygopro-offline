@@ -106,6 +106,7 @@ void SingleMode::SinglePlayThread() {
 	mainGame->dInfo.isSingleMode = true;
 	mainGame->characterView.SetAvatar(0, PackAvatar(mainGame->gameConf.avatar));
 	mainGame->characterView.Request(0, mainGame->gameConf.character);
+	mainGame->ShowCompanions(mainGame->gameConf.companion, mainGame->gameConf.companion_style, 0, 0);
 	mainGame->border_shown[0] = mainGame->gameConf.border;
 	mainGame->border_shown[1] = -1;
 	mainGame->rank_shown[0] = mainGame->MyRank();
@@ -180,6 +181,7 @@ void SingleMode::SinglePlayThread() {
 		mainGame->dInfo.isSingleMode = false;
 		mainGame->gMutex.unlock();
 		mainGame->characterView.Request(0, 0);
+		mainGame->ShowCompanions(0, 0, 0, 0);
 		mainGame->border_shown[0] = -1;
 		mainGame->rank_shown[0] = 0;
 		mainGame->avatar_shown[0] = AVATAR_NONE;

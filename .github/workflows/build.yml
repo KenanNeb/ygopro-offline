@@ -300,6 +300,11 @@ jobs:
         g++ -std=c++14 -Wall -I gframe -o tools/tests/avatar_test tools/tests/avatar_test.cpp gframe/avatar.cpp
         tools/tests/avatar_test
 
+    - name: Companion monster data test
+      run: |
+        g++ -std=c++14 -Wall -I gframe -o tools/tests/companion_test tools/tests/companion_test.cpp gframe/companion_data.cpp
+        tools/tests/companion_test
+
     - name: LAN protocol tests
       run: python -m pytest tools/tests -v
 

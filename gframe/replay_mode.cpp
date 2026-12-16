@@ -79,6 +79,7 @@ void ReplayMode::ReplayThread() {
 	// replays do not record characters: show none (also clears one left over from Single Mode)
 	mainGame->characterView.Request(0, 0);
 	mainGame->characterView.Request(1, 0);
+	mainGame->ShowCompanions(0, 0, 0, 0);
 	mainGame->border_shown[0] = mainGame->border_shown[1] = -1;
 	mainGame->rank_shown[0] = mainGame->rank_shown[1] = 0;
 	mainGame->avatar_shown[0] = mainGame->avatar_shown[1] = AVATAR_NONE;

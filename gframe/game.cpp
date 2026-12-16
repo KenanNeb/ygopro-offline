@@ -270,9 +270,11 @@ bool Game::Initialize() {
 	btnSingleMode = env->addButton(irr::core::rect<irr::s32>(10, 135, 270, 165), wMainMenu, BUTTON_SINGLE_MODE, dataManager.GetSysString(1201));
 	btnReplayMode = env->addButton(irr::core::rect<irr::s32>(10, 170, 270, 200), wMainMenu, BUTTON_REPLAY_MODE, dataManager.GetSysString(1202));
 	btnDeckEdit = env->addButton(irr::core::rect<irr::s32>(10, 205, 270, 235), wMainMenu, BUTTON_DECK_EDIT, dataManager.GetSysString(1204));
-	btnAvatar = env->addButton(irr::core::rect<irr::s32>(10, 240, 270, 270), wMainMenu, BUTTON_AVATAR, dataManager.GetSysString(AVATAR_STRING_MENU));
+	btnAvatar = env->addButton(irr::core::rect<irr::s32>(10, 240, 137, 270), wMainMenu, BUTTON_AVATAR, dataManager.GetSysString(AVATAR_STRING_MENU));
+	btnCompanion = env->addButton(irr::core::rect<irr::s32>(143, 240, 270, 270), wMainMenu, BUTTON_COMPANION, dataManager.GetSysString(COMPANION_STRING_MENU));
 	btnModeExit = env->addButton(irr::core::rect<irr::s32>(10, 275, 270, 305), wMainMenu, BUTTON_MODE_EXIT, dataManager.GetSysString(1210));
 	InitAvatarEditor();
+	InitCompanionEditor();
 	//anime games: Series -> Character -> Deck, then host with that Deck
 	wAnimeGames = env->addWindow(irr::core::rect<irr::s32>(160, 90, 860, 540), false, dataManager.GetSysString(1800));
 	wAnimeGames->getCloseButton()->setVisible(false);
@@ -1241,6 +1243,7 @@ void Game::MainLoop() {
 			DrawBackGround();
 			// characters beside the field, behind the cards, clear of every pile (Field Spell, Deck, Extra Deck, GY, banished): you left of the field above your Field Spell zone, the opponent top right above theirs
 			characterView.Draw(driver, device->getTimer()->getTime(), Resize(300, 230, 455, 395), Resize(895, 50, 1020, 210));
+			DrawCompanions();
 			DrawCards();
 			DrawMisc();
 			smgr->drawAll();
@@ -1803,6 +1806,12 @@ void Game::LoadConfig(const char* file) {
 		} else if(!std::strcmp(strbuf, "border")) {
 			int b = std::atoi(valbuf);
 			gameConf.border = (b >= 0 && b < BORDER_MAX_ID) ? b : -1;
+		} else if(!std::strcmp(strbuf, "companion")) {
+			gameConf.companion = ParseCompanionCode(valbuf);
+		} else if(!std::strcmp(strbuf, "companion_style")) {
+			gameConf.companion_style = ClampCompanionStyle(std::atoi(valbuf));
+		} else if(!std::strcmp(strbuf, "show_companions")) {
+			gameConf.show_companions = std::strtol(valbuf, nullptr, 10) > 0;
 		} else if(!std::strcmp(strbuf, "field_style")) {
 			int style = std::atoi(valbuf);
 			gameConf.field_style = (style >= 0 && style < FIELD_STYLE_COUNT) ? style : FIELD_STYLE_STADIUM;
@@ -1955,6 +1964,10 @@ void Game::SaveConfig() {
 	std::fprintf(fp, "serverlist_url = %s\n", linebuf);
 	std::fprintf(fp, "#border: profile frame textures/borders/<n>.png, -1 = none\n");
 	std::fprintf(fp, "border = %d\n", gameConf.border);
+	std::fprintf(fp, "#companion: card shown on a stand beside the field, 0 = none; companion_style: the stand, 0 crystal, 1 stone, 2 ember\n");
+	std::fprintf(fp, "companion = %u\n", gameConf.companion);
+	std::fprintf(fp, "companion_style = %d\n", gameConf.companion_style);
+	std::fprintf(fp, "show_companions = %d\n", gameConf.show_companions ? 1 : 0);
 	std::fprintf(fp, "window_width = %d\n", gameConf.window_width);
 	std::fprintf(fp, "window_height = %d\n", gameConf.window_height);
 	std::fprintf(fp, "resize_select_window = %d\n", (chkResizeSelectWindow->isChecked() ? 1 : 0));

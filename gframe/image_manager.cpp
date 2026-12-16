@@ -243,6 +243,14 @@ irr::video::ITexture* ImageManager::GetTextureFromFile(const char* file, irr::s3
  * Note that the actual dimensions of the returned image are near to but not same as the target dimensions.
  * @return Image pointer. Must be dropped after use.
  */
+bool ImageManager::GetImageExists(int code) {
+	char file[256];
+	mysnprintf(file, "expansions/pics/%d.jpg", code);
+	if(irrFileSystem->existFile(file))
+		return true;
+	mysnprintf(file, "pics/%d.jpg", code);
+	return irrFileSystem->existFile(file);
+}
 irr::video::IImage* ImageManager::GetImage(int code, irr::s32 targetWidth, irr::s32 targetHeight) {
 	char file[256];
 	mysnprintf(file, "expansions/pics/%d.jpg", code);

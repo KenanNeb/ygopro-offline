@@ -5,6 +5,7 @@
 #include <cstring>
 #include <type_traits>
 #include "avatar.h"
+#include "companion_data.h"
 
 struct bufferevent;
 struct event;
@@ -200,9 +201,14 @@ struct STOC_Character {
 	// the player's own look from the character editor (PackAvatar in avatar.h), AVATAR_NONE when not sent
 	// (older servers stop after border)
 	uint32_t avatar{AVATAR_NONE};
+	// the companion monster beside the field: card code (0 none) and its stand (0..COMPANION_STYLE_COUNT-1)
+	// (older servers stop after avatar)
+	uint32_t companion{};
+	uint8_t companion_style{};
+	uint8_t reserved[3]{};
 };
 check_trivially_copyable(STOC_Character);
-static_assert(sizeof(STOC_Character) == 8, "size mismatch: STOC_Character");
+static_assert(sizeof(STOC_Character) == 16, "size mismatch: STOC_Character");
 constexpr uint8_t CHARACTER_MAX_ID = 3;  // 3 = the player's own avatar
 constexpr uint16_t BORDER_MAX_ID = 1000;
 constexpr uint16_t PROFILE_FRAME_MASK = 0x3ff;
@@ -268,7 +274,7 @@ public:
 	virtual void EndDuel() = 0;
 	virtual void OnPlayerDisconnected(DuelPlayer* dp) = 0;
 	// a duelist chose the character shown beside the field (cosmetic, relayed to everyone in the room)
-	virtual void SetCharacter(DuelPlayer* dp, uint8_t id, uint16_t border, uint32_t avatar) {}
+	virtual void SetCharacter(DuelPlayer* dp, const STOC_Character& info) {}
 
 public:
 	DuelPlayer* host_player{ nullptr };
@@ -311,7 +317,7 @@ public:
 #define CTOS_HS_KICK		0x24	// CTOS_Kick
 #define CTOS_HS_START		0x25	// no data
 #define CTOS_REQUEST_FIELD	0x30
-#define CTOS_CHARACTER		0x31	// uint8_t character id (0 none, 1 Kai Valen, 2 Nyra Vex, 3 own avatar), then optional uint16_t profile frame, then optional uint32_t avatar
+#define CTOS_CHARACTER		0x31	// uint8_t character id (0 none, 1 Kai Valen, 2 Nyra Vex, 3 own avatar), then optional uint16_t profile frame, then optional uint32_t avatar, then optional uint32_t companion card and uint8_t its stand
 
 #define STOC_GAME_MSG		0x1		// byte array
 #define STOC_ERROR_MSG		0x2		// STOC_ErrorMsg

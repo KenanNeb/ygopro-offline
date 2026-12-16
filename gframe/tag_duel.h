@@ -31,7 +31,7 @@ public:
 	void TimerTick() override;
 	void EndDuel() override;
 	void OnPlayerDisconnected(DuelPlayer* dp) override;
-	void SetCharacter(DuelPlayer* dp, uint8_t id, uint16_t border, uint32_t avatar) override;
+	void SetCharacter(DuelPlayer* dp, const STOC_Character& info) override;
 	void SendCharacters(DuelPlayer* dp);
 	
 	void DuelEndProc();
@@ -52,6 +52,8 @@ protected:
 	uint8_t characters[4]{};
 	uint16_t borders[4]{};
 	uint32_t avatars[4]{AVATAR_NONE, AVATAR_NONE, AVATAR_NONE, AVATAR_NONE};
+	uint32_t companions[4]{};
+	uint8_t companion_styles[4]{};
 	DuelPlayer* pplayer[4]{};
 	DuelPlayer* cur_player[2]{};
 	std::set<DuelPlayer*> observers;
