@@ -1,0 +1,40 @@
+{"id": 100000341, "desc": "Bu kart Özel Çağrılırsa: Rakibine 300 hasar ver."}
+{"id": 100000342, "desc": "Turda bir kez: Elinden Seviyesi 4 veya daha düşük 1 Hayvan Tipi canavar Özel Çağırabilirsin. Bu efekti aktifleştirdiğin tur Savaş Aşamanı yürütemezsin."}
+{"id": 100000344, "desc": "Turda bir kez: Sahadan 1 Saha Büyüsünü ele geri döndürebilirsin."}
+{"id": 100000345, "desc": "Bir Saha Büyüsü aktifleştirildiğinde: Rakibinin kontrol ettiği 1 kartı yok edebilirsin."}
+{"id": 100000346, "desc": "Turda bir kez: Elindeki 1 Saha Büyüsünü Desteye geri döndürebilirsin ve bunu yaparsan, Destenden 1 başka Saha Büyüsünü eline ekle."}
+{"id": 100000347, "desc": "Bu kart Normal Çağrıldığında: Mezarlığındaki 1 \"Forest\" canavarını hedef alabilirsin; o hedefi Özel Çağır."}
+{"id": 100000348, "desc": "Turda bir kez, Bitiş Aşamasında, bu kart bu tur Senkro Materyali olarak gönderildiği için Mezarlıktaysa: Mezarlığındaki, o Senkro Çağrısı için materyal olarak kullanılmış 1 başka canavarı hedef alabilirsin; onu eline ekle."}
+{"id": 100000349, "desc": "Aynı Seviye ve Tipe sahip 2 canavar kontrol ediyorsan: Mezarlığındaki, o canavarlarla aynı Tipe sahip 1 canavarı hedef al; o hedefi Özel Çağır ve Seviyesini 1 artır."}
+{"id": 100000350, "desc": "Bir SU canavarı bir Xyz Çağrısı için kullanılırsa, 2 canavar olarak sayılabilir."}
+{"id": 100000351, "desc": "Xyz Materyali olmayan, kontrol ettiğin 1 Xyz Canavarını hedef al; bu kartı ve rakibinin Büyü & Tuzak Bölgesindeki 1 Kapalı Konmuş kartı o hedefe Xyz Materyali olarak bağla. Bu kartı aktifleştirdiğin tur Normal veya Özel Çağrı yapamazsın."}
+{"id": 100000360, "desc": "Bu kart savaşta yok edilip Mezarlığa gönderilirse: Her iki oyuncuya 600 hasar ver."}
+{"id": 100000361, "desc": "Bu kart rakibine savaş hasarı verirse: Rakibinin kontrol ettiği 1 Büyü/Tuzağı hedef al; o hedefi yok et."}
+{"id": 100000363, "desc": "Kontrol ettiğin, ATK'sı 1000 veya daha az olan 1 \"Shining\" canavarını hedef al; bu tur doğrudan saldırabilir."}
+{"id": 100000380, "desc": "Bir SU canavarı(ları) Çağrıldığında: Oyunculardan herhangi biri o canavar(lar)ı yok edebilir."}
+{"id": 100000381, "desc": "Turda bir kez, sıradaki oyuncunun canavar Normal Çağırmadığı, Özel Çağırmadığı veya Kapalı Koymadığı turun Bitiş Aşamasında: O oyuncuya 1000 hasar ver."}
+{"id": 100000382, "desc": "Bir oyuncu Xyz Çağrısı yaptığında: O oyuncu 1 kart çeker."}
+{"id": 100000383, "desc": "Bir canavar Saldırı Pozisyonunda Normal veya Özel Çağrılırsa YA DA bir canavar saldırı ilan ederse: O canavarın kontrolcüsü 200 hasar alır."}
+{"id": 100000384, "desc": "Savaş Aşamasının başında, bir oyuncu(lar) 2 veya daha fazla canavar kontrol ediyorsa: O oyuncu(lar) kontrol ettiği 1 canavarı hedef alır; hedef(ler) hariç kontrol ettiği tüm canavarları yok et. Canavarlar doğrudan saldıramaz. Bir canavar savaşta yok edilirse: O canavarın kontrolcüsü 300 hasar alır."}
+{"id": 100000390, "desc": "Mezarlığından üzerinde yazan \"roid\" Füzyon Materyallerini sürgün ederek Ekstra Destenden 1 \"roid\" Füzyon Canavarı Füzyon Çağır."}
+{"id": 100000391, "desc": "Bir \"roid\" canavarı saldırı için hedef alındığında: Destenden 1 \"roid\" canavarını eline ekle."}
+{"id": 100000413, "desc": "Rakibinin bir canavarı saldırı ilan ettiğinde: Mezarlığından 1 \"Rose\" canavarı sürgün et; rakibinin kontrol ettiği tüm Saldırı Pozisyonundaki canavarları yok et."}
+{"id": 100000431, "desc": "Bir \"Earthbound Immortal\" canavarı kontrol ederken rakibin bir canavar efekti aktifleştirdiğinde: Aktivasyonu geçersiz kıl ve onu yok et."}
+{"id": 100000470, "desc": "1000 LP öde; Mezarlığından üzerinde yazan Füzyon Materyallerini sürgün ederek Ekstra Destenden 1 Füzyon Canavarı Füzyon Çağır."}
+{"id": 100000473, "desc": "Kontrol ettiğin canavarları Füzyon Materyali olarak kullanarak Ekstra Destenden 1 Füzyon Canavarı Füzyon Çağır. Bitiş Aşamasında onu yok et."}
+{"id": 100000474, "desc": "Destenin en üstteki 5 kartını Mezarlığa gönder; aralarında Füzyon Materyalleri varsa, gönderilen Füzyon Materyallerini listeleyen 1 Füzyon Canavarını Ekstra Destenden Özel Çağır. (Bu Özel Çağrı bir Füzyon Çağrısı olarak kabul edilir.)"}
+{"id": 100000475, "desc": "Elindeki canavarları Füzyon Materyali olarak kullanarak Ekstra Destenden 1 canavar Füzyon Çağır. Bu kartın aktivasyonundan sonraki 2. turunda: Bu kartı Mezarlığından eline ekleyebilirsin."}
+{"id": 100000480, "desc": "N/A"}
+{"id": 100000481, "desc": "Bir \"Celestial\" canavarı kontrol ediyorsan, bu kartı (elinden) Özel Çağırabilirsin."}
+{"id": 100000490, "desc": "Her iki oyuncunun sahasındaki istediğin sayıda açık canavarı hedef al (her birinden en az 1); bu efekt çözüldükten hemen sonra, o canavarları Materyal olarak kullanarak Xyz Çağır."}
+{"id": 100000498, "desc": "2 Seviye 4 Hayvan Tipi canavar\nRakibinin bir Tuzak Kartı aktifleştirildiğinde: Bu karttan 1 Xyz Materyali ayırabilirsin; aktivasyonu geçersiz kıl ve bunu yaparsan, onu yok et."}
+{"id": 100000503, "desc": "Kontrol ettiğin bir canavar saldırı için hedef alındığında: Hedefi kontrol ettiğin 1 \"Vision HERO\" canavarıyla değiştir."}
+{"id": 100000504, "desc": "Yalnızca bir \"Vision HERO\" canavarı kontrol ederken aktifleştir. Rakibinin kontrol ettiği 1 canavarı hedef alabilirsin; ATK'sını yarıya indir. Aynı anda yalnızca 1 canavarı hedef alabilirsin."}
+{"id": 100000514, "desc": "N/A"}
+{"id": 100000515, "desc": "N/A"}
+{"id": 100000516, "desc": "N/A"}
+{"id": 100000517, "desc": "N/A"}
+{"id": 100000518, "desc": "N/A"}
+{"id": 100000520, "desc": "Kontrol ettiğin bir \"Masked HERO\" canavarı yok edildiğinde: Destenden Seviyesi 4 veya daha düşük 1 \"Masked HERO\" canavarı Özel Çağır."}
+{"id": 100000523, "desc": "Mezarlığındaki 1 \"Masked HERO\" canavarını hedef al; onu Özel Çağır, ancak Bitiş Aşamasında yok et."}
+{"id": 100000524, "desc": "Rakibinin kontrol ettiği 1 canavarı hedef al; sen bir \"Masked HERO\" canavarı kontrol ettiğin sürece, onun efektleri aktifleştirilemez."}
