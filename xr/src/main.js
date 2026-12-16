@@ -9,6 +9,7 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
 import { Sandbox, PHASES } from './sandbox.js';
 import { loadCore } from './core.js';
 import { RulesGame } from './rules.js';
@@ -22,6 +23,8 @@ import { parseParts, parseAvatar, clampAvatar, randomAvatar, drawAvatar } from '
 import { registerOffline, watchInstall } from './offline.js';
 import { pickLanguage, strings } from './i18n.js';
 import { isMonster, isTrap } from './cardtypes.js';
+import { snapshot, changes, soundsFor, dropIntent, dropAnswer } from './fx.js';
+import { createSound } from './sound.js';
 
 const params = new URLSearchParams(location.search);
 const lang = pickLanguage(location.search, navigator.language);
@@ -209,6 +212,7 @@ function meshFor(uid) {
     m.userData.target = { pos: new THREE.Vector3(), quat: new THREE.Quaternion() };
     const start = zonePosition(inst.owner, 'deck');
     m.position.set(start.x, 0.02, start.z);
+    m.userData.base = m.position.clone(); // where the card rests; effects add to it
     tableRoot.add(m);
     cardMeshes.set(uid, m);
   }
@@ -230,6 +234,7 @@ let setMode = false;
 
 // Puts every card's target where the game state says it is.
 function layoutCards() {
+  const cues = tableCues();
   const placed = new Set();
   for (const p of game.placements()) {
     placed.add(p.uid);
@@ -266,6 +271,7 @@ function layoutCards() {
     highlight.visible = true;
   } else highlight.visible = false;
   showLegalZones();
+  playCues(cues);
 }
 
 function showLegalZones() {
@@ -352,6 +358,123 @@ function faceFiguresToCamera() {
 }
 
 // ---------- buttons, shown in HTML (desktop, AR) and on a panel in VR ----------
+// ---------- animations and sounds ----------
+// Each refresh compares the table with the one before and turns the difference into cues
+// (fx.js): a card that changes zone flies there in an arc, a summoned monster pops up with a
+// ring, life point changes float up as numbers, and each cue has its short sound (sound.js).
+const sound = createSound();
+let lastSnap = null, lastGame = null, endSounded = false;
+function tableCues() {
+  if (game !== lastGame) { lastGame = game; lastSnap = null; endSounded = false; }
+  if (online && game.lobby.stage !== 'duel') return [];
+  const snap = snapshot(game);
+  const cues = changes(lastSnap, snap);
+  lastSnap = snap;
+  return cues;
+}
+
+const effects = [];
+function addEffect(dur, update, done) { effects.push({ t: 0, dur, update, done }); }
+const ARC_DUR = 0.45;
+function playCues(cues) {
+  for (const c of cues) {
+    const m = c.uid !== undefined ? cardMeshes.get(c.uid) : null;
+    if (m && ['summon', 'spsummon', 'set', 'activate', 'destroy', 'banish', 'draw', 'tohand', 'todeck'].includes(c.kind)) {
+      m.userData.arc = { from: m.userData.base.clone(), t: 0 };
+    }
+    if (m && (c.kind === 'summon' || c.kind === 'spsummon')) summonRing(m.userData.target.pos, c.kind === 'spsummon');
+    if (m && (c.kind === 'summon' || c.kind === 'spsummon' || c.kind === 'flip')) pop(m);
+    if (c.kind === 'damage' || c.kind === 'gain') floatNumber(c.player, c.kind === 'damage' ? `−${c.amount}` : `+${c.amount}`, c.kind === 'damage' ? '#ff5a4d' : '#5dff8f');
+  }
+  for (const name of soundsFor(cues)) sound.play(name);
+  if (game.ended && !endSounded) {
+    endSounded = true;
+    const w = game.winner();
+    if (w !== null) sound.play(w === (online ? 0 : viewSide) ? 'win' : 'lose');
+  }
+}
+
+function pop(m) {
+  addEffect(0.35, t => m.scale.setScalar(1 + 0.25 * Math.sin(Math.PI * t)), () => m.scale.setScalar(1));
+}
+
+const ringGeo = new THREE.RingGeometry(0.03, 0.04, 40).rotateX(-Math.PI / 2);
+function summonRing(pos, special) {
+  const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: special ? 0x7fd8ff : 0xffd34d, transparent: true, depthWrite: false }));
+  ring.position.set(pos.x, 0.002, pos.z);
+  tableRoot.add(ring);
+  addEffect(0.6, t => { ring.scale.setScalar(1 + t * 2.5); ring.material.opacity = 1 - t; }, () => { tableRoot.remove(ring); ring.material.dispose(); });
+}
+
+function floatNumber(player, text, color) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256; canvas.height = 96;
+  const ctx = canvas.getContext('2d');
+  ctx.font = 'bold 72px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = 'rgba(0,0,0,0.7)';
+  ctx.strokeText(text, 128, 48);
+  ctx.fillStyle = color;
+  ctx.fillText(text, 128, 48);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+  sprite.scale.set(0.16, 0.06, 1);
+  const z = zonePosition(player, 'mzone', 2);
+  sprite.position.set(z.x, 0.08, z.z);
+  tableRoot.add(sprite);
+  addEffect(1.3, t => { sprite.position.y = 0.08 + t * 0.1; sprite.material.opacity = t < 0.7 ? 1 : (1 - t) / 0.3; },
+    () => { tableRoot.remove(sprite); tex.dispose(); sprite.material.dispose(); });
+}
+
+// An attacking monster leans toward the other side and back.
+function lunge(uid) {
+  const m = cardMeshes.get(uid);
+  if (!m) return;
+  const owner = game.locate(uid)?.player ?? game.card(uid).owner;
+  const dir = owner === 0 ? -1 : 1; // player 0 sits at +z
+  m.userData.lunge = { t: 0, dir };
+  sound.play('attack');
+}
+// The computer's or the other person's attack names only the card: find it on their field.
+function lungeByCode(code) {
+  for (const p of game.placements()) {
+    if ((p.zone === 'mzone' || p.zone === 'emz') && game.card(p.uid).code === code && (p.zone === 'emz' ? game.card(p.uid).owner : p.player) !== viewSide) { lunge(p.uid); return; }
+  }
+}
+
+function stepEffects(dt, k) {
+  for (const m of cardMeshes.values()) {
+    const d = m.userData;
+    if (d.dragging) {
+      d.base.copy(m.position);
+      d.arc = null;
+    } else if (d.arc) {
+      d.arc.t = Math.min(1, d.arc.t + dt / ARC_DUR);
+      const e = d.arc.t < 0.5 ? 2 * d.arc.t * d.arc.t : 1 - (-2 * d.arc.t + 2) ** 2 / 2;
+      d.base.lerpVectors(d.arc.from, d.target.pos, e);
+      if (d.arc.t >= 1) d.arc = null;
+    } else d.base.lerp(d.target.pos, k);
+    if (!d.dragging) m.position.copy(d.base);
+    if (d.arc) m.position.y += Math.sin(Math.PI * d.arc.t) * 0.07;
+    if (d.lunge) {
+      d.lunge.t = Math.min(1, d.lunge.t + dt / 0.45);
+      m.position.z += d.lunge.dir * Math.sin(Math.PI * d.lunge.t) * 0.1;
+      m.position.y += Math.sin(Math.PI * d.lunge.t) * 0.03;
+      if (d.lunge.t >= 1) d.lunge = null;
+    }
+    m.quaternion.slerp(d.target.quat, k);
+  }
+  for (let i = effects.length - 1; i >= 0; i--) {
+    const f = effects[i];
+    f.t = Math.min(1, f.t + dt / f.dur);
+    f.update(f.t);
+    if (f.t >= 1) { effects.splice(i, 1); f.done?.(); }
+  }
+}
+
 const hud = document.getElementById('hud');
 const statusEl = document.getElementById('status');
 const messageEl = document.getElementById('message');
@@ -404,7 +527,9 @@ function rulesButtons() {
   return out;
 }
 
-function act(response) {
+function act(response, uid = selected) {
+  const action = uid !== null ? game.cardActions(uid).find(a => a.response === response) : null;
+  if (action?.key === 'attack') lunge(uid);
   selected = null;
   after(game.perform(response));
 }
@@ -415,7 +540,9 @@ function answer(picks) {
 }
 
 function after(events) {
+  for (const e of events) if (e.type === 'bot' && e.kind === 'attack') lungeByCode(e.code);
   announce(events);
+  dropFollowUp();
   if (game.rejected && game.prompt) say(T.prompt.notAccepted);
   // Two people on one device: turn the table to whoever chooses next.
   if (hotseat && game.waitingFor >= 0 && game.waitingFor !== viewSide) {
@@ -466,8 +593,9 @@ function buttons() {
     out.push({ id: 'lp-opp', label: T.lpOpp, run: () => report(game.changeLp(1 - viewSide, -500)) });
     out.push({ id: 'lp-up', label: T.lpUp, run: () => report(game.changeLp(viewSide, 500)) });
   }
+  if (selected === null && !promptView()) out.push({ id: 'sound', label: sound.muted ? T.soundOff : T.soundOn, on: !sound.muted, run: () => sound.setMuted(!sound.muted) });
   if (mode === 'ar') {
-    out.push({ id: 'replace', label: T.replace, run: () => { arPlaced = false; tableRoot.visible = false; } });
+    out.push({ id: 'replace', label: T.replace, run: () => { arPlaced = false; tableRoot.visible = false; dropAnchor(); } });
     out.push({ id: 'smaller', label: T.smaller, run: () => tableRoot.scale.multiplyScalar(0.8) });
     out.push({ id: 'bigger', label: T.bigger, run: () => tableRoot.scale.multiplyScalar(1.25) });
   }
@@ -677,14 +805,114 @@ function handleHit(hit) {
   refresh();
 }
 
-// Desktop: a click that did not drag the camera.
-let downAt = null;
-renderer.domElement.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
+// ---------- dragging a card onto a zone ----------
+// Mouse, finger, controller trigger or hand pinch: press on one of your cards, move it, let go
+// over a zone or a card. In a rules duel that summons, sets, activates or attacks (fx.js
+// dropIntent), and answers the engine's follow-up "which zone" or "which target" from where
+// the card was dropped. On the free table it moves the card there.
+let pendingDrop = null;
+const tablePlane = new THREE.Plane();
+const planeHit = new THREE.Vector3();
+
+function canDrag(uid) {
+  if (uid === undefined || !game) return false;
+  const at = game.locate(uid);
+  if (!at || at.zone === 'deck' || PILE_ZONES.has(at.zone)) return false;
+  const owner = at.zone === 'emz' ? game.card(uid).owner : at.player;
+  if (owner !== viewSide) return false;
+  if (rules) return !game.prompt && game.cardActions(uid).length > 0;
+  return true;
+}
+
+function startDrag(hit) {
+  const uid = hit?.object.userData.uid;
+  if (!canDrag(uid)) return null;
+  const m = cardMeshes.get(uid);
+  return { uid, mesh: m, moved: false, start: hit.point.clone() };
+}
+
+// Keeps the dragged card under the ray, a little above the mat.
+function followRay(drag) {
+  tableRoot.updateMatrixWorld();
+  const up = new THREE.Vector3(0, 1, 0).applyQuaternion(tableRoot.getWorldQuaternion(new THREE.Quaternion()));
+  const origin = new THREE.Vector3(0, CARD_T, 0).applyMatrix4(tableRoot.matrixWorld);
+  tablePlane.setFromNormalAndCoplanarPoint(up, origin);
+  if (!raycaster.ray.intersectPlane(tablePlane, planeHit)) return;
+  if (!drag.moved && planeHit.distanceTo(drag.start) < 0.02 * tableRoot.scale.x) return;
+  drag.moved = true;
+  drag.mesh.userData.dragging = true;
+  const local = tableRoot.worldToLocal(planeHit.clone());
+  drag.mesh.position.set(local.x, 0.03, local.z);
+}
+
+function pickBelow(drag) {
+  const targets = [...cardMeshes.values(), ...zoneTargets].filter(o => o !== drag.mesh);
+  return raycaster.intersectObjects(targets, false).find(h => h.object !== highlight);
+}
+
+function endDrag(drag, hit) {
+  drag.mesh.userData.dragging = false;
+  if (!drag.moved) return false;
+  if (hit && hit.object !== panel) dropOn(drag.uid, hit);
+  refresh();
+  return true;
+}
+
+function dropOn(uid, hit) {
+  const toUid = hit.object.userData.uid;
+  const to = toUid !== undefined ? { ...game.locate(toUid), uid: toUid } : { ...hit.object.userData.zone };
+  if (toUid !== undefined && to.zone === 'emz') to.player = game.card(toUid).owner;
+  if (!rules) {
+    selected = uid;
+    handleHit(hit);
+    selected = null;
+    return;
+  }
+  const intent = dropIntent(game.cardActions(uid), to, viewSide, { setFirst: setMode });
+  if (!intent) { say(T.dropNo); return; }
+  setMode = false;
+  pendingDrop = intent;
+  act(intent.action.response, uid);
+}
+
+// Answers the engine's next question from the drop, once, if it is the one the drop meant.
+function dropFollowUp() {
+  if (!pendingDrop || !game) return;
+  if (!game.prompt) { if (game.waitingFor < 0 || game.ended) return; pendingDrop = null; return; }
+  const picks = dropAnswer(game.prompt, pendingDrop);
+  pendingDrop = null;
+  if (picks) answer(picks);
+}
+
+// Desktop and phone screen: a click that did not drag the camera, or a card dragged.
+let downAt = null, mouseDrag = null;
+function pointerRay(e) {
+  raycaster.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera);
+}
+// Capture phase, so a press on a card stops the camera from turning before OrbitControls sees it.
+// Browsers let a page make sound only after a tap or click.
+addEventListener('pointerdown', () => sound.unlock(), { capture: true });
+renderer.domElement.addEventListener('pointerdown', e => {
+  downAt = [e.clientX, e.clientY];
+  mouseDrag = null;
+  if (renderer.xr.isPresenting || !game) return;
+  pointerRay(e);
+  mouseDrag = startDrag(pick());
+  if (mouseDrag) controls.enabled = false;
+}, { capture: true });
+renderer.domElement.addEventListener('pointermove', e => {
+  if (!mouseDrag) return;
+  pointerRay(e);
+  followRay(mouseDrag);
+});
 renderer.domElement.addEventListener('pointerup', e => {
+  const drag = mouseDrag;
+  mouseDrag = null;
+  if (drag) controls.enabled = true;
   if (renderer.xr.isPresenting || !downAt || !game) return;
+  pointerRay(e);
+  if (drag && endDrag(drag, pickBelow(drag))) return;
   if (Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
-  const ndc = new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
-  raycaster.setFromCamera(ndc, camera);
   handleHit(pick());
 });
 
@@ -692,6 +920,8 @@ renderer.domElement.addEventListener('pointerup', e => {
 const rayLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1)]), new THREE.LineBasicMaterial({ color: 0xffd34d }));
 rayLine.scale.z = 2;
 const tmpMatrix = new THREE.Matrix4();
+const dragControllers = [];
+const handFactory = new XRHandModelFactory();
 for (let i = 0; i < 2; i++) {
   const controller = renderer.xr.getController(i);
   scene.add(controller);
@@ -699,15 +929,52 @@ for (let i = 0; i < 2; i++) {
   line.visible = false;
   controller.add(line);
   controller.userData.line = line;
+  controller.addEventListener('selectstart', () => onSelectStart(controller));
+  controller.addEventListener('selectend', () => onSelectEnd(controller));
   controller.addEventListener('select', () => onSelect(controller));
+  dragControllers.push(controller);
+  // Quest hand tracking: simple spheres on the finger joints, nothing to download.
+  const hand = renderer.xr.getHand(i);
+  hand.add(handFactory.createHandModel(hand, 'spheres'));
+  scene.add(hand);
+}
+
+function controllerRay(controller) {
+  tmpMatrix.identity().extractRotation(controller.matrixWorld);
+  raycaster.ray.origin.setFromMatrixPosition(controller.matrixWorld);
+  raycaster.ray.direction.set(0, 0, -1).applyMatrix4(tmpMatrix);
+}
+
+function onSelectStart(controller) {
+  sound.unlock();
+  controller.userData.drag = null;
+  if (!game || (mode === 'ar' && !arPlaced)) return;
+  controllerRay(controller);
+  controller.userData.drag = startDrag(pick());
+}
+
+function dragAlongRay(controller) {
+  controllerRay(controller);
+  followRay(controller.userData.drag);
+}
+
+// WebXR sends "select" before "selectend": a real drag ends in "select" and makes no tap.
+function onSelectEnd(controller) {
+  const drag = controller.userData.drag;
+  controller.userData.drag = null;
+  if (drag) drag.mesh.userData.dragging = false; // let go without a select (hand lost)
 }
 
 function onSelect(controller) {
   if (!game) return;
+  const drag = controller.userData.drag;
+  controller.userData.drag = null;
+  if (drag) {
+    controllerRay(controller);
+    if (endDrag(drag, pickBelow(drag))) return;
+  }
   if (mode === 'ar' && !arPlaced) { placeTable(); return; }
-  tmpMatrix.identity().extractRotation(controller.matrixWorld);
-  raycaster.ray.origin.setFromMatrixPosition(controller.matrixWorld);
-  raycaster.ray.direction.set(0, 0, -1).applyMatrix4(tmpMatrix);
+  controllerRay(controller);
   handleHit(pick());
 }
 
@@ -717,6 +984,11 @@ reticle.matrixAutoUpdate = false;
 reticle.visible = false;
 scene.add(reticle);
 let hitTestSource = null;
+let lastHit = null, tableAnchor = null;
+function dropAnchor() {
+  try { tableAnchor?.delete(); } catch { /* already gone */ }
+  tableAnchor = null;
+}
 
 function placeTable() {
   if (!reticle.visible) return;
@@ -728,6 +1000,12 @@ function placeTable() {
   tableRoot.visible = true;
   arPlaced = true;
   reticle.visible = false;
+  dropAnchor();
+  if (lastHit?.createAnchor) {
+    lastHit.createAnchor().then(a => {
+      if (arPlaced && !tableAnchor) tableAnchor = a; else a.delete();
+    }).catch(() => { /* no anchors here: the mat stays where it was put */ });
+  }
   if (arPanel) {
     const far = new THREE.Vector3(0, 0.3, -mat.depth / 2 - 0.08).applyMatrix4(tableRoot.matrixWorld.compose(tableRoot.position, tableRoot.quaternion, tableRoot.scale));
     showPanel(far);
@@ -784,7 +1062,7 @@ async function enterVR() {
 async function enterAR() {
   const session = await navigator.xr.requestSession('immersive-ar', {
     requiredFeatures: ['hit-test'],
-    optionalFeatures: ['dom-overlay'],
+    optionalFeatures: ['dom-overlay', 'anchors'],
     domOverlay: { root: hud },
   });
   renderer.xr.setReferenceSpaceType('local');
@@ -812,6 +1090,8 @@ function startSession(session) {
   session.addEventListener('end', () => {
     mode = 'desktop';
     hitTestSource = null;
+    dropAnchor();
+    lastHit = null;
     arPanel = false;
     arPlaced = false;
     panel.visible = false;
@@ -843,15 +1123,24 @@ renderer.setAnimationLoop((time, frame) => {
   const dt = Math.min(0.1, (time - last) / 1000);
   last = time;
   const k = 1 - Math.exp(-dt * 12);
-  for (const m of cardMeshes.values()) {
-    m.position.lerp(m.userData.target.pos, k);
-    m.quaternion.slerp(m.userData.target.quat, k);
-  }
+  stepEffects(dt, k);
+  for (const c of dragControllers) if (c.userData.drag) dragAlongRay(c);
   if (frame && hitTestSource && !arPlaced) {
+    // Only level surfaces (a table top or the floor) take the mat, not walls.
     const results = frame.getHitTestResults(hitTestSource);
-    const pose = results.length ? results[0].getPose(renderer.xr.getReferenceSpace()) : null;
-    reticle.visible = !!pose;
-    if (pose) reticle.matrix.fromArray(pose.transform.matrix);
+    lastHit = null;
+    for (const r of results) {
+      const pose = r.getPose(renderer.xr.getReferenceSpace());
+      if (!pose) continue;
+      reticle.matrix.fromArray(pose.transform.matrix);
+      if (reticle.matrix.elements[5] > 0.9) { lastHit = r; break; }
+    }
+    reticle.visible = !!lastHit;
+  }
+  if (frame && tableAnchor && arPlaced && frame.trackedAnchors?.has(tableAnchor)) {
+    // The anchor keeps the mat where it was put while the phone learns the room better.
+    const pose = frame.getPose(tableAnchor.anchorSpace, renderer.xr.getReferenceSpace());
+    if (pose) tableRoot.position.set(pose.transform.position.x, pose.transform.position.y, pose.transform.position.z);
   }
   faceFiguresToCamera();
   renderer.render(scene, camera);
@@ -948,7 +1237,10 @@ function joinOnline(url, name, deck, password, back) {
     for (const e of events) {
       if (e.type === 'hands') lines.push(`${O.hands}: ${T.prompt.hands[e.mine - 1] ?? '?'} / ${T.prompt.hands[e.theirs - 1] ?? '?'}`);
       if (e.type === 'bot') lines.push(`${T.opponent}: ${T.actions[e.kind] ?? e.kind} — ${cardText(e.code).name}`);
+      if (e.type === 'bot' && e.kind === 'attack') lungeByCode(e.code);
     }
+    dropFollowUp();
+    if (!game) return;
     if (game.lobby.error && (lines.length || game.ended || game.lobby.stage !== 'duel')) {
       const err = O.errors[game.lobby.error] ?? O.errors.other;
       say(game.lobby.error === 'deck' && game.lobby.errorCode ? `${err} (${game.lobby.errorCode})` : err);

@@ -38,6 +38,8 @@ npm run dev:phone
 Terminalda çıxan `https://192.168...` ünvanını telefonda Chrome ilə açın, sertifikat xəbərdarlığını keçin
 (öz kompüterinizin sertifikatıdır), **AR-ı aç** düyməsinə basın. Kameranı stola tutun, sarı halqa görünəndə
 stola toxunun: duel masası ora qoyulur.
+Halqa yalnız düz, üfüqi səthdə (stol, döşəmə) görünür, divarda yox. Telefon dəstəkləyirsə, masa lövbərə
+(anchor) bağlanır və telefon otağı daha yaxşı tanıdıqca yerindən sürüşmür.
 
 ## Oflayn paket (internetsiz)
 
@@ -79,6 +81,20 @@ Qeydlər:
 
 Eyni ünvanı Quest brauzerində açıb **VR-a gir** düyməsinə basın. Kartları nəzarətçinin tətiyi və ya barmaqla
 çimdikləyərək (pinch) seçin. Düymələr masanın arxasında üzən paneldədir.
+Əl izləmə açıq olanda əllər oynaq nöqtələrində kiçik kürələrlə görünür (heç nə yüklənmir).
+
+## Animasiya, səs və kartı sürükləmək
+
+- **Animasiya:** yeri dəyişən kart yeni zonaya qövslə uçur; çağırılan canavar böyüyüb kiçilir və altında
+  halqa açılır (xüsusi çağırışda mavi); hücum edən canavar rəqibə tərəf atılıb geri qayıdır; LP dəyişəndə
+  oyunçunun tərəfində qırmızı (zərər) və ya yaşıl (artım) rəqəm yuxarı qalxır.
+- **Səs:** 17 qısa səs brauzerdə kodla yaradılır (Web Audio), fayl yükləmir. **Səs: açıq/bağlı** düyməsi
+  seçimi yadda saxlayır. Brauzer səsi yalnız ilk toxunuşdan sonra açır.
+- **Sürükləmək:** öz kartınızı siçanla, barmaqla, nəzarətçinin tətiyi ilə və ya çimdiklə tutub zonaya
+  aparın. Canavar zonasına buraxanda çağırır (**Gizli qoy** açıqdırsa gizli qoyur), sehr/tələ zonasına
+  buraxanda aktivləşdirir və ya qoyur, Döyüş fazasında rəqibin canavarına buraxanda ona hücum edir.
+  Mühərrik sonra "hansı zona" və ya "hansı hədəf" soruşanda cavabı buraxdığınız yerdən özü verir.
+  Sərbəst masada kart sadəcə ora köçür.
 
 ## Parametrlər
 

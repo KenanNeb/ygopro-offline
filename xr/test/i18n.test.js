@@ -19,3 +19,7 @@ test('language comes from ?lang, then the browser, else az', () => {
   assert.equal(pickLanguage('', 'tr-TR'), 'tr');
   assert.equal(pickLanguage('', 'de-DE'), 'az');
 });
+
+test('sound and drag words exist in every language', () => {
+  for (const l of LANGUAGES) for (const k of ['soundOn', 'soundOff', 'dropNo']) assert.ok(strings(l)[k], `${l} ${k}`);
+});

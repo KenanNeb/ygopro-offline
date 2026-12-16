@@ -197,6 +197,34 @@ test('a rules-engine duel against the computer through the table interface', { s
   assert.deepEqual(errors, []);
 });
 
+test('dragging a hand card onto a zone summons it there, and the table reports it', { skip: !have && !required }, async () => {
+  const { RulesGame } = await import('../src/rules.js');
+  const { snapshot, changes, dropIntent, dropAnswer } = await import('../src/fx.js');
+  const { core, game, errors } = await setup();
+  const info = new Map(Object.values(game.cards).map(c => [c.code, c]));
+  const [a, b] = game.decks;
+  let done = false;
+  for (const seed of [11, 12, 13, 14, 15]) {
+    const g = new RulesGame(core, [a, b], info, { seed, bot: true });
+    const uid = g.side(0).hand.find(u => g.cardActions(u).some(x => x.key === 'summon'));
+    if (uid === undefined) continue;
+    const before = snapshot(g);
+    const intent = dropIntent(g.cardActions(uid), { player: 0, zone: 'mzone', index: 3 }, 0);
+    assert.equal(intent.action.key, 'summon');
+    g.perform(intent.action.response);
+    const picks = dropAnswer(g.prompt, intent);
+    assert.deepEqual(picks, [[0, LOCATION.MZONE, 3]], 'the zone question is answered from the drop');
+    settle(g, g.answer(picks));
+    assert.equal(g.side(0).mzone[3], uid, 'the monster is where it was dropped');
+    const cues = changes(before, snapshot(g));
+    assert.ok(cues.some(c => c.kind === 'summon' && c.uid === uid), 'the summon is a cue for its animation and sound');
+    done = true;
+    break;
+  }
+  assert.ok(done, 'some seed opens with a summonable monster');
+  assert.deepEqual(errors, []);
+});
+
 test('a player against the computer answers every question through prompts', { skip: !have && !required }, async () => {
   const { RulesGame } = await import('../src/rules.js');
   const { core, game, errors } = await setup();
