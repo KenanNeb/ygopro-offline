@@ -66,6 +66,8 @@ unsigned char DuelClient::selftype = 0;
 uint8_t DuelClient::room_characters[4] = {};
 uint16_t DuelClient::room_borders[4] = {};
 uint32_t DuelClient::room_avatars[4] = {AVATAR_NONE, AVATAR_NONE, AVATAR_NONE, AVATAR_NONE};
+uint32_t DuelClient::room_companions[4] = {};
+uint8_t DuelClient::room_companion_styles[4] = {};
 std::vector<HostPacket> DuelClient::hosts;
 
 int DuelClient::WriteBufferEvent(bufferevent* bufev, const void* data, size_t size) {
@@ -259,6 +261,7 @@ void DuelClient::ClientEvent(bufferevent* bev, short events, void* ctx) {
 					mainGame->dInfo.isStarted = false;
 		mainGame->characterView.Request(0, 0);
 		mainGame->characterView.Request(1, 0);
+		mainGame->ShowCompanions(0, 0, 0, 0);
 		mainGame->border_shown[0] = mainGame->border_shown[1] = -1;
 		mainGame->rank_shown[0] = mainGame->rank_shown[1] = 0;
 		mainGame->avatar_shown[0] = mainGame->avatar_shown[1] = AVATAR_NONE;
@@ -498,6 +501,8 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 		std::memset(room_borders, 0, sizeof room_borders);
 		for(auto& code : room_avatars)
 			code = AVATAR_NONE;
+		std::memset(room_companions, 0, sizeof room_companions);
+		std::memset(room_companion_styles, 0, sizeof room_companion_styles);
 		if (len < 1 + sizeof(STOC_JoinGame))
 			return;
 		STOC_JoinGame packet;
@@ -694,6 +699,8 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 			room_characters[scc.pos] = scc.id <= CHARACTER_MAX_ID ? scc.id : 0;
 			room_borders[scc.pos] = SanitizeProfile(scc.border);
 			room_avatars[scc.pos] = scc.avatar;
+			room_companions[scc.pos] = scc.companion;
+			room_companion_styles[scc.pos] = (uint8_t)ClampCompanionStyle(scc.companion_style);
 			if(mainGame->dInfo.isStarted)
 				ApplyCharacters();
 		}
@@ -975,6 +982,8 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 			room_characters[pos] = 0;
 			room_borders[pos] = 0;
 			room_avatars[pos] = AVATAR_NONE;
+			room_companions[pos] = 0;
+			room_companion_styles[pos] = 0;
 		}
 		mainGame->gMutex.lock();
 		if(state < 8) {
@@ -3550,6 +3559,7 @@ bool DuelClient::ClientAnalyze(unsigned char* msg, size_t len) {
 		if(mainGame->dInfo.isReplay && mainGame->dInfo.isReplaySkiping)
 			return true;
 		mainGame->characterView.PlayAttack(ca, mainGame->device->getTimer()->getTime());
+		mainGame->companionView.PlayAttack(ca, mainGame->device->getTimer()->getTime());
 		float sy;
 		if (ld != 0) {
 			soundManager.PlaySoundEffect(SOUND_ATTACK);
@@ -4358,11 +4368,13 @@ unsigned int DuelClient::ResolveHostName(const char* hostname, const char* port)
 void DuelClient::SendCharacter() {
 	if(!client_bev || selftype >= 4)
 		return;
-	unsigned char buf[7];
+	unsigned char buf[12];
 	auto* p = buf;
 	BufferIO::Write<uint8_t>(p, mainGame->gameConf.character);
 	BufferIO::Write<uint16_t>(p, PackProfile((uint16_t)(mainGame->gameConf.border + 1), (uint16_t)mainGame->MyRank()));
 	BufferIO::Write<uint32_t>(p, PackAvatar(mainGame->gameConf.avatar));
+	BufferIO::Write<uint32_t>(p, mainGame->gameConf.companion);
+	BufferIO::Write<uint8_t>(p, (uint8_t)ClampCompanionStyle(mainGame->gameConf.companion_style));
 	SendBufferToServer(CTOS_CHARACTER, buf, sizeof buf);
 }
 void DuelClient::ApplyCharacters() {
@@ -4386,6 +4398,11 @@ void DuelClient::ApplyCharacters() {
 	mainGame->border_shown[1] = ProfileFrame(room_borders[opponent]);
 	mainGame->rank_shown[0] = selftype < 4 ? mainGame->MyRank() : ProfileRank(room_borders[0]);
 	mainGame->rank_shown[1] = ProfileRank(room_borders[opponent]);
+	if(selftype < 4)
+		mainGame->ShowCompanions(mainGame->gameConf.companion, mainGame->gameConf.companion_style,
+		                         room_companions[opponent], room_companion_styles[opponent]);
+	else
+		mainGame->ShowCompanions(room_companions[0], room_companion_styles[0], room_companions[opponent], room_companion_styles[opponent]);
 }
 
 }

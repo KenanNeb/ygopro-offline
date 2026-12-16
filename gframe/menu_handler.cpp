@@ -35,6 +35,8 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 		}
 		if(mainGame->OnAvatarEditorEvent(event))
 			return true;
+		if(mainGame->OnCompanionEditorEvent(event))
+			return true;
 		switch(event.GUIEvent.EventType) {
 		case irr::gui::EGET_BUTTON_CLICKED: {
 			if(id < 110)

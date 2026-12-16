@@ -41,6 +41,8 @@ public:
 	// rank badge textures/ranks/..., rank 1..21; null when missing or rank < 1
 	irr::video::ITexture* GetRank(int rank);
 	irr::video::IImage* GetImage(int code, irr::s32 targetWidth = 0, irr::s32 targetHeight = 0);
+	// true when expansions/pics/<code>.jpg or pics/<code>.jpg is there
+	bool GetImageExists(int code);
 	irr::video::ITexture* GetTexture(int code, irr::s32 width, irr::s32 height);
 	irr::video::ITexture* GetTexture(int code, bool fit = false);
 	irr::video::ITexture* GetBigPicture(int code, float zoom);

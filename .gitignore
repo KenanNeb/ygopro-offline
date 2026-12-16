@@ -50,3 +50,4 @@ __pycache__/
 /serverlist.txt
 /tools/tests/server_list_test
 /tools/script_check/clowncrew_test
+/tools/tests/companion_test
