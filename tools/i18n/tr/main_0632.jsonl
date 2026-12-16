@@ -1,0 +1,40 @@
+{"id": 100100091, "desc": "1 \"Gate Blocker\" Kurban ederek bu kartı (elinden) Özel Çağırabilirsin. Rakibin \"Speed World\" efektiyle Hız Sayacı kazanamaz."}
+{"id": 100100102, "desc": "4 Hız Sayacını kaldır; 2 kart çek, sonra elinden 1 kartı Mezarlığa gönder.\n\n(Bu kart asla bir \"Angel\" kartı olarak sayılmaz.)"}
+{"id": 100100104, "desc": "8 Hız Sayacını kaldır; sahadaki tüm canavarları yok et ve her oyuncuya, Mezarlığa gönderilen yok edilmiş canavarlarının her biri için 300 hasar ver."}
+{"id": 100100105, "desc": "3 Hız Sayacını kaldır ve elinden 1 kartı Mezarlığa gönder; 1 kart çek. Bu tur boyunca rakibin hiç canavar Özel Çağıramaz.\n\n(Bu kart her zaman bir \"Rose\" kartı olarak sayılır.)"}
+{"id": 100100106, "desc": "1 Hız Sayacını kaldır. Kontrol ettiğin hedef canavar, Bitiş Aşamasına kadar sahip olduğun her Hız Sayacı x200 ATK kazanır."}
+{"id": 100100108, "desc": "Rakibinin sonraki 2 turu boyunca, rakibin Bekleme Aşamalarında Hız Sayacı koyamaz."}
+{"id": 100100109, "desc": "4 veya daha fazla Hız Sayacın varken: Bir sonraki turunun Bekleme Aşamasına kadar, kontrol ettiğin kartlar rakibinin Büyü/Tuzak Kartlarının efektleriyle yok edilemez."}
+{"id": 100100110, "desc": "1 Hız Sayacını kaldır, sonra kontrol ettiğin 1 canavarı hedef al; Bitiş Aşamasına kadar 1000 ATK kazanır."}
+{"id": 100100111, "desc": "Kontrol ettiğin 1 canavarı hedef almak için 2 Hız Sayacını kaldır; rakibine onun ATK'sının yarısı kadar hasar ver."}
+{"id": 100100112, "desc": "12 Hız Sayacın varken ve rakibinin 5 veya daha az Hız Sayacı varken: 2 kart çek."}
+{"id": 100100113, "desc": "2 veya daha fazla Hız Sayacın varken: Rakibinin 6 Hız Sayacını kaldır."}
+{"id": 100100116, "desc": "2 Hız Sayacını kaldır; Mezarlığından bu tur yok edilmiş 1 canavarı Saldırı Pozisyonunda Özel Çağır, ancak ATK'sı 0 olur."}
+{"id": 100100120, "desc": "5 veya daha fazla Hız Sayacın varken: 2 Hız Sayacını kaldır, sonra kontrol ettiğin 1 canavarı hedef al; ATK'sını iki katına çıkar, ancak doğrudan saldıramaz ve Bitiş Aşamanda yok edilir."}
+{"id": 100100124, "desc": "3 veya daha fazla Hız Sayacın varken: Rakibinin kontrol ettiği 1 canavarın ATK'sını yarıya indir ve bunu yaparsan, kaybedilen ATK kadar LP kazan."}
+{"id": 100100125, "desc": "2 veya daha fazla Hız Sayacın varken: Kontrol ettiğin 1 canavarı hedef al; rakibine onun ATK'sının yarısı kadar hasar ver. Bu tur saldıramaz."}
+{"id": 100100126, "desc": "Bu kartın aktifleştirildiği tur boyunca, rakibine verdiğin her 300 puanlık hasar için rakibinin 1 Hız Sayacını kaldır."}
+{"id": 100100128, "desc": "2 Hız Sayacını kaldır; Mezarlığından Seviyesi 2 veya daha düşük 1 canavarı Özel Çağır. Bitiş Aşamasında onu yok et."}
+{"id": 100100129, "desc": "2 veya daha fazla Hız Sayacın varken: Büyü & Tuzak Bölgendeki 1 başka kartı hedef al; onu yok et. Sonra, rakibinin kontrol ettiği tüm canavarların savaş pozisyonlarını değiştir."}
+{"id": 100100132, "desc": "4 veya daha fazla Hız Sayacın varsa: Rakibine 1000 hasar ver. Bekleme Aşamanda, bu kart Mezarlığındaysa: 3 Hız Sayacını kaldırabilirsin; bu kartı Mezarlığından eline ekle."}
+{"id": 100100133, "desc": "8 Hız Sayacını kaldırabilirsin; Ekstra Destendeki Seviyesi 8 veya daha düşük 1 Senkro canavarı seç. Mezarlığındaki, toplam Seviyesi o Senkro canavarın Seviyesine eşit olan 1 Tuner canavarı ve 1 Tuner olmayan canavarı sürgün et ve onu Özel Çağır. Bitiş Aşamasında onu sürgün et."}
+{"id": 100100150, "desc": "Rakibin bir \"Speed Spell\" Büyü Kartı aktifleştirdiğinde: 6 Hız Sayacı kazan."}
+{"id": 100100151, "desc": "Hız Sayaçların rakibininkileri aştığında aşağıdaki efektler aktifleşir:\n● Rakibin turu: Turda bir kez, rakibinin canavarlarının saldırısını geçersiz kılabilirsin.\n● Senin turun: Turda bir kez, rakibine Hız Sayaçları arasındaki fark × 100 kadar hasar verebilirsin."}
+{"id": 100100152, "desc": "Bekleme Aşamanda, rakibinden daha fazla Hız Sayacın varsa, Hız Sayaçlarının sayısı arasındaki fark x 200 kadar hasar ver. Yalnızca 1 \"Speed Edge\" kontrol edebilirsin."}
+{"id": 100100153, "desc": "Her oyuncunun Bekleme Aşamasında Hız Sayaçlarını 1 artır."}
+{"id": 100100155, "desc": "Rakibin hasar aldığında: Aldığı her 1000 hasar için rakibinin kontrol ettiği 1 Hız Sayacını kaldır."}
+{"id": 100100156, "desc": "Savaş hasarı aldığında: Aldığın her 300 hasar için saha tarafına 1 Hız Sayacı koy."}
+{"id": 100100500, "desc": "Rakibin sahadaki bir canavarı(ları) yok edecek bir Büyü/Tuzak Kartı veya canavar efekti aktifleştirdiğinde (Hasar Adımı hariç), 2 veya daha fazla Hız Sayacın varken: 1500 LP öde; aktivasyonu geçersiz kıl ve bunu yaparsan, onu yok et."}
+{"id": 100100501, "desc": "1 veya daha fazla Hız Sayacın varken: Elindeki tüm kartları Destene ekle ve onu karıştır. Sonra Destene eklediğin kart sayısı kadar kart çek."}
+{"id": 100100502, "desc": "6 Hız Sayacını kaldır; bu turun sonuna kadar şu anda kontrol ettiğin tüm Makine Tipi canavarların ATK'sını iki katına çıkar. Bu turun Bitiş Aşamasında, o canavarları yok et."}
+{"id": 100100503, "desc": "2 Hız Sayacını kaldır, sonra sahadaki 1 Füzyon Canavarını hedef al; o hedefi Ekstra Desteye geri döndür, sonra, o hedefin üzerinde yazan ve Füzyon Çağrısı için kullanılan tüm Füzyon Materyalleri Mezarlığındaysa, hepsini Özel Çağırabilirsin."}
+{"id": 100100504, "desc": "2 Hız Sayacını kaldır; Mezarlığından istediğin sayıda Seviyesi 2 veya daha düşük Psişik Tipi canavarı Özel Çağır. O canavarların toplam Seviyeleri x 300 kadar hasar al."}
+{"id": 100100505, "desc": "2 veya daha fazla Hız Sayacın varken, rakibin Büyü & Tuzak Bölgesinde 3 veya daha fazla kart kontrol ediyorsa: Rakibinin Büyü & Tuzak Bölgesindeki 1 kartı yok et."}
+{"id": 100100506, "desc": "2 Hız Sayacını kaldır, sonra sahadaki 1 açık canavarı hedef al; o hedefi kapalı Savunma Pozisyonuna çevir."}
+{"id": 100100507, "desc": "2 veya daha fazla Hız Sayacın varken: 500 LP öde, sonra sahadaki 1 açık Büyü/Tuzağı hedef al; o hedefi yok et."}
+{"id": 100100508, "desc": "2 Hız Sayacını kaldır: Yalnızca Zincir Halkası 2 veya üstü olarak aktifleştir; rakibine bu kartın Zincir Halkası numarası çarpı 400 hasar ver. O Zincirde aynı ada sahip birden fazla kart/efekt varsa bu kartı aktifleştiremezsin."}
+{"id": 100100509, "desc": "2 Hız Sayacını kaldır ve 1 açık Kanatlı Hayvan Tipi canavarı Kurban et; Destenden, Kurban edilen canavarın sahadaki Seviyesiyle aynı Seviyeye sahip 1 Kanatlı Hayvan Tipi canavarı Özel Çağır."}
+{"id": 100100510, "desc": "4 Hız Sayacını kaldır; Savunma Pozisyonunda 4 \"Sheep Tokens\" (Hayvan/TOPRAK/Seviye 1/ATK 0/DEF 0) Özel Çağır. Bu Jetonlar bir Kurbanlı Çağrı için Kurban edilemez. Bu kartı aktifleştirdiğin tur başka canavar Çağıramazsın."}
+{"id": 100100511, "desc": "2 veya daha fazla Hız Sayacın varken: Kontrol ettiğin 1 \"Scrap\" canavarını hedef al; Destenden 1 \"Scrap\" canavarını Mezarlığa gönder, sonra 1 kart çek, sonra o canavarı yok et."}
+{"id": 100100512, "desc": "2 Hız Sayacını kaldır, sonra sahadaki 1 açık canavarı hedef al; bu turun sonuna kadar o canavarın orijinal ATK'sı yarıya iner."}
+{"id": 100100513, "desc": "2 Hız Sayacını kaldır; Savunma Pozisyonunda 2 \"Doomsday Tokens\" (İblis/KARANLIK/Seviye 1/ATK 0/DEF 0) Özel Çağır. Bu Jetonlar, bir KARANLIK canavar için olmadıkça, bir Kurbanlı Çağrı için Kurban edilemez. Bu kartı aktifleştirdiğin tur başka canavar Çağıramazsın."}
