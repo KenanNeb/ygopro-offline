@@ -21,5 +21,5 @@ test('language comes from ?lang, then the browser, else az', () => {
 });
 
 test('sound and drag words exist in every language', () => {
-  for (const l of LANGUAGES) for (const k of ['soundOn', 'soundOff', 'dropNo']) assert.ok(strings(l)[k], `${l} ${k}`);
+  for (const l of LANGUAGES) for (const k of ['soundOn', 'soundOff', 'dropNo', 'exitAR']) assert.ok(strings(l)[k], `${l} ${k}`);
 });

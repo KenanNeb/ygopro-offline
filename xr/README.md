@@ -41,6 +41,26 @@ stola toxunun: duel masası ora qoyulur.
 Halqa yalnız düz, üfüqi səthdə (stol, döşəmə) görünür, divarda yox. Telefon dəstəkləyirsə, masa lövbərə
 (anchor) bağlanır və telefon otağı daha yaxşı tanıdıqca yerindən sürüşmür.
 
+## iPhone tətbiqi (ARKit)
+
+iPhone-da Safari WebXR açmır, ona görə `ios/` qovluğunda ayrıca tətbiq var. Oyunun eyni veb versiyası
+(qayda mühərriki də daxil) tətbiqin içində internetsiz işləyir, kameranı və stol tanımanı isə ARKit
+edir: səhifə kameranın şəklinin üstündə şəffaf açılır və masanı ARKit-in lövbərinə bağlayır.
+
+Lazım olanlar: Mac, Xcode və [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+
+1. Qayda mühərrikini qurun (`core/build.sh`, yuxarıda), sonra `cd xr && npm run ios`. Bu, veb versiyanı
+   yığır, `ios/web` qovluğuna köçürür və `ios/YGOProXR.xcodeproj` faylını yaradır.
+2. `ios/YGOProXR.xcodeproj` faylını Xcode-da açın, **Signing & Capabilities** bölməsində öz Apple
+   hesabınızı (Team) seçin, lazım olsa Bundle Identifier-i dəyişin.
+3. iPhone-u kabellə qoşun və **Run** basın. Telefonda **AR-ı aç**, kameraya icazə verin, sarı halqa düz
+   səthdə görünəndə toxunun. **Kameranı bağla** düyməsi adi 3D masaya qaytarır.
+
+Pulsuz Apple hesabı ilə tətbiq öz iPhone-unuza 7 günlük qoyulur, sonra yenidən Xcode-dan qoymaq lazımdır.
+TestFlight və App Store üçün Apple Developer Program (ildə 99 dollar) lazımdır. CI tətbiqi hər dəfə Mac
+maşınında yığır və iPhone simulyatorunda testlərini işlədir; testlərdən biri duel səhifəsini WebKit-də açıb
+qayda mühərrikinin kartları payladığını yoxlayır. Simulyatorda kamera olmadığından AR orada sınanmır.
+
 ## Oflayn paket (internetsiz)
 
 Yığılmış versiya (`npm run build`) bir dəfə HTTPS ünvandan açılanda bütün faylları (kart bazası, skriptlər,

@@ -90,3 +90,57 @@ jobs:
         name: ygopro-xr
         path: xr/dist/
         retention-days: 7
+
+  ios:
+    # The iPhone app: builds it on a Mac and runs its tests in the iPhone simulator, including
+    # one that opens the duel page in WebKit and waits for the rules engine to deal the cards.
+    needs: build-xr
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: xr/ios
+
+    steps:
+    - uses: actions/checkout@v6
+
+    - name: Get the web build
+      uses: actions/download-artifact@v7
+      with:
+        name: ygopro-xr
+        path: xr/ios/web
+
+    - name: Write the Xcode project
+      run: |
+        rm -f web/sw.js
+        test -f web/core/ocgcore.wasm
+        brew install xcodegen
+        xcodegen generate
+
+    - name: Pick an iPhone simulator
+      id: sim
+      run: |
+        id=$(xcrun simctl list devices available -j | python3 -c "
+        import json, sys
+        d = json.load(sys.stdin)['devices']
+        ios = sorted((k for k in d if 'iOS' in k), key=lambda k: [int(x) for x in k.split('iOS-')[1].split('-')])
+        for k in reversed(ios):
+            for dev in d[k]:
+                if dev['name'].startswith('iPhone'):
+                    print(dev['udid']); sys.exit()
+        ")
+        test -n "$id"
+        echo "id=$id" >> "$GITHUB_OUTPUT"
+
+    - name: Build and test
+      run: |
+        set -o pipefail
+        xcodebuild test -project YGOProXR.xcodeproj -scheme YGOProXR \
+          -destination "id=${{ steps.sim.outputs.id }}" \
+          CODE_SIGNING_ALLOWED=NO | tail -n 200
+
+    - name: Build for a real iPhone (unsigned)
+      run: |
+        set -o pipefail
+        xcodebuild build -project YGOProXR.xcodeproj -scheme YGOProXR \
+          -destination 'generic/platform=iOS' \
+          CODE_SIGNING_ALLOWED=NO | tail -n 50

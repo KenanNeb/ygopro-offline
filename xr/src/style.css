@@ -27,3 +27,6 @@ button.big { font-size: 18px; padding: 14px 26px; background: #2d5fb8; }
 #online label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: #cfd3dc; }
 #online input, #online select { font: inherit; font-size: 15px; padding: 7px 8px; color: #fff; background: rgba(40,44,56,.95); border: 1px solid rgba(255,255,255,.25); border-radius: 6px; }
 #online input[type=file] { font-size: 13px; }
+
+/* iPhone app camera: the page is see-through so ARKit's camera picture shows behind the table. */
+html:has(body.native-ar), body.native-ar { background: transparent; }

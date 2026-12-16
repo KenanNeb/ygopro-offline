@@ -25,6 +25,7 @@ import { pickLanguage, strings } from './i18n.js';
 import { isMonster, isTrap } from './cardtypes.js';
 import { snapshot, changes, soundsFor, dropIntent, dropAnswer } from './fx.js';
 import { createSound } from './sound.js';
+import { nativeBridge } from './native.js';
 
 const params = new URLSearchParams(location.search);
 const lang = pickLanguage(location.search, navigator.language);
@@ -34,6 +35,8 @@ const hotseat = params.get('opp') === 'human';
 const online = params.has('online') || params.has('server');
 let rules = false;
 const T = strings(lang);
+// Inside the iPhone app: ARKit from the app instead of WebXR (see native.js and xr/ios).
+const native = nativeBridge();
 document.documentElement.lang = lang;
 
 const TABLE_HEIGHT = 0.74;
@@ -594,6 +597,7 @@ function buttons() {
     out.push({ id: 'lp-up', label: T.lpUp, run: () => report(game.changeLp(viewSide, 500)) });
   }
   if (selected === null && !promptView()) out.push({ id: 'sound', label: sound.muted ? T.soundOff : T.soundOn, on: !sound.muted, run: () => sound.setMuted(!sound.muted) });
+  if (mode === 'ar' && native?.active) out.push({ id: 'exit-ar', label: T.exitAR, run: leaveNativeAR });
   if (mode === 'ar') {
     out.push({ id: 'replace', label: T.replace, run: () => { arPlaced = false; tableRoot.visible = false; dropAnchor(); } });
     out.push({ id: 'smaller', label: T.smaller, run: () => tableRoot.scale.multiplyScalar(0.8) });
@@ -815,7 +819,7 @@ const tablePlane = new THREE.Plane();
 const planeHit = new THREE.Vector3();
 
 function canDrag(uid) {
-  if (uid === undefined || !game) return false;
+  if (uid === undefined || !game || (mode === 'ar' && !arPlaced)) return false;
   const at = game.locate(uid);
   if (!at || at.zone === 'deck' || PILE_ZONES.has(at.zone)) return false;
   const owner = at.zone === 'emz' ? game.card(uid).owner : at.player;
@@ -910,6 +914,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   mouseDrag = null;
   if (drag) controls.enabled = true;
   if (renderer.xr.isPresenting || !downAt || !game) return;
+  if (mode === 'ar' && !arPlaced) { if (Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) <= 6) placeTable(); return; }
   pointerRay(e);
   if (drag && endDrag(drag, pickBelow(drag))) return;
   if (Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
@@ -993,7 +998,7 @@ function dropAnchor() {
 function placeTable() {
   if (!reticle.visible) return;
   const pos = new THREE.Vector3().setFromMatrixPosition(reticle.matrix);
-  renderer.xr.getCamera().getWorldPosition(camWorld);
+  (renderer.xr.isPresenting ? renderer.xr.getCamera() : camera).getWorldPosition(camWorld);
   tableRoot.position.copy(pos);
   // Player 0's side (+z) faces the phone.
   tableRoot.rotation.set(0, Math.atan2(camWorld.x - pos.x, camWorld.z - pos.z) + viewSide * Math.PI, 0);
@@ -1001,7 +1006,8 @@ function placeTable() {
   arPlaced = true;
   reticle.visible = false;
   dropAnchor();
-  if (lastHit?.createAnchor) {
+  if (native?.active) native.place(reticle.matrix.elements);
+  else if (lastHit?.createAnchor) {
     lastHit.createAnchor().then(a => {
       if (arPlaced && !tableAnchor) tableAnchor = a; else a.delete();
     }).catch(() => { /* no anchors here: the mat stays where it was put */ });
@@ -1023,6 +1029,12 @@ arButton.textContent = T.enterAR;
 
 async function setupXrButtons() {
   const xr = navigator.xr;
+  if (native) {
+    vrButton.hidden = true;
+    arButton.hidden = !native.ar;
+    if (!native.ar) { noXr.textContent = T.noXR; noXr.hidden = false; setTimeout(() => { noXr.hidden = true; }, 4000); }
+    return;
+  }
   const [vr, ar] = xr ? await Promise.all([
     xr.isSessionSupported('immersive-vr').catch(() => false),
     xr.isSessionSupported('immersive-ar').catch(() => false),
@@ -1040,7 +1052,7 @@ async function setupXrButtons() {
 hud.addEventListener('beforexrselect', e => e.preventDefault());
 
 vrButton.addEventListener('click', () => enterVR().catch(err => say(String(err.message ?? err))));
-arButton.addEventListener('click', () => enterAR().catch(err => say(String(err.message ?? err))));
+arButton.addEventListener('click', () => (native ? enterNativeAR() : enterAR()).catch(err => say(String(err.message ?? err))));
 
 function showPanel(position) {
   panel.visible = true;
@@ -1087,28 +1099,77 @@ function startSession(session) {
   document.getElementById('start').hidden = true;
   document.getElementById('offline').style.visibility = 'hidden';
   controls.enabled = false;
-  session.addEventListener('end', () => {
-    mode = 'desktop';
-    hitTestSource = null;
-    dropAnchor();
-    lastHit = null;
-    arPanel = false;
-    arPlaced = false;
-    panel.visible = false;
-    for (let i = 0; i < 2; i++) renderer.xr.getController(i).userData.line.visible = false;
-    scene.background = roomBackground;
-    room.visible = true;
-    slab.visible = true;
-    reticle.visible = false;
-    tableRoot.visible = true;
-    tableRoot.scale.setScalar(1);
-    tableRoot.position.set(0, TABLE_HEIGHT, TABLE_Z);
-    tableRoot.rotation.set(0, viewSide * Math.PI, 0);
-    controls.enabled = true;
-    document.getElementById('start').hidden = false;
-    document.getElementById('offline').style.visibility = '';
-    refresh();
-  });
+  session.addEventListener('end', backToDesktop);
+}
+
+// Back to the room after VR, AR or the iPhone app's camera.
+function backToDesktop() {
+  mode = 'desktop';
+  hitTestSource = null;
+  dropAnchor();
+  lastHit = null;
+  arPanel = false;
+  arPlaced = false;
+  panel.visible = false;
+  for (let i = 0; i < 2; i++) renderer.xr.getController(i).userData.line.visible = false;
+  scene.background = roomBackground;
+  room.visible = true;
+  slab.visible = true;
+  reticle.visible = false;
+  tableRoot.visible = true;
+  tableRoot.scale.setScalar(1);
+  tableRoot.position.set(0, TABLE_HEIGHT, TABLE_Z);
+  tableRoot.rotation.set(0, viewSide * Math.PI, 0);
+  controls.enabled = true;
+  document.getElementById('start').hidden = false;
+  document.getElementById('offline').style.visibility = '';
+  document.body.classList.remove('native-ar');
+  camera.matrixAutoUpdate = true;
+  camera.position.set(0, 1.28, 0.2);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  controls.update();
+  refresh();
+}
+
+// iPhone app: the app opens the camera and ARKit; the page turns see-through over it.
+async function enterNativeAR() {
+  native.start();
+  mode = 'ar';
+  arPlaced = false;
+  document.getElementById('start').hidden = true;
+  document.getElementById('offline').style.visibility = 'hidden';
+  document.body.classList.add('native-ar');
+  controls.enabled = false;
+  camera.matrixAutoUpdate = false;
+  scene.background = null;
+  room.visible = false;
+  slab.visible = false;
+  tableRoot.visible = false;
+  tableRoot.scale.setScalar(1);
+  refresh();
+}
+
+function leaveNativeAR() {
+  native.stop();
+  backToDesktop();
+}
+
+// Puts the page's camera where the phone is and shows where the mat would go.
+function followNativeFrame() {
+  const f = native.frame;
+  if (!f) { reticle.visible = false; return; }
+  camera.matrix.fromArray(f.camera);
+  camera.matrix.decompose(camera.position, camera.quaternion, camera.scale);
+  camera.matrixWorldNeedsUpdate = true;
+  camera.projectionMatrix.fromArray(f.projection);
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+  if (!arPlaced) {
+    reticle.visible = !!f.hit;
+    if (f.hit) reticle.matrix.fromArray(f.hit);
+  } else if (f.anchor) {
+    tableRoot.position.set(f.anchor[12], f.anchor[13], f.anchor[14]);
+  }
 }
 
 // ---------- loop ----------
@@ -1124,6 +1185,7 @@ renderer.setAnimationLoop((time, frame) => {
   last = time;
   const k = 1 - Math.exp(-dt * 12);
   stepEffects(dt, k);
+  if (native?.active) followNativeFrame();
   for (const c of dragControllers) if (c.userData.drag) dragAlongRay(c);
   if (frame && hitTestSource && !arPlaced) {
     // Only level surfaces (a table top or the floor) take the mat, not walls.
@@ -1183,8 +1245,9 @@ async function main() {
   refresh();
   setupXrButtons();
   addFigures();
+  native?.ready({ rules, cards: cardInfo.size, placed: game.placements().length });
 }
-main().catch(err => say(String(err)));
+main().catch(err => { say(String(err)); native?.ready({ rules: false, error: String(err) }); });
 
 // ---------- online duel ----------
 function setupOnline(decks) {

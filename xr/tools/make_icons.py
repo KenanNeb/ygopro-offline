@@ -50,3 +50,9 @@ for size in (180, 192, 512):
     icon(size).save(OUT / f'icon-{size}.png', optimize=True)
 icon(512, maskable=True).save(OUT / 'maskable-512.png', optimize=True)
 print('icons written to', OUT)
+
+# The iPhone app's icon: iOS rounds the corners itself, so it is the full-bleed square.
+IOS = OUT.parent.parent / 'ios' / 'YGOProXR' / 'Assets.xcassets' / 'AppIcon.appiconset'
+if IOS.is_dir():
+    icon(1024, maskable=True).save(IOS / 'icon-1024.png', optimize=True)
+    print('iPhone icon written to', IOS)
