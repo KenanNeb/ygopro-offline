@@ -1,0 +1,40 @@
+{"id": 150000009, "desc": "Savaş Aşamasını bitir."}
+{"id": 150000010, "desc": "Rakibine, elindeki kart sayısı ile rakibininki arasındaki fark x 300 kadar hasar ver."}
+{"id": 150000011, "desc": "Savaş Aşamasını bitir."}
+{"id": 150000012, "desc": "Sahadaki 1 açık canavarı hedef al; bu tur her Savaş Aşaması sırasında ATK'sı mevcut ATK'sının iki katı olur."}
+{"id": 150000013, "desc": "Kontrol ettiğin 1 açık canavarı hedef al; 900 ATK kaybeder."}
+{"id": 150000014, "desc": "Rakibinin bir canavarı savaşta yok edildiğinde: Rakibine yok edilen canavarın orijinal ATK'sının yarısı kadar hasar ver."}
+{"id": 150000015, "desc": "Kontrol ettiğin 1 açık canavarı hedef al; bu tur rakibinin Büyü/Tuzak efektlerinden etkilenmez, ayrıca savaşta yok edilemez."}
+{"id": 150000016, "desc": "Rakibinin kontrol ettiği 1 açık Saldırı Pozisyonundaki canavarı hedef al; o hedefi açık Savunma Pozisyonuna çevir."}
+{"id": 150000017, "desc": "Rakibin çekmek dışında eline bir kart(lar) eklediğinde: O kart(lar)ı göster ve bir Büyü Kartıysa, o kart(lar)ı yok et. Rakibin bu kartın aktivasyonuna yanıt olarak Büyü/Tuzak Kartı aktifleştiremez."}
+{"id": 150000018, "desc": "Rakibinin elindeki tüm Aksiyon Kartlarını yok et, ayrıca bu kart çözüldükten sonra bu turun geri kalanında, bir oyuncu eline her Aksiyon Kartı eklediğinde, o Aksiyon Kartını yok et."}
+{"id": 150000019, "desc": "600 hasar alırsın."}
+{"id": 150000020, "desc": "Savaş hasarı alacaksan: Onu 0'a düşür."}
+{"id": 150000021, "desc": "2000 veya daha fazla savaş hasarı aldığında: 2 kart çek."}
+{"id": 150000022, "desc": "Bu efektlerden 1'ini aktifleştir.\n● Mezarlığındaki 1 Aksiyon Büyü Kartını hedef al; o hedefin efektlerini aktifleştir.\n● Bu kartı yok et."}
+{"id": 150000023, "desc": "500 LP kazan."}
+{"id": 150000024, "desc": "Bir canavar saldırı ilan ettiğinde: O canavarı hedef al; saldırıyı geçersiz kıl."}
+{"id": 150000025, "desc": "Sahadaki 1 açık canavarı hedef al; yalnızca Savaş Aşaması sırasında 1000 ATK kazanır."}
+{"id": 150000026, "desc": "Rakibine 600 hasar ver."}
+{"id": 150000027, "desc": "Rakibine 200 hasar ver."}
+{"id": 150000028, "desc": "Rakibinin kontrol ettiği 1 açık canavarı hedef al; 400 ATK kaybeder."}
+{"id": 150000029, "desc": "Hasar verecek bir kart veya efekt aktifleştirildiğinde: Hiçbir oyuncu o efektten hasar almaz."}
+{"id": 150000030, "desc": "Kontrol ettiğin 1 açık canavarı hedef al; bu turun sonuna kadar 400 ATK kazanır. Ayrıca, bu tur, savaşta her Savunma Pozisyonundaki canavarı yok ettiğinde: Rakibine yok edilen canavarın DEF'i kadar hasar ver."}
+{"id": 150000031, "desc": "Bu tur, rakibinin bir canavarının ilan ettiği her saldırı geçersiz kılınır."}
+{"id": 150000032, "desc": "Bu turun geri kalanında bu efekti uygula. Rakibin, kontrol ettiğin tam olarak 1 canavarı (ve başka hiçbir kartı) hedef alan bir kart veya efekt her aktifleştirdiğinde: Uygun bir hedef olabilecek, kontrol ettiğin başka bir canavarı hedef alabilirsin; o kart/efekt artık yeni hedefi hedef alır."}
+{"id": 150000033, "desc": "Sahadaki 1 açık canavarı hedef al; o hedef bu turun sonuna kadar 1000 ATK kazanır."}
+{"id": 150000034, "desc": "Bu turun geri kalanı için bu efektlerden 1'ini aktifleştir;\n● Turda bir kez, bir Normal veya Özel Çağrıyı geçersiz kılacak bir efekt çözüldüğünde, o efekti geçersiz kıl.\n● Turda bir kez, bir canavarı(ları) yok edecek bir efekt çözüldüğünde, o efekti geçersiz kıl."}
+{"id": 150000035, "desc": "Sahadaki tüm Saldırı Pozisyonundaki canavarları Savunma Pozisyonuna çevir. Bu efektle Savunma Pozisyonuna çevrilen her canavar bu turun sonunda Saldırı Pozisyonuna çevrilir."}
+{"id": 150000036, "desc": "Kontrol ettiğin 1 açık canavarı hedef al; bu tur, o hedef kontrol ettiğin diğer canavarların sayısı kadar saldırabilir, ancak kontrol ettiğin diğer canavarlar bu tur saldıramaz."}
+{"id": 150000037, "desc": "Kontrol ettiğin 1 canavarı hedef al; bu tur, rakibinin kart efektleriyle hedef alınamaz, ayrıca diğer kart efektlerinden etkilenmez."}
+{"id": 150000038, "desc": "Kontrol ettiğin 1 canavarı hedef al; 400 ATK kaybeder."}
+{"id": 150000039, "desc": "Rakibin elinden 1 Aksiyon Kartını Mezarlığa gönderene kadar kart çekemez."}
+{"id": 150000040, "desc": "800 hasar alırsın."}
+{"id": 150000041, "desc": "Kontrol ettiğin tüm kartları Desteye karıştır."}
+{"id": 150000042, "desc": "Sahadaki bir canavar savaşırsa: O canavarı hedef al; o savaşta yok edilemez, ayrıca her savaş hasarı yarıya iner."}
+{"id": 150000043, "desc": "Bu kartın efekti, bu tur aktifleştirilen 1 Aksiyon Kartının efektiyle aynı olur."}
+{"id": 150000044, "desc": "Sahadaki 1 canavarı hedef al; bu tur kart efektleriyle yok edilemez."}
+{"id": 150000045, "desc": "Kontrol ettiğin 1 canavarı hedef al; o hedefi ele geri döndür ve bunu yaparsan, elinden Seviyesi 4 veya daha düşük 1 canavarı Özel Çağır."}
+{"id": 150000046, "desc": "Kontrol ettiğin 1 açık canavarı hedef al; bu tur 700 ATK kazanır."}
+{"id": 150000047, "desc": "Rakibin bir Aksiyon Büyü Kartı aktifleştirdiğinde: Aktivasyonu geçersiz kıl ve bunu yaparsan, onu yok et."}
+{"id": 150000048, "desc": "Sahadaki 1 açık canavarı hedef al; yalnızca Savaş Aşaması sırasında 500 ATK kazanır, ayrıca saldırısı geçersiz kılınamaz."}
