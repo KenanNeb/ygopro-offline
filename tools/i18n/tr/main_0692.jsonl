@@ -1,0 +1,40 @@
+{"id": 511000156, "desc": "Bu kart sahadan ayrılırsa: Sahadaki her kart için rakibine 300 hasar ver."}
+{"id": 511000178, "desc": "Bu kart bir \"Necro Wall Token\" olarak kullanılabilir.\n\n*Başka bir Jeton için kullanılırsa, o Jetonun Tipini/Niteliğini/Seviyesini/ATK'sini/DEF'ini uygula."}
+{"id": 511000181, "desc": "Rakibinin kontrol ettiği Savunma Pozisyonundaki tüm Makine Tipi canavarları Saldırı Pozisyonuna çevir. (Bu sırada Çevirme Efektleri aktifleşmez.) Rakibinin bir sonraki turunun sonuna kadar o canavarlar savaş pozisyonlarını değiştiremez, saldırı ilan edemez veya efektlerini aktifleştiremez."}
+{"id": 511000185, "desc": "Hasar hesaplaması sırasında, savaş hasarı alacağın zaman: Bu kartı aktifleştir; hiçbir oyuncu bu savaştan savaş hasarı almaz. Bu kart sahadan ayrılırsa: Her iki oyuncuya da bu kartın aktifleştirilmesi sırasında alacağın savaş hasarı miktarı kadar hasar ver."}
+{"id": 511000189, "desc": "Bu kart, Rank 4 bir Xyz Canavarının Xyz Çağrısı için Xyz Materyali olarak kullanılabilir."}
+{"id": 511000190, "desc": "Kontrol ettiğin 1 canavarı hedef al; bu tur her Savaş Aşaması sırasında ikinci bir saldırı yapabilir, ayrıca rakibinin kontrol ettiği 1 canavar 1000 ATK kaybeder."}
+{"id": 511000197, "desc": "Kuşanılan canavar Savunma Pozisyonundaki bir canavara saldırırsa, rakibine yarı delici savaş hasarı ver ve verilen savaş hasarı kadar LP kazan."}
+{"id": 511000203, "desc": "Bir canavar başka bir canavarla savaştığında: Yalnızca bu Savaş Aşaması sırasında, o iki canavarın ATK'sini yarıya indir, ayrıca o savaşla yok edilemezler."}
+{"id": 511000204, "desc": "2 kart çek. Bu kartı aktifleştirdiğin tur başka Büyü Kartı aktifleştiremez veya kart Kapalı Koyamazsın."}
+{"id": 511000205, "desc": "Yalnızca rakibin canavar kontrol ediyorsa ve bunlar arasında Özel Çağrılmış bir canavar varsa: 2 kart çek."}
+{"id": 511000206, "desc": "Rakibinin kontrol ettiği tüm canavarların toplam Seviyesi, kontrol ettiğin tüm canavarların toplam Seviyesinden azsa, rakibinin canavarları saldırı ilan edemez."}
+{"id": 511000207, "desc": "Mezarlığındaki 3 Büyüyü sürgün et; 2 kart çek."}
+{"id": 511000219, "desc": "Yalnızca \"Gradius\" kartına kuşandır. Rakibin Savunma Pozisyonundaki bir canavarına saldırırsa, yalnızca hasar hesaplaması sırasında ATK'si o canavarın DEF'i +100 olur."}
+{"id": 511000222, "desc": "Bu kart bir \"Spirit Token\" olarak kullanılabilir.\n\n*Başka bir Jeton için kullanılırsa, o Jetonun Tipini/Niteliğini/Seviyesini/ATK'sini/DEF'ini uygula."}
+{"id": 511000225, "desc": "Kontrol ettiğin bir \"Number\" Xyz Canavarı yok edilip Mezarlığa gönderildiğinde: Mezarlıktaki o canavarı hedef al; Ekstra Destenden, Mezarlıktaki o canavardan daha düşük Ranka sahip 1 Xyz Canavarını, onu Xyz Materyali olarak kullanarak Özel Çağır. (Bu Özel Çağrı Xyz Çağrısı olarak kabul edilir.)"}
+{"id": 511000227, "desc": "Rakibin savaş hasarı aldığında bu kartı aktifleştir. Bu kart aktifleştirildikten sonraki ilk Bekleme Aşaman sırasında: Bu kartı Mezarlığa gönderebilirsin; rakibine o savaş hasarı kadar hasar ver."}
+{"id": 511000237, "desc": "Bir oyuncu 1000 Yaşam Puanı öderse, Ra rakibin sahasındaki tüm canavarları ATK veya DEF'lerinden bağımsız olarak hızla yakıp kül eder. Bu formdayken Ra'ya yapılan hiçbir saldırı işe yaramaz."}
+{"id": 511000244, "desc": "Mezarlıktan aktifleştirilmelidir. Elinde veya Mezarlığında 5 farklı \"Forbidden One\" kartı varken: Elindeki tüm \"Forbidden One\" kartlarını (varsa) göster; Mezarlığındaki tüm \"Forbidden One\" kartlarını Destene geri döndür, ayrıca elinden 2 \"Forbidden One\" kartını Mezarlığa gönder ve elinden veya Destenden 1 \"Exodius the Ultimate Forbidden Lord\" Özel Çağır. Bu kart Mezarlıktayken ve bir \"Exodius the Ultimate Forbidden Lord\" kontrol ediyorsan, \"Exodius the Ultimate Forbidden Lord\" efekti dışında bir kart efektiyle \"Forbidden One\" kart(lar)ı Mezarlığa gönderildiğinde, onları Desteye geri döndür."}
+{"id": 511000266, "desc": "Mezarlıkta aktifleşen kartların efektlerini geçersiz kıl. Bu kart yok edildiğinde: Onu yok eden oyuncuya 500 hasar ver."}
+{"id": 511000267, "desc": "Sahadaki \"Curse of Thorns\" kartını Kurban et; Destenden 1 \"Thorn Princess\" Özel Çağır."}
+{"id": 511000268, "desc": "Normal Çağrılamaz/Kapalı Koyulamaz. \"100-Year Awakening\" ile Özel Çağrılmalıdır ve başka yollarla Özel Çağrılamaz. Bu kart Özel Çağrılırsa: Rakibinin kontrol ettiği 1 canavarı hedef al; kontrolünü al."}
+{"id": 511000269, "desc": "Bu tur bir Büyü/Tuzak yok edildiyse: Yok edilen kart(lar)ın sahib(ler)ine 1000 hasar ver."}
+{"id": 511000272, "desc": "Kontrol ettiğin, bir Kuşanma Büyüsü kuşanmış Savaşçı Tipi bir canavar saldırırken rakibin bir Büyü/Tuzak Kartı aktifleştirdiğinde: Aktifleştirmesini geçersiz kıl ve kılarsan, onu yok et."}
+{"id": 511000280, "desc": "Kuşanılan canavarın efektiyle verilen her türlü efekt hasarını ikiye katla."}
+{"id": 511000281, "desc": "Bir oyuncu saldırı ilan ettiğinde: Rakibi o saldırıyı geçersiz kılabilir. Her oyuncu bu efekti turda, Büyü ve Tuzak Bölgesindeki Kapalı Konmuş kart sayısı kadar aktifleştirebilir."}
+{"id": 511000285, "desc": "\"Metal Reflect Slime\" + \"Revival Jam\"\nBu kartın adı sahadayken \"Revival Jam\" olur. ATK/DEF'i, Füzyon Çağrısı için kullanılan \"Metal Reflect Slime\" kartının DEF'ine eşit olur. Bu kart savaşla yok edilip Mezarlığa gönderildiğinde: Önceki kontrolcüsü onu kendi saha tarafına açık Savunma Pozisyonunda Özel Çağırabilir."}
+{"id": 511000290, "desc": "Savaş hasarı aldığın bir turun Bitiş Aşaması sırasında: Bu kartı elinden Özel Çağırabilirsin. Bu kart doğrudan saldırıyla rakibine Savaş Hasarı verirse: Bu açık kartı Mezarlığa gönderebilirsin; Mezarlığından 1 \"Dark World\" kartını eline ekle."}
+{"id": 511000297, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: Kontrol ettiğin 1 canavarı hedef al; Bitiş Aşamasına kadar ATK'si 0 olur ve savaşla yok edilemez."}
+{"id": 511000298, "desc": "Şu anda kontrol ettiğin tüm Makine Tipi canavarların Seviyelerini 1 artır."}
+{"id": 511000303, "desc": "Bir kart efektinden hasar alacağın zaman, bir \"Photon\" canavarı kontrol ediyorsan: O efektten hasar almazsın."}
+{"id": 511000304, "desc": "Yalnızca bir \"Photon\" canavarına kuşandır. Turda bir kez: Kontrol ettiğin 1 Xyz Canavarını hedef alabilirsin; tüm Xyz Materyallerini ayır ve Bitiş Aşamasına kadar kuşanılan canavar o hedefin Rankı x 200 ATK kazanır. Kuşanılan canavar, bu efekti aktifleştirdiğin tur doğrudan saldırabilir."}
+{"id": 511000305, "desc": "Savaş Aşaman sırasında, kontrol ettiğin bir canavar rakibin bir canavarıyla savaşırken rakibine savaş hasarı verdiğinde ancak o canavarı savaşla yok etmediğinde: Rakibine 1000 hasar ver, ardından 1 kart çek."}
+{"id": 511000316, "desc": "Canavar(lar) Özel Çağrıldığında: O canavarlardan 1 tanesini yok et."}
+{"id": 511000317, "desc": "\"HERO\" canavarın bu tur yok edildiyse ve LP'n 0 olursa: 100 LP kazan."}
+{"id": 511000337, "desc": "Seviye 4 veya daha düşük bir Ejderha Tipi canavar yok edildiğinde: Destenden 1 Seviye 4 veya daha düşük Ejderha Tipi canavar Özel Çağırabilirsin."}
+{"id": 511000338, "desc": "Kontrol ettiğin bir Ejderha Tipi canavar yok edildiğinde: Elinden aynı Seviyeye sahip 1 Ejderha Tipi canavar Özel Çağır."}
+{"id": 511000339, "desc": "Elinden 1 Seviye 4 veya daha düşük Ejderha Tipi canavar Özel Çağır."}
+{"id": 511000340, "desc": "Kontrol ettiğin 1 Ejderha Tipi canavarı hedef al; onu ele geri döndür ve döndürürsen, elinden aynı Seviyede 1 Ejderha Tipi canavar Özel Çağır, ancak bu tur saldıramaz.\n\n(Bu kart asla bir \"Shining\" kartı olarak kabul edilmez.)"}
+{"id": 511000341, "desc": "1 Ejderha Tipi canavarı Kurban et; elinden, Kurban edilen canavardan 1 Seviye yüksek 1 Ejderha Tipi canavar Özel Çağır."}
+{"id": 511000342, "desc": "Bir Ejderha Tipi canavar kontrol ederken rakibin bir Büyü/Tuzak Kartı aktifleştirdiğinde: Aktifleştirmesini geçersiz kıl ve kılarsan, onu yok et."}
