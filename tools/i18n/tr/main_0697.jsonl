@@ -1,0 +1,40 @@
+{"id": 511000723, "desc": "Bu kartı Seviye 5 veya daha yüksek bir canavara kuşandır. Rakibin, kuşanılan canavarınkinden yüksek Seviyeye sahip canavar kontrol etmediği sürece, kuşanılan canavar kartlar veya efektlerle hedef alınamaz. Kuşanılan canavar, Seviyesi kuşanılan canavarınkinden düşük olan bir canavar tarafından saldırı hedefi olarak hedef alındığında, saldıran canavarı yok et."}
+{"id": 511000724, "desc": "Bu tur bir kart efektiyle yok edilen her kart için rakibine 500 hasar ver."}
+{"id": 511000727, "desc": "Sahadaki 1 canavarı hedef al; ATK'si 0 olur, ayrıca saldırı ilan edemez veya saldırı için hedef alınamaz, ancak bu, rakiplerinin onların sahibine doğrudan saldırmasını engellemez."}
+{"id": 511000728, "desc": "Sahadaki bir canavarın Seviyesini 0 ile 8 arasında bir sayıya değiştir."}
+{"id": 511000729, "desc": "Yalnızca Savaş Aşaması sırasında aktifleştir.\nSahadaki tüm canavarlar Saldırı Pozisyonuna çevrilir, ayrıca Savaş Aşamasının sonuna kadar savaş pozisyonlarını değiştiremezler, mümkünse saldırmak zorundadırlar ve saldırıları geçersiz kılınamaz."}
+{"id": 511000730, "desc": "Rakibin bir canavar Çağırdığında ve sen hiç canavar kontrol etmiyorsan: O canavarın bir kopyasını saha tarafına Özel Çağır."}
+{"id": 511000731, "desc": "Kuşanılan canavar 500 ATK kazanır. Kuşanılan canavar Savunma Pozisyonundaki bir canavara saldırırsa, rakibine delici savaş hasarı ver."}
+{"id": 511000732, "desc": "Sahadaki tüm açık canavarlar, Bitiş Aşamasına kadar, sahadaki aynı Tipe sahip diğer her canavar için 500 ATK kazanır."}
+{"id": 511000734, "desc": "Turda bir kez, Bitiş Aşaman sırasında: Destenden 1 Seviye 4 veya daha düşük Sürüngen Tipi canavarı rakibinin saha tarafına Özel Çağırabilirsin.\n\n(Bu kart her zaman bir \"Earth\" kartı olarak kabul edilir.)"}
+{"id": 511000740, "desc": "Bu kartı Senkro Materyali olarak kullanan bir Senkro Canavar savaşla yok edilemez."}
+{"id": 511000742, "desc": "Elinden 1 veya daha fazla \"Junk\" kartını Mezarlığa göndererek bu kartı (elinden) Özel Çağırabilirsin."}
+{"id": 511000744, "desc": "Bu efekt çözüldükten hemen sonra, yalnızca kontrol ettiğin Tuner canavarlarını ve rakibinin kontrol ettiği ve/veya Mezarlığındaki Seviye 6 veya daha yüksek Senkro Canavarları kullanarak 1 Senkro Canavarı Senkro Çağır. (O canavarların (Seviyesi olanların) hepsini Seviye 2 canavar olarak kabul et.)"}
+{"id": 511000745, "desc": "Turda bir kez, bu kart yok edilecekse, bunun yerine onu yok etmemeyi seçebilirsin. Bu kart yok edilecekken yok edilmediyse, kuşanılan canavarın ATK'sini ikiye katla."}
+{"id": 511000746, "desc": "Kuşanılan canavarın kontrolcüsü, rakibi yerine savaş hasarı alır."}
+{"id": 511000747, "desc": "Rakibine 1 Savaşçı Tipi canavarın Seviyesi x100 kadar hasar ver. Bu efekti aktifleştirdiğin tur Savaş Aşamanı gerçekleştiremezsin."}
+{"id": 511000750, "desc": "Elinden 1 Seviye 4 veya daha düşük Savaşçı Tipi canavar Özel Çağır."}
+{"id": 511000751, "desc": "Kuşanılan canavar 800 ATK kazanır. Bu kartı Mezarlığından sürgün edebilirsin; herhangi bir oyuncunun Mezarlığından 1 kartı eline ekle."}
+{"id": 511000752, "desc": "Bu kart elinden Mezarlığa gönderildiğinde, 2 kart çek."}
+{"id": 511000753, "desc": "Kontrol ettiğin her \"Junk\" canavarı için rakibine 500 Hasar ver."}
+{"id": 511000755, "desc": "Senkro Canavar(lar)ı Mezarlıktan rakibinin sahasına Özel Çağrıldığında: Mezarlığındaki 1 Senkro Canavarı hedef al; onu Özel Çağır."}
+{"id": 511000756, "desc": "Kuşanılan canavar 500 ATK kaybeder. Bu kart yok edilirse, rakibine 800 hasar ver."}
+{"id": 511000757, "desc": "Bir canavar Özel Çağrıldığında: Elinden 1 Seviye 4 veya daha düşük ATEŞ canavarı Özel Çağır."}
+{"id": 511000758, "desc": "Kuşanılan canavar 700 ATK kaybeder ve Seviyesi 1 azalır."}
+{"id": 511000759, "desc": "Bu tur rakibinin saha tarafına bir canavar Özel Çağrıldıysa: Bu efekt çözüldükten hemen sonra, yalnızca Seviye 1 Tuner canavarı olarak kabul edilen bu kartı ve kontrol ettiğin canavarları kullanarak 1 Senkro Canavarı Senkro Çağır."}
+{"id": 511000764, "desc": "Her iki oyuncunun LP'si de 1000 veya daha azsa: Her iki oyuncu da elindeki tüm kartları Mezarlığa gönderir."}
+{"id": 511000773, "desc": "Rakibin bir canavar Özel Çağırdığında: O canavar(lar)dan 1 tanesinin kontrolünü al. Rakibin o canavarın kontrolünü aldığında bu kartı yok et. Bu kart sahadan ayrıldığında, o canavarın kontrolü rakibine geçer."}
+{"id": 511000775, "desc": "Bu tur yok edilen tüm \"Blackwing\" canavarlarını Özel Çağır, ardından kontrol ettiğin 1 \"Blackwing\" canavarını seç ve kontrol ettiğin diğer tüm \"Blackwing\" canavarlarını ona kuşandır ve kuşandırırsan, bu efektle kuşandırılan her kart için 500 ATK kazanır."}
+{"id": 511000776, "desc": "Bir Senkro Canavar başka bir Senkro Canavara saldırdığında: Rakibinin savaşan canavarının ATK/DEF'ini değiştir."}
+{"id": 511000777, "desc": "Hasar Adımının sonunda, kontrol ettiğin bir canavar rakibin bir canavarına saldırdıysa: Elinden 1 \"Blackwing\" kartını Mezarlığa gönder; kontrol ettiğin o canavar arka arkaya rakibin bir canavarına tekrar saldırabilir ve saldırırsa, Hasar Adımının sonuna kadar saldırı hedefinin efektlerini geçersiz kıl."}
+{"id": 511000778, "desc": "Bu kartı kontrol ettiğin bir canavara kuşandır. Kuşanılan canavar kart efektleriyle yok edilemez. Kuşanılan canavar savaşla yok edilecekken, bunun yerine bu açık kartı Mezarlığa gönderebilirsin."}
+{"id": 511000779, "desc": "Hız Sayaçlarından 7 tanesini kaldırabilirsin; bu tur kontrol ettiğin kartlar savaşla veya kart efektleriyle yok edilemez. Ayrıca, rakibinin kontrol ettiği bir kart bir kart efektiyle her yok edildiğinde, yok edilen her kart için rakibine 300 hasar ver."}
+{"id": 511000784, "desc": "3 kart çek, ardından tüm Desteni Mezarlığa gönder."}
+{"id": 511000786, "desc": "Sahada açık bir Alan Büyü Kartı varken: Herhangi bir oyuncunun Mezarlığından 1 Tuzak Kartı aktifleştir."}
+{"id": 511000789, "desc": "Sahadaki 1 kartı sürgün et."}
+{"id": 511000791, "desc": "Rakibin sana doğrudan saldırdığında: Sahadaki 1 kartı yok et, ayrıca elinden 1 \"Infernity\" canavarını Özel Çağır."}
+{"id": 511000792, "desc": "Elinde hiç kart yokken bir canavar saldırı ilan ettiğinde: O saldırıyı geçersiz kılabilirsin."}
+{"id": 511000793, "desc": "Mezarlıktan aktifleştirilmelidir. Bu kart Mezarlığındayken, elinde ve saha tarafında hiç kart yokken LP'n 0 olursa: Çağırma koşullarını yok sayarak 1 \"Void Ogre Dragon\" Özel Çağır. O yok edildiğinde Düelloyu kaybedersin. Bu kartın efekti dışında Düelloyu kaybedemezsin."}
+{"id": 511000794, "desc": "Bu kart sahadan ayrılırsa: Savaş Aşamasını bitir."}
+{"id": 511000795, "desc": "2 veya daha fazla açık Böcek Tipi canavar kontrol ediyorsan, bu kartı (elinden) Özel Çağırabilirsin."}
+{"id": 511000796, "desc": "Mezarlığındaki her Böcek Tipi canavar için rakibine 200 hasar ver."}
