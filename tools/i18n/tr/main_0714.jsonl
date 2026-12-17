@@ -1,0 +1,40 @@
+{"id": 511002187, "desc": "Elindeki 1 \"Ice Doll\" kartını göster; senin saha tarafına 1 \"Ice Doll\" yerleştir.\nYA DA\nDestenden 1 \"Ice Doll\" Özel Çağır."}
+{"id": 511002189, "desc": "Yok"}
+{"id": 511002190, "desc": "Yok"}
+{"id": 511002196, "desc": "Bu kart Özel Çağrılırsa: Destenden 1 Büyüyü eline ekle."}
+{"id": 511002197, "desc": "Sahada hiç \"Mobius the Frost Monarch\" yoksa, bu kartı yok et. Rakibinin kontrol ettiği tüm Hayvan, Hayvan-Savaşçı, Kanatlı Hayvan, Bitki, Böcek ve Dinozor Tipi canavarlar Saldırı Pozisyonuna çevrilir ve saldırı ilan edemezler."}
+{"id": 511002198, "desc": "Elinden 1 canavarı Mezarlığa gönderebilirsin; elinden 1 Seviye 4 \"Jester Puppet\" canavarı Özel Çağır."}
+{"id": 511002199, "desc": "Rakibinin kontrol ettiği canavarlar savaşla yok edilemez. Biri rakibinin kontrol ettiği bir canavar olan 2 canavar arasındaki hasar hesaplamasından sonra, her iki canavar da savaşla yok edilmediyse: Rakibin, kendi canavar(lar)ının ATK'si kadar hasar alır."}
+{"id": 511002204, "desc": "Bu kart yok edildiğinde: Kuşanılan canavarı yok et, ardından rakibine o canavarın ATK'si kadar hasar ver.\n\n(Bu kart asla bir \"Forest\" kartı olarak kabul edilmez.)"}
+{"id": 511002205, "desc": "Kuşanılan canavar, kontrol ettiğin her \"Morphtronic\" kartı için 300 ATK kazanır."}
+{"id": 511002206, "desc": "Kuşanılan canavar 500 ATK kazanır. Bu kart bir canavara kuşanıldığında: Sahadaki 1 Büyü/Tuzağı yok et."}
+{"id": 511002207, "desc": "Bu turun sonuna kadar, kontrol ettiğin 1 açık Senkro Canavarının ATK'si 0 olur ve rakibinin kontrol ettiği 1 canavar, Senkro Canavarının kaybettiği ATK miktarı kadar ATK kaybeder."}
+{"id": 511002208, "desc": "Rakibin bir canavarı savaşla yok edilmediğinde: Rakibine o canavarın ATK'si kadar hasar ver."}
+{"id": 511002209, "desc": "Bir canavar saldırı ilan ettiğinde: Saldıran canavar hariç başka bir canavarı hedef al; yeni saldırı hedefi o olur."}
+{"id": 511002210, "desc": "Saldırı Pozisyonunda 2 veya daha fazla \"Morphtronic\" canavarı kontrol ediyorsan: O canavarlar bu tur savaşla yok edilemez."}
+{"id": 511002211, "desc": "Sahadaki 1 canavarın efektlerini geçersiz kıl. Mezarlığında farklı adlara sahip 4 veya daha fazla \"Blackwing\" kartı varsa, bu kartı elinden aktifleştirebilirsin."}
+{"id": 511002212, "desc": "Yok"}
+{"id": 511002215, "desc": "Bir kart efektinden hasar alacaksan: Bu kartı elinden Mezarlığa gönderebilirsin; bunun yerine o hasarı rakibin alır."}
+{"id": 511002216, "desc": "Hasar hesaplaması sırasında, senin \"Rose\" canavarın rakibin bir canavarıyla savaşırsa: Senin canavarın yalnızca hasar hesaplaması sırasında 800 ATK/DEF kazanır."}
+{"id": 511002217, "desc": "Bu tur Destenden eline eklediğin kart sayısına eşit sayıda \"Plant Tokens\" (Bitki Tipi/TOPRAK/Seviye 1/ATK 800/DEF 500) Özel Çağır."}
+{"id": 511002218, "desc": "Bu kart aktifleştirildiğinde: Elindeki her kart için rakibine 300 puan hasar ver. Kuşanılan canavar yok edilecekse, bunun yerine bu kartı yok et."}
+{"id": 511002224, "desc": "Yalnızca bir \"Goyo\" canavarına kuşan. Turda bir kez: Rakibine kuşanılan canavarın Seviyesi x100 kadar hasar verebilirsin."}
+{"id": 511002226, "desc": "1 Makine Tipi canavar + 1 Ateş Tipi canavar"}
+{"id": 511002231, "desc": "Bu kart rakibin bir canavarına saldırırsa, bu kart Hasar Adımı sırasında 400 ATK kazanır."}
+{"id": 511002232, "desc": "Bu kart bir canavarla savaştığında, o diğer canavar 800 ATK kaybeder."}
+{"id": 511002233, "desc": "Bu kart yok edildiğinde: Rakibine 800 hasar ver."}
+{"id": 511002234, "desc": "Turda bir kez: 1 kart atabilirsin; rakibinin kontrol ettiği 1 Büyü/Tuzağı yok et."}
+{"id": 511002235, "desc": "Hasar hesaplamasından sonra, bu kart bir canavarla savaştıysa: O canavar bu kartın ATK/DEF'i kadar ATK/DEF kaybeder."}
+{"id": 511002236, "desc": "Kontrol ettiğin başka 1 açık canavarı hedef alabilirsin; onu bu kartla kuşan. Kuşanılan canavar 500 ATK kazanır ve doğrudan saldırabilir."}
+{"id": 511002237, "desc": "Sahadaki \"Missile Roid\" doğrudan saldırabilir."}
+{"id": 511002238, "desc": "Bu kart sahadan Mezarlığa gönderildiğinde: 1 kart çek."}
+{"id": 511002240, "desc": "Yok"}
+{"id": 511002241, "desc": "Bu kart savaşla yok edilirse: 1 kart at; Destenden 1 Büyüyü eline ekle."}
+{"id": 511002243, "desc": "1 kart atabilirsin; bu kart 1000 ATK kazanır."}
+{"id": 511002244, "desc": "\"Strikeroid\" + \"Stealthroid \" + \"Turboroid\"\nSahanda yalnızca 1 \"Solidroid\" canavarı olabilir. Bu kartı ayrıca yukarıdaki kartları elinden Mezarlığa göndererek (Ekstra Destenden) Özel Çağırabilirsin. (\"Polymerization\" kullanmazsın.) Bu kart Çağrıldığında: Bitiş Aşamasına kadar rakibinin kontrol ettiği 1 açık canavarın orijinal ATK'si kadar ATK kazanır."}
+{"id": 511002245, "desc": "\"Stealthroid \" + \"Turboroid\" + \"Strikeroid\"\nSahanda yalnızca 1 \"Solidroid\" canavarı olabilir. Önce Mezarlığındaki yukarıdaki kartları sürgün ederek (Ekstra Destenden) Özel Çağrılmalıdır. (\"Polymerization\" kullanmazsın.) Bu kart Çağrıldığında: Rakibinin kontrol ettiği 1 canavarı yok et."}
+{"id": 511002246, "desc": "\"Turboroid\" + \"Strikeroid\" + \"Stealthroid\"\nSahanda yalnızca 1 \"Solidroid\" canavarı olabilir. Önce kontrol ettiğin yukarıdaki kartları sürgün ederek (Ekstra Destenden) Özel Çağrılmalıdır. (\"Polymerization\" kullanmazsın.) Bu kart Çağrıldığında: Rakibinin kontrol ettiği tüm Kapalı kartları yok et."}
+{"id": 511002247, "desc": "Kontrol ettiğin 1 canavarı ele geri döndür."}
+{"id": 511002248, "desc": "Bir veya daha fazla \"roid\" kartı kontrol ederken: Elinden 1 Seviye 4 veya daha düşük \"roid\" canavarı Özel Çağır."}
+{"id": 511002249, "desc": "Mezarlıktaki 1 Makine Tipi canavarı hedef al; onu Özel Çağır."}
+{"id": 511002250, "desc": "Kontrol ettiğin 1 Makine Tipi canavar 300 ATK/DEF kazanır."}
