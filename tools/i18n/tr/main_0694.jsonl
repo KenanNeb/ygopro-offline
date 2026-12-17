@@ -1,0 +1,40 @@
+{"id": 511000406, "desc": "Kontrol ettiğin 1 canavarı hedef alan bir Tuzak Kartının efektini, rakibinin kontrol ettiği başka bir uygun hedefe çevir."}
+{"id": 511000407, "desc": "Rakibin bir Tuzak Kartı aktifleştirdiğinde: Efektini geçersiz kıl ve kılarsan, bu kartın efektini geçersiz kılınan efekt olarak aktifleştir."}
+{"id": 511000418, "desc": "Rakibinin kontrol ettiği 1 canavarı Mezarlığa gönder."}
+{"id": 511000437, "desc": "Bu kart Normal veya Özel Çağrıldığında: Sahadaki 1 açık Hayvan veya Hayvan-Savaşçı Tipi canavarı hedef alabilirsin; onu sürgün et."}
+{"id": 511000438, "desc": "Bu kart Normal veya Çevirme Çağrıldığında: Rakibinin kontrol ettiği 1 açık Hayvan Tipi canavarı yok et ve yok edersen, rakibine yok edilen canavarın ATK'si kadar hasar ver."}
+{"id": 511000447, "desc": "Bir canavar başka bir canavarı savaşla yok ederse: Yok eden canavarı Savunma Pozisyonuna çevir."}
+{"id": 511000448, "desc": "Rakibinin kontrol ettiği 1 canavarın ATK/DEF'ini orijinal ATK/DEF'ine çevir."}
+{"id": 511000458, "desc": "Rakibinin Savaş Aşaması sırasında, bir canavar kontrol ediyorsan, rakibinin kontrol ettiği Saldırı Pozisyonundaki tüm açık canavarlar mümkünse saldırmak zorundadır."}
+{"id": 511000469, "desc": "Bu tur savaşla yok edilen 1 canavarı sahibinin eline geri döndür."}
+{"id": 511000470, "desc": "Bu kart Normal Çağrıldığında: Elinden istediğin sayıda kartı (rastgele sırayla) Destenin en altına geri döndürebilirsin ve döndürürsen, bu kart geri döndürülen her kart için 500 ATK/DEF kazanır. Bu kart Saldırı Pozisyonundaki bir canavarı savaşla yok ederse, yok edilen canavarı Mezarlığa göndermek yerine Destenin en altına koy."}
+{"id": 511000471, "desc": "Bir kart adı söyle. Rakibin 1 kart çeker ve gösterir. Söylenen kartsa, rakibin elindeki ve saha tarafındaki tüm kartları Desteye geri döndürmek zorundadır."}
+{"id": 511000472, "desc": "Her Çekme Aşaman sırasında, normal çekişini yapmadan önce bir kart adı söyleyebilirsin. Ardından çektiğin kartı göster. Doğru tahmin ettiysen, rakibine 1000 hasar ver. Değilse, 1000 hasar al."}
+{"id": 511000476, "desc": "Her oyuncu kontrol ettiği en yüksek ATK'ye sahip 1 canavarı seçer ve seçilen canavarlar arasında savaş gerçekleştirir."}
+{"id": 511000478, "desc": "Her oyuncunun Çekme Aşaması sırasında, tur oyuncusu yerine rakibi bir kart çeker."}
+{"id": 511000479, "desc": "Bir oyuncu her LP kaybettiğinde, kontrol ettiği tüm canavarlar aynı miktarda ATK kaybeder."}
+{"id": 511000481, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: 1000 LP öde; sahadaki tüm canavarları yok et ve yok edersen, rakibin yok edilen her canavar için 500 hasar alır."}
+{"id": 511000482, "desc": "Bekleme Aşaman sırasında, bu kart Saldırı Pozisyonundaysa: 500 LP ödeyebilirsin; Destenden 1 \"Fiend Slime Mold\" Özel Çağır."}
+{"id": 511000498, "desc": "Kontrol ettiğin bir ATEŞ canavarı rakibine savaş hasarı verdiğinde: Rakibine o canavarın ATK'si kadar hasar ver."}
+{"id": 511000499, "desc": "Kontrol ettiğin bir \"Elemental HERO\" canavarı rakibin bir canavarını savaşla yok ettiğinde: Destenden ATK'si 1000 veya daha az olan 1 \"Elemental HERO\" canavarını Özel Çağır."}
+{"id": 511000502, "desc": "Elinden 1 Seviye 3 veya daha düşük canavarı sürgün et; 2 kart çek."}
+{"id": 511000504, "desc": "Destenden 1 Büyüyü eline ekle."}
+{"id": 511000505, "desc": "Mezarlığından 1 ATEŞ canavarını eline ekle."}
+{"id": 511000506, "desc": "Her iki oyuncu da 3 kart çeker."}
+{"id": 511000507, "desc": "Yok"}
+{"id": 511000510, "desc": "Bu kart, Rank 4 bir Xyz Canavarının Xyz Çağrısı için Xyz Materyali olarak kullanılabilir."}
+{"id": 511000511, "desc": "Mezarlığından bu tur yok edilen 1 Xyz Canavarını sürgün et; Ekstra Destenden, sürgün edilen Xyz Canavarından 2 Rank yüksek 1 Xyz Canavarını, Çağırma koşullarını yok sayarak Özel Çağır."}
+{"id": 511000520, "desc": "Bu kart yok edildiğinde, Destenden 1 Seviye 3 veya daha düşük Böcek Tipi canavar Özel Çağırabilirsin."}
+{"id": 511000522, "desc": "Sahadaki tüm Böcek Tipi canavarları Savunma Pozisyonuna çevir."}
+{"id": 511000523, "desc": "Rakibinin canavarı saldırı ilan ettiğinde, Mezarlığından mümkün olduğunca çok Seviye 3 veya daha düşük Böcek Tipi canavar Özel Çağır."}
+{"id": 511000524, "desc": "Açık bir Sürüngen Tipi canavar kontrol ettiğin sürece, bu turun sonuna kadar rakibinin tüm canavarlarının efektlerini geçersiz kıl."}
+{"id": 511000525, "desc": "Kontrol ettiğin saldıran bir Sürüngen Tipi canavar ile Savunma Pozisyonundaki bir canavar arasındaki savaş sırasında Delici Hasar ver."}
+{"id": 511000526, "desc": "Rakibinin Mezarlığındaki 1 canavarı sürgün et; sahadaki, aynı Tipe ve sürgün edilen canavarınkinden düşük veya ona eşit Seviyeye sahip 1 canavarı yok et."}
+{"id": 511000531, "desc": "1 canavar Tipi söyle. Söylenen Tipteki elden veya sahadan Mezarlığa gönderilecek her canavar bunun yerine sürgün edilir."}
+{"id": 511000533, "desc": "Yalnızca bir Kanatlı Hayvan Tipi canavara kuşandır. 300 ATK kazanır, ayrıca rakibinin Büyü/Tuzak efektlerinden etkilenmez."}
+{"id": 511000534, "desc": "Bu kartı, kontrol ettiğin Seviyeye sahip 1 SU canavarını hedef alarak aktifleştir; bu kartı o hedefle aynı Tipe, Niteliğe ve Seviyeye sahip bir Normal Canavar (ATK 0/DEF 0) olarak Özel Çağır. (Bu kart aynı zamanda hâlâ bir Büyüdür.)"}
+{"id": 511000535, "desc": "Bu kart aktifleştirildiğinde: Elinden 1 Seviye 4 veya daha düşük SU canavarı Özel Çağır. Bu kart sahadan ayrıldığında o canavarı yok et. O canavar sahadan ayrıldığında bu kartı yok et."}
+{"id": 511000536, "desc": "Bir SU canavarı kontrol ediyorsan: Bitiş Aşamasına kadar, rakibinin kontrol ettiği canavar(lar)ın ATK'si belirli bir miktar değişecekse, o miktar ikiye katlanır."}
+{"id": 511000537, "desc": "Xyz Materyali olmayan 1 Xyz Canavarını hedef al; ATK'si 0 olur."}
+{"id": 511000538, "desc": "Bu kart yok edildiğinde: Mezarlığındaki 1 SU Xyz Canavarını hedef al; o hedefi açık Saldırı Pozisyonunda Özel Çağır. ATK/DEF'i 0 olur, ayrıca Rankından 1 yüksek bir Seviyeye sahipmiş gibi kabul edilir."}
+{"id": 511000550, "desc": "Yalnızca \"Insect Princess\" kartına kuşandır. Turda bir kez, kuşanılan canavar bir canavarı savaşla yok ederse: Bu efekti aktifleştirebilirsin; rakibinin kontrol ettiği 1 açık Böcek Tipi canavar bu Savaş Aşamasında kuşanılan canavarla savaşmak zorundadır."}
