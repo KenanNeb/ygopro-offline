@@ -1,0 +1,40 @@
+{"id": 511002251, "desc": "Bir canavar sana doğrudan saldıracakken: Saldıran canavarı yok et ve hiç savaş hasarı almazsın. Bu kart Mezarlığa gönderildiğinde: Bu kartın efektiyle yok edilen tüm canavarların toplam ATK'si kadar hasar al."}
+{"id": 511002252, "desc": "Bir Makine Tipi canavar yok edildiğinde: Destenden 1 Seviye 4 veya daha düşük Makine Tipi canavar Özel Çağır."}
+{"id": 511002253, "desc": "Kontrol ettiğin bir \"roid\" canavarı yok edildiğinde: Destenden 1 \"roid\" canavarını Mezarlığa gönder; yok edilen \"roid\" canavarını aynı pozisyonda sahaya geri döndür."}
+{"id": 511002254, "desc": "Bir Makine Tipi canavar Mezarlığa gönderildiğinde: Destenden o canavarla aynı ada sahip 1 canavar Özel Çağır."}
+{"id": 511002255, "desc": "Yok"}
+{"id": 511002256, "desc": "Açık bir \"Dragonic Warrior\" kontrol ediyorsan: Elinden veya Destenden 1 Seviye 4 veya daha düşük Ejderha Tipi canavar Özel Çağır."}
+{"id": 511002257, "desc": "Yok"}
+{"id": 511002258, "desc": "Yok"}
+{"id": 511002262, "desc": "Bu kart yok edildiğinde: Rakibinin kontrol ettiği 1 açık canavar 500 ATK kaybeder.\n\n(Bu kart bir Yokai canavarıdır)"}
+{"id": 511002264, "desc": "(Bu kart bir Yokai canavarıdır)"}
+{"id": 511002266, "desc": "Sahadaki tüm canavarlar Yokai canavarı olur."}
+{"id": 511002269, "desc": "Herhangi bir saha tarafındaki \"Fireball Tokens\" kartlarını Füzyon Materyali olarak kullanarak Ekstra Destenden 1 \"Goka, the Pyre of Malice\" Füzyon Çağır."}
+{"id": 511002270, "desc": "Mezarlıklardaki tüm canavarlar Yokai canavarı olur."}
+{"id": 511002271, "desc": "Kontrol ettiğin 1 Yokai canavarını Mezarlığa gönder."}
+{"id": 511002272, "desc": "Bu kartla kuşanmış bir Yokai canavarı Savunma Pozisyonundaki bir canavara saldırdığında: O canavarı (hasar hesaplaması uygulamadan) yok et."}
+{"id": 511002275, "desc": "Rakibin Mezarlıktan Özel Çağırma yaptığında: Herhangi bir oyuncunun Mezarlığından 1 Yokai canavarı Özel Çağır."}
+{"id": 511002279, "desc": "Bu efekt çözüldükten sonra, bir canavar saldırı ilan ettiğinde, o saldırıyı geçersiz kılmak için Destenden saldıran canavarla aynı Seviyeye sahip 1 KARANLIK canavarı Mezarlığa gönderebilirsin."}
+{"id": 511002280, "desc": "Bir KARANLIK Peri Tipi canavar kontrol ederken bir canavar saldırı ilan ettiğinde: Saldırı hedefini tur oyuncusunun rakibinin kontrol ettiği başka bir canavara değiştir."}
+{"id": 511002281, "desc": "Rakibin bir veya daha fazla canavarı Özel Çağrılacakken: Özel Çağırma(lar)ını geçersiz kıl."}
+{"id": 511002287, "desc": "Yalnızca bir \"Cyber\" canavarına kuşan. 300 ATK kazanır. Ardından, o canavar bir \"Cyber Dragon\" ise: 1 kart çek."}
+{"id": 511002289, "desc": "Sahada başka bir \"Sphere\" canavarı varken, rakibin saldırı ilan edemez."}
+{"id": 511002290, "desc": "Rakibin bir Seviye 5 veya daha yüksek canavar kontrol ederken, bu kartı (elinden) Özel Çağırabilirsin."}
+{"id": 511002291, "desc": "Bu kart Çağrıldığında: Mezarlığından 1 Seviye 4 veya daha düşük \"Sphere\" canavarı Özel Çağır."}
+{"id": 511002292, "desc": "Bu kart sahadan Mezarlığa gönderildiğinde: Mezarlığından 1 Seviye 4 veya daha düşük \"Sphere\" canavarı Özel Çağır."}
+{"id": 511002294, "desc": "Elinden 1 kartı Mezarlığa gönder. Ardından, 1 kart çekebilirsin."}
+{"id": 511002296, "desc": "Bir \"Sphere\" canavarı kontrol ediyorsan: Bu tur sırasında, rakibinin kontrol ettiği canavarlar saldıramaz ve kontrol ettiğin canavarlar kart efektleriyle yok edilemez."}
+{"id": 511002297, "desc": "Bir \"Sphere\" canavarı yok edildiğinde: Mezarlığındaki 1 Seviye 4 veya daha düşük \"Sphere\" canavarını Özel Çağır."}
+{"id": 511002298, "desc": "Bir \"Sphere\" canavarı Özel Çağrıldığında: Destenden 1 Seviye 4 veya daha düşük \"Sphere\" canavarı Özel Çağır."}
+{"id": 511002299, "desc": "Kontrol ettiğin bir \"Sphere\" canavarı bir saldırı için hedef alındığında: Bu savaştan alacağın savaş hasarını rakibin alır, ayrıca o \"Sphere\" canavarı o savaşta yok edilemez.\n\n(Bu kart asla bir \"Sphere\" kartı olarak kabul edilmez.)"}
+{"id": 511002300, "desc": "Yok"}
+{"id": 511002301, "desc": "Yok"}
+{"id": 511002302, "desc": "Bu kart yok edildiğinde: Mezarlığından mümkün olduğunca çok \"Quantity\" Özel Çağırabilirsin."}
+{"id": 511002303, "desc": "Kontrol ettiğin bir Makine Tipi canavar Savunma Pozisyonundaki bir canavara saldırdığında, delici savaş hasarı ver."}
+{"id": 511002304, "desc": "Özel Çağrılmış tüm \"Quantity\" kartları savaşla yok edilemez."}
+{"id": 511002305, "desc": "Şu anda sahadaki Seviye 3 veya daha düşük Makine Tipi canavarlar doğrudan saldırabilir (o canavarlar kart efektlerinden etkilenmez hale gelse bile)."}
+{"id": 511002306, "desc": "1 Makine Tipi canavarı Kurban et; Mezarlığından 1 Makine Tipi canavar Özel Çağır."}
+{"id": 511002307, "desc": "Elinden 1 Makine Tipi canavarı Mezarlığa gönder; Destenden 1 Seviye 4 Makine Tipi canavarı eline ekle."}
+{"id": 511002308, "desc": "Kontrol ettiğin 1 açık Makine Tipi canavarı hedef al; Destenden onunla aynı ada sahip istediğin sayıda kartı Mezarlığa gönder."}
+{"id": 511002310, "desc": "Bu kart Çağrıldığında: Destenden 1 Seviye 1 Peri Tipi canavarı Mezarlığa gönderebilirsin; bu kart 1000 ATK kazanır."}
+{"id": 511002311, "desc": "Yok"}
