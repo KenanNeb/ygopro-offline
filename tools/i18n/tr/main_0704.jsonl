@@ -37,4 +37,4 @@
 {"id": 511001397, "desc": "Yalnızca kontrol ettiğin bir canavar doğrudan bir saldırıyla rakibine savaş hasarı verdiğinde aktifleştir. Rakibin her bir veya daha fazla kart çektiğinde: 100 LP kazan ve rakibine 100 hasar ver."}
 {"id": 511001398, "desc": "Şu anda kontrol ettiğin tüm canavarların ATK'sini yarıya indir, ardından o canavar(lar) bu tur doğrudan saldırabilir."}
 {"id": 511001399, "desc": "Rakibinin kontrol ettiği 1 açık Saldırı Pozisyonundaki canavarı hedef al; onu Savunma Pozisyonuna çevir ve rakibine 400 hasar ver."}
-{"id": 511001400, "desc": "Yalnızca kontrol ettiğin bir canavar savaşla yok edilirse aktifleştir: Destenden 1 Canavar Tipi canavarı eline ekle."}
+{"id": 511001400, "desc": "Yalnızca kontrol ettiğin bir canavar savaşla yok edilirse aktifleştir: Destenden 1 Hayvan Tipi canavarı eline ekle."}
