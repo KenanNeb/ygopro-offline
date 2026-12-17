@@ -27,7 +27,7 @@
 {"id": 511009748, "desc": "1 \"Drone\" canavarını Kurban et; bu tur aldığın tüm savaş hasarını yarıya indir."}
 {"id": 511009749, "desc": "Bu kartı Mezarlığındaki 1 \"Drone\" Link Canavarını hedef alarak etkinleştir; onu Özel Çağır ve ona bu kartı kuşan. Bu kart sahadan ayrıldığında, o canavarı yok et. Kuşanılan canavar 500 ATK kazanır, ayrıca \"Drone Pawn\" kontrol ettiğin sürece saldırı ilan edemez."}
 {"id": 511009920, "desc": "Elinden 1 \"D-Scale\" canavarını Mezarlığa gönderebilir, sonra Mezarlığındaki 1 \"D-Scale\" canavarını hedef alabilirsin; onu Saldırı Pozisyonunda Özel Çağır, ancak ATK'sı yarıya iner."}
-{"id": 511009921, "desc": "500 LP ödeyebilirsin; 1 \"D-Scale Token\" (Siber/SU/Seviye 1/ATK 100/DEF 100) Özel Çağır. \"D-Scale Saber Sardine\" kartının bu efektini turda sadece bir kez kullanabilirsin."}
+{"id": 511009921, "desc": "500 LP ödeyebilirsin; 1 \"D-Scale Token\" (Siberse Tipi/SU/Seviye 1/ATK 100/DEF 100) Özel Çağır. \"D-Scale Saber Sardine\" kartının bu efektini turda sadece bir kez kullanabilirsin."}
 {"id": 511009923, "desc": "Link Değeri rakibinin elindeki kartların ve kontrol ettiği canavarların toplam sayısına eşit olan bir \"D-Scale\" Link Canavarı kontrol ediyorsan: Bu turun sonuna kadar, rakibinin elindeki kartların ve kontrol ettiği canavarların efektleri geçersiz kılınır, ayrıca o canavarlar saldıramaz."}
 {"id": 511009926, "desc": "Bu kart bir \"D-Scale Token\" olarak kullanılabilir.\n\n\n● Başka bir Jeton için kullanılırsa, o Jetonun Tipini / Niteliğini / Seviyesini / ATK'sini / DEF'ini uygula."}
 {"id": 511009940, "desc": "Bu kart bir \"Salamangreat Token\" olarak kullanılabilir.\n\n\n● Başka bir Jeton için kullanılırsa, o Jetonun Tipini / Niteliğini / Seviyesini / ATK'sini / DEF'ini uygula."}
