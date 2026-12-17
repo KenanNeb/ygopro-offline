@@ -1,0 +1,40 @@
+{"id": 511000936, "desc": "Bu kart Çağrıldığında, Mezarlığından 1 \"Silver Spirit - Sakyo\" Özel Çağırabilirsin."}
+{"id": 511000937, "desc": "Bu kart Çağrıldığında, Mezarlığından 1 \"Silver Spirit - Ukyo\" Özel Çağırabilirsin."}
+{"id": 511000938, "desc": "Rakibin, kontrol ettiğin 1 canavarı hedef alan bir Efekt Canavarının aktifleştirmesini geçersiz kıl ve o Efekt Canavarını sürgün et."}
+{"id": 511000939, "desc": "Mezarlığındaki 1 canavarı hedef almak için kontrol ettiğin 1 kartı Mezarlığa gönder. O canavarı Özel Çağır."}
+{"id": 511000940, "desc": "Bir \"Silver Spirit - Ukyo\" ve bir \"Silver Spirit - Sakyo\" kontrol ediyorsan: Mezarlığındaki 1 Tuzağı hedef al; onu eline ekle."}
+{"id": 511000941, "desc": "Kontrol ettiğin ATK'si 1000 veya daha az olan 1 canavarı hedef al. Bu tur doğrudan saldırabilir."}
+{"id": 511000942, "desc": "Kontrol ettiğin 2 veya daha fazla canavarın savaşla yok edilip Mezarlığa gönderildiği tur sırasında: O canavarları yok eden canavar(lar)ı yok et, ardından elinden 1 Seviye 5 veya daha yüksek canavar Özel Çağır."}
+{"id": 511000943, "desc": "Bir \"Silver Spirit - Ukyo\" ve bir \"Silver Spirit - Sakyo\" kontrol ederken rakibin bir canavarı saldırı ilan ettiğinde: Rakibinin kontrol ettiği, orijinal ATK'si saldıran canavarın ATK'sine eşit veya ondan az olan tüm canavarları yok et."}
+{"id": 511000944, "desc": "2 veya daha fazla Hız Sayacın varsa, kontrol ettiğin 1 açık Tuner canavarını hedef al. Altı yüzlü bir zar at ve aşağıdaki efektleri uygula: ● 1 veya 2: O Tuner canavarının Seviyesini 1 artır. ● 3 veya 4: O Tuner canavarının Seviyesini 2 artır. ● 5 veya 6: O Tuner canavarının Seviyesini 3 artır."}
+{"id": 511000945, "desc": "Rakibin doğrudan bir saldırıdan hasar aldığında: Rakibine 1000 hasar ver."}
+{"id": 511000946, "desc": "Yalnızca rakibin bir canavarı savaşla yok edildiğinde aktifleştir. Sahadaki, Seviyesi yok edilen canavarınkinden düşük olan 1 açık canavarı hedef al ve yok et. Ardından, her iki oyuncu da yok edilen canavarın ATK'si kadar hasar alır."}
+{"id": 511000947, "desc": "Yalnızca rakibin bir Tuzak Kartı aktifleştirdiğinde aktifleştir. Turda bir kez, rakibin bir canavarı saldırı ilan ettiğinde: ATK'sini yarıya indir. Ana Aşama 1'in sırasında: Kontrol ettiğin 1 canavarı hedef almak için bu açık kartı Mezarlığa gönderebilirsin; bu tur doğrudan saldırabilir."}
+{"id": 511000948, "desc": "Savaş Aşaması sırasında, bir canavar bir Efekt Canavarının efektiyle yok edildiğinde, yok edilen canavarın kontrolcüsü onun ATK'si kadar hasar alır. Her Bekleme Aşaman sırasında 1000 hasar al veya bu kartı yok et."}
+{"id": 511000949, "desc": "Şu anda sahada bulunan canavarlar Kurban edilemez."}
+{"id": 511000950, "desc": "Kontrol ettiğin bir Büyü rakibin bir kart efektiyle yok edildiğinde: Her iki oyuncu da 2000 hasar alır."}
+{"id": 511000951, "desc": "Doğrudan bir saldırıdan savaş hasarı aldığında: Mezarlığındaki 1 Senkro canavarı hedef al; onu Özel Çağır, ayrıca saldırırsa, Savaş Aşamasının sonunda onu yok et."}
+{"id": 511000952, "desc": "Kontrol ettiğin 1 canavarı ve Mezarlığındaki 1 Tuzak Kartını sürgün et. Bu kartın efekti o Tuzak Kartınınkiyle aynı olur."}
+{"id": 511000953, "desc": "Yalnızca rakibin ATK'si 2000 veya daha fazla olan bir canavarı doğrudan saldırı ilan ettiğinde aktifleştir. Rakibine 1000 hasar ver. Saldıran canavar yalnızca hasar hesaplaması sırasında 1000 ATK kaybeder."}
+{"id": 511000954, "desc": "Rakibinin kontrol ettiği canavarlar saldıramaz. Rakibin, bu açık kartı yok etmek için Destesinin en üstteki kartını Mezarlığa gönderebilir. Rakibinin her Bekleme Aşaması veya Bitiş Aşaması sırasında, hangisi önce geçerliyse bir kez, rakibin Destesinin en üstteki kartını göstermek ve aşağıdaki efektlerden 1 tanesini uygulamak zorundadır:\n● Büyü: Rakibin o kartı eline ekler.\n● Tuzak: Rakibin o kartı ve elinden 1 kartı atar.\n● Canavar: Rakibin o kartı eline ekler, ardından elindeki başka 1 kartı Destesinin en üstüne geri döndürür."}
+{"id": 511000955, "desc": "Savaş hasarı alacaksan: Savaş hasarı almazsın ve almazsan, rakibine alacağın savaş hasarı kadar hasar ver."}
+{"id": 511000957, "desc": "Bu kart doğrudan saldırabilir. Kontrol ettiğin Savunma Pozisyonundaki bir canavar bir saldırı için hedef alındığında: Bu kartı Kurban edebilirsin; o canavarın savaş pozisyonunu değiştir ve o savaşı tekrarla."}
+{"id": 511000958, "desc": "Kontrol ettiğin Savunma Pozisyonundaki canavarlar savaşla yok edilemez. Rakibin açık bir IŞIK canavarı kontrol ediyorsa, bu kartı yok et."}
+{"id": 511000959, "desc": "Yalnızca kontrol ettiğin, orijinal ATK'si 1000 veya daha düşük olan bir canavar rakibinin canavarını savaşla yok ettiğinde aktifleştir. Rakibine o canavarın ATK'sinin iki katı kadar hasar vermek için kontrol ettiğin ATK'si 1000 veya daha az olan 1 canavarı Kurban et."}
+{"id": 511000960, "desc": "Elinden 1 Böcek Tipi canavarı Mezarlığa gönder. Destenden 1 Böcek Tipi canavarı eline ekle. Ardından, kontrol ettiğin 1 Böcek Tipi canavarı yok et."}
+{"id": 511000961, "desc": "Yalnızca rakibin bir canavarı doğrudan saldırı ilan ettiğinde aktifleştir. Elindeki her kart için her iki oyuncuya 800 hasar ver."}
+{"id": 511000964, "desc": "Bir gün ben de tıpkı babam gibi olacağım!"}
+{"id": 511000965, "desc": "Turda bir kez, bir \"Paternal Junk\" kontrol ediyorsan: Destenden veya Mezarlığından 1 \"Kid Junk\" kartını eline ekleyebilirsin."}
+{"id": 511000966, "desc": "Bir \"Maternal Junk\" kontrol ettiğin sürece 500 ATK kazanır. Bir \"Kid Junk\" kontrol ettiğin sürece 1000 ATK kazanır."}
+{"id": 511000967, "desc": "Tüm \"Junk\" canavarları 500 ATK kazanır. Bir \"Junk\" canavarı rakibin bir canavarını savaşla yok ederse, o canavarı Mezarlığa göndermek yerine Desteye geri döndürebilirsin."}
+{"id": 511000968, "desc": "Yalnızca kontrol ettiğin bir \"Junk\" canavarı savaşla yok edilip Mezarlığa gönderildiğinde aktifleştir. Bitiş Aşaması sırasında o canavarı Özel Çağır."}
+{"id": 511000969, "desc": "LP'n rakibininkinden düşükse: Bu kartı elinden Saldırı Pozisyonunda Özel Çağırabilirsin. Bu kart savaşla yok edilirse: Rakibinin saha tarafına Savunma Pozisyonunda 1 \"Loan Token\" (Kaya Tipi/IŞIK/Seviye 1/ATK 0/DEF 0) Özel Çağır. Bu Jeton Kurban edilemez. Rakibin, kontrol ettiği 1 \"Loan Token\" kartını yok etmek için elinden 1 kartı Mezarlığa gönderebilir."}
+{"id": 511000970, "desc": "Bu kart Mezarlığındayken, rakibinin kontrol ettiği Makine Tipi ve Zombi Tipi canavarlar hariç canavarlar, aynı Tipte 1 canavarı Kurban etmedikçe saldırı ilan edemez."}
+{"id": 511000978, "desc": "4 veya daha fazla Hız Sayacın varken: Sahadaki üzerinde sayaç bulunan 1 açık kartı hedef al; onu yok et ve üzerindeki her sayaç için 100 LP kazan."}
+{"id": 511000980, "desc": "Elinden aynı ada sahip 3 canavarı Mezarlığa gönderebilirsin ve gönderirsen, bir sonraki Bitiş Aşamana kadar rakibin Büyü Kartı aktifleştiremez."}
+{"id": 511000981, "desc": "Rakibin bir canavarı doğrudan saldırı ilan ettiğinde, saldırıyı geçersiz kıl ve o canavarı yok et. Aktifleştirmeden sonraki 3. Bitiş Aşaman sırasında bu kartı yok et."}
+{"id": 511000982, "desc": "Kontrol ettiğin 1 canavarı hedef al; o hedefi Kurban et ve edersen, elinden Kurban edilen canavarla aynı Seviyeye sahip 1 canavar Özel Çağır."}
+{"id": 511000983, "desc": "Hasar Adımının sonunda, kontrol ettiğin bir canavar rakibin bir canavarıyla savaştıysa ancak o canavar savaşla yok edilmediyse: O canavarı yok et."}
+{"id": 511000984, "desc": "Kuşanılan canavar 500 ATK kazanır. Rakibin bir canavarıyla savaşırsa ve o canavar Hasar Adımının sonunda hâlâ sahadaysa: Bu açık kartı Mezarlığa gönderebilirsin; elinden 1 Büyü aktifleştir."}
+{"id": 511000985, "desc": "Rakibin bir canavarı kontrol ettiğin bir Ejderha Tipi Xyz Canavarını bir saldırı için hedef aldığında: Mezarlığından 2 Ejderha Tipi canavarı sürgün et; saldıran canavar sürgün edilen canavarların toplam ATK'si kadar ATK kaybeder."}
+{"id": 511000986, "desc": "Rakibin bir \"C\" Xyz Canavarı Özel Çağırdığında: O canavarın tüm Xyz Materyallerini Mezarlığa gönder, ardından Destenden 1 \"Chaos Field\" kartını eline ekle. Bu tur \"C\" canavarları saldırı ilan edemez."}
