@@ -1,0 +1,40 @@
+{"id": 511002131, "desc": "Rakibin bir Karşı Tuzak Kartı aktifleştirdiğinde: Rakibinin Mezarlığındaki 1 Karşı Tuzak Kartını hedef al; onu kendi kartınmış gibi aktifleştir."}
+{"id": 511002132, "desc": "Rakibinin kontrol ettiği 1 açık canavarı hedef al; bu tur Mezarlığa gönderilen her canavar için rakibine 100 hasar ver ve verirsen, o hedef verilen hasar kadar ATK kaybeder."}
+{"id": 511002133, "desc": "Bu kart elden veya sahadan Mezarlığa gönderildiğinde: 1 kart çekebilirsin ve o kart bir Büyüyse, onu bir Hızlı Büyü olarak kabul edebilirsin."}
+{"id": 511002134, "desc": "Kontrol ettiğin bir canavar rakibin bir canavarıyla savaştığında: Senin canavarın o savaşta yok edilemez, ayrıca o savaştan alacağın tüm savaş hasarını rakibin alır."}
+{"id": 511002137, "desc": "Açık bir \"Clock Knight\" canavarı kontrol ederken: Elinden, kontrol ettiğin açık bir \"Clock Knight\" canavarından daha düşük Seviyeye sahip 1 \"Clock Knight\" canavarı Özel Çağır."}
+{"id": 511002142, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: Saldırıyı geçersiz kıl ve sahadaki tüm açık canavarların ATK'si 0 olur."}
+{"id": 511002143, "desc": "Bu kart, orijinal ATK'si 1000 veya daha fazla olan rakibin bir canavarı tarafından bir saldırı için hedef alındığında: Bu kartı Savunma Pozisyonuna çevir. Turda bir kez, bu açık Savunma Pozisyonundaki kart savaşla yok edilemez.\n\n(Bu kart her zaman bir \"Sky\" kartı olarak kabul edilir.)\n(Bu kart asla bir \"Goblin\" kartı olarak kabul edilmez.)"}
+{"id": 511002144, "desc": "Bu kart rakibin bir canavarı tarafından bir saldırı için hedef alındığında: 600 LP kazan.\n\n(Bu kart her zaman bir \"Sky\" kartı olarak kabul edilir.)"}
+{"id": 511002145, "desc": "Bu kart rakibin bir canavarıyla savaşırsa: Bitiş Aşaması sırasında o canavarı yok et."}
+{"id": 511002146, "desc": "Kuşanılan canavar bir saldırı için hedef alındığında: Destenden 1 \"Battle Claw Fox\" Özel Çağır ve saldırının hedefini o canavara değiştir."}
+{"id": 511002147, "desc": "Bu kart Normal Çağrıldığında: Destenden 1 \"Mosquito Force\" kartını eline ekleyebilirsin."}
+{"id": 511002148, "desc": "Bir \"Number 2: Ninja Shadow Mosquito\" kontrol ediyorsan: Bu kartı Kurban edebilirsin; rakibinin kontrol ettiği 1 açık canavara 1 Halüsinasyon Sayacı yerleştir."}
+{"id": 511002149, "desc": "Kontrol ettiğin bir \"Shark\" canavarı yok edildiğinde: O canavarı hedef al; onu Özel Çağır, ancak 1000 ATK kaybeder, ardından rakibine onun mevcut ATK'si kadar hasar ver."}
+{"id": 511002150, "desc": "Bir \"Djinn\" Xyz Canavarı kontrol ediyorsan: Mezarlığındaki 1 \"Djinn\" Xyz Canavarını hedef alabilirsin; onu Özel Çağır."}
+{"id": 511002151, "desc": "Kontrol ettiğin bir \"Number\" canavarı, kendisinden 1000 veya daha fazla ATK'ye sahip rakibin bir canavarıyla savaşırsa: Kontrol ettiğin o canavarı hedef al; rakibinin canavarının ATK'si kadar ATK kazanır."}
+{"id": 511002152, "desc": "Rakibinin şu anda kontrol ettiği tüm açık canavarlar, Bitiş Aşamasına kadar şu anda kontrol ettiğin tüm \"Djinn\" Xyz Canavarlarının toplam ATK'si kadar ATK kaybeder."}
+{"id": 511002153, "desc": "Sahadaki bu kartı Xyz Materyali olarak kullanarak Çağrılan bir Xyz Canavarı bu efekti kazanır.\n● Xyz Çağrıldığında: Rakibinin kontrol ettiği 1 açık canavarı hedef al; 800 ATK kaybeder."}
+{"id": 511002154, "desc": "Yalnızca \"Elemental Hero Bubbleman\" kartına kuşan. 800 ATK kazanır. Kuşanılan canavar yok edildiğinde: 1 kart çek."}
+{"id": 511002157, "desc": "Kontrol ettiğin bir canavar bir saldırı için hedef alındığında: Kontrol ettiğin bu kartı Mezarlığa gönderebilirsin; ATK'si saldıran canavarınkine eşit olur, ayrıca o savaşta yok edilemez."}
+{"id": 511002158, "desc": "Bu kart sahadan Mezarlığa gönderildiğinde: Mezarlığındaki 1 \"Dystopia the Despondent\" kartını hedef alabilirsin; Çağırma koşullarını yok sayarak onu Özel Çağır."}
+{"id": 511002159, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: Kontrol ettiğin bu kartı Mezarlığa gönderebilirsin; saldıran canavarı yok et."}
+{"id": 511002160, "desc": "LP'n rakibininkinden düşükken bu kart yok edilirse: Kontrol ettiğin tüm kartları yok et ve edersen, Destenden bir \"Anti-\" kartı hariç mümkün olduğunca çok \"Anti\" canavarı Özel Çağır."}
+{"id": 511002161, "desc": "Kontrol ettiğin bir Tuzak Kartı yok edildiğinde: Rakibinin kontrol ettiği 1 Büyü/Tuzağı hedef al; onu yok et, ardından kontrol ettiğin 1 \"Neko\" veya \"Cat\" canavarının ATK'si Bitiş Aşamasına kadar iki katına çıkar."}
+{"id": 511002162, "desc": "Saldıramazsın. Bu kart yok edildiğinde: 1 kart çek."}
+{"id": 511002164, "desc": "Rank 8 veya daha yüksek bir Xyz Canavarı yok edilecekken: O canavar yok edilmez, ardından o canavarı Xyz Materyali olarak kullanarak Ekstra Destenden o canavardan 1 Rank daha yüksek olan 1 Xyz Canavarı Özel Çağır.\n\n(Bu kart her zaman bir \"Champion's\" kartı olarak kabul edilir.)"}
+{"id": 511002165, "desc": "Bir \"Cicada\" canavarı kontrol ederken rakibin bir canavarı saldırı ilan ettiğinde: Rakibinin kontrol ettiği tüm açık canavarları yok et."}
+{"id": 511002168, "desc": "Bu turun geri kalanında, kontrol ettiğin canavarlar yalnızca Seviye 4 veya daha düşük Ejderha Tipi canavarlarsa, rakibin saldırı ilan edemez."}
+{"id": 511002169, "desc": "Bir Ejderha Tipi canavar bir saldırı için hedef alındığında: ATK'sini yarıya indirebilirsin; bu savaş sırasında savaşla yok edilemez ve her iki oyuncu da hiç hasar almaz."}
+{"id": 511002170, "desc": "Rakibinin Bitiş Aşaması sırasında: Bu tur sahaya yerleştirilen tüm canavarlar sürgün edilir ve bu tur yok edilen tüm canavarlar kontrolcülerinin saha tarafına geri döndürülür."}
+{"id": 511002172, "desc": "Yok"}
+{"id": 511002173, "desc": "Yok"}
+{"id": 511002174, "desc": "Yok"}
+{"id": 511002177, "desc": "\"Guivre\" efektiyle Çağrılır."}
+{"id": 511002178, "desc": "Bu kartın ATK'sini Bitiş Aşamasına kadar yarıya indirebilirsin; bu kart bu tur sırasında rakibinin kontrol ettiği tüm canavarlara birer kez saldırabilir."}
+{"id": 511002180, "desc": "\"Wish Dragon\" efektiyle Çağrılır."}
+{"id": 511002181, "desc": "Bu kartı 800 LP ödeyerek aktifleştir, ardından sahadaki 1 açık canavarı hedef al. Saldıramaz. Turda bir kez, Bekleme Aşaman sırasında: 500 ATK kaybeder. Bu kartın hiç hedef kartı yoksa: 800 LP ödeyebilirsin; 1 yeni hedef seç."}
+{"id": 511002182, "desc": "Kontrol ettiğin bir canavar bir saldırı için hedef alındığında: Savaş pozisyonunu değiştir ve değiştirirsen, o yok edildiğinde saldıran canavara 1 Buz Sayacı yerleştir ve yerleştirirsen, üzerinde Buz Sayacı olduğu sürece savaş pozisyonunu değiştiremez."}
+{"id": 511002183, "desc": "Bir canavar saldırdığında: O saldırıyı geçersiz kıl ve saldıran canavar Savunma Pozisyonuna çevrilemez. Kontrolcüsünün bir sonraki turunun Bitiş Aşamasına kadar saldırı ilan edemez."}
+{"id": 511002185, "desc": "Kuşanılan canavarla savaşan bir canavar 500 ATK/DEF kaybeder."}
+{"id": 511002186, "desc": "Yok"}
