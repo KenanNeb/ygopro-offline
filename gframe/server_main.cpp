@@ -5,6 +5,9 @@
 //   ygopro_server [--port 7911] [--mode single|match|tag] [--cards all|ocg|tcg|both|custom|noexcl|rush]
 //                 [--duel-rule 1-5] [--lflist N] [--lp 8000] [--hand 5 (rush: 4)] [--draw 1] [--time 180]
 //                 [--name "Room"] [--password ""] [--no-check-deck] [--no-shuffle-deck] [--once]
+//                 [--ai easy|medium|hard --ai-deck deck.ydk]
+//
+// With --ai the first player who joins duels the built-in computer opponent (single or match mode).
 //
 // Exit codes: 0 normal, 1 bad arguments or data, 2 port cannot be opened.
 
@@ -13,6 +16,8 @@
 #include <csignal>
 #include <cstdlib>
 #include <cstring>
+#include <fstream>
+#include <sstream>
 #include <string>
 #include <thread>
 #ifdef _WIN32
@@ -24,6 +29,7 @@
 #include "data_manager.h"
 #include "deck_manager.h"
 #include "server_game.h"
+#include "duel_ai.h"
 #include "file_system.h"
 #include "../ocgcore/common.h"
 
@@ -44,7 +50,8 @@ void PrintUsage() {
 		"usage: ygopro_server [--port 7911] [--mode single|match|tag]\n"
 		"                     [--cards all|ocg|tcg|both|custom|noexcl|rush] [--duel-rule 1-5]\n"
 		"                     [--lflist N] [--lp 8000] [--hand 5] [--draw 1] [--time 180]\n"
-		"                     [--name Room] [--password PASS] [--no-check-deck] [--no-shuffle-deck] [--once]\n");
+		"                     [--name Room] [--password PASS] [--no-check-deck] [--no-shuffle-deck] [--once]\n"
+		"                     [--ai easy|medium|hard --ai-deck deck.ydk]\n");
 }
 
 bool ParseInt(const char* s, long lo, long hi, long* out) {
@@ -82,6 +89,8 @@ int main(int argc, char* argv[]) {
 	bool check_deck = true, shuffle_deck = true, once = false;
 	wchar_t room_name[20] = L"Game";
 	wchar_t password[20] = L"";
+	int ai_level = -1;
+	std::string ai_deck_file;
 
 	for (int i = 1; i < argc; ++i) {
 		std::string a = argv[i];
@@ -125,6 +134,14 @@ int main(int argc, char* argv[]) {
 		else if (a == "--no-check-deck") check_deck = false;
 		else if (a == "--no-shuffle-deck") shuffle_deck = false;
 		else if (a == "--once") once = true;
+		else if (a == "--ai") {
+			std::string l = next_str();
+			if (l == "easy") ai_level = ygo::AI_LEVEL_EASY;
+			else if (l == "medium") ai_level = ygo::AI_LEVEL_MEDIUM;
+			else if (l == "hard") ai_level = ygo::AI_LEVEL_HARD;
+			else { std::fprintf(stderr, "unknown AI level: %s\n", l.c_str()); return 1; }
+		}
+		else if (a == "--ai-deck") ai_deck_file = next_str();
 		else if (a == "-h" || a == "--help") { PrintUsage(); return 0; }
 		else { std::fprintf(stderr, "unknown option: %s\n", a.c_str()); PrintUsage(); return 1; }
 	}
@@ -151,6 +168,40 @@ int main(int argc, char* argv[]) {
 	if (lflist_index >= (long)ygo::deckManager._lfList.size()) {
 		std::fprintf(stderr, "lflist index %ld out of range (0-%d)\n", lflist_index, (int)ygo::deckManager._lfList.size() - 1);
 		return 1;
+	}
+
+	if (ai_level >= 0) {
+		if (mode == MODE_TAG) {
+			std::fprintf(stderr, "--ai works in single and match mode only\n");
+			return 1;
+		}
+		if (ai_deck_file.empty()) {
+			std::fprintf(stderr, "--ai needs --ai-deck\n");
+			return 1;
+		}
+		std::ifstream in(ai_deck_file, std::ios::binary);
+		if (!in) {
+			std::fprintf(stderr, "cannot read %s\n", ai_deck_file.c_str());
+			return 1;
+		}
+		std::stringstream text;
+		text << in.rdbuf();
+		std::istringstream deck_stream(text.str());
+		ygo::Deck deck;
+		ygo::DeckManager::LoadDeckFromStream(deck, deck_stream);
+		if (deck.main.size() < 20) {
+			std::fprintf(stderr, "%s has %d known main deck cards, needs at least 20\n", ai_deck_file.c_str(), (int)deck.main.size());
+			return 1;
+		}
+		std::vector<uint32_t> codes;
+		for (const auto& card : deck.main)
+			codes.push_back(card->code);
+		for (const auto& card : deck.extra)
+			codes.push_back(card->code);
+		uint32_t mainc = (uint32_t)codes.size();
+		for (const auto& card : deck.side)
+			codes.push_back(card->code);
+		ygo::NetServer::SetAIOpponent(ai_level, codes, mainc, L"Computer");
 	}
 
 	ygo::HostInfo info;
@@ -180,6 +231,10 @@ int main(int argc, char* argv[]) {
 		++rooms;
 		std::printf("Room %d open on port %ld (mode %s, LP %ld, lflist %ls)\n", rooms, port, mode_names[mode], lp,
 		            ygo::deckManager._lfList[lflist_index].listName.c_str());
+		if (ai_level >= 0) {
+			const char* level_names[] = { "easy", "medium", "hard" };
+			std::printf("Computer opponent: %s, deck %s\n", level_names[ai_level], ai_deck_file.c_str());
+		}
 		std::fflush(stdout);
 		while (!g_stop && ygo::NetServer::IsRunning())
 			std::this_thread::sleep_for(std::chrono::milliseconds(200));

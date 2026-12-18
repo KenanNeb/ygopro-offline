@@ -1047,7 +1047,8 @@ bool Game::Initialize() {
 	wSinglePlay->getCloseButton()->setVisible(false);
 	wSinglePlay->setVisible(false);
 	irr::gui::IGUITabControl* wSingle = env->addTabControl(irr::core::rect<irr::s32>(0, 20, 579, 419), wSinglePlay, true);
-	if(gameConf.enable_bot_mode) {
+	{
+		// the built-in computer opponent is always there; bot.conf programs only with enable_bot_mode
 		irr::gui::IGUITab* tabBot = wSingle->addTab(dataManager.GetSysString(1380));
 		lstBotList = env->addListBox(irr::core::rect<irr::s32>(10, 10, 350, 350), tabBot, LISTBOX_BOT_LIST, true);
 		lstBotList->setItemHeight(18);
@@ -1069,11 +1070,13 @@ bool Game::Initialize() {
 		chkBotHand = env->addCheckBox(false, irr::core::rect<irr::s32>(360, 200, 560, 220), tabBot, -1, dataManager.GetSysString(1384));
 		chkBotNoCheckDeck = env->addCheckBox(false, irr::core::rect<irr::s32>(360, 230, 560, 250), tabBot, -1, dataManager.GetSysString(1229));
 		chkBotNoShuffleDeck = env->addCheckBox(false, irr::core::rect<irr::s32>(360, 260, 560, 280), tabBot, -1, dataManager.GetSysString(1230));
-	} else { // avoid null pointer
-		btnStartBot = env->addButton(irr::core::rect<irr::s32>(0, 0, 0, 0), wSinglePlay);
-		btnBotCancel = env->addButton(irr::core::rect<irr::s32>(0, 0, 0, 0), wSinglePlay);
-		btnStartBot->setVisible(false);
-		btnBotCancel->setVisible(false);
+		// level of the built-in computer, in the place of the external bots' "always scissors" box
+		cbBotLevel = env->addComboBox(irr::core::rect<irr::s32>(360, 198, 560, 223), tabBot, COMBOBOX_BOT_LEVEL);
+		cbBotLevel->addItem(dataManager.GetSysString(1395));
+		cbBotLevel->addItem(dataManager.GetSysString(1396));
+		cbBotLevel->addItem(dataManager.GetSysString(1397));
+		cbBotLevel->setSelected((gameConf.bot_level >= 0 && gameConf.bot_level <= 2) ? gameConf.bot_level : 1);
+		cbBotLevel->setVisible(false);
 	}
 	irr::gui::IGUITab* tabSingle = wSingle->addTab(dataManager.GetSysString(1381));
 	lstSinglePlayList = env->addListBox(irr::core::rect<irr::s32>(10, 10, 350, 350), tabSingle, LISTBOX_SINGLEPLAY_LIST, true);
@@ -1658,10 +1661,19 @@ void Game::RefreshSingleplay() {
 	});
 }
 void Game::RefreshBot() {
-	if(!gameConf.enable_bot_mode)
-		return;
 	botInfo.clear();
-	FILE* fp = myfopen("bot.conf", "r");
+	{
+		BotInfo builtin;
+		myswprintf(builtin.name, L"%ls", dataManager.GetSysString(1393));
+		myswprintf(builtin.desc, L"%ls", dataManager.GetSysString(1394));
+		builtin.support_master_rule_3 = true;
+		builtin.support_new_master_rule = true;
+		builtin.support_master_rule_2020 = true;
+		builtin.select_deckfile = true;
+		builtin.builtin = true;
+		botInfo.push_back(builtin);
+	}
+	FILE* fp = gameConf.enable_bot_mode ? myfopen("bot.conf", "r") : nullptr;
 	char linebuf[256]{};
 	char strbuf[256]{};
 	if(fp) {
@@ -1706,12 +1718,19 @@ void Game::RefreshBot() {
 	for(unsigned int i = 0; i < botInfo.size(); ++i) {
 		lstBotList->addItem(botInfo[i].name);
 	}
-	if(botInfo.size() == 0) {
-		SetStaticText(stBotInfo, 200, guiFont, dataManager.GetSysString(1385));
-	}
-	else {
-		RefreshCategoryDeck(cbBotDeckCategory, cbBotDeck);
-	}
+	RefreshCategoryDeck(cbBotDeckCategory, cbBotDeck);
+	lstBotList->setSelected(0);
+	ShowBotInfo(0);
+}
+void Game::ShowBotInfo(int sel) {
+	if(sel < 0 || sel >= (int)botInfo.size())
+		return;
+	const BotInfo& info = botInfo[sel];
+	SetStaticText(stBotInfo, 200, guiFont, info.desc);
+	cbBotDeckCategory->setVisible(info.select_deckfile);
+	cbBotDeck->setVisible(info.select_deckfile);
+	cbBotLevel->setVisible(info.builtin);
+	chkBotHand->setVisible(!info.builtin);
 }
 void Game::LoadConfig(const char* file) {
 	FILE* fp = myfopen(file, "r");
@@ -1787,6 +1806,9 @@ void Game::LoadConfig(const char* file) {
 			gameConf.enable_bot_mode = std::strtol(valbuf, nullptr, 10);
 		} else if(!std::strcmp(strbuf, "bot_room_public")) {
 			gameConf.bot_room_public = std::strtol(valbuf, nullptr, 10);
+		} else if(!std::strcmp(strbuf, "bot_level")) {
+			int level = std::strtol(valbuf, nullptr, 10);
+			gameConf.bot_level = (level >= 0 && level <= 2) ? level : 1;
 		} else if(!std::strcmp(strbuf, "quick_animation")) {
 			gameConf.quick_animation = std::strtol(valbuf, nullptr, 10);
 		} else if(!std::strcmp(strbuf, "auto_save_replay")) {
@@ -1944,6 +1966,8 @@ void Game::SaveConfig() {
 	BufferIO::EncodeUTF8(gameConf.bot_deck_path, linebuf);
 	std::fprintf(fp, "bot_deck_path = %s\n", linebuf);
 	std::fprintf(fp, "bot_room_public = %d\n", gameConf.bot_room_public);
+	std::fprintf(fp, "#built-in computer opponent: 0 easy, 1 medium, 2 hard\n");
+	std::fprintf(fp, "bot_level = %d\n", gameConf.bot_level);
 	std::fprintf(fp, "quick_animation = %d\n", gameConf.quick_animation);
 	std::fprintf(fp, "auto_save_replay = %d\n", (chkAutoSaveReplay->isChecked() ? 1 : 0));
 	std::fprintf(fp, "draw_single_chain = %d\n", gameConf.draw_single_chain);

@@ -337,6 +337,11 @@ jobs:
         g++ -O2 -std=c++17 -o tools/script_check/clowncrew_test tools/script_check/clowncrew_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
         tools/script_check/clowncrew_test
 
+    - name: Computer opponent levels
+      run: |
+        g++ -O2 -std=c++14 -o tools/tests/duel_ai_test tools/tests/duel_ai_test.cpp gframe/duel_ai.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
+        tools/tests/duel_ai_test 8
+
     - name: Rush Duel rules test
       run: |
         g++ -O2 -std=c++17 -o tools/script_check/rush_test tools/script_check/rush_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src
