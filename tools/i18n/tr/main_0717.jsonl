@@ -1,0 +1,40 @@
+{"id": 511002361, "desc": "Mezarlığından en fazla 2 \"Elemental HERO\" canavarını sürgün et; rakibinin kontrol ettiği eşit sayıda Büyü/Tuzağı yok et."}
+{"id": 511002362, "desc": "Mezarlığından 1 Seviye 4 veya daha düşük Savaşçı Tipi canavar Özel Çağır. Bir sonraki turunun Bitiş Aşaması sırasında onu yok et."}
+{"id": 511002363, "desc": "Mezarlığındaki 2 Savaşçı Tipi canavarı hedef al; onları istediğin sırayla Destenin en üstüne geri döndür."}
+{"id": 511002364, "desc": "Kontrol ettiğin bir canavar bir saldırı için hedef alındığında: Hedefi kontrol ettiğin başka bir \"HERO\" canavarına değiştir."}
+{"id": 511002365, "desc": "1 Nitelik ilan et; bu tur tüm canavarlar ilan edilen Nitelik olur."}
+{"id": 511002366, "desc": "Mezarlığında Seviye 5 veya daha yüksek bir \"HERO\" canavarı varken rakibin bir canavarı saldırı ilan ettiğinde: Saldıran canavarı yok et."}
+{"id": 511002367, "desc": "Kontrol ettiğin bir canavar sahadan Mezarlığa gönderildiğinde: Destenden 1 Seviye 3 veya daha düşük \"Elemental HERO\" canavarı Özel Çağır."}
+{"id": 511002368, "desc": "Rakibin bir canavarı saldırdığında: ATK'sini yarıya indir."}
+{"id": 511002369, "desc": "Savaş Aşaması sırasında: Elinden 1 \"Masked HERO\" kartını Mezarlığa gönder ve gönderirsen, Ekstra Destenden aynı Niteliğe sahip 1 Seviye 8 \"Masked HERO\" canavarı Özel Çağır."}
+{"id": 511002383, "desc": "1 Tuner + 1+ Tuner olmayan canavar\nTurda bir kez: Elinden 1 canavarı Mezarlığa gönderebilirsin; rakibine 600 hasar ver."}
+{"id": 511002384, "desc": "2 Seviye 6 canavar\n(Hızlı Efekt): Bu karttan 1 Xyz Materyali ayırabilirsin; bu kart şu anda sahadaki tüm TOPRAK canavarlarının toplam DEF'inin yarısı kadar ATK kazanır. Bu kart bir TOPRAK canavarıyla savaşırsa, o canavarın efektlerini geçersiz kıl."}
+{"id": 511002385, "desc": "1 Tuner + 1+ Tuner olmayan TOPRAK canavar\nTurda bir kez (Hızlı Efekt): Rakibinin kontrol ettiği 1 canavarı hedef alabilirsin; 1000 ATK kaybeder. Bu kart saldırı ilan ettiğinde: Bu kartın, şu anda sahadaki diğer tüm TOPRAK canavarlarının toplam Seviyeleri x200 kadar ATK kazanmasını sağlayabilirsin."}
+{"id": 511002386, "desc": "Savaşla yok edilemez. Hasar Adımının başında, bu kart rakibin açık bir canavarıyla savaşırsa: Bu kartın ATK'sini savaştığı rakip canavarın ATK'sine eşit yapabilirsin."}
+{"id": 511002389, "desc": "\"Copy Doll\" efektiyle Çağrılır."}
+{"id": 511002391, "desc": "Hiçbir oyuncu sahadaki canavarları Mezarlığa gönderemez. (Yok edilmek veya Kurban edilmek bu efektin bir parçası olarak kabul edilmez.)"}
+{"id": 511002392, "desc": "1 Büyü/Tuzak yok edilecekken: Bunun yerine başka bir Büyü/Tuzağı yok et.\n\n(Bu kart her zaman bir \"Raccoon\" kartı olarak kabul edilir.)"}
+{"id": 511002393, "desc": "Sahadaki tüm canavarların efektleri geçersiz kılınır. Kontrolcü bir canavar efekti aktifleştirmek için 500 LP ödemek zorundadır."}
+{"id": 511002394, "desc": "Kontrol ettiğin bir canavar rakibine savaş hasarı verdiğinde: Rakibine onun DEF'i kadar hasar ver."}
+{"id": 511002395, "desc": "Kontrol ettiğin tüm \"Elemental HERO\" Füzyon Canavarlarını Ekstra Desteye geri döndür. Ardından, mümkünse Ekstra Destenden geri döndürdüklerinle aynı Seviyeye sahip eşit sayıda \"Elemental HERO\" Füzyon Canavarı Özel Çağır. (Bu Özel Çağırma, Füzyon Çağırması olarak kabul edilir.)"}
+{"id": 511002396, "desc": "Bu tur sırasında, kontrol ettiğin canavarlar savaşla yok edilemez ve rakibinin kontrol ettiği canavarlardan yalnızca 1 tanesi saldırabilir."}
+{"id": 511002397, "desc": "1 Seviye 3 veya daha düşük canavarı hedef al; 1000 ATK kazanır. Rakibin bir canavarını savaşla yok ettiğinde: Rakibine saldıran canavarın ATK'si kadar hasar ver."}
+{"id": 511002399, "desc": "Bir oyuncu savaş hasarı alacağı zaman: O oyuncu hiç hasar almaz."}
+{"id": 511002410, "desc": "Kuşanılan canavar Savunma Pozisyonuna çevrilemez. Kuşanılan canavar DEF'inin yarısı kadar ATK kazanır. Kuşanılan canavar yok edildiğinde, bu kartı Mezarlığa göndermek yerine Kapalı Koy."}
+{"id": 511002411, "desc": "Mezarlığından 1 \"Motor\" canavarı Özel Çağır. Ardından, varsa Mezarlığındaki tüm \"Motor\" canavarlarını sürgün et."}
+{"id": 511002413, "desc": "Bu kart bir \"Motor Parts Token\" olarak kullanılabilir.\n\n*Başka bir Jeton için kullanılırsa, o Jetonun Tipini/Niteliğini/Seviyesini/ATK'sini/DEF'ini uygula."}
+{"id": 511002420, "desc": "Sahadaki 1 kapalı kartı açığa çevir, ardından aktifleştirilebilen bir Büyü/Tuzak ise, onu aktifleştir."}
+{"id": 511002431, "desc": "Kontrol ettiğin 1 açık canavarı hedef al; bu tur sırasında diğer canavar efektlerinden etkilenmez ve kontrolcüsü o canavar ile bir Efekt Canavarının dahil olduğu savaştan hiç savaş hasarı almaz."}
+{"id": 511002435, "desc": "Turda bir kez: 1 kart atabilirsin; rakibinin kontrol ettiği 1 açık canavarın kontrolünü al. Bu canavar Savaş Pozisyonunu değiştirdiğinde: Bu efektle kontrolünü aldığın canavarlar da Savaş Pozisyonlarını değiştirir. Bu canavar saldırırsa, kontrolünü aldığın canavarlar bu tur saldırmak zorundadır."}
+{"id": 511002436, "desc": "Aktifleştirilemez."}
+{"id": 511002437, "desc": "Kontrol ettiğin 1 canavarı sürgün et. Bir sonraki Ana Aşama 1'inin başında, onu sahaya geri döndür."}
+{"id": 511002440, "desc": "Bir canavar Kurbanlı Çağrıldığında: Kurbanlarından 1 tanesini hedef al; Kurbanlı Çağrılan canavar onun ATK/DEF'inin yarısını kazanır ve onun efektlerini kazanır."}
+{"id": 511002441, "desc": "Yok"}
+{"id": 511002442, "desc": "Yok"}
+{"id": 511002443, "desc": "Bu kart Savunma Pozisyonundaki bir canavara saldırırsa, delici savaş hasarı ver."}
+{"id": 511002445, "desc": "Rakibinin kontrol ettiği, kuşanılmış 1 Kuşanma Kartının kontrolünü al ve onu kontrol ettiğin uygun bir canavara kuşan."}
+{"id": 511002447, "desc": "Bir Seviye 5 veya daha yüksek canavar savaşla yok edildiğinde: Destenden 2 Seviye 3 veya daha düşük canavar Özel Çağır."}
+{"id": 511002448, "desc": "Bitiş Aşaması sırasında sahadaki tüm canavarları yok et."}
+{"id": 511002449, "desc": "Kuşanılan canavarı yok edebilirsin. Edersen: Rakibinin kontrol ettiği tüm kartları yok et ve yok edilen her canavar için 500 hasar ver."}
+{"id": 511002450, "desc": "Yok"}
+{"id": 511002451, "desc": "Her iki oyuncu da hiç hasar almaz. Rakibin savaş hasarı alacaksa, rakibinin alacağı hasar kadar LP kazan."}

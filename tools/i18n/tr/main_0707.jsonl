@@ -1,0 +1,40 @@
+{"id": 511001553, "desc": "1000 veya daha az LP'n varsa: Sahadaki tüm canavarların kontrolünü asıl sahiplerine geri ver, ardından rakibinin kontrol ettiği tüm canavarları sürgün et."}
+{"id": 511001555, "desc": "Rakibin bir canavarı doğrudan saldırı ilan ettiğinde: Saldıran canavarı hedef al; bu kartı o hedefle aynı ad, Tip, Nitelik, Seviye, ATK ve DEF'e sahip bir Normal Canavar olarak Özel Çağır, ancak Savaş Aşamasının sonunda onu yok et."}
+{"id": 511001556, "desc": "Rakibinin kontrol ettiği tüm kartlar, rakibinin sahadaki kart efektlerinden etkilenmez."}
+{"id": 511001559, "desc": "Turda bir kez, rakibine hasar verdiğinde: Rakibine verilen her 100 hasar için bu karta 1 Madalya Sayacı yerleştirebilirsin. Sahadaki bu açık kartı Mezarlığa gönderebilir, ardından kontrol ettiğin 1 \"Beastborg\" canavarını hedef alabilirsin; bu kartın üzerindeki her Madalya Sayacı için 100 ATK kazanır."}
+{"id": 511001562, "desc": "Bu kart herhangi bir Jeton olarak kullanılabilir."}
+{"id": 511001568, "desc": "Kontrol ettiğin 1 açık Seviye 4 veya daha düşük canavarı hedef al; Seviyesini en fazla 3 artır."}
+{"id": 511001569, "desc": "LP'nin yarısını öde, ardından rakibinin Mezarlığındaki 1 Normal Tuzak Kartını hedef al; o hedefi sürgün et ve edersen, hedefin kart metnini kendin kullanmışsın gibi uygula."}
+{"id": 511001571, "desc": "Yalnızca bir \"Utopia\" veya \"Utopic\" canavarına kuşan. 800 ATK kazanır. Kuşanılan canavar rakibin bir canavarını savaşla yok ettiğinde: Bu kartı Mezarlığa gönderebilirsin; bu kartın kuşanılmış olduğu canavar hariç sahadaki tüm canavarları yok et."}
+{"id": 511001572, "desc": "Kuşanılan canavar saldırırsa, rakibin Savaş Aşamasının sonuna kadar Büyü/Tuzak aktifleştiremez. LP'n rakibininkinden düşükse, kuşanılan canavarın saldırı hedefinin ATK'si Savaş Aşamasının sonuna kadar yarıya iner."}
+{"id": 511001573, "desc": "Kontrol ettiğin bir canavar bir saldırı için hedef alındığında: O savaştan 500 daha az savaş hasarı alırsın, ardından hasar hesaplamasından sonra elinden ATK'si 1000 veya daha az olan 1 canavar Özel Çağır. Rakibinin bir sonraki Bitiş Aşamasına kadar, rakibinin kontrol ettiği canavarlar savaşla yok edilemez."}
+{"id": 511001574, "desc": "Elinden 1 kartı Mezarlığa gönder; elinden 1 Seviye 4 veya daha düşük Büyücü Tipi canavar Özel Çağır."}
+{"id": 511001575, "desc": "Kuşanılan canavar 500 ATK kazanır. Kuşanılan canavarın ATK'si başka bir kart efektiyle değiştirildiğinde: Rakibine ATK'deki değişim kadar hasar verebilirsin."}
+{"id": 511001576, "desc": "Ana Aşaman sırasında: Mezarlığından 1 \"Number\" Xyz Canavarı Özel Çağır, ardından Özel Çağrılan canavarı Xyz Çağırmak için gereken Xyz Materyali sayısına eşit sayıda \"Number\" canavarını Mezarlığından ona Xyz Materyali olarak bağla."}
+{"id": 511001577, "desc": "1 \"Number\" canavarını Kurban et; Destenden 1 Sürekli Büyü aktifleştirebilirsin."}
+{"id": 511001578, "desc": "Kontrol ettiğin 1 açık canavarı hedef al ve Destenden en fazla 4 Ejderha Tipi canavarı Mezarlığa gönder; Bitiş Aşamasına kadar, gönderilen her Ejderha Tipi canavar için 300 ATK kazanır.\n\n(Bu kart her zaman bir \"Sky\" kartı olarak kabul edilir.)"}
+{"id": 511001579, "desc": "Hasar Adımının başında, bu kart Özel Çağrılmış bir canavarla savaşırsa: O canavarı yok edebilirsin."}
+{"id": 511001585, "desc": "Rakibinin kontrol ettiği 1 açık canavarı hedef almak için elinden 1 canavarı Mezarlığa gönder; gönderilen canavarın ATK'si kadar ATK kazanır. O canavar savaşırsa, Hasar Adımının sonunda onu yok et."}
+{"id": 511001586, "desc": "Yalnızca kontrol ettiğin açık bir Saldırı Pozisyonundaki canavar saldırı hedefi olarak seçildiğinde aktifleştir. O canavarın ATK'si 0 olur. 1 kart çek."}
+{"id": 511001587, "desc": "Bu kart Normal Çağrıldığında: Rakibinin Mezarlığındaki 1 Seviye 4 veya daha düşük Normal Canavarı hedef al; onu senin saha tarafına Özel Çağır. Saldıramaz veya Kurban edilemez. Bu kartın ATK'si o canavarın orijinal ATK'sine eşittir."}
+{"id": 511001589, "desc": "Hiç canavar kontrol etmedikçe Normal Çağrılamaz. Bu kart Normal Çağrıldığında: Bu kartı Savunma Pozisyonuna çevir. Bu kart kapalı Savunma Pozisyonundan açık Savunma Pozisyonuna çevrildiğinde, onu yok et."}
+{"id": 511001590, "desc": "Yalnızca Mezarlığında bir \"Uluru's Guardian\" varsa aktifleştir: Bu kartı Savunma Pozisyonunda bir Normal Canavar (Kaya Tipi/TOPRAK/Seviye 4/ATK 0/DEF 2500) olarak Özel Çağır. (Bu kart hâlâ bir Tuzak Kartı olarak kabul edilir.) Tüm Saldırı Pozisyonundaki canavarlar, mümkünse bu turun Savaş Aşaması sırasında bu karta saldırmak zorundadır. Bitiş Aşaması sırasında bu kartı yok et."}
+{"id": 511001591, "desc": "Rakibinin kontrol ettiği, Seviyesi en yüksek olan canavar(lar)ı yok et. Edersen, rakibin Mezarlığından Seviyesi yok edilen canavar(lar)ınkinden düşük olan 1 canavar seçer ve onu Saldırı Pozisyonunda Özel Çağırır."}
+{"id": 511001592, "desc": "Sahadaki 1 canavarı hedef al; bu tur sırasında bir kez, savaşla yok edilecekse, bunun yerine orijinal ATK'sini yarıya indirebilirsin."}
+{"id": 511001604, "desc": "Bu tur sırasında, kontrol ettiğin Senkro Canavarlar yok edilemez, ayrıca herhangi bir oyuncunun aldığı tüm savaş hasarını yarıya indir."}
+{"id": 511001605, "desc": "Kuşanılan canavarın efektlerini geçersiz kıl. Kuşanılan canavar 1000 ATK kaybeder ve savaşla yok edilemez."}
+{"id": 511001607, "desc": "Rakibinin elinde ve saha tarafında aynı sayıda canavar varsa: Rakibinin kontrol ettiği 1 canavarı yok et."}
+{"id": 511001609, "desc": "Kontrol ettiğin tüm Xyz Canavarlarının toplam Rank'ı x300 kadar LP kazan. Bu tur, kontrol ettiğin bir veya daha fazla Xyz Canavarı sahadan ayrılırsa, Ekstra Destenden 1 Xyz Canavarı Özel Çağırabilir ve o canavar(lar)ı ona Xyz Materyali olarak bağlayabilirsin."}
+{"id": 511001610, "desc": "Sahadaki tüm açık canavarların ATK'si orijinal ATK'leri olur."}
+{"id": 511001612, "desc": "Kontrol ettiğin 2 \"Number\" canavarını hedef al; o canavarlardan 1 tanesinin ATK'si 0 olur ve olursa, o miktarı diğer canavarın ATK'sine ekle. Bu efektler bu turun sonuna kadar sürer."}
+{"id": 511001613, "desc": "Bu tur, kontrol ettiğin bir veya daha fazla canavar Xyz Materyali olarak kullanılırsa, onu 2 canavar olarak kabul edebilirsin."}
+{"id": 511001614, "desc": "Kontrol ettiğin 1 açık Xyz Canavarını hedef al; ATK'sini iki katına çıkar, ayrıca rakibinin bir efektiyle yok edilirse, 1 kart çek."}
+{"id": 511001615, "desc": "Bu tur, bir Xyz Canavarı DEF'i o Xyz Canavarının ATK'sinden düşük olan Savunma Pozisyonundaki bir canavara saldırırsa, rakibine o Xyz Canavarının Rank'ı x200 kadar hasar ver, ayrıca Savaş Aşamasının sonunda 1 kart çek."}
+{"id": 511001620, "desc": "Bu kartı Özel Çağırdıktan sonra, bu turun geri kalanında savaşla yok edilemez."}
+{"id": 511001621, "desc": "Kuşanılan canavar bir saldırı için hedef alındığında: O canavarın kontrolcüsünün alacağı savaş hasarını yarıya indir ve saldıran canavarın kontrolcüsüne saldıran canavarın ATK'sinin yarısı kadar hasar ver."}
+{"id": 511001623, "desc": "Mezarlığındaki 3 Xyz Canavarını hedef al; o hedefleri sürgün et ve edersen, Ekstra Destenden 1 Xyz Canavarı Özel Çağır. Efektleri geçersiz kılınır."}
+{"id": 511001630, "desc": "1000 veya daha az LP'n varsa: Büyü ve Tuzak Bölgelerindeki 2 kartı yok et."}
+{"id": 511001633, "desc": "Kontrol ettiğin bir canavar rakibin bir canavarını savaşla yok ettiğinde: 500 ATK kazanır, ayrıca arka arkaya ikinci bir saldırı yapabilir."}
+{"id": 511001634, "desc": "Turda bir kez, kontrol ettiğin bir canavar savaştığında: Mezarlığından 1 Kuşanma Büyüsünü eline ekleyebilirsin."}
+{"id": 511001635, "desc": "Şu anda kontrol ettiğin tüm açık canavarlar, bu turun sonuna kadar elindeki her kart için 200 ATK kazanır."}
+{"id": 511001636, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: Yalnızca hasar hesaplaması sırasında saldıran canavarın ATK'sini yarıya indir ve saldırının hedefini kontrol ettiğin başka bir canavara değiştir."}

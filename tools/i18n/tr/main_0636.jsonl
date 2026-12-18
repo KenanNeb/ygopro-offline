@@ -1,0 +1,40 @@
+{"id": 150000049, "desc": "Kontrol ettiğin bir canavar rakibinin bir canavarıyla savaştığında: Savaş Aşamasının sonuna kadar o canavarların ATK'larını değiştir."}
+{"id": 150000050, "desc": "Sahadaki 1 açık canavarı hedef al; 800 ATK kazanır."}
+{"id": 150000051, "desc": "Sahadaki 1 açık Saldırı Pozisyonundaki canavarı hedef al; onu açık Savunma Pozisyonuna çevir."}
+{"id": 150000052, "desc": "Aşağıdaki soruyu cevapla. Cevaba göre uygun efekti uygula. \n(Soru: Her 10 metre için 1 direk yaparsan, 100 metre için kaç direğe ihtiyacın olur?)\n● Doğru cevap: 100 LP kazan.\n● Yanlış cevap: 100 hasar alırsın."}
+{"id": 150000053, "desc": "Aşağıdaki soruyu cevapla. Cevaba göre uygun efekti uygula. \n(Soru: İlk zarında altı atıyorsun, ikinci zarında altı atma olasılığı nedir?)\n● Doğru cevap: 200 LP kazan.\n● Yanlış cevap: 200 hasar alırsın."}
+{"id": 150000054, "desc": "Aşağıdaki problemi çöz. Cevaba göre uygun efekti uygula. \n(Problem: Fermat'nın Son Teoremini kanıtla!) \nAndrew Wiles, Pierre de Fermat'nın teoreminin, 3'e eşit veya daha büyük herhangi bir n için a^n + b^n = c^n denklemi verildiğinde a, b ve c'nin hepsinin tam sayı olmasının imkânsız olduğunu kanıtlamaya çalıştı. Ne yazık ki kanıt, 7 yıl ve diğer matematikçilerle birkaç on yıl sonra bile tamamlanmadı. Andrew Wiles ve diğerlerinin tüm kanıtını ezberlesen bile 100 sayfa yazman ve onu okuyup anlamak için uzman olman gerekir. Bu yüzden yazı tura at; sonuç doğruysa 5000 LP kazanırsın, yanlışsa 1000 hasar alırsın. "}
+{"id": 150000055, "desc": "Aşağıdaki soruyu cevapla. Cevaba göre uygun efekti uygula. \n(Soru: Ağzına kadar su dolu bir bardakta bir buz küpü var. Buz küpü eridiğinde, su bardaktan taşar mı?)\n● Doğru cevap: Savaş hasarı almazsın, ayrıca 100 LP kazanırsın.\n● Yanlış cevap: 100 hasar alırsın."}
+{"id": 150000056, "desc": "Aşağıdaki soruyu cevapla. Cevaba göre uygun efekti uygula. \n(Soru: 300kg demir mi yoksa 300kg pamuk mu, hangisi daha ağır?)\n● Doğru cevap: 300 LP kazan.\n● Yanlış cevap: 300 hasar alırsın."}
+{"id": 150000057, "desc": "Aşağıdaki soruyu cevapla. Cevaba göre uygun efekti uygula. \n(Soru: Bir Tanuki'nin hazine sandığının içinde ne var?)\n● Doğru cevap: 300 LP kazan.\n● Yanlış cevap: 300 hasar alırsın."}
+{"id": 150000058, "desc": "Aşağıdaki soruyu cevapla. Cevaba göre uygun efekti uygula. \n(Soru: Gülerek kaybettiğin oyun hangisidir?)\n● Doğru cevap: 500 LP kazan.\n● Yanlış cevap: 500 hasar alırsın."}
+{"id": 150000059, "desc": "Aşağıdaki soruyu cevapla. Cevaba göre uygun efekti uygula. \n(Soru: Güneşin üzerine parlaması hangisi için daha iyidir, Yol mu yoksa Kaldırım mı?)\n● Doğru cevap: 1000 LP kazan.\n● Yanlış cevap: 1000 hasar alırsın."}
+{"id": 150000060, "desc": "Savaşan 1 canavarı hedef al; yalnızca hasar hesaplaması sırasında 800 ATK kazanır, ayrıca bu savaşta yok edilemez."}
+{"id": 150000061, "desc": "Sahadaki, ATK'sı orijinal ATK'sından farklı olan 1 canavarı hedef al; bu turun sonuna kadar ATK'sı orijinal ATK'sı olur."}
+{"id": 150000062, "desc": "Rakibin tam olarak 1 canavar kontrol ediyorsa: O canavarı hedef al; onu yok et."}
+{"id": 150000063, "desc": "Bu turun geri kalanı için bu efektlerden 1'ini aktifleştir;\n● Turda bir kez, bir Büyü Kartının aktivasyonunu geçersiz kılacak bir efekt çözüldüğünde, o efekti geçersiz kıl.\n● Turda bir kez, bir Büyü Kartını(larını) yok edecek bir efekt çözüldüğünde, o efekti geçersiz kıl."}
+{"id": 150000064, "desc": "Sahadaki 1 açık canavarı hedef al; o hedef bu turun sonuna kadar 1000 ATK kazanır."}
+{"id": 150000065, "desc": "Rakibinin turu sırasında, efekt hasarı alacaksan: O efekt hasarını 0 yap, sonra turu bitir."}
+{"id": 150000066, "desc": "Sahadaki 1 canavarı hedef al; yalnızca Savaş Aşaması sırasında 400 ATK kazanır."}
+{"id": 150000067, "desc": "Saldırı hedefi Savaş Aşamasının sonuna kadar 600 ATK kazanır."}
+{"id": 150000068, "desc": "Yalnızca 1 canavar kontrol ediyorsan: O canavarı hedef al; bu tur savaşta yok edilemez."}
+{"id": 150000069, "desc": "Sahadaki 1 canavarı hedef al; Bitiş Aşamasına kadar 1000 ATK kaybeder, ayrıca rakibine 500 hasar ver."}
+{"id": 150000070, "desc": "Sahadaki 1 açık canavarı hedef al; bu turun sonuna kadar 600 ATK kazanır, ayrıca rakibinin kontrol ettiği 1 Savunma Pozisyonundaki canavarı Saldırı Pozisyonuna çevirebilirsin."}
+{"id": 150000071, "desc": "Kontrol ettiğin 1 açık canavarı hedef al; bu tur, her Savaş Aşaması sırasında 1 ek saldırı kazanır."}
+{"id": 150000072, "desc": "Rakibinin kontrol ettiği 1 açık canavarı hedef al; ATK'sı 0 olur."}
+{"id": 150000073, "desc": "Rakibinin kontrol ettiği 1 canavarın efektini geçersiz kıl ve bunu yaparsan, rakibine 500 hasar ver."}
+{"id": 150000074, "desc": "Rakibinin bir canavarı saldırı ilan ettiğinde: Saldırı Pozisyonunda 1 \"Evasive Evasion Token\" (İblis/KARANLIK/Seviye 1/ATK 0/DEF 0) Özel Çağır. Turda bir kez, \"Evasive Evasion Token\" saldırı için hedef alınırsa, saldırıyı geçersiz kılabilirsin."}
+{"id": 150000075, "desc": "Bu kart bir \"Evasive Evasion Token\" olarak kullanılabilir.\n\n\n*Başka bir Token için kullanılırsa, o Tokenin Tipini/Niteliğini/Seviyesini/ATK/DEF'ini uygula."}
+{"id": 150000076, "desc": "Hasar hesaplaması sırasında: Bu efektlerden 1'ini aktifleştir;\n● Canavarlar bu savaşta yok edilemez.\n● Bu savaştan gelen her savaş hasarı yarıya iner."}
+{"id": 150000078, "desc": "Hasar hesaplaması sırasında: Herhangi bir oyuncunun o savaştan aldığı hasar 1000 artar."}
+{"id": 150000079, "desc": "Rakibine, sahadaki ve her iki oyuncunun elindeki kart sayısı x 500 kadar hasar ver."}
+{"id": 150000080, "desc": "1 Aksiyon Kartını yok et."}
+{"id": 150000081, "desc": "Bu tur efekt hasarı verildiyse: Rakibine, bu tur verilen efekt hasarlarından 1'i kadar hasar ver."}
+{"id": 150000082, "desc": "Bir oyuncu efekt hasarı aldığında: Sahadaki 1 açık canavarı hedef al; o oyuncunun aldığı hasar kadar ATK kaybeder."}
+{"id": 150000083, "desc": "Rakibine 300 hasar ver."}
+{"id": 150000084, "desc": "Hasar hesaplaması sırasında, bu turdan önce savaş hasarı verilecek olsaydı: Bu savaştan gelen her savaş hasarı iki katına çıkar."}
+{"id": 150000086, "desc": "(Bu kart her zaman bir Saha Büyüsü olarak sayılır.)\nHer iki oyuncu 5 Aksiyon Tuzak Kartı aktifleştirir, sonra bu kartı yok et ve bunu yaparsan, \"Quiz Quest\" aktifleştir."}
+{"id": 150000087, "desc": "Bu tur hiçbir oyuncu LP kazanamaz, ayrıca rakibine bu tur yok edilen canavarların sayısı x 300 kadar hasar ver."}
+{"id": 150000088, "desc": "Bir Büyü/Tuzak Kartı aktifleştirildiğinde: Aktivasyonu geçersiz kıl ve bunu yaparsan, o kartı kapalı olarak Kapalı Koy. O Kapalı Konmuş kart bu tur aktifleştirilemez."}
+{"id": 150000089, "desc": "Kontrol ettiğin tüm açık canavarları Saldırı Pozisyonuna çevir ve bunu yaparsan, 500 ATK kazanırlar."}
+{"id": 150000090, "desc": "Bu efektlerden 1'ini aktifleştir.\n● Hasar hesaplaması sırasında: O savaştan aldığın hasar yarıya iner.\n● Sana hasar verecek bir efekt aktifleştirildiğinde, Hasar Adımında bile: O efektten aldığın hasar yarıya iner."}

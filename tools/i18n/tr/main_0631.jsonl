@@ -1,0 +1,40 @@
+{"id": 100100045, "desc": "1 veya daha fazla Hız Sayacın varken: 5 kartı elinden at; sahadaki tüm kartları yok et."}
+{"id": 100100046, "desc": "2 veya daha fazla Hız Sayacın varsa ve bir Psişik Tipi canavar kontrol ediyorsan: Sahadaki 1 kartı hedef al; onu yok et ve bunu yaparsan, 1000 hasar al."}
+{"id": 100100047, "desc": "2 Hız Sayacını kaldır; elinden 2 SU canavarını Desteye karıştır, sonra 3 kart çek."}
+{"id": 100100048, "desc": "4 veya daha fazla Hız Sayacın varken: Destenin en üstteki 3 kartını kazı, bunlardan 1'ini eline ekle, ayrıca bundan sonra, kalanları Destene geri karıştır. Turda yalnızca 1 \"Speed Spell - Pot of Duality\" aktifleştirebilirsin. Bu kartı aktifleştirdiğin tur Özel Çağrı yapamazsın."}
+{"id": 100100049, "desc": "8 Hız Sayacını kaldır; rakibinin elini gör, içinden 1 kart seç ve onu Destesine geri döndür."}
+{"id": 100100050, "desc": "2 Hız Sayacını kaldır, sonra rakibinin kontrol ettiği 1 canavarı hedef al; bu tur, bir canavarı Kurban edersen, o canavarı sen kontrol ediyormuşsun gibi onu Kurban etmelisin. Bu kartı aktifleştirdiğin tur Savaş Aşamanı yürütemezsin."}
+{"id": 100100051, "desc": "3 Hız Sayacını kaldır; Destenden Seviyesi 4 veya daha düşük 1 \"Gladiator Beast\" canavarını eline ekle."}
+{"id": 100100052, "desc": "12 Hız Sayacını kaldır; Destenden 5 kart seç ve rakibine göster. Rakibin aralarından 1 kart seçer, onu eline ekle ve kalanları at."}
+{"id": 100100053, "desc": "2 veya daha fazla Hız Sayacın varken: Rakibinin kontrol ettiği 1 canavarı ve kontrol ettiğin 1 canavarı hedef al; ilk hedefi yok et, sonra ikinci hedefin kontrolünü rakibine ver."}
+{"id": 100100054, "desc": "2 veya daha fazla Hız Sayacın varken: 1 kartı elinden at, sonra sahadaki 1 canavarı hedef al; onu yok et."}
+{"id": 100100055, "desc": "2 veya daha fazla Hız Sayacın varken: 1 kartı elinden at, sonra Mezarlığındaki 1 canavarı hedef al; onu eline ekle."}
+{"id": 100100056, "desc": "10 Hız Sayacını kaldır, sonra herhangi bir oyuncunun Mezarlığındaki 1 canavarı hedef al; onu Özel Çağır."}
+{"id": 100100057, "desc": "3 Hız Sayacını kaldır; rakibinin kontrol ettiği, en yüksek DEF'e sahip 1 canavarı yok et (eşitlik varsa seçim senin).\n\n(Bu kart her zaman bir \"Earth\" kartı olarak sayılır.)"}
+{"id": 100100058, "desc": "2 Hız Sayacını kaldır, sonra sahadaki 1 Savunma Pozisyonundaki canavarı hedef al; o hedefi yok et."}
+{"id": 100100059, "desc": "12 Hız Sayacını kaldır; rakibinin kontrol ettiği tüm canavarları yok et."}
+{"id": 100100060, "desc": "2 veya daha fazla Hız Sayacın varken: Mezarlığındaki ATK'sı 1500 veya daha az olan 2 SU canavarını hedef al; o hedefleri eline ekle."}
+{"id": 100100061, "desc": "3 veya daha fazla Hız Sayacın varken ve bir Ejderha Tipi canavar kontrol ediyorsan: Sahadaki 1 Büyü/Tuzağı hedef al; onu yok et ve bunu yaparsan, kontrolcüsüne 500 hasar ver."}
+{"id": 100100062, "desc": "4 Hız Sayacını kaldır; Mezarlığından DEF'i 200 olan mümkün olduğunca çok ATEŞ canavarını Özel Çağır. Bitiş Aşamasında, bu efektle Özel Çağrılan tüm canavarları sürgün et."}
+{"id": 100100063, "desc": "4 veya daha fazla Hız Sayacın varken: Rakibinin kontrol ettiği, en düşük ATK'ya sahip 1 açık canavarı yok et (eşitlik varsa seçim senin).\n\n(Bu kart her zaman bir \"Earth\" kartı olarak sayılır.)"}
+{"id": 100100064, "desc": "2 veya daha fazla Hız Sayacın varken: Destenden Seviyesi 5 veya daha yüksek 1 Normal Canavarı eline ekle."}
+{"id": 100100065, "desc": "3 Hız Sayacını kaldır ve 2000 LP öde; 20 tur sonra (bu tur 1. tur olarak sayılır), Düelloyu kazanırsın."}
+{"id": 100100066, "desc": "Bir \"Earthbound Immortal\" canavarı kontrol ediyorsan: 2 Hız Sayacını kaldır; rakibinin kontrol ettiği tüm Büyü/Tuzakları yok et."}
+{"id": 100100067, "desc": "3 veya daha fazla Hız Sayacın varken: Mezarlığındaki 1 Savaşçı Tipi canavarı hedef al; o hedefi eline ekle."}
+{"id": 100100068, "desc": "3 Hız Sayacını kaldır; kontrol ettiğin açık Saldırı Pozisyonundaki \"X-Saber\" canavarlarının sayısına eşit sayıda sahadaki açık kartı yok et."}
+{"id": 100100069, "desc": "6 veya daha fazla Hız Sayacın varken: 3 Hız Sayacını kaldır, sonra rakibinin kontrol ettiği 1 canavarı hedef al; Bitiş Aşamasına kadar o hedefin kontrolünü al, ancak saldırı ilan edemez veya Kurban edilemez."}
+{"id": 100100070, "desc": "3 Hız Sayacını kaldırabilirsin, sonra Mezarlığındaki 1 Zombi Tipi canavarı ve rakibinin Mezarlığındaki 1 canavarı hedef al; ilk hedefi Özel Çağır ve ikinci hedefi sürgün et."}
+{"id": 100100071, "desc": "3 veya daha fazla Hız Sayacın varken: 1 kartı elinden at; sahadaki tüm Özel Çağrılmış canavarları yok et."}
+{"id": 100100072, "desc": "2 veya daha fazla Hız Sayacın varken: Herhangi bir Mezarlık(lar)daki en fazla 5 kartı hedef al; onları sürgün et."}
+{"id": 100100073, "desc": "1. Ana Aşamanın başında, 6 veya daha fazla Hız Sayacın varsa: 3 Hız Sayacını kaldır; rakibinin turunun sonuna kadar, hiçbir oyuncu Büyü/Tuzak Kartı koyamaz veya aktifleştiremez."}
+{"id": 100100074, "desc": "4 veya daha fazla Hız Sayacın varken: 1 \"Lightsworn\" canavarını elinden at; 2 kart çek, sonra Destenin en üstteki 2 kartını Mezarlığa gönder."}
+{"id": 100100075, "desc": "2 Hız Sayacını kaldır, sonra rakibinin kontrol ettiği 1 açık canavarı hedef al; o hedefi yok et, sonra rakibin 1000 LP kazanır."}
+{"id": 100100076, "desc": "3 Hız Sayacını kaldır; Destenden Seviyesi 4 veya daha düşük 1 Savaşçı Tipi canavarı eline ekle."}
+{"id": 100100077, "desc": "6 Hız Sayacını kaldır ve 800 LP öde, sonra rakibinin kontrol ettiği 1 açık canavarı hedef al; Bitiş Aşamasına kadar o hedefin kontrolünü al."}
+{"id": 100100078, "desc": "2 veya daha fazla Hız Sayacın varken: Bu kartı aktifleştirebilirsin; bu tur yalnızca 1 değil, 2 Normal Çağrı/Kapalı Koyma yapabilirsin."}
+{"id": 100100079, "desc": "5 Hız Sayacını kaldır; her oyuncu elinin tamamını atar, sonra attığı kart sayısı kadar kart çeker."}
+{"id": 100100080, "desc": "1 Hız Sayacını kaldır; 1 \"Metal Fiend Token\" (İblis/KARANLIK/Seviye 1/ATK 0/DEF 0) Özel Çağır. Saldıramaz. Onun dahil olduğu savaşlardan alacağın her savaş hasarını rakibin alır. Her Bekleme Aşamanda, 1000 LP öde veya bu Jetonu yok et."}
+{"id": 100100081, "desc": "2 Hız Sayacını kaldır ve 1 \"Destiny HERO\" kartını elinden at; 2 kart çek."}
+{"id": 100100082, "desc": "2 veya daha fazla Hız Sayacın varken: Kontrol ettiğin Seviyesi 5 veya daha yüksek 1 Dinozor Tipi canavarı hedef al; o Dinozor Tipi canavar hâlâ sahada açıksa, rakibinin kontrol ettiği, Seviyesi ondan düşük olan veya kapalı olan en fazla 2 canavarı seç ve onları ele geri döndür."}
+{"id": 100100083, "desc": "3 veya daha fazla Hız Sayacın varken: ATK'sı 1000 veya daha az olan 1 Ejderha Tipi Tuner canavarı elinden at; 2 kart çek."}
+{"id": 100100084, "desc": "3 Hız Sayacını kaldır; Destenden 1 \"Synchron\" Tuner canavarını eline ekle, sonra Destenin en üstteki kartını Mezarlığa gönder."}

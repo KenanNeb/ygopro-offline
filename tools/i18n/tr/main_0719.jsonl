@@ -1,0 +1,40 @@
+{"id": 511002564, "desc": "Sahadaki 1 Saldırı Pozisyonundaki canavarı hedef al; savaş pozisyonunu değiştir."}
+{"id": 511002565, "desc": "Kontrol ettiğin ve sahibi rakibin olan bir canavar rakibin bir canavarıyla savaşta yok edilirse ve o savaştan 1000 veya daha fazla savaş hasarı alırsan: Rakibinin Destesinden, yok edilen canavardan daha fazla ATK'ya sahip tüm canavarları Mezarlığa gönder."}
+{"id": 511002566, "desc": "Sahadaki 1 yüzü açık canavarı hedef al; 800 ATK kaybeder, ancak savaşla yok edilemez. O hedef sahadan ayrıldığında, bu kartı yok et."}
+{"id": 511002567, "desc": "LP'ni yarıya indir, sonra kontrol ettiğin 1 \"Electromagnetic Magnedragon\" kartını hedef al; ATK'sını yarıya indir, ayrıca bu tur doğrudan saldırabilir."}
+{"id": 511002568, "desc": "Kontrol ettiğin 1 yüzü açık Makine Tipi canavarı hedef al; bu tur, onunla savaşan tüm canavarlar 1000 ATK kaybeder."}
+{"id": 511002569, "desc": "1 Xyz Canavarını Kurban et; Mezarlığından 1 Xyz Canavarını Özel Çağır. 600 ATK kazanır, ayrıca kart efektleriyle yok edilemez."}
+{"id": 511002570, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: Rakibinin elinden rastgele 1 kart seç ve o kart bir canavarsa, saldırıyı geçersiz kıl ve o kartı Mezarlığa gönder, sonra 1 kart çek."}
+{"id": 511002571, "desc": "500 LP öde, sonra kontrol ettiğin 1 \"Tachyon\" canavarını hedef al; o hedefin kendi Xyz Materyallerini ayırarak etkinleştirilen efektlerinden 1 tanesini etkinleştir."}
+{"id": 511002572, "desc": "Seviye 8 veya daha yüksek bir Ejderha Tipi canavar kontrol ediyorsan: 1000 LP öde; Mezarlığındaki, bu tur etkinleştirilmiş en üstteki Büyüyü eline ekle."}
+{"id": 511002575, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: Saldıran canavarı ve kontrol ettiğin 1 canavarı yok et. Bu kart Mezarlığındayken rakibin bir canavarı saldırı ilan ettiğinde: Bu kartı sürgün edebilirsin; saldıran canavarı ve kontrol ettiğin tüm kartları sürgün et."}
+{"id": 511002577, "desc": "Rakibinin Ekstra Destesine bak. Sahadaki \"Elemental HERO Terra Firma\" kartını kullanarak ve sürgün edilmiş 2 \"Elemental HERO\" canavarını Mezarlığa geri göndererek Füzyon Materyali olarak, herhangi bir oyuncunun Ekstra Destesinden 1 Füzyon Canavarını Füzyon Çağır."}
+{"id": 511002579, "desc": "Kontrol ettiğin bir \"Raccoon\" canavarı bir saldırı için hedeflendiğinde: Saldıran canavarı yok et ve edersen, rakibine onun ATK'sı kadar hasar ver."}
+{"id": 511002580, "desc": "Rakibin bir canavarı Normal Çağırdığında, eğer bir \"Comics Hero\" canavarı kontrol ediyorsan: Rakibin, Normal Çağrılan canavarıyla aynı Seviyeye sahip 2 canavarı Destesinden Özel Çağırır, aksi takdirde rakibine 400 hasar ver. Onların efektleri geçersiz kılınır."}
+{"id": 511002583, "desc": "Mezarlığından 1 Kaya Tipi Xyz Canavarını sürgün et; Mezarlığından 2 Kaya Tipi canavarı yüzü açık Savunma Pozisyonunda Özel Çağır."}
+{"id": 511002586, "desc": "Bir kart efektinden hasar alacaksan: Bu kartı etkinleştir; o hasar 0 olur, sonra Destenden ATK'sı alacağın hasara eşit olan 1 canavarı Özel Çağır."}
+{"id": 511002588, "desc": "Kontrol ettiğin 1 Kaya Tipi canavarı hedef al; Bitiş Aşamasına kadar o hedefin Seviyesini şu anda kontrol ettiğin \"Gorgonic\" canavarlarının sayısı kadar artır."}
+{"id": 511002593, "desc": "Bir zamanlar çok sevilen, ama sonra atılan şeytani bir oyuncak bebek. Terk edilmenin intikamını almak için canlandı."}
+{"id": 511002594, "desc": "Pelerinli bir kılıç kılığına girmiş karanlık bir savaşçı. Dokunduğu her şeyi ikiye böler."}
+{"id": 511002621, "desc": "Bu kartı derhal Düellodan çıkar ve çıkardığında, şu anda sahip olduğun tüm kartlar geçersiz bir Deste oluşturuyorsa, rakibin Düelloyu kaybetmeni sağlayabilir. Değilse, bu kart elindeyse 1 kart çek. Her iki oyuncu da kabul ederse, aşağıdaki kuralları uygula.\n● Oyuncular doğrudan saldıramaz.\n● Oyuncular yüzü açık Savunma Pozisyonunda Normal Çağırma yapabilir.\n● Oyuncular Seviye 5 veya daha yüksek canavarları Kurban vermeden Normal Çağırabilir/Kapalı Koyabilir.\n● Sahadaki bir canavar bir kart efektiyle yok edilirse, her oyuncu kontrol ettiği yok edilen canavarların sahadaki ATK'sının yarısı kadar hasar alır.\n● Turda sadece bir canavarın saldırı ilan etmesine izin verilir.\n● Bir oyuncu, hiç canavar kontrol etmediği kendi turunda canavar çağırmazsa, turunun sonunda otomatik olarak Düelloyu kaybeder."}
+{"id": 511002627, "desc": "\"Blackwing - Festival\" efektiyle Çağrılır."}
+{"id": 511002629, "desc": "Yok"}
+{"id": 511002630, "desc": "Yok"}
+{"id": 511002632, "desc": "Yok"}
+{"id": 511002638, "desc": "Kontrol ettiğin canavarlar bu tur savaşla yok edilemez. Ayrıca, rakibin bu tur senin aldığın kadar hasar alır."}
+{"id": 511002639, "desc": "Mezarlığında 1 veya daha fazla \"Champion\" kartı varken: Rakibin 1 kart çeker, ayrıca rakibinin kontrol ettiği 1 canavarı yok et."}
+{"id": 511002643, "desc": "Turda bir kez: Elindeki bir \"Hell Toxic Moth\" kartının efektlerini geçersiz kılıp onu Özel Çağırabilirsin."}
+{"id": 511002644, "desc": "Bu kart Çağrıldığında: Elinden 1 \"Hell\" canavarını Mezarlığa gönderirsin; Ekstra Destenden, Mezarlığından veya sürgün edilmiş olanlardan, bu Düelloda daha önce Çağrılmış 1 Senkro Canavarını Özel Çağır, ancak efektleri geçersiz kılınır."}
+{"id": 511002645, "desc": "Mezarlığındaki 1 \"Hell\" canavarını hedef al; onu Özel Çağır."}
+{"id": 511002646, "desc": "Elinden 1 \"Hell\" canavarını Mezarlığa gönder, sonra rakibinin kontrol ettiği 1 Saldırı Pozisyonundaki canavarı yok et."}
+{"id": 511002647, "desc": "Bu kartın Seviyesini rakibinin kontrol ettiği bir canavarın Seviyesine eşit olacak şekilde değiştirebilirsin."}
+{"id": 511002648, "desc": "\"Ultimaya Tzolkin\" Mezarlığındaysa: Kontrol ettiğin 1 canavarı hedef al; bir Dark Tuner (Karanlık Tuner) canavarı olur ve bir Karanlık Senkro Canavarının Senkro Çağırması dışında Senkro Materyali olarak kullanılamaz."}
+{"id": 511002649, "desc": "\"Ultimaya Tzolkin\" yok edilirse ve hiç canavar kontrol etmiyorsan: Ekstra Destenden 2 Seviye 10 Ejderha Tipi canavarı Özel Çağır, ancak ATK'ları 0 olur ve efektleri geçersiz kılınır."}
+{"id": 511002653, "desc": "Sahadaki 1 yüzü açık canavarı hedef al; Bitiş Aşamasına kadar rakibinin kontrol ettiği 1 canavarın efektlerini kazanır."}
+{"id": 511002655, "desc": "Yok"}
+{"id": 511002656, "desc": "Yok"}
+{"id": 511002657, "desc": "Yok"}
+{"id": 511002658, "desc": "3 Seviye 4 canavar\n\"Number\" canavarları dışında savaşla yok edilemez. Turda bir kez: Bu karttan 1 Xyz Materyali ayırabilirsin; elinden 1 kartı Mezarlığa gönder ve gönderirsen, 1 kart çek."}
+{"id": 511002660, "desc": "Bu tur aldığın hasarın her 1000'lik katı için 1 kart çek."}
+{"id": 511002661, "desc": "Rakibin bir canavarı Özel Çağırdığında: Kontrol ettiğin tüm canavarları Kurban et; elinden 1 Böcek Tipi canavarı Özel Çağır."}
+{"id": 511002662, "desc": "Kontrol ettiğin bir canavar savaşla yok edilecekse: O savaşla yok edilmez ve rakibine, alacağın hasar kadar hasar ver."}

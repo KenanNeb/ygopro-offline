@@ -41,3 +41,9 @@ def test_quoted_sentence_may_be_translated():
 def test_names_only_text_may_stay_the_same():
     src = '"Gyroid" + "Steamroid"'
     assert problems(src, src) == []
+
+
+def test_quoted_rule_with_a_name_inside_is_translated():
+    src = 'The "Malefic" monster effect, "There can only be 1 face-up "Malefic" monster on the field" changes.'
+    az = '"Malefic" canavar effekti olan "Sahədə yalnız 1 üzüyuxarı "Malefic" canavarı ola bilər" ifadəsi dəyişir.'
+    assert problems(src, az) == []

@@ -1,0 +1,40 @@
+{"id": 511002361, "desc": "Qəbiristanlığından 2-yədək \"Elemental HERO\" canavarını sürgün et; rəqibinin idarə etdiyi bərabər sayda Sehr/Tələni məhv et."}
+{"id": 511002362, "desc": "Qəbiristanlığından 1 Səviyyə 4 və ya daha aşağı Döyüşçü Tipli canavarı Xüsusi Çağırışla çağır. Növbəti növbənin Son Fazası zamanı onu məhv et."}
+{"id": 511002363, "desc": "Qəbiristanlığındakı 2 Döyüşçü Tipli canavarı hədəf al; onları istənilən ardıcıllıqla Destenin üstünə qaytar."}
+{"id": 511002364, "desc": "İdarə etdiyin canavar hücum üçün hədəf alındıqda: Hədəfi idarə etdiyin başqa \"HERO\" canavarına dəyiş."}
+{"id": 511002365, "desc": "1 Atribut elan et; bu növbə bütün canavarlar elan edilmiş Atributa çevrilir."}
+{"id": 511002366, "desc": "Qəbiristanlığında Səviyyə 5 və ya daha yüksək \"HERO\" canavarı olarkən rəqibin canavarı hücum elan etdikdə: Hücum edən canavarı məhv et."}
+{"id": 511002367, "desc": "İdarə etdiyin canavar sahədən Qəbiristanlığa göndərildikdə: Destendən 1 Səviyyə 3 və ya daha aşağı \"Elemental HERO\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511002368, "desc": "Rəqibin canavarı hücum etdikdə: onun ATK-sını yarıya endir."}
+{"id": 511002369, "desc": "Döyüş Fazası zamanı: Əlindən 1 \"Masked HERO\" kartını Qəbiristanlığa göndər, belə etsən, Əlavə Destendən eyni Atributa malik 1 Səviyyə 8 \"Masked HERO\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511002383, "desc": "1 Tüner + 1+ qeyri-Tüner canavar\nNövbədə bir dəfə: Əlindən 1 canavarı Qəbiristanlığa göndərə bilərsən; rəqibinə 600 zərər vur."}
+{"id": 511002384, "desc": "2 Səviyyə 6 canavar\n(Sürətli Effekt): Bu kartdan 1 Xyz Materialı ayıra bilərsən; bu kart hazırda sahədə olan bütün TORPAQ canavarlarının DEF-lərinin cəminin yarısı qədər ATK qazanır. Bu kart TORPAQ canavarı ilə döyüşərsə, həmin canavarın effektlərini ləğv et."}
+{"id": 511002385, "desc": "1 Tüner + 1+ qeyri-Tüner TORPAQ canavarı\nNövbədə bir dəfə (Sürətli Effekt): Rəqibinin idarə etdiyi 1 canavarı hədəf ala bilərsən; o, 1000 ATK itirir. Bu kart hücum elan etdikdə: Bu kartın hazırda sahədə olan bütün digər TORPAQ canavarlarının Səviyyələri cəmi x200 qədər ATK qazanmasını təmin edə bilərsən."}
+{"id": 511002386, "desc": "Döyüşdə məhv edilə bilməz. Zərər Mərhələsinin başlanğıcında, bu kart rəqibin üzüyuxarı canavarı ilə döyüşərsə: Bu kartın ATK-sını döyüşdüyü rəqib canavarının ATK-sına bərabər edə bilərsən."}
+{"id": 511002389, "desc": "\"Copy Doll\" effekti ilə çağırılır."}
+{"id": 511002391, "desc": "Heç bir oyunçu sahədəki canavarları Qəbiristanlığa göndərə bilməz. (Məhv edilmək və ya Qurban verilmək bu effektin bir hissəsi sayılmır.)"}
+{"id": 511002392, "desc": "1 Sehr/Tələ məhv ediləcəksə: Bunun əvəzinə başqa Sehr/Tələni məhv et.\n\n(Bu kart həmişə \"Raccoon\" kartı sayılır.)"}
+{"id": 511002393, "desc": "Sahədəki bütün canavarların effektləri ləğv edilir. Canavar effektini aktivləşdirmək üçün nəzarətçi 500 Həyat Xalı ödəməlidir."}
+{"id": 511002394, "desc": "İdarə etdiyin canavar rəqibinə döyüş zərəri vurduqda: Rəqibinə onun DEF-i qədər zərər vur."}
+{"id": 511002395, "desc": "İdarə etdiyin bütün \"Elemental HERO\" Füzyon Canavarlarını Əlavə Desteyə qaytar. Sonra, mümkünsə, Əlavə Destendən qaytardıqlarınla eyni Səviyyəyə malik bərabər sayda \"Elemental HERO\" Füzyon Canavarını Xüsusi Çağırışla çağır. (Bu Xüsusi Çağırış Füzyon Çağırışı sayılır.)"}
+{"id": 511002396, "desc": "Bu növbə ərzində idarə etdiyin canavarlar döyüşdə məhv edilə bilməz və rəqibinin idarə etdiyi yalnız 1 canavar hücum edə bilər."}
+{"id": 511002397, "desc": "1 Səviyyə 3 və ya daha aşağı canavarı hədəf al; o, 1000 ATK qazanır. O, rəqibin canavarını döyüşdə məhv etdikdə: rəqibinə hücum edən canavarın ATK-sı qədər zərər vur."}
+{"id": 511002399, "desc": "Oyunçu döyüş zərəri alacaqsa: Həmin oyunçu zərər almır."}
+{"id": 511002410, "desc": "Təchiz edilmiş canavar Müdafiə Mövqeyinə keçirilə bilməz. Təchiz edilmiş canavar öz DEF-inin yarısı qədər ATK qazanır. Təchiz edilmiş canavar məhv edildikdə, bu kartı Qəbiristanlığa göndərmək əvəzinə onu qoy."}
+{"id": 511002411, "desc": "Qəbiristanlığından 1 \"Motor\" canavarını Xüsusi Çağırışla çağır. Sonra, varsa, Qəbiristanlığındakı bütün \"Motor\" canavarlarını sürgün et."}
+{"id": 511002413, "desc": "Bu kart \"Motor Parts Token\" kimi istifadə edilə bilər.\n\n*Başqa Token üçün istifadə edilərsə, həmin Tokenin Tip/Atribut/Səviyyə/ATK/DEF dəyərlərini tətbiq et."}
+{"id": 511002420, "desc": "Sahədəki 1 üzüaşağı kartı üzüyuxarı çevir, sonra o, aktivləşdirilə bilən Sehr/Tələ idisə, onu aktivləşdir."}
+{"id": 511002431, "desc": "İdarə etdiyin 1 üzüyuxarı canavarı hədəf al; bu növbə ərzində o, digər canavar effektlərindən təsirlənmir və onun nəzarətçisi həmin canavarla Effektli Canavar arasındakı döyüşlərdən döyüş zərəri almır."}
+{"id": 511002435, "desc": "Növbədə bir dəfə: 1 kart ata bilərsən; rəqibinin idarə etdiyi 1 üzüyuxarı canavarın nəzarətini ələ keçir. Bu canavar Döyüş Mövqeyini dəyişdikdə: bu effektlə nəzarətini ələ keçirdiyin canavarlar da Döyüş Mövqeyini dəyişir. Bu canavar hücum edərsə, nəzarətini ələ keçirdiyin canavarlar bu növbə hücum etməlidir."}
+{"id": 511002436, "desc": "Aktivləşdirilə bilməz."}
+{"id": 511002437, "desc": "İdarə etdiyin 1 canavarı sürgün et. Növbəti Əsas Faza 1-in başlanğıcında onu sahəyə qaytar."}
+{"id": 511002440, "desc": "Canavar Qurbanlı Çağırışla çağırıldıqda: Onun Qurbanlarından 1-ni hədəf al; Qurbanlı Çağırışla çağırılan canavar onun ATK/DEF-inin yarısını qazanır, həmçinin onun effektlərini qazanır."}
+{"id": 511002441, "desc": "Yoxdur"}
+{"id": 511002442, "desc": "Yoxdur"}
+{"id": 511002443, "desc": "Bu kart Müdafiə Mövqeyindəki canavara hücum edərsə, deşici döyüş zərəri vur."}
+{"id": 511002445, "desc": "Rəqibinin idarə etdiyi təchiz edilmiş 1 Təchizat Kartının nəzarətini ələ keçir və onu idarə etdiyin uyğun canavara təchiz et."}
+{"id": 511002447, "desc": "Səviyyə 5 və ya daha yüksək canavar döyüşdə məhv edildikdə: Destendən 2 Səviyyə 3 və ya daha aşağı canavarı Xüsusi Çağırışla çağır."}
+{"id": 511002448, "desc": "Son Faza zamanı sahədəki bütün canavarları məhv et."}
+{"id": 511002449, "desc": "Təchiz edilmiş canavarı məhv edə bilərsən. Belə etsən: rəqibinin idarə etdiyi bütün kartları məhv et və məhv edilən hər canavar üçün 500 zərər vur."}
+{"id": 511002450, "desc": "Yoxdur"}
+{"id": 511002451, "desc": "Hər iki oyunçu zərər almır. Rəqibin döyüş zərəri alacaqsa, rəqibinin alacağı zərər qədər Həyat Xalı qazan."}

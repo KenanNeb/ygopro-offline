@@ -1,0 +1,40 @@
+{"id": 150000049, "desc": "İdarə etdiyin canavar rəqibin canavarı ilə döyüşdükdə: Döyüş Fazasının sonunadək həmin canavarların ATK-larını dəyişdir."}
+{"id": 150000050, "desc": "Sahədəki 1 üzü açıq canavarı hədəf seç; o, 800 ATK qazanır."}
+{"id": 150000051, "desc": "Sahədəki 1 üzü açıq Hücum Mövqeyindəki canavarı hədəf seç; onu üzü açıq Müdafiə Mövqeyinə keçir."}
+{"id": 150000052, "desc": "Aşağıdakı suala cavab ver. Cavaba əsasən müvafiq effekti tətbiq et. \n(Sual: Hər 10 metrə 1 dirək qoysan, 100 metr üçün neçə dirək lazımdır?)\n● Düzgün cavab: 100 Həyat Xalı qazan.\n● Səhv cavab: 100 zərər alırsan."}
+{"id": 150000053, "desc": "Aşağıdakı suala cavab ver. Cavaba əsasən müvafiq effekti tətbiq et. \n(Sual: Birinci zərində altı atdın, ikinci zərində altı atmaq ehtimalı nədir?)\n● Düzgün cavab: 200 Həyat Xalı qazan.\n● Səhv cavab: 200 zərər alırsan."}
+{"id": 150000054, "desc": "Aşağıdakı məsələyə cavab ver. Cavaba əsasən müvafiq effekti tətbiq et. \n(Məsələ: Fermanın Böyük Teoremini sübut et!) \nEndryu Uayls Pyer de Fermanın teoremini sübut etməyə çalışdı; teorem deyir ki, 3-ə bərabər və ya ondan böyük istənilən n üçün a^n + b^n = c^n tənliyində a, b və c-nin hamısının tam ədəd olması mümkün deyil. Təəssüf ki, sübut 7 il və digər riyaziyyatçılarla birlikdə bir neçə onillikdən sonra da natamam qaldı. Endryu Uayls və başqalarının bütün sübutunu əzbərləsən belə, 100 səhifə yazmalı və onu oxuyub anlamaq üçün mütəxəssis olmalısan. Ona görə də sikkə at: nəticə düzgündürsə, 5000 Həyat Xalı qazanırsan, səhvdirsə, 1000 zərər alırsan. "}
+{"id": 150000055, "desc": "Aşağıdakı suala cavab ver. Cavaba əsasən müvafiq effekti tətbiq et. \n(Sual: Su ilə dolu stəkanda buz kubu var. Buz kubu əriyəndə su stəkandan daşacaqmı?)\n● Düzgün cavab: Döyüş zərəri almırsan, həmçinin 100 Həyat Xalı qazanırsan.\n● Səhv cavab: 100 zərər alırsan."}
+{"id": 150000056, "desc": "Aşağıdakı suala cavab ver. Cavaba əsasən müvafiq effekti tətbiq et. \n(Sual: 300 kq dəmir, yoxsa 300 kq pambıq, hansı ağırdır?)\n● Düzgün cavab: 300 Həyat Xalı qazan.\n● Səhv cavab: 300 zərər alırsan."}
+{"id": 150000057, "desc": "Aşağıdakı suala cavab ver. Cavaba əsasən müvafiq effekti tətbiq et. \n(Sual: Tanukinin xəzinə sandığının içində nə var?)\n● Düzgün cavab: 300 Həyat Xalı qazan.\n● Səhv cavab: 300 zərər alırsan."}
+{"id": 150000058, "desc": "Aşağıdakı suala cavab ver. Cavaba əsasən müvafiq effekti tətbiq et. \n(Sual: Gülməklə uduzduğun oyun hansıdır?)\n● Düzgün cavab: 500 Həyat Xalı qazan.\n● Səhv cavab: 500 zərər alırsan."}
+{"id": 150000059, "desc": "Aşağıdakı suala cavab ver. Cavaba əsasən müvafiq effekti tətbiq et. \n(Sual: Günəşin hansının üzərinə düşməsi daha yaxşıdır, Yolun, yoxsa Səkinin?)\n● Düzgün cavab: 1000 Həyat Xalı qazan.\n● Səhv cavab: 1000 zərər alırsan."}
+{"id": 150000060, "desc": "Döyüşən 1 canavarı hədəf seç; o, yalnız zərər hesablanması zamanı 800 ATK qazanır, həmçinin bu döyüşdə məhv edilə bilməz."}
+{"id": 150000061, "desc": "Sahədə ATK-sı orijinal ATK-sından fərqli olan 1 canavarı hədəf seç; bu növbənin sonunadək onun ATK-sı orijinal ATK-sına bərabər olur."}
+{"id": 150000062, "desc": "Rəqibin düz 1 canavar idarə edirsə: Həmin canavarı hədəf seç; onu məhv et."}
+{"id": 150000063, "desc": "Bu növbənin qalanı üçün bu effektlərdən 1-ni aktivləşdir;\n● Hər növbədə bir dəfə, Sehr Kartının aktivləşdirilməsini ləğv edəcək effekt həll olunduqda, həmin effekti ləğv et.\n● Hər növbədə bir dəfə, Sehr Kart(lar)ını məhv edəcək effekt həll olunduqda, həmin effekti ləğv et."}
+{"id": 150000064, "desc": "Sahədəki 1 üzü açıq canavarı hədəf seç; həmin hədəf bu növbənin sonunadək 1000 ATK qazanır."}
+{"id": 150000065, "desc": "Rəqibinin növbəsində effekt zərəri alacaqsansa: Həmin effekt zərərini 0 et, sonra növbəni bitir."}
+{"id": 150000066, "desc": "Sahədəki 1 canavarı hədəf seç; o, yalnız Döyüş Fazası zamanı 400 ATK qazanır."}
+{"id": 150000067, "desc": "Hücum hədəfi Döyüş Fazasının sonunadək 600 ATK qazanır."}
+{"id": 150000068, "desc": "Yalnız 1 canavar idarə edirsənsə: Həmin canavarı hədəf seç; bu növbə o, döyüşdə məhv edilə bilməz."}
+{"id": 150000069, "desc": "Sahədəki 1 canavarı hədəf seç; o, Son Fazayadək 1000 ATK itirir, həmçinin rəqibinə 500 zərər vur."}
+{"id": 150000070, "desc": "Sahədəki 1 üzü açıq canavarı hədəf seç; o, bu növbənin sonunadək 600 ATK qazanır, həmçinin rəqibinin idarə etdiyi 1 Müdafiə Mövqeyindəki canavarı Hücum Mövqeyinə keçirə bilərsən."}
+{"id": 150000071, "desc": "İdarə etdiyin 1 üzü açıq canavarı hədəf seç; bu növbə o, hər Döyüş Fazası zamanı 1 əlavə hücum qazanır."}
+{"id": 150000072, "desc": "Rəqibinin idarə etdiyi 1 üzü açıq canavarı hədəf seç; onun ATK-sı 0 olur."}
+{"id": 150000073, "desc": "Rəqibinin idarə etdiyi 1 canavarın effektini ləğv et və ləğv etsən, rəqibinə 500 zərər vur."}
+{"id": 150000074, "desc": "Rəqibin canavarı hücum elan etdikdə: Hücum Mövqeyində 1 \"Evasive Evasion Token\" (Şeytan Tipli/QARANLIQ/Səviyyə 1/ATK 0/DEF 0) Xüsusi Çağırışla çağır. Hər növbədə bir dəfə, \"Evasive Evasion Token\" hücum üçün hədəf seçilərsə, hücumu ləğv edə bilərsən."}
+{"id": 150000075, "desc": "Bu kart \"Evasive Evasion Token\" kimi istifadə edilə bilər.\n\n*Başqa Token üçün istifadə edilərsə, həmin Tokenin Tipini/Atributunu/Səviyyəsini/ATK/DEF-ini tətbiq et."}
+{"id": 150000076, "desc": "Zərər hesablanması zamanı: Bu effektlərdən 1-ni aktivləşdir;\n● Canavarlar bu döyüşdə məhv edilə bilməz.\n● Bu döyüşdən istənilən döyüş zərəri yarıya enir."}
+{"id": 150000078, "desc": "Zərər hesablanması zamanı: hər hansı oyunçunun həmin döyüşdən aldığı zərər 1000 artır."}
+{"id": 150000079, "desc": "Rəqibinə sahədəki və hər iki oyunçunun əlindəki kartların sayı x 500 qədər zərər vur."}
+{"id": 150000080, "desc": "1 Aksiya Kartını məhv et."}
+{"id": 150000081, "desc": "Bu növbə effekt zərəri vurulubsa: Rəqibinə bu növbə vurulmuş effekt zərərlərindən 1-i qədər zərər vur."}
+{"id": 150000082, "desc": "Oyunçu effekt zərəri aldıqda: Sahədəki 1 üzü açıq canavarı hədəf seç; o, həmin oyunçunun aldığı zərər qədər ATK itirir."}
+{"id": 150000083, "desc": "Rəqibinə 300 zərər vur."}
+{"id": 150000084, "desc": "Zərər hesablanması zamanı, bu növbədən əvvəl döyüş zərəri vurulacaqsa: bu döyüşdən istənilən döyüş zərəri iki qat artır."}
+{"id": 150000086, "desc": "(Bu kart həmişə Sahə Sehri sayılır.)\nHər iki oyunçu 5 Aksiya Tələsi Kartını aktivləşdirir, sonra bu kartı məhv et və məhv etsən, \"Quiz Quest\" kartını aktivləşdir."}
+{"id": 150000087, "desc": "Bu növbə heç bir oyunçu Həyat Xalı qazanmır, həmçinin rəqibinə bu növbə məhv edilmiş canavarların sayı x 300 qədər zərər vur."}
+{"id": 150000088, "desc": "Sehr/Tələ Kartı aktivləşdirildikdə: Aktivləşdirməni ləğv et və ləğv etsən, həmin kartı üzü aşağı qoy. Həmin qoyulmuş kart bu növbə aktivləşdirilə bilməz."}
+{"id": 150000089, "desc": "İdarə etdiyin bütün üzü açıq canavarları Hücum Mövqeyinə keçir və keçirsən, onlar 500 ATK qazanır."}
+{"id": 150000090, "desc": "Bu effektlərdən 1-ni aktivləşdir.\n● Zərər hesablanması zamanı: həmin döyüşdən aldığın zərər yarıya enir.\n● Sənə zərər vuracaq effekt, hətta Zərər Mərhələsində belə: həmin effektdən aldığın zərər yarıya enir."}

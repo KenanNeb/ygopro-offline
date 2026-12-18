@@ -1,0 +1,40 @@
+{"id": 511002131, "desc": "Rəqibin Əks Tələ Kartı aktivləşdirdikdə: Rəqibinin Qəbiristanlığındakı 1 Əks Tələ Kartını hədəf al; onu öz kartın kimi aktivləşdir."}
+{"id": 511002132, "desc": "Rəqibinin idarə etdiyi 1 üzüyuxarı canavarı hədəf al; bu növbə Qəbiristanlığa göndərilən hər canavar üçün rəqibinə 100 zərər vur, belə etsən, həmin hədəf vurulan zərər qədər ATK itirir."}
+{"id": 511002133, "desc": "Bu kart əldən və ya sahədən Qəbiristanlığa göndərildikdə: 1 kart çəkə bilərsən, həmin kart Sehrdirsə, onu Sürətli Oyun Sehri kimi saya bilərsən."}
+{"id": 511002134, "desc": "İdarə etdiyin canavar rəqibin canavarı ilə döyüşdükdə: Sənin canavarın həmin döyüşdə məhv edilə bilməz, həmçinin həmin döyüşdən alacağın istənilən döyüş zərərini bunun əvəzinə rəqibin alır."}
+{"id": 511002137, "desc": "Sən üzüyuxarı \"Clock Knight\" canavarı idarə etdiyin müddətdə: Əlindən Səviyyəsi idarə etdiyin üzüyuxarı \"Clock Knight\" canavarınınkından aşağı olan 1 \"Clock Knight\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511002142, "desc": "Rəqibin canavarı hücum elan etdikdə: Hücumu ləğv et və sahədəki bütün üzüyuxarı canavarların ATK-sı 0 olur."}
+{"id": 511002143, "desc": "Bu kart orijinal ATK-sı 1000 və ya daha çox olan rəqib canavarı tərəfindən hücum üçün hədəf alındıqda: Bu kartı Müdafiə Mövqeyinə keçir. Növbədə bir dəfə, bu üzüyuxarı Müdafiə Mövqeyindəki kart döyüşdə məhv edilə bilməz.\n\n(Bu kart həmişə \"Sky\" kartı sayılır.)\n(Bu kart heç vaxt \"Goblin\" kartı sayılmır.)"}
+{"id": 511002144, "desc": "Bu kart rəqibin canavarı tərəfindən hücum üçün hədəf alındıqda: 600 Həyat Xalı qazan.\n\n(Bu kart həmişə \"Sky\" kartı sayılır.)"}
+{"id": 511002145, "desc": "Bu kart rəqibin canavarı ilə döyüşərsə: Son Faza zamanı həmin canavarı məhv et."}
+{"id": 511002146, "desc": "Təchiz edilmiş canavar hücum üçün hədəf alındıqda: Destendən 1 \"Battle Claw Fox\" Xüsusi Çağırışla çağır və hücum hədəfini həmin canavara dəyiş."}
+{"id": 511002147, "desc": "Bu kart Adi Çağırışla çağırıldıqda: Destendən 1 \"Mosquito Force\" əlinə əlavə edə bilərsən."}
+{"id": 511002148, "desc": "\"Number 2: Ninja Shadow Mosquito\" idarə edirsənsə: Bu kartı Qurban verə bilərsən; rəqibinin idarə etdiyi 1 üzüyuxarı canavara 1 Halüsinasiya Sayğacı yerləşdir."}
+{"id": 511002149, "desc": "İdarə etdiyin \"Shark\" canavarı məhv edildikdə: Həmin canavarı hədəf al; onu Xüsusi Çağırışla çağır, lakin o, 1000 ATK itirir, sonra rəqibinə onun hazırkı ATK-sı qədər zərər vur."}
+{"id": 511002150, "desc": "\"Djinn\" Xyz Canavarı idarə edirsənsə: Qəbiristanlığındakı 1 \"Djinn\" Xyz Canavarını hədəf ala bilərsən; onu Xüsusi Çağırışla çağır."}
+{"id": 511002151, "desc": "İdarə etdiyin \"Number\" canavarı özündən 1000 və ya daha çox ATK-ya malik rəqib canavarı ilə döyüşərsə: İdarə etdiyin həmin canavarı hədəf al; o, rəqibin canavarının ATK-sı qədər ATK qazanır."}
+{"id": 511002152, "desc": "Rəqibinin hazırda idarə etdiyi bütün üzüyuxarı canavarlar Son Fazayadək hazırda idarə etdiyin bütün \"Djinn\" Xyz Canavarlarının ATK-ları cəmi qədər ATK itirir."}
+{"id": 511002153, "desc": "Sahədəki bu kartı Xyz Materialı kimi istifadə edərək çağırılan Xyz Canavarı bu effekti qazanır.\n● Xyz Çağırışı ilə çağırıldıqda: Rəqibinin idarə etdiyi 1 üzüyuxarı canavarı hədəf al; o, 800 ATK itirir."}
+{"id": 511002154, "desc": "Yalnız \"Elemental Hero Bubbleman\" kartına təchiz et. O, 800 ATK qazanır. Təchiz edilmiş canavar məhv edildikdə: 1 kart çək."}
+{"id": 511002157, "desc": "İdarə etdiyin canavar hücum üçün hədəf alındıqda: İdarə etdiyin bu kartı Qəbiristanlığa göndərə bilərsən; onun ATK-sı hücum edən canavarınkına bərabər olur, həmçinin o, həmin döyüşdə məhv edilə bilməz."}
+{"id": 511002158, "desc": "Bu kart sahədən Qəbiristanlığa göndərildikdə: Qəbiristanlığındakı 1 \"Dystopia the Despondent\" kartını hədəf ala bilərsən; onu Çağırış şərtlərinə məhəl qoymadan Xüsusi Çağırışla çağır."}
+{"id": 511002159, "desc": "Rəqibin canavarı hücum elan etdikdə: İdarə etdiyin bu kartı Qəbiristanlığa göndərə bilərsən; hücum edən canavarı məhv et."}
+{"id": 511002160, "desc": "Həyat Xalın rəqibinkindən az olduğu halda bu kart məhv edilərsə: İdarə etdiyin bütün kartları məhv et, belə etsən, Destendən mümkün qədər çox \"Anti\" canavarını (\"Anti-\" kartı istisna olmaqla) Xüsusi Çağırışla çağır."}
+{"id": 511002161, "desc": "İdarə etdiyin Tələ Kartı məhv edildikdə: Rəqibinin idarə etdiyi 1 Sehr/Tələni hədəf al; onu məhv et, sonra idarə etdiyin 1 \"Neko\" və ya \"Cat\" canavarının ATK-sı Son Fazayadək iki qat artır."}
+{"id": 511002162, "desc": "Hücum edə bilməzsən. Bu kart məhv edildikdə: 1 kart çək."}
+{"id": 511002164, "desc": "Rank 8 və ya daha yüksək Xyz Canavarı məhv ediləcəksə: Həmin canavar məhv edilmir, sonra həmin canavarı Xyz Materialı kimi istifadə edərək Əlavə Destendən həmin canavardan 1 Rank yüksək olan 1 Xyz Canavarını Xüsusi Çağırışla çağır.\n\n(Bu kart həmişə \"Champion's\" kartı sayılır.)"}
+{"id": 511002165, "desc": "Sən \"Cicada\" canavarı idarə edərkən rəqibin canavarı hücum elan etdikdə: Rəqibinin idarə etdiyi bütün üzüyuxarı canavarları məhv et."}
+{"id": 511002168, "desc": "Bu növbənin qalan hissəsində, idarə etdiyin yeganə canavarlar Səviyyə 4 və ya daha aşağı Əjdaha Tipli canavarlardırsa, rəqibin hücum elan edə bilməz."}
+{"id": 511002169, "desc": "Əjdaha Tipli canavar hücum üçün hədəf alındıqda: Onun ATK-sını yarıya endirə bilərsən; bu döyüş zamanı o, döyüşdə məhv edilə bilməz və hər iki oyunçu zərər almır."}
+{"id": 511002170, "desc": "Rəqibinin Son Fazası zamanı: Bu növbə sahəyə yerləşdirilmiş bütün canavarlar sürgün edilir, bu növbə məhv edilmiş bütün canavarlar isə nəzarətçilərinin sahə tərəfinə qaytarılır."}
+{"id": 511002172, "desc": "Yoxdur"}
+{"id": 511002173, "desc": "Yoxdur"}
+{"id": 511002174, "desc": "Yoxdur"}
+{"id": 511002177, "desc": "\"Guivre\" effekti ilə çağırılır."}
+{"id": 511002178, "desc": "Bu kartın ATK-sını Son Fazayadək yarıya endirə bilərsən; bu növbə ərzində bu kart rəqibinin idarə etdiyi bütün canavarlara bir dəfə hücum edə bilər."}
+{"id": 511002180, "desc": "\"Wish Dragon\" effekti ilə çağırılır."}
+{"id": 511002181, "desc": "Bu kartı 800 Həyat Xalı ödəyərək aktivləşdir, sonra sahədəki 1 üzüyuxarı canavarı hədəf al. O, hücum edə bilməz. Növbədə bir dəfə, Gözləmə Fazan zamanı: O, 500 ATK itirir. Bu kartın hədəf kartı yoxdursa: 800 Həyat Xalı ödəyə bilərsən; 1 yeni hədəf seç."}
+{"id": 511002182, "desc": "İdarə etdiyin canavar hücum üçün hədəf alındıqda: Onun döyüş mövqeyini dəyiş, belə etsən, o, məhv edildikdə hücum edən canavara 1 Buz Sayğacı yerləşdir, belə etsən, üzərində Buz Sayğacı olduqca o, döyüş mövqeyini dəyişə bilməz."}
+{"id": 511002183, "desc": "Canavar hücum etdikdə: Həmin hücumu ləğv et və hücum edən canavar Müdafiə Mövqeyinə keçirilə bilməz. O, nəzarətçisinin növbəti növbəsinin Son Fazasınadək hücum elan edə bilməz."}
+{"id": 511002185, "desc": "Təchiz edilmiş canavarla döyüşən canavar 500 ATK/DEF itirir."}
+{"id": 511002186, "desc": "Yoxdur"}

@@ -1,0 +1,40 @@
+{"id": 511001640, "desc": "Bu effekt həll olunduqdan dərhal sonra, yalnız sahədəki Sinxro Canavarlarından istifadə edərək 1 Sinxro Canavarını Sinxro Çağırışı ilə çağır. (Həmin bütün canavarların Səviyyələrini öz Səviyyələrinin yarısı (yuxarı yuvarlaqlaşdırılmış) kimi say.)"}
+{"id": 511001641, "desc": "Əlindən 2 \"Junk\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511001642, "desc": "Sahədəki 1 üzüyuxarı Sinxro Canavarını hədəf al; sahədəki bütün digər üzüyuxarı Sinxro Canavarları onun effektlərini qazanır. Hər oyunçunun idarə etdiyi Sinxro Canavarları onun Qəbiristanlığındakı hər Sinxro Canavarı üçün 600 ATK qazanır."}
+{"id": 511001643, "desc": "Bu kartın ATK-sını 0 edə bilərsən; əlindən 1 Səviyyə 3 və ya daha aşağı \"Vigilante\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511001654, "desc": "Bu kart həll olunduqdan dərhal sonra, bu növbə Döyüş Fazası zamanı Xüsusi Çağırışla çağırdığın Tünerdən istifadə edərək Sinxro Çağırışı et."}
+{"id": 511001656, "desc": "Rəqibin canavarı idarə etdiyin canavarı hücum üçün hədəf aldıqda: Hücum hədəfi istisna olmaqla idarə etdiyin 1 canavarı hədəf al; hücum hədəfini hədəf alınan canavara dəyiş. Hədəf alınan canavar bu növbə döyüşdə məhv edilə bilməz."}
+{"id": 511001657, "desc": "İdarə etdiyin canavar rəqibin canavarına hücum edərsə və Zərər Mərhələsinin sonunda rəqibin canavarı döyüşdə məhv edilməyibsə: Sənin canavarın bir daha hücum edə bilər və 1000 ATK qazanır."}
+{"id": 511001660, "desc": "İdarə etdiyin 1 üzüyuxarı \"C\" canavarını hədəf al; onun ATK-sı hazırda idarə etdiyin ən yüksək ATK-ya malik canavar(lar)ınkı ilə eyni olur."}
+{"id": 511001662, "desc": "Bu kartı sahədəki 1 \"Number\" canavarını hədəf alaraq aktivləşdir; həmin hədəfin effektləri ləğv edilir, həmçinin həmin hədəf hücum elan edə bilməz. Son Faza zamanı: Həmin hədəfi və bu kartı məhv et, belə etsən, rəqibinə onun ATK-sı qədər zərər vur."}
+{"id": 511001665, "desc": "Rəqibin Sehr Kartı aktivləşdirdikdə, Canavar Zonanda və Sehr və Tələ Zonanda başqa kart yoxdursa: Həmin kartın aktivləşdirilməsini və effektini ləğv et; rəqibinin Destesindən 1 Sehr seç və onu rəqibin sahə tərəfində aktivləşdir."}
+{"id": 511001666, "desc": "Rəqibin canavarı Xyz Çağırışı ilə çağırdıqda, Canavar Zonanda və Sehr və Tələ Zonanda başqa kart yoxdursa: Çağırışı ləğv et və həmin canavarı məhv et; rəqibinin Destesindən 1 canavar seç və onu rəqibin sahə tərəfinə Xüsusi Çağırışla çağır. Onun effektləri ləğv edilir."}
+{"id": 511001668, "desc": "Rəqibin canavarı birbaşa hücum elan etdikdə: Bu kartı əlindən üzüyuxarı Müdafiə Mövqeyində Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511001669, "desc": "2 \"Balloon Tokens\" (Maşın Tipli/KÜLƏK/Səviyyə 1/ATK 0/DEF 0) Xüsusi Çağırışla çağır."}
+{"id": 511001670, "desc": "\"Balloon Party\" effekti ilə çağırılır."}
+{"id": 511001672, "desc": "Sahədəki 1 üzüyuxarı Xyz Canavarını hədəf al; onun bütün Xyz Materiallarını Qəbiristanlığa göndər, həmçinin bu növbənin sonunadək onun istənilən \"cannot be destroyed by battle\" (döyüşdə məhv edilə bilməz) effektini ləğv edə bilərsən."}
+{"id": 511001673, "desc": "Rəqibinin əlinə bax, oradan 1500 və ya daha az ATK-ya malik 1 canavar seç və onu rəqibin sahə tərəfinə üzüyuxarı Hücum Mövqeyində Xüsusi Çağırışla çağır. Sonra əlindən 1500 və ya daha az ATK-ya malik 1 canavarı üzüyuxarı Hücum Mövqeyində Xüsusi Çağırışla çağıra bilərsən. Bu effektlə Xüsusi Çağırışla çağırılan canavarlar bu növbə hücum edə bilməz."}
+{"id": 511001674, "desc": "Yalnız Pəri Tipli canavara təchiz et. O, 500 ATK/DEF qazanır."}
+{"id": 511001676, "desc": "Səviyyə 3 və ya daha yüksək canavar idarə etmirsənsə: Üzüyuxarı Hücum Mövqeyində 4 \"Woof Tokens\" (Heyvan Tipli/TORPAQ/Səviyyə 1/ATK 0/DEF 0) Xüsusi Çağırışla çağır. Onlar Qurban verilə bilməz."}
+{"id": 511001677, "desc": "\"Raise the Woof\" effekti ilə çağırılır. Bu Tokenlər Qurban verilə bilməz."}
+{"id": 511001678, "desc": "2 \"Pooch Party Tokens\" (Heyvan Tipli/TORPAQ/Səviyyə 1/ATK 0/DEF 0) Xüsusi Çağırışla çağır. Onlar Son Faza zamanı məhv edilir."}
+{"id": 511001679, "desc": "\"Pooch Party\" effekti ilə çağırılır."}
+{"id": 511001680, "desc": "İdarə etdiyin bu üzüyuxarı kartı Qəbiristanlığa göndərə bilərsən; Qəbiristanlığından 1 \"Junk Robot\" canavarını əlinə əlavə et.\n\n(Bu kart heç vaxt \"Junk\" kartı sayılmır.)"}
+{"id": 511001681, "desc": "Destendən 2 \"Junk Robot\" canavarını sürgün et; Destendən 1 \"Junk Robot\" canavarını əlinə əlavə et."}
+{"id": 511001682, "desc": "İdarə etdiyin bu üzüyuxarı kartı Qəbiristanlığa göndərə bilərsən; Qəbiristanlığından 1 \"Eco Spell\" kartını əlinə əlavə et.\n\n(Bu kart heç vaxt \"Junk\" kartı sayılmır.)"}
+{"id": 511001683, "desc": "Bu kartı əlindən Qəbiristanlığa göndərə bilərsən; hazırda idarə etdiyin bütün \"Junk Robot\" canavarları Son Fazayadək 800 ATK qazanır.\n\n(Bu kart heç vaxt \"Junk\" kartı sayılmır.)"}
+{"id": 511001684, "desc": "Oyunçu(lar) Döyüş Zərəri alacaqsa: İdarə etdiyin bu üzüyuxarı kartı Qəbiristanlığa göndərə bilərsən; həmin döyüş zərərini 0 et.\n\n(Bu kart heç vaxt \"Junk\" kartı sayılmır.)"}
+{"id": 511001685, "desc": "Sürgün edilmiş 2 \"Junk Robot\" canavarını hədəf al; həmin hədəflərin hər ikisini Xüsusi Çağırışla çağır."}
+{"id": 511001686, "desc": "İdarə etdiyin 1 canavarı məhv et."}
+{"id": 511001687, "desc": "İdarə etdiyin Xyz Canavarı Müdafiə Mövqeyindəki canavarı döyüşdə məhv etdikdə: Onun bütün Xyz Materiallarını ayır; o, bu növbənin Döyüş Fazası zamanı iki dəfə hücum edə bilər."}
+{"id": 511001688, "desc": "Bu kart məhv edilib Qəbiristanlığa göndərildikdə: Rəqibinə 800 zərər vur. Bu kart Döyüş Fazası zamanı məhv edilibsə: Həmin Döyüş Fazasını bitir."}
+{"id": 511001689, "desc": "Bu kart məhv edilib Qəbiristanlığa göndərilərsə: Rəqibinə 800 zərər vur. Bu kart Qəbiristanlığında olduqca və sən onu idarə edərkən məhv edilib ora göndərilibsə, idarə etdiyin bütün canavarları məhv et."}
+{"id": 511001690, "desc": "Adi Çağırışla çağırıla/Qoyula bilməz. Qəbiristanlığından 3 \"Yomi\" canavarını sürgün etməklə (əlindən) Xüsusi Çağırışla çağırılmalıdır və başqa üsullarla Xüsusi Çağırışla çağırıla bilməz. Növbədə bir dəfə: Rəqibinin idarə etdiyi 1 üzüyuxarı kartı məhv edib rəqibinə 600 zərər vura bilərsən.\n\n(Bu kart həmişə \"King\" kartı sayılır.)"}
+{"id": 511001705, "desc": "İdarə etdiyin 1 üzüyuxarı \"Number\" canavarını hədəf al; o, bu növbənin Döyüş Fazasında məhv edilmiş, idarə etdiyin bütün \"Number\" canavarlarının ümumi ATK-sı qədər ATK qazanır."}
+{"id": 511001708, "desc": "İdarə etdiyin və ya Qəbiristanlığındakı 1 \"Number S\" Xyz Canavarını hədəf al; onu Xyz Materialı kimi istifadə edərək Əlavə Destendən həmin hədəfdən 1 Rank yüksək olan 1 \"Number S\" canavarını Xyz Çağırışı ilə çağır. (Onun Xyz Materiallarını çağırılan canavara köçür.)"}
+{"id": 511001709, "desc": "Növbədə bir dəfə: Bu kartın ATK-sını Son Fazayadək 0 edə bilərsən; bu effektlərdən 1-ni tətbiq et.\n● İdarə etdiyin 1 canavar Son Fazayadək 800 ATK qazanır.\n● 800 Həyat Xalı qazan."}
+{"id": 511001715, "desc": "Canavar hücum elan etdikdə: Canavarlar bu döyüşdə məhv edilə bilməz, həmçinin bu döyüşdən alacağın istənilən döyüş zərərini bunun əvəzinə rəqibin alır."}
+{"id": 511001716, "desc": "Döyüş Fazan zamanı: Əlindəki və ya sahə tərəfindəki canavarları Füzyon Materialı kimi istifadə edərək Əlavə Destendən 1 Füzyon Canavarını Füzyon Çağırışı ilə çağır."}
+{"id": 511001717, "desc": "Rəqibin sahə tərəfində Hücum Mövqeyində canavar yoxdursa, bu kart birbaşa hücum edə bilər."}
+{"id": 511001718, "desc": "Bu kart Adi Çağırışla çağırıldıqda: Rəqibinin idarə etdiyi 1 üzüyuxarı Hücum Mövqeyindəki canavarı hədəf al; onu məhv et."}
+{"id": 511001719, "desc": "Anime effekti tam müəyyən edilə bilmir, OCG versiyası isə anime oyununa uyğundur."}

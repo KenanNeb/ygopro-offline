@@ -1,0 +1,40 @@
+{"id": 700000040, "desc": "Güçlü bir usta kılıç ustası. Sadakati adalete, görevi ise zayıfları korumaktır."}
+{"id": 700000042, "desc": "Alpha, Beta ve Gamma birleşerek güçlü bir canavar oluşturur."}
+{"id": 700000043, "desc": "Alpha, Beta ve Gamma birleşerek güçlü bir canavar oluşturur."}
+{"id": 700000044, "desc": "Bu şövalye rakiplerini hazırlıksız yakalar ve onlara hızlı ama zarif saldırılarıyla üstünlük kurar."}
+{"id": 700000045, "desc": "Alpha, Beta ve Gamma birleşerek güçlü bir canavar oluşturur."}
+{"id": 700000047, "desc": "Bu kart Normal Çağrılamaz veya Kapalı Konamaz. Bu kart sadece elinden veya saha tarafından \"Alpha The Magnet Warrior\", \"Beta The Magnet Warrior\" ve \"Gamma The Magnet Warrior\" Kurban edilerek Özel Çağrılabilir. Bu kartı Kurban ederek Mezarlığından \"Alpha The Magnet Warrior\", \"Beta The Magnet Warrior\" ve \"Gamma The Magnet Warrior\" Özel Çağırabilirsin."}
+{"id": 700000048, "desc": "Bu kart, rakibinin kontrol ettiği veya Mezarlığında bulunan her Ejderha Tipi canavar için 500 ATK kazanır."}
+{"id": 700000049, "desc": "Bu kart, herhangi bir oyuncunun Mezarlığındaki her \"Dark Magician\" veya \"Magician of Black Chaos\" için 300 ATK kazanır."}
+{"id": 700000050, "desc": "\"Queen's Knight\" kontrol ederken bu kart Normal Çağrıldığında: Destenden 1 \"Jack's Knight\" Özel Çağırabilirsin."}
+{"id": 700000051, "desc": "Bu kart ATK'sı 1900 veya daha fazla olan bir canavarla savaşta yok edilemez."}
+{"id": 700000052, "desc": "Her iki oyuncunun turunda, yüzü kapalı bu kart (ve başka hiçbir kart) bir Büyü Kartı tarafından hedeflendiğinde: Bu kartı yüzü açık Savunma Pozisyonuna çevir ve çevirirsen, Büyü Kartının etkinleştirilmesini geçersiz kıl. Bu karta saldırılırsa, Hasar Adımının sonunda onu Saldırı Pozisyonuna çevir."}
+{"id": 700000053, "desc": "Bu kart sahadan Mezarlığa gönderildiğinde: Destenden ATK'sı 1500 veya daha az olan 1 canavarı eline ekle."}
+{"id": 700000054, "desc": "Hasar hesaplamasından sonra, bu karta saldırıldıysa ve Hasar Adımının başında yüzü kapalıysa: Saldıran oyuncu 1000 hasar alır. Savaşla yok edilemez."}
+{"id": 700000055, "desc": "Rakibinin turunda, hasar hesaplamasında: Bu kartı elinden atabilirsin; o savaştan savaş hasarı almazsın (bu bir Hızlı Efekttir)."}
+{"id": 700000057, "desc": "Her oyuncu kendi Mezarlığından 1 canavar seçer ve onu yüzü kapalı Savunma Pozisyonunda Özel Çağırır."}
+{"id": 700000058, "desc": "Rakibinin kontrol ettiği tüm canavarları yüzü açık çevir. Bu kart rakibinin 3 turu boyunca sahada kalır. Bu kart sahada yüzü açıkken, rakibinin kontrol ettiği canavarlar saldırı ilan edemez."}
+{"id": 700000059, "desc": "Her oyuncu elinin tamamını atar, sonra attığı kart sayısı kadar kart çeker."}
+{"id": 700000060, "desc": "Bu kartı 800 LP ödeyerek etkinleştir, sonra Mezarlığındaki 1 canavarı hedef al; o hedefi yüzü açık Saldırı Pozisyonunda Özel Çağır ve ona bu kartı kuşandır. Bu kart yok edildiğinde, kuşanılan canavarı yok et."}
+{"id": 700000061, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: Rakibinin kontrol ettiği Saldırı Pozisyonundaki tüm canavarları yok et."}
+{"id": 700000062, "desc": "Rakibinin kontrol ettiği 1 Büyü/Tuzak Kartını hedef al; o hedefi yok et, sonra elinden 1 Büyü/Tuzak Kartını Kapalı Koyabilirsin."}
+{"id": 700000063, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: Saldıran canavarı hedef al; saldırıyı geçersiz kıl ve kılarsan, rakibine onun ATK'sı kadar hasar ver."}
+{"id": 700000064, "desc": "1 canavar seç. Saldıramaz veya Savaş pozisyonunu değiştiremez. O canavar yok edildiğinde, bu kartı yok et."}
+{"id": 700000065, "desc": "Normal Çağrılamaz/Kapalı Konamaz. Önce rakibinin kontrol ettiği 2 canavar Kurban edilerek (elinden) rakibinin saha tarafına Özel Çağrılmalıdır. Bu kartı Özel Çağırdığın tur Normal Çağıramaz/Kapalı Koyamazsın. Kontrolcünün her Bekleme Aşaması sırasında: Kontrolcü 1000 hasar alır."}
+{"id": 700000066, "desc": "Her Bekleme Aşaman sırasında: Bu kart 700 ATK kazanır."}
+{"id": 700000067, "desc": "Bu kart savaşla yok edilip Mezarlığa gönderilirse: Mezarlığındaki \"Lord Poison\" hariç 1 Bitki Tipi canavarı hedef al; o hedefi Özel Çağır."}
+{"id": 700000068, "desc": "Bu kart yok edilip Mezarlığa gönderildiğinde, kontrolcüsü onu derhal kendi saha tarafına yüzü açık Savunma Pozisyonunda Özel Çağırabilir."}
+{"id": 700000069, "desc": "Bu kart savaşla yok edilip Mezarlığa gönderildiğinde, Destenden ATK'sı 1500 veya daha az olan 1 KARANLIK canavarı yüzü açık Saldırı Pozisyonunda Özel Çağırabilirsin."}
+{"id": 700000070, "desc": "Bu kart Çağrıldığında: Sahadaki 1 yüzü açık canavarı hedef al; 800 ATK kaybeder."}
+{"id": 700000071, "desc": "Ruhlar, mistik olan her şeye hükmeden güçlü bir yaratığın şarkısını söyler."}
+{"id": 700000072, "desc": "Her Bekleme Aşaman sırasında, rakibine 600 hasar ver."}
+{"id": 700000073, "desc": "Savaşla yok edilemez. Yüzü açık bu kartı hedef alan bir kart efekti çözüldükten sonra, bu kartı yok et. Bu kart doğrudan saldırıyla rakibine savaş hasarı verdiğinde: Onun elinden rastgele 1 kart at."}
+{"id": 700000074, "desc": "1000 Yaşam Puanı öde. Rakibin elinden rastgele 1 kart seçip atar, sonra elinden başka bir kart seçip atar."}
+{"id": 700000075, "desc": "Sahadaki tüm canavarları yok et."}
+{"id": 700000076, "desc": "Bu kart rakibinin 2 turu boyunca sahada kalır. Bu kart sahada yüzü açıkken hiçbir canavar saldıramaz."}
+{"id": 700000077, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: Sahadaki tüm Büyü ve Tuzak Kartlarını yok et."}
+{"id": 700000078, "desc": "Rakibin bir canavarı kontrol ettiğin bir canavara saldırı ilan ettiğinde: Kontrol ettiğin 1 \"Revival Jam\" kartını hedef alabilirsin; saldırı hedefini o hedefe değiştir."}
+{"id": 700000079, "desc": "Bu kartı Savunma Pozisyonunda bir Efekt Canavarı (Su Tipi/SU/Seviye 10/ATK 0/DEF 3000) olarak Özel Çağır. (Bu kart aynı zamanda hâlâ bir Tuzak Kartıdır.) Bu kart saldıramaz."}
+{"id": 700000080, "desc": "Bu kartı rakibinin kontrol ettiği 1 canavarı hedef alarak etkinleştir; saldıramaz veya savaş pozisyonunu değiştiremez. O canavar sahadan ayrıldığında, bu kartı yok et. Her Bekleme Aşaman sırasında: Rakibine 500 hasar ver. Bu efektin etkinleştirilmesi ve çözülmesi için o canavarın sahada olması gerekir."}
+{"id": 700000082, "desc": "Muazzam güç ve çevikliğe sahip, balta kullanan bir canavar."}
+{"id": 700000083, "desc": "Hey, bu kudretli kertenkele adam kılıcını öyle hızlı sallar ki, ses hızından bile hızlıdır yahu!"}

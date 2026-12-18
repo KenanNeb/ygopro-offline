@@ -1,0 +1,40 @@
+{"id": 511000551, "desc": "Mezarlığındaki her Büyü/Tuzak için 500 LP kazan."}
+{"id": 511000553, "desc": "Sahadaki diğer her Peri Tipi canavar için 300 ATK kazanır."}
+{"id": 511000554, "desc": "Her iki oyuncu da 3 kart çeker, ardından 2 kart atar."}
+{"id": 511000555, "desc": "Kontrol ettiğin 1 Peri Tipi canavarı hedef al; kontrol ettiğin her Peri Tipi canavar için 300 ATK kazanır."}
+{"id": 511000556, "desc": "Bir kart efektinden hasar alacaksan: Bu kartı aktifleştir; o hasar 0 olur. Bu açık kartı Mezarlığa gönderebilirsin; kontrol ettiğin 1 açık Xyz Canavarı, bu kartın aktifleştirilmesi sırasında alacağın hasar miktarı kadar ATK kazanır."}
+{"id": 511000557, "desc": "Rakibin elinde 6 kart olana kadar kart çeker, ardından çektiği her kart için 1000 LP kazan."}
+{"id": 511000561, "desc": "Yalnızca 2007 Yu-Gi-Oh! TRADING CARD GAME Dünya Şampiyonasında bulunduysan aktifleştir. Kontrol ettiğin tüm \"Elemental HERO\" ve \"Neo-Spacian\" canavarlarının ATK'sini ikiye katla."}
+{"id": 511000577, "desc": "Sahadaki 1 SU Kanatlı Hayvan Tipi canavarı hedef al; Bitiş Aşamasına kadar 1500 ATK kazanır."}
+{"id": 511000578, "desc": "Yalnızca bir KARANLIK Savaşçı Tipi canavara kuşandır. Ana Aşaman sırasında: Herhangi bir Mezarlıktaki 1 canavarı hedef alabilirsin; onu sürgün et. Bu efekt 3 kez kullanıldıktan sonra bu kartı yok et. Bu kart Mezarlığa gönderildiğinde: Destenden 1 canavarı Mezarlığa gönder."}
+{"id": 511000579, "desc": "Kontrol ettiğin 1 canavarı Kurban et; kontrol ettiğin tüm canavarların Seviyesini Kurban edilen canavarın Seviyesi kadar artır."}
+{"id": 511000580, "desc": "Mezarlığındaki yok edilmiş 1 Xyz Canavarını hedef al; onu Özel Çağır, ardından o canavarı Xyz Materyali olarak kullanarak Ekstra Destenden o canavardan 1 Rank yüksek 1 Xyz Canavarını Xyz Çağır. Bu kartı aktifleştirdiğin tur saldırı ilan edemezsin."}
+{"id": 511000581, "desc": "Başka kart kontrol etmiyorken savaş hasarı alacaksan: Bunun yerine LP'ni 100 yap ve yaparsan, alacağın her 1000 hasar için 1 kart çek."}
+{"id": 511000582, "desc": "Bir Böcek Tipi canavar kontrol ediyorsan, elinden bir Böcek Tipi canavar Özel Çağır."}
+{"id": 511000583, "desc": "Her Bekleme Aşaman sırasında: Rakibinin Destesinden 1 Tuzak Kartı seç ve onun Büyü ve Tuzak Bölgesine Kapalı Koy. Aktifleştirilemez. Sahadan ayrılırsa, rakibine 1000 hasar ver."}
+{"id": 511000585, "desc": "ÇEVİRME: Sahadaki tüm canavarları Destelere geri döndür. Ardından, her oyuncu geri döndürülen kendi canavarlarının toplam Seviyesi kadar kart çekmek ve o kartları göstermek zorundadır. Bir oyuncu geri döndürülen kendi canavarlarından 1 tanesini çekemezse, çektiği tüm kartları atmak zorundadır."}
+{"id": 511000598, "desc": "Bir canavarı Özel Çağırdığında: 4000 ATK/DEF kazanır, ancak sonraki 5 tur boyunca Çekme Aşamanı, Bekleme Aşamanı, Ana Aşama 1 ve Ana Aşama 2'ni gerçekleştiremezsin."}
+{"id": 511000605, "desc": "Bu kart bir kart efektiyle yok edilip Mezarlığa gönderildiğinde, rakibine 300 hasar ver. Ardından, bir sonraki Bekleme Aşaman sırasında, her iki oyuncu da Destesinden 1 ATEŞ canavarını eline ekleyebilir."}
+{"id": 511000606, "desc": "Bu kart bir kart efektiyle yok edilip Mezarlığa gönderildiğinde: Destenden 1 canavarı eline ekle."}
+{"id": 511000607, "desc": "Yalnızca \"Shadow Moon\" ile aktifleştirilir. Bu kartı aktifleştirdiğinde: Her oyuncunun saha tarafındaki 1 açık Büyü/Tuzağı yok et, ardından her oyuncunun saha tarafına Savunma Pozisyonunda 1 \"Homunculus Token\" (Peri Tipi/IŞIK/Seviye 2/ATK 0/DEF 800) Özel Çağır. Sahadayken \"Homunculus Tokens\" Sürekli Büyü olarak kabul edilir ve bir Kurbanlı Çağrı için Kurban edilemez."}
+{"id": 511000608, "desc": "\"Blue Moon\" efektiyle Özel Çağrıldı. Bu Jeton aynı zamanda Sürekli Büyü Kartı olarak kabul edilir ve bir Kurbanlı Çağrı için Kurban olarak kullanılamaz."}
+{"id": 511000610, "desc": "Elinden veya saha tarafından farklı Niteliklere sahip 4 Seviye 5 veya daha yüksek canavarı Mezarlığa gönder. Elinden, Destenden veya Mezarlığından 1 \"Blue Moon\" aktifleştir. Ardından, Destenden veya Mezarlığından 1 \"Demiurge Ema\" Özel Çağır."}
+{"id": 511000611, "desc": "Kontrol ettiğin bir Kaya Tipi canavar yok edildiğinde, Destenden yok edilen canavarla aynı ada sahip 1 canavarı Özel Çağırabilirsin."}
+{"id": 511000625, "desc": "Elinde hiç kart yokken bu kart 800 ATK kazanır."}
+{"id": 511000626, "desc": "Elinde hiç kart yokken bu kart 800 DEF kazanır."}
+{"id": 511000631, "desc": "Kontrol ettiğin bir canavar yok edildiğinde: Her iki oyuncu da Destesinden 1 Seviye 4 canavarı Özel Çağırabilir."}
+{"id": 511000632, "desc": "1000 veya daha fazla hasar aldığında: Bu kartı elinden Özel Çağırabilirsin. (Hızlı Efekt): Bu kartı Kurban edebilirsin; elinden toplam ATK'si 2000 veya daha az olan canavarları açık Saldırı Pozisyonunda Özel Çağır."}
+{"id": 511000634, "desc": "Rakibin kontrol ettiğin bir canavarı bir saldırı için hedef aldığında: Saldıran canavar hariç rakibinin canavarlarından 1 tanesini hedef al; hedefi o canavara değiştir."}
+{"id": 511000635, "desc": "Saha tarafından veya Mezarlığından canavarları Füzyon Materyali olarak sürgün ederek Ekstra Destenden 1 Makine Tipi Füzyon Canavarını Füzyon Çağır ve çağırırsan, Battle City veya Virtual World Kurallarını yok sayarak bu tur saldırabilir."}
+{"id": 511000636, "desc": "Rakibinin kontrol ettiği bir canavar Seviyesi x100 kadar ATK kaybeder."}
+{"id": 511000637, "desc": "ÇEVİRME: Rakibin 1 kart atar. Bu kart savaşla yok edildiğinde: Destenden 1 \"Ashinigray\" kartını kapalı Savunma Pozisyonunda Özel Çağırabilirsin."}
+{"id": 511000638, "desc": "Bu kart Mezarlığa gönderildiğinde: Rakibinin kontrol ettiği tüm canavarları yok et."}
+{"id": 511000640, "desc": "Kontrol ettiğin Seviye 4 veya daha düşük bir Füzyon Canavarı başka bir canavarla savaşırsa, yalnızca Hasar Adımı sırasında 800 ATK kazanır."}
+{"id": 511000641, "desc": "Seviye 4 veya daha düşük Füzyon Canavarları, Battle City veya Virtual World Kurallarını yok sayarak Füzyon Çağrıldıkları tur saldırabilir. Seviye 4 veya daha düşük bir Füzyon Canavarı savaş hasarı verirse: 800 LP kazan."}
+{"id": 511000643, "desc": "Rakibin, \"Defender Iceberg\" hariç kontrol ettiğin diğer Su, Balık ve Deniz Yılanı Tipi canavarları saldırılar için hedef alamaz. Bir canavar Savunma Pozisyonundaki bu karta saldırırsa ve ATK'si bu kartın DEF'inden düşükse, hasar hesaplaması uygulanmaz."}
+{"id": 511000644, "desc": "Bu kart doğrudan saldırabilir. Bu kart rakibine savaş hasarı verdiğinde: Destenden 1 \"Service Ace\" kartını eline ekleyebilirsin ve eklersen, rakibin 1 kart çeker."}
+{"id": 511000645, "desc": "Elindeki 1 kartı hedef al; rakibin onun Büyü, Tuzak veya canavar olduğunu tahmin etmek zorundadır, ardından onu rakibine göster. Yanlış tahmin ettiyse, rakibine 1500 hasar ver. Bu kart çözüldükten sonra hedeflenen kartı sürgün et."}
+{"id": 511000646, "desc": "Turda bir kez, Bekleme Aşaman sırasında 500 LP ödemek zorundasın (bu isteğe bağlı değildir), aksi halde bu kartı yok et. Kontrol ettiğin canavarlar savaşla yok edilemez ve Savaş Aşamanı gerçekleştiremezsin."}
+{"id": 511000647, "desc": "Normal Çağrılamaz veya Kapalı Koyulamaz. Elinden 2 kartı Mezarlığa göndererek (elinden) Özel Çağrılmalıdır ve başka yollarla Özel Çağrılamaz. Çağrıldığı tur saldıramaz. Elindeki her kart için 1000 ATK kazanır. Bu açık kartı kontrol ettiğin sürece Çekme Aşamanı atlamak zorundasın."}
+{"id": 511000648, "desc": "Bu kart bir kart efektiyle Mezarlığa gönderilirse: Destenden 1 Seviye 4 canavarı Özel Çağırabilirsin."}
+{"id": 511000649, "desc": "Rakibinin elinde 5 veya daha fazla kart varsa: Elinde 5 kart kalana kadar elinden rastgele kartları Mezarlığa gönder. Bu turun geri kalanında rakibin elinden kart oynayamaz."}

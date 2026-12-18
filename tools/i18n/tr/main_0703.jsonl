@@ -1,0 +1,40 @@
+{"id": 511001228, "desc": "Bitiş Aşamasına kadar, kontrol ettiğin ATK'si 1000 veya daha az olan tüm canavarların ATK'sini iki katına çıkar."}
+{"id": 511001230, "desc": "Turda bir kez, rakibinin Ana Aşaması sırasında: Rakibinin kontrol ettiği 1 Savunma Pozisyonundaki canavarı hedef alabilirsin; onu açık Saldırı Pozisyonuna çevir."}
+{"id": 511001231, "desc": "Çekme Aşaman sırasında veya \"Schrödinger's Cat\" efektiyle çekilenler hariç bir veya daha fazla kart çektiğinde, çekilen kart(lar)ı gösterebilir, ardından Destene geri döndürebilirsin. Ardından, geri döndürülen kart sayısı kadar kart çek.\n\n(Bu kart her zaman bir \"Neko\" kartı olarak kabul edilir ve asla bir \"Cat\" kartı değildir.)"}
+{"id": 511001234, "desc": "Kontrol ettiğin 1 canavarı, Sürekli Büyüyü ve Sürekli Tuzağı sürgün et; elinden veya Destenden 1 \"Brain Dragon\" Özel Çağır."}
+{"id": 511001235, "desc": "Çekme Aşaman sırasında, normal çekişine ek olarak 2 kart daha çekebilirsin. Ardından, elinden 2 kartı istediğin sırayla Destenin en üstüne yerleştir."}
+{"id": 511001236, "desc": "Yalnızca 1000 LP ödeyerek aktifleştir. Bir veya daha fazla canavar Çağrılırsa: Kontrolcüsü, Çağrılan canavar(lar)ın Seviye(ler)ine eşit sayıda kartı Destesinin en üstünden Mezarlığa gönderir."}
+{"id": 511001237, "desc": "Rakibin bir canavarı doğrudan saldırı ilan ettiğinde: O canavarı hedef al; saldırıyı geçersiz kıl ve ATK'si kadar LP kazan."}
+{"id": 511001238, "desc": "Rakibin 2 veya daha fazla canavar kontrol ediyorsa ve sen hiç canavar kontrol etmiyorsan: Rakibinin kontrol ettiği, DEF'i en yüksek olan 1 açık canavarın kontrolünü al (eşitlik varsa rakibin seçer)."}
+{"id": 511001239, "desc": "Bir kart efektinden hasar alacaksan: O hasar 0 olur, ayrıca kontrol ettiğin 1 açık canavar 800 ATK kazanır."}
+{"id": 511001240, "desc": "Kontrol ettiğin, Seviyesi en yüksek olan 1 açık canavarı hedef al; Bitiş Aşamasına kadar, şu anda kontrol ettiğin diğer tüm açık canavarların Seviyesi o canavarın mevcut Seviyesi olur."}
+{"id": 511001241, "desc": "Kendi turun sırasında, bir kart efektinden hasar alacağın zaman: Bunun yerine aynı miktarda LP kazan."}
+{"id": 511001242, "desc": "Savaş Aşaması sırasında: Elindeki 1 kartı hedef al; onu başka bir oyuncunun eline ekle, ardından Savaş Aşamasını bitir."}
+{"id": 511001243, "desc": "Rakibin bir Xyz Canavarı saldırı ilan ettiğinde: Saldıran canavarın ATK'si kadar LP öde; Savaş Aşamasını bitir."}
+{"id": 511001244, "desc": "Mezarlığındaki 1 \"Ninja\" canavarını hedef al; o hedefi Özel Çağır."}
+{"id": 511001246, "desc": "Kontrol ettiğin 1 açık \"Ninja\" canavarını hedef al; elinden ATK'si hedefin ATK'sine eşit veya ondan az olan 1 \"Ninja\" canavarı Özel Çağır. Bu tur sırasında, hedef ve bu efektle Özel Çağrılan canavar saldırı ilan edemez."}
+{"id": 511001248, "desc": "Kontrol ettiğin bir SU Xyz Canavarı savaşla yok edilip Mezarlığa gönderildiğinde: O canavarı ve Xyz Çağırması için kullanılan tüm canavarları (maks. 2) Mezarlığından Özel Çağır. Efektleri geçersiz kılınır."}
+{"id": 511001249, "desc": "Bu kartı kontrol ettiğin 1 \"Gagaga\" canavarını hedef alarak aktifleştir; bu kartı o hedefle aynı ad, Tip, Nitelik, Seviye, ATK ve DEF'e sahip bir Normal Canavar olarak Özel Çağır. (Bu kart hâlâ bir Büyüdür.) O hedef sahadan ayrıldığında, bu kartı yok et."}
+{"id": 511001250, "desc": "Sahadaki 1 açık Alan Büyüsünü yok et ve edersen, şu anda sahadaki tüm SU canavarları bu turun sonuna kadar 500 ATK kazanır."}
+{"id": 511001261, "desc": "Elinden, Seviyeleri rakibinin kontrol ettiği tüm canavarların toplam Seviyelerine eşit veya ondan az olan mümkün olduğunca çok \"Royal Cookpal\" canavarı Özel Çağır."}
+{"id": 511001262, "desc": "Bu tur bir \"Royal Cookpal\" canavarının efektiyle bir veya daha fazla canavar yok edildiyse: Kontrolcülerine, bir \"Royal Cookpal\" canavarının efektiyle yok edilen canavarlarının toplam ATK'si kadar hasar ver."}
+{"id": 511001263, "desc": "Bir \"Cookpal\" canavarı kontrol ederken rakibin bir veya daha fazla canavarı sahadan ayrılırsa: O canavarların her biri için rakibinin saha tarafına 1 \"Monster Pie Token\" (Büyücü Tipi/KARANLIK/Seviye 3/ATK 1000/DEF 1000) Özel Çağır. Bir \"Monster Pie Token\" yok edildiğinde, rakibine 1000 hasar ver."}
+{"id": 511001264, "desc": "\"Monster Pie\" efektiyle Çağrılır."}
+{"id": 511001267, "desc": "Rakibin bir Xyz Canavarı kontrol ettiğin açık bir Xyz Canavarını bir saldırı için hedef aldığında, senin Xyz Canavarının Rank'ı rakibin canavarınınkinden yüksekse: Saldırıyı geçersiz kıl ve kılarsan, Savaş Aşamasını bitir."}
+{"id": 511001271, "desc": "Rank 8 veya daha yüksek bir \"Number\" canavarı yok edildiğinde: Tüm elini atabilirsin; Ekstra Destenden mümkün olduğunca çok \"Number\" canavarı Özel Çağır."}
+{"id": 511001280, "desc": "Hasar alacağın zaman: O hasarı 1000 artır, ardından 1 kart çek."}
+{"id": 511001281, "desc": "Rakibine, kontrol ettiğin tüm açık canavarların toplam Seviyeleri x100 kadar hasar ver."}
+{"id": 511001296, "desc": "Bir canavar ele geri döndürüldüğünde: ATK'sinin yarısı kadar LP kazan."}
+{"id": 511001298, "desc": "Yalnızca bir Savaşçı Tipi canavara kuşan. Bitiş Aşamasına kadar 500 ATK kazanır. Kuşanılan canavar savaşla yok edilecekse, bunun yerine bu kartı yok et. Bu kart bu efektle yok edildiğinde: Rakibine 500 hasar ver."}
+{"id": 511001302, "desc": "\"Gadget Box\" efektiyle Çağrılır. Bu jeton bir Kurbanlı Çağırma için Kurban edilemez."}
+{"id": 511001309, "desc": "Elinden 5 kart at; sahadaki tüm canavarları yok et."}
+{"id": 511001316, "desc": "Rakibinin Savaş Aşaması sırasında: Savaş Aşamasını bitir."}
+{"id": 511001317, "desc": "Bu tur rakibin bir canavarının saldırısı sırasında hiç hasar almazsın."}
+{"id": 511001318, "desc": "Hızlı hareketleriyle göz kamaştırır, Şogun'un astlarından biridir."}
+{"id": 511001319, "desc": "Şogun'un astı olan birkaç ninjadan biri."}
+{"id": 511001320, "desc": "Bu kart açık Saldırı Pozisyonunda Çağrıldığında: Elinden 1 \"Kunoichi Ayame the Ninja Girl\" kartını açık Saldırı Pozisyonunda Özel Çağırabilirsin."}
+{"id": 511001321, "desc": "Bu kart açık Saldırı Pozisyonunda Çağrıldığında: Elinden 1 \"Ninja Soldier Katana\" kartını açık Saldırı Pozisyonunda Özel Çağırabilirsin."}
+{"id": 511001322, "desc": "Bu kart yalnızca Mezarlığında bir \"Ninja Commander Ikusa\" ve bir \"Ninja Soldier Katana\" varken Çağrılabilir. Bu kart Çağrıldığında: Destenden 1 \"Ninja Soldier Katana\" ve 1 \"Ninja Commando Kabuki\" kartını açık Saldırı Pozisyonunda Özel Çağırabilirsin."}
+{"id": 511001323, "desc": "Yalnızca \"Ninja Master Shogun\" kartına kuşan. Kuşanılan canavarı hedef alan diğer Büyü/Tuzak efektlerini geçersiz kıl. Kuşanılan canavar saldırılar için hedef alınamaz, ancak bu, rakibinin sana doğrudan saldırmasını engellemez. Kuşanılan canavar hariç 1 canavarı Kurban edebilirsin; kuşanılan canavar bu tur doğrudan saldırabilir.\n\n(Bu kart her zaman bir \"Sky\" kartı olarak kabul edilir ve asla bir \"Ninja\" kartı değildir.)"}
+{"id": 511001327, "desc": "Mezarlığındaki 1 SU canavarını hedef almak için 1 SU canavarını at; o canavarı Özel Çağır."}
+{"id": 511001328, "desc": "Mezarlığındaki, bu tur Mezarlığa gönderilmiş 1 canavarı hedef al; her iki oyuncu da elindeki ve Destesindeki onunla aynı ada sahip tüm kartları Mezarlığa göndermek zorundadır."}

@@ -1,0 +1,40 @@
+{"id": 511000723, "desc": "Bu kartı Səviyyə 5 və ya daha yüksək canavara təchiz et. Rəqib Səviyyəsi təchiz edilmiş canavarınkından yüksək olan canavar idarə etmədikcə təchiz edilmiş canavar kartlar və ya effektlər tərəfindən hədəf alına bilməz. Təchiz edilmiş canavar Səviyyəsi təchiz edilmiş canavarınkından aşağı olan canavar tərəfindən hücum hədəfi kimi seçildikdə hücum edən canavarı məhv et."}
+{"id": 511000724, "desc": "Bu növbə kart effekti ilə məhv edilmiş hər kart üçün rəqibinə 500 zərər vur."}
+{"id": 511000727, "desc": "Sahədəki 1 canavarı hədəf al; onun ATK-sı 0 olur, həmçinin o, hücum elan edə və ya hücum üçün hədəf alına bilməz, lakin bu, onların rəqibinin onlara birbaşa hücum etməsinə mane olmur."}
+{"id": 511000728, "desc": "Sahədəki canavarın Səviyyəsini 0 ilə 8 arasında bir rəqəmə dəyiş."}
+{"id": 511000729, "desc": "Yalnız Döyüş Fazası zamanı aktivləşdir.\nSahədəki bütün canavarlar Hücum Mövqeyinə keçirilir, həmçinin Döyüş Fazasının sonunadək onlar döyüş mövqeyini dəyişə bilməz, mümkünsə hücum etməlidir və onların hücumları ləğv edilə bilməz."}
+{"id": 511000730, "desc": "Rəqib canavar çağırdıqda və sən canavar idarə etmədikdə: Həmin canavarın surətini öz sahə tərəfinə Xüsusi Çağırışla çağır."}
+{"id": 511000731, "desc": "Təchiz edilmiş canavar 500 ATK qazanır. Təchiz edilmiş canavar Müdafiə Mövqeyindəki canavara hücum edərsə, rəqibinə deşici döyüş zərəri vur."}
+{"id": 511000732, "desc": "Sahədəki bütün üzüyuxarı canavarlar Son Fazayadək sahədəki eyni Tipli hər digər canavar üçün 500 ATK qazanır."}
+{"id": 511000734, "desc": "Hər növbədə bir dəfə, Son Fazan zamanı: Destendən 1 Səviyyə 4 və ya daha aşağı Sürünən Tipli canavarı rəqibin sahə tərəfinə Xüsusi Çağırışla çağıra bilərsən.\n\n(Bu kart həmişə \"Earth\" kartı sayılır.)"}
+{"id": 511000740, "desc": "Bu kartı Sinxro Materialı kimi istifadə edən Sinxro Canavarı döyüşdə məhv edilə bilməz."}
+{"id": 511000742, "desc": "Əlindən 1 və ya daha çox \"Junk\" kartını Qəbiristanlığa göndərərək bu kartı (əlindən) Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511000744, "desc": "Bu effekt həll olunan kimi dərhal yalnız idarə etdiyin Tüner canavarlardan və rəqibinin idarə etdiyi və/və ya onun Qəbiristanlığındakı Səviyyə 6 və ya daha yüksək Sinxro Canavarlardan istifadə edərək 1 Sinxro Canavarını Sinxro Çağırışı ilə çağır. (Həmin bütün canavarları (Səviyyəsi olanları) Səviyyə 2 canavar kimi say.)"}
+{"id": 511000745, "desc": "Hər növbədə bir dəfə, bu kart məhv ediləcəksə, bunun əvəzinə onu məhv etməməyi seçə bilərsən. Bu kart məhv ediləcəkdisə, lakin edilmədisə, təchiz edilmiş canavarın ATK-sını iki qat artır."}
+{"id": 511000746, "desc": "Təchiz edilmiş canavarı idarə edən oyunçu döyüş zərərini rəqibinin əvəzinə alır."}
+{"id": 511000747, "desc": "Rəqibinə 1 Döyüşçü Tipli canavarın Səviyyəsi x100 qədər zərər vur. Bu effekti aktivləşdirdiyin növbə Döyüş Fazanı keçirə bilməzsən."}
+{"id": 511000750, "desc": "Əlindən 1 Səviyyə 4 və ya daha aşağı Döyüşçü Tipli canavarı Xüsusi Çağırışla çağır."}
+{"id": 511000751, "desc": "Təchiz edilmiş canavar 800 ATK qazanır. Bu kartı Qəbiristanlığından sürgün edə bilərsən; istənilən oyunçunun Qəbiristanlığından 1 kartı əlinə əlavə et."}
+{"id": 511000752, "desc": "Bu kart əlindən Qəbiristanlığa göndərildikdə 2 kart çək."}
+{"id": 511000753, "desc": "İdarə etdiyin hər \"Junk\" canavarı üçün rəqibinə 500 Zərər vur."}
+{"id": 511000755, "desc": "Sinxro Canavar(lar)ı Qəbiristanlıqdan rəqibin sahəsinə Xüsusi Çağırışla çağırıldıqda: Qəbiristanlığındakı 1 Sinxro Canavarını hədəf al; onu Xüsusi Çağırışla çağır."}
+{"id": 511000756, "desc": "Təchiz edilmiş canavar 500 ATK itirir. Bu kart məhv edilərsə, rəqibinə 800 zərər vur."}
+{"id": 511000757, "desc": "Canavar Xüsusi Çağırışla çağırıldıqda: Əlindən 1 Səviyyə 4 və ya daha aşağı OD canavarını Xüsusi Çağırışla çağır."}
+{"id": 511000758, "desc": "Təchiz edilmiş canavar 700 ATK itirir və onun Səviyyəsi 1 azalır."}
+{"id": 511000759, "desc": "Bu növbə rəqibin sahə tərəfinə canavar Xüsusi Çağırışla çağırılıbsa: Bu effekt həll olunan kimi dərhal yalnız Səviyyə 1 Tüner canavar sayılan bu kartdan və idarə etdiyin canavarlardan istifadə edərək 1 Sinxro Canavarını Sinxro Çağırışı ilə çağır."}
+{"id": 511000764, "desc": "Hər iki oyunçunun Həyat Xalı 1000 və ya daha azdırsa: Hər iki oyunçu əlindəki bütün kartları Qəbiristanlığa göndərir."}
+{"id": 511000773, "desc": "Rəqib canavarı Xüsusi Çağırışla çağırdıqda: Həmin canavar(lar)dan 1-nin nəzarətini ələ keçir. Rəqib həmin canavarın nəzarətini ələ keçirdikdə bu kartı məhv et. Bu kart sahəni tərk etdikdə həmin canavarın nəzarəti rəqibinə keçir."}
+{"id": 511000775, "desc": "Bu növbə məhv edilmiş bütün \"Blackwing\" canavarlarını Xüsusi Çağırışla çağır, sonra idarə etdiyin 1 \"Blackwing\" canavarını seç və idarə etdiyin bütün digər \"Blackwing\" canavarlarını ona təchiz et, belə etsən, o, bu effektlə təchiz edilən hər kart üçün 500 ATK qazanır."}
+{"id": 511000776, "desc": "Sinxro Canavarı başqa Sinxro Canavarına hücum etdikdə: Rəqibin döyüşən canavarının ATK/DEF-ini yerdəyiş et."}
+{"id": 511000777, "desc": "Zərər Mərhələsinin sonunda, idarə etdiyin canavar rəqibin canavarına hücum edibsə: Əlindən 1 \"Blackwing\" kartını Qəbiristanlığa göndər; idarə etdiyin həmin canavar ardıcıl olaraq yenidən rəqibin canavarına hücum edə bilər, belə edərsə, Zərər Mərhələsinin sonunadək hücum hədəfinin effektlərini ləğv et."}
+{"id": 511000778, "desc": "Bu kartı idarə etdiyin canavara təchiz et. Təchiz edilmiş canavar kart effektləri ilə məhv edilə bilməz. Təchiz edilmiş canavar döyüşdə məhv ediləcəksə, bunun əvəzinə bu üzüyuxarı kartı Qəbiristanlığa göndərə bilərsən."}
+{"id": 511000779, "desc": "Sürət Sayğaclarından 7-ni çıxara bilərsən; Bu növbə idarə etdiyin kartlar döyüşdə və ya kart effektləri ilə məhv edilə bilməz. Həmçinin rəqibinin idarə etdiyi kart hər dəfə kart effekti ilə məhv edildikdə məhv edilən hər kart üçün rəqibinə 300 zərər vur."}
+{"id": 511000784, "desc": "3 kart çək, sonra bütün Desteni Qəbiristanlığa göndər."}
+{"id": 511000786, "desc": "Sahədə üzüyuxarı Sahə Sehri Kartı olduqca: İstənilən oyunçunun Qəbiristanlığından 1 Tələ Kartını aktivləşdir."}
+{"id": 511000789, "desc": "Sahədəki 1 kartı sürgün et."}
+{"id": 511000791, "desc": "Rəqib sənə birbaşa hücum etdikdə: Sahədəki 1 kartı məhv et, həmçinin əlindən 1 \"Infernity\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511000792, "desc": "Əlində kart olmadığı halda canavar hücum elan etdikdə: Həmin hücumu ləğv edə bilərsən."}
+{"id": 511000793, "desc": "Qəbiristanlıqdan aktivləşdirilməlidir. Əlində və sahə tərəfində kart olmadığı halda Həyat Xalın 0 olarsa və bu kart Qəbiristanlığındadırsa: Çağırış şərtlərinə məhəl qoymadan 1 \"Void Ogre Dragon\" Xüsusi Çağırışla çağır. O, məhv edildikdə Dueli uduzursan. Bu kartın effekti istisna olmaqla Dueli uduza bilməzsən."}
+{"id": 511000794, "desc": "Bu kart sahəni tərk edərsə: Döyüş Fazasını bitir."}
+{"id": 511000795, "desc": "2 və ya daha çox üzüyuxarı Həşərat Tipli canavar idarə edirsənsə, bu kartı (əlindən) Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511000796, "desc": "Qəbiristanlığındakı hər Həşərat Tipli canavar üçün rəqibinə 200 zərər vur."}

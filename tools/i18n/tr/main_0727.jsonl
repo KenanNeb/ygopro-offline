@@ -1,0 +1,40 @@
+{"id": 511005599, "desc": "2 \"Raft Tokens\" (Su Tipi/SU/Seviye 1/ATK 0/DEF 0) Özel Çağır, ayrıca kontrol ettiğin canavarlar bu tur saldıramaz."}
+{"id": 511005600, "desc": "\"Raft Party\" efektiyle Özel Çağrılır."}
+{"id": 511005601, "desc": "Rakibinin turu sırasında: Rakibinin kontrol ettiği 1 Sürekli Büyü/Tuzağı hedef al; onun efektini bu kartın efekti olarak etkinleştir."}
+{"id": 511005604, "desc": "\"Skull Mariner\" + \"Skull Knight #2\"\nHiçbir oyuncu elinden canavar Çağıramaz veya Kapalı Koyamaz. Sahada ATK'sı 1000 veya daha fazla olan bir canavar varsa, bu kartı yok et."}
+{"id": 511005605, "desc": "Bu kartı Mezarlığındaki 1 \"Captain Lock\" kartını hedef alarak etkinleştir; onu Saldırı Pozisyonunda Özel Çağır, ancak efektleri geçersiz kılınır. Bu kart sahadan ayrıldığında, o canavarı yok et. O canavar sahadan ayrıldığında, bu kartı yok et. Turda bir kez: Mezarlığındaki 1 canavarı hedef alabilirsin; onu bu kartın efektiyle Özel Çağrılan canavara kuşan. O canavar, bu efektle ona kuşanılan canavarların toplam ATK'sı kadar ATK kazanır."}
+{"id": 511005623, "desc": "Sahada \"Gogogo Aristera\" varsa, bu kartı Savunma Pozisyonuna çevir, ayrıca rakibin TOPRAK canavarlarına saldıramaz."}
+{"id": 511005624, "desc": "Sahada \"Gogogo Dexia\" varsa, bu kartı Savunma Pozisyonuna çevir, ayrıca rakibin TOPRAK canavarlarına saldıramaz."}
+{"id": 511005628, "desc": "Elinden 2 kartı Mezarlığa göndererek etkinleştir. Kontrol ettiğin yüzü açık bir Sürekli Büyü efektini etkinleştirmek için LP ödeyeceksen, mümkünse bunun yerine o bedeli rakibin öder."}
+{"id": 511005629, "desc": "Rakibin kart çekerse (Çekme Aşaması dışında): Kartları Desteye geri döndür, ayrıca rakibine 1000 hasar ver."}
+{"id": 511005630, "desc": "Rakibin bir canavarı Normal veya Özel Çağırdığında: Destenden 1 \"Freedom Bird\" Özel Çağırabilirsin."}
+{"id": 511005714, "desc": "Kontrol ettiğin bir \"Performapal\" canavarı bir kart efektiyle yok edilecekse, bunun yerine rakibinin kontrol ettiği 1 canavarı yok et."}
+{"id": 511006000, "desc": "Bu kartı rakibinin Mezarlığındaki 1 Sürekli Büyü Kartını hedef alarak etkinleştir. Bu kartın efekti o hedefinkiyle aynı olur."}
+{"id": 511006004, "desc": "Elinden 2 canavarı Mezarlığa gönderebilirsin; Kurban vermeden 1 Seviye 7 veya daha yüksek canavarı Normal Çağır.\n\n(Bu kart her zaman bir \"King\" kartı olarak kabul edilir.)"}
+{"id": 511007003, "desc": "Bu kart etkinleştirildiğinde: Rakibinin elinden 1 kart seç. O kart kullanılamaz veya elden atılamaz."}
+{"id": 511007005, "desc": "\"Illusion Brigadier\" efektiyle Özel Çağrılır."}
+{"id": 511007006, "desc": "Şu anda kontrol ettiğin tüm \"Shark\" canavarları Bitiş Aşamasına kadar 500 ATK kazanır. Bu turun Savaş Aşamasının sonunda, bu efektten etkilenen bir canavar doğrudan saldırıyla rakibine savaş hasarı verdiyse: Rakibinin kontrol ettiği, ATK'sı verilen hasardan düşük olan tüm canavarları yok edebilirsin."}
+{"id": 511007013, "desc": "Bu tur bir \"Heavy Industry\" canavarı Normal Çağırdıysan: Elinden 1 \"Heavy Industry\" canavarını yüzü açık Savunma Pozisyonunda Özel Çağır."}
+{"id": 511007014, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: Rakibinin şu anda kontrol ettiği tüm yüzü açık canavarların ATK'sı orijinal ATK'ları olur, ayrıca rakibinin kontrol ettiği canavarların ATK'sını değiştirecek tüm kart efektlerini geçersiz kıl. Bu değişiklikler Savaş Aşamasının sonuna kadar sürer."}
+{"id": 511007015, "desc": "Turda bir kez: Yazı tura atabilirsin. Tura gelirse, bu kart Bitiş Aşamasına kadar 1200 ATK kazanır. Yazı gelirse, bu kartı yok et. Turda bir kez, yazı tura gerektiren bir \"Clock Knight\" canavarının efektlerini geçersiz kılıp yazı turayı tekrarlayabilirsin."}
+{"id": 511007018, "desc": "Rakibin 3 veya daha fazla canavar kontrol ederken Ana Aşaman sırasında: Rakibinin kontrol ettiği en düşük ATK'ya sahip 2 canavarı Mezarlığa gönder ve gönderirsen, elinden 1 Seviye 7 veya daha yüksek canavarı Özel Çağır."}
+{"id": 511007029, "desc": "1 Kuşanma Büyüsünün efektini iki katına çıkar."}
+{"id": 511008001, "desc": "Kuşanılan canavar aynı zamanda bir \"Shark\" canavarı olarak kabul edilir ve 300 ATK kazanır."}
+{"id": 511008004, "desc": "Sahadaki tüm yüzü açık Zombi Tipi canavarları yok et."}
+{"id": 511008005, "desc": "Kontrol ettiğin 1 Xyz Canavarını hedef al; bu tur doğrudan saldırabilir, ayrıca ATK'sı Bitiş Aşamasına kadar yarıya iner."}
+{"id": 511008012, "desc": "Büyü/Tuzaklar bu turun sonuna kadar kart efektleriyle yok edilemez."}
+{"id": 511008013, "desc": "ÇEVİRME: Bu kartı Desteye karıştır."}
+{"id": 511008015, "desc": "Sadece rakibinin canavarı saldırı ilan ettiğinde etkinleştir: Sahadaki 1 canavarı hedef al; bu kartı ona kuşan, ayrıca saldıran canavarın ATK'sını yarıya indir. Kuşanılan canavar 500 ATK kazanır."}
+{"id": 511008016, "desc": "Bu kart etkinleştirildiğinde: Her iki oyuncunun tarafına yüzü açık Savunma Pozisyonunda 1 \"Scale Token\" (ATK 0/DEF 0) Özel Çağır. Bu jetonlar diğer kart efektlerinden etkilenmez, Savaş Pozisyonlarını değiştiremez ve Kurban edilemez. Ayrıca saldırılar için hedeflenemezler, ancak hiçbir Oyuncunun doğrudan saldırmasını engellemezler. Herhangi bir oyuncu rakibin bir canavarını savaşla veya bir kart efektiyle yok ettiğinde: O canavarı kendi \"Scale Token\" jetonunun altına bağla (Ona bağlı canavarlar Xyz Materyaliymiş gibi kabul edilir). Bir Oyuncu kendi \"Scale Token\" jetonuna üçüncü Materyali bağladıktan sonra: Kendi \"Scale Token\" jetonundaki tüm materyalleri kontrol ettiği yüzü açık bir Xyz Canavarına bağlayabilir, sonra bu kartı yok et. Bu kart sahadan ayrılırsa, bu efektle Özel Çağrılan tüm \"Scale Tokens\" jetonlarını yok et. Sahada sadece 1 yüzü açık \"Court Battle\" bulunabilir."}
+{"id": 511008017, "desc": "\"Court Battle\" efektiyle Özel Çağrılır."}
+{"id": 511008019, "desc": "Bir canavar saldırı ilan ettiğinde: Canavarlar bu savaşla yok edilemez."}
+{"id": 511008020, "desc": "Rakibinin LP'si seninkinden fazlaysa: Kontrol ettiğin 1 \"Utopia\" canavarını hedef al; o hedefin ATK'sı bu düelloda kaybettiğin LP miktarına eşit olur."}
+{"id": 511008021, "desc": "Önceki tur canavar Çağırmadığın sırada rakibin bir canavarı saldırı ilan ettiğinde: Bu efekt çözüldükten hemen sonra, Kurbanlı Çağırılması için normalde gereken canavar sayısına ek olarak 1 canavarı Kurban ederek 1 canavarı Kurbanlı Çağır."}
+{"id": 511008023, "desc": "Kontrol ettiğin bir canavar, ATK'sı senin canavarınınkine eşit veya daha yüksek olan bir canavarı saldırı için hedef aldığında: Saldıran canavarının ATK'sını iki katına çıkar. Sonra, saldırı hedefi o savaşla yok edilirse: Rakibinin kontrol ettiği 1 Büyüyü yok et. (O kart Kapalı Konmuşsa, onu göster ve bir Büyü Kartıysa yok et. Değilse, orijinal konumuna geri döndür.)"}
+{"id": 511008024, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: Sahadaki 1 Ejderha Tipi canavarı hedef al; 500 ATK kazanır."}
+{"id": 511008025, "desc": "Kuşanılan canavar, bir Ejderha Tipi canavarla savaşırken 1400 ATK kazanır."}
+{"id": 511008027, "desc": "Sahanın her iki tarafından 1'er yüzü açık canavarı hedef al; kontrol ettiğin canavarın savaş pozisyonunu değiştir. Bu kart sahada yüzü açıkken, rakibin canavarı kontrol ettiğin canavarla aynı savaş pozisyonunda olmak zorundadır."}
+{"id": 511008029, "desc": "Kontrol ettiğin, DEF'i 2000 veya daha fazla olan bir canavar yok edildiğinde: Rakibinin kontrol ettiği tüm canavarları yok et."}
+{"id": 511008030, "desc": "Rakibin bir canavarı Özel Çağırdığında: Bu kartı etkinleştir; Mezarlığından 1 IŞIK canavarını Özel Çağır ve ona bu kartı kuşan. 1000 ATK kaybeder. Bu kart sahadan ayrıldığında, kuşanılan canavarı yok et."}
+{"id": 511008031, "desc": "Rakibin kontrol ettiğin tüm canavarları yok edecek bir kart veya efekt etkinleştirdiğinde: Kontrol ettiğin 1 canavar o efektle yok edilemez."}
+{"id": 511008501, "desc": "Bu kart bir \"Red Token\" olarak kullanılabilir.\n\n*Başka bir Jeton için kullanılırsa, o Jetonun Tipini/Niteliğini/Seviyesini/ATK'sini/DEF'ini uygula."}

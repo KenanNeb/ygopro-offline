@@ -1,0 +1,40 @@
+{"id": 511001179, "desc": "Zərər hesablanması zamanı, birbaşa hücumdan döyüş zərəri alacaqsansa: Həmin zərər 0 olur, sonra bu kartı Effekt Canavarı (Balıq Tipli/SU/Səviyyə 5/ATK ?/DEF ?) kimi Xüsusi Çağırışla çağır. (Bu kart həmçinin hələ də Tələdir.) Bu kartın ATK/DEF-i bu kartın aktivləşdirilməsi zamanı alacağın döyüş zərəri miqdarına bərabər olur."}
+{"id": 511001180, "desc": "Rəqibinin idarə etdiyi \"Number C\" canavarının iştirak etdiyi hücumdan döyüş zərəri aldıqda: Əlavə Destendən 1 \"Number C102: Archfiend Seraph\" və 1 \"Number C103: Ragnafinity\" Xüsusi Çağırışla çağır. (Bu Xyz Çağırışı sayılır.) Onların effektləri ləğv edilir."}
+{"id": 511001181, "desc": "Oyunçu(lar)a zərər vuracaq effekt aktivləşdirildikdə: Həmin zərər 0 olur, belə olarsa, rəqib idarə etdiyi 1 üzüyuxarı kartı Desteyə qarışdırır, sonra həmin kart sahədə canavar idisə, rəqibinə onun sahədəki ATK-sı qədər zərər vur."}
+{"id": 511001182, "desc": "Rəqibin sahə tərəfinə Xyz Canavarı Xüsusi Çağırışla çağırıldıqda: İdarə etdiyin \"Galaxy-Eyes\" Xyz Canavarından 1 Xyz Materialı ayır; Destendən 1 Adi Sehri Qəbiristanlığa göndər, belə etsən, bu effektlə Qəbiristanlığa göndərilən kartın effektini aktivləşdirə bilərsən."}
+{"id": 511001183, "desc": "İdarə etdiyin 1 canavarı hədəf al; onu sürgün et, sonra sahəyə qaytar."}
+{"id": 511001184, "desc": "Hazırda sahədə olan bütün üzüyuxarı canavarların Atributu SU olur."}
+{"id": 511001185, "desc": "İdarə etdiyin 1 İŞIQ canavarını məhv et. Öz növbən zamanı, bu kartın Qəbiristanlığa göndərildiyi növbə istisna olmaqla: Bu kartı Qəbiristanlığından sürgün edə bilərsən; idarə etdiyin 1 canavar 2000 ATK qazanır, həmçinin rəqibin həmin canavarın iştirak etdiyi hücumlardan aldığı bütün döyüş zərəri sənə də vurulur. Bu dəyişikliklər bu növbənin Son Fazasınadək davam edir.\n\n(Bu kart heç vaxt \"Celestial\" kartı sayılmır.)"}
+{"id": 511001187, "desc": "\"Number C\" canavarı idarə edirsənsə: İdarə etdiyin 1 \"Contract with Don Thousand\" kartını Qəbiristanlığa göndər; Əlavə Destendən adında \"Number C101\"-dən \"Number C107\"-yədək olan 3 Xyz Canavarını Çağırış şərtlərinə məhəl qoymadan Xüsusi Çağırışla çağır, lakin onların effektləri ləğv edilir."}
+{"id": 511001188, "desc": "Qəbiristanlığındakı 1 \"Galaxy\" canavarını hədəf al; onu Xüsusi Çağırışla çağır və bu kartla təchiz et. Onun ATK-sı yarıya enir. Son Fazan zamanı, təchiz edilmiş canavar bu növbə rəqibinə döyüş zərəri vurmayıbsa: Onu məhv et. Təchiz edilmiş canavar Xyz Çağırışı üçün Xyz Materialı kimi istifadə edilərsə, bu kartı Səviyyəsi təchiz edilmiş canavarın Səviyyəsinə bərabər olan canavar kimi sayıb həmin Xyz Çağırışı üçün Xyz Materialı kimi istifadə edə bilərsən."}
+{"id": 511001189, "desc": "Həm \"C\" Xyz Canavarı, həm də Sehr və Tələ Zonanda kart idarə edirsənsə: Sahədəki bütün Sehr/Tələləri məhv et, belə etsən, məhv edilən hər kart üçün 1 kart çək. Bu effektlə çəkilən kartlar bu növbə aktivləşdirilə bilməz."}
+{"id": 511001191, "desc": "Rəqibin canavarı idarə etdiyin canavara hücum elan etdikdə: Hücum hədəfini hədəf al; hədəf alınan canavar həmin döyüşdə məhv edilə bilməz. Rəqibin hədəf alınan canavarla döyüşən canavarı bu növbə ikinci hücum edə bilər. Sonra hədəf alınan canavar rəqibin canavarı tərəfindən hücum üçün hədəf alınarsa, onun ATK-sı döyüşdüyü rəqib canavarının ATK-sı + 100-ə bərabər olur."}
+{"id": 511001194, "desc": "Rəqibin Destesindən 1 kart seç və onu bu kartın altına yerləşdir, sonra rəqibin Destesini qarışdır. Bu kartın sahəni tərk etdiyi növbənin Son Fazası zamanı bu kartın altında olan kartı rəqibin əlinə əlavə et."}
+{"id": 511001195, "desc": "Hazırkı ATK-sı orijinal ATK-sından fərqli olan 1 üzüyuxarı canavarı hədəf al; onun ATK-sı orijinal ATK-sı olur, belə olarsa, ATK-dakı dəyişiklik qədər Həyat Xalı qazan."}
+{"id": 511001196, "desc": "İdarə etdiyin \"Umbral Horror\" canavarı döyüşdə məhv edildikdə: Onu məhv edən canavarı məhv et."}
+{"id": 511001197, "desc": "SU canavarı idarə edirsənsə: Bu kartı rəqibinin idarə etdiyi 1 üzüyuxarı canavarı hədəf alaraq aktivləşdir; onun effekt(lər)i ləğv edilir, həmçinin o, hücum edə bilməz. O, sahəni tərk etdikdə bu kartı məhv et."}
+{"id": 511001198, "desc": "Rəqibin canavarı birbaşa hücum elan etdikdə: Hücumu ləğv et, belə etsən, Döyüş Fazasını bitir."}
+{"id": 511001199, "desc": "Canavar qoyulduqda: Həmin canavarı üzüyuxarı Müdafiə Mövqeyinə keçir. (Çevirmə Effektləri aktivləşmir.)"}
+{"id": 511001201, "desc": "Qəbiristanlığındakı 1 Tələ Kartını hədəf al; onu əlinə əlavə et."}
+{"id": 511001203, "desc": "Canavar Xüsusi Çağırışla çağırıldıqda: Həmin canavarı məhv et və həmin canavarın ATK-sı qədər Həyat Xalı qazan."}
+{"id": 511001205, "desc": "Bu kart döyüşdə məhv edilib Qəbiristanlığa göndərildikdə: Rəqibinə 800 zərər vur."}
+{"id": 511001206, "desc": "Bu üzüyuxarı kart hücum üçün hədəf alındıqda: Qəbiristanlığındakı 1 \"Slime\" canavarını hədəf almaq üçün bu kartı Qəbiristanlığa göndərə bilərsən; həmin canavarı bu kartla eyni Döyüş Mövqeyində Xüsusi Çağırışla çağır və hücum hədəfini həmin canavara dəyiş."}
+{"id": 511001207, "desc": "Bu kart Qəbiristanlığa göndərildikdə: 1 kart çək."}
+{"id": 511001208, "desc": "Bu kart döyüşdə məhv edilib Qəbiristanlığa göndərildikdə: Hücum Mövqeyində 3 \"Slime Tokens\" (Su canlısı Tipli/SU/Səviyyə 1/ATK 500/DEF 500) Xüsusi Çağırışla çağır."}
+{"id": 511001209, "desc": "Əlindən 1 \"Slime\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511001210, "desc": "Rəqibin Sehr/Tələ Kartı aktivləşdirildikdə: 1 \"Slime\" canavarını at; aktivləşdirməni ləğv et, belə etsən, onu məhv et."}
+{"id": 511001213, "desc": "Adi Çağırışla çağırıla/Qoyula bilməz. İdarə etdiyin Əks Tələ Kartı rəqibin kart(lar)ının və ya effekt(lər)inin aktivləşdirilməsini ləğv etdikdə (əlindən) Xüsusi Çağırışla çağırılmalıdır və başqa üsullarla Xüsusi Çağırışla çağırıla bilməz. Bu kart üzüyuxarı Müdafiə Mövqeyində olduqca heç bir oyunçu Xüsusi Çağırış edə bilməz."}
+{"id": 511001214, "desc": "Yalnız rəqibin növbəsi zamanı aktivləşdir. Rəqib öz Destesindən 1 Səviyyə 4 və ya daha aşağı canavarı Xüsusi Çağırışla çağıra bilər. Çağırarsa, sən 2 kart çəkirsən. Çağırmazsa, 1000 zərər alırsan."}
+{"id": 511001215, "desc": "Kartof adam. O, Carrotman və Onionman-ın dostudur."}
+{"id": 511001216, "desc": "Kök adam. O, Potatoman və Onionman-ın dostudur."}
+{"id": 511001217, "desc": "Soğan adam. O, Carrotman və Potatoman-ın dostudur."}
+{"id": 511001218, "desc": "Bu kart Qəbiristanlığındakı hər \"Spice\" kartı üçün 200 ATK və hər sürgün edilmiş canavar üçün 300 ATK qazanır."}
+{"id": 511001219, "desc": "Qəbiristanlığa göndərilən istənilən canavar bunun əvəzinə sürgün edilir. Sənə məxsus \"Carrotman\", \"Potatoman\" və \"Onionman\" hazırda bu effektlə sürgün edilibsə (Sürətli Effekt): Sahədəki bütün canavarları sürgün edə bilərsən; əlindən və ya Destendən 1 \"Curry Fiend Roo\" Xüsusi Çağırışla çağır."}
+{"id": 511001220, "desc": "Destendən 3 \"Spell Spice\" kartını əlinə əlavə et."}
+{"id": 511001221, "desc": "Rəqibinə 200 zərər vur və 200 Həyat Xalı qazan."}
+{"id": 511001222, "desc": "İdarə etdiyin bütün canavarlar 300 ATK qazanır, rəqibinin idarə etdiyi bütün canavarlar isə 300 ATK itirir. Bu dəyişikliklər Son Fazayadək davam edir.\n\n(Bu kart həmişə \"Spell Spice\" kartı sayılır.)"}
+{"id": 511001223, "desc": "İdarə etdiyin 1 üzüyuxarı Hücum Mövqeyindəki canavarı və rəqibinin idarə etdiyi 1 üzüyuxarı Müdafiə Mövqeyindəki canavarı hədəf al; öz canavarını üzüyuxarı Müdafiə Mövqeyinə, rəqibin canavarını isə üzüyuxarı Hücum Mövqeyinə keçir."}
+{"id": 511001224, "desc": "İdarə etdiyin canavar məhv edildikdə: Əlindən 1 Səviyyə 4 və ya daha aşağı canavarı Hücum Mövqeyində Xüsusi Çağırışla çağır."}
+{"id": 511001225, "desc": "Yalnız Xyz Canavarına təchiz et. Onun Rankı bunun əvəzinə Səviyyəsi sayılır. Təchiz edilmiş canavar Xyz Materialı kimi istifadə edilərsə, onu 2 canavar kimi saya bilərsən."}
+{"id": 511001226, "desc": "Bu kart Qurbanla Çağırış üçün Qurban verilərsə: 1 kart çəkə bilərsən."}
+{"id": 511001227, "desc": "İdarə etdiyin 1 üzüyuxarı Hücum Mövqeyindəki canavarı üzüyuxarı Müdafiə Mövqeyinə keçir, sonra 1 kart çək."}

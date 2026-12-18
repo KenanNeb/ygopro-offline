@@ -22,8 +22,10 @@ MARKERS = re.compile(r"[①②③④⑤⑥⑦⑧⑨⑩●]")
 
 
 def is_sentence(q):
-    # a quoted sentence, or a long quoted effect text (10+ words), is translated, not kept as a name
-    return q.rstrip().endswith((".", "!", "?")) or len(q.split()) >= 10
+    # a quoted sentence, or a long quoted effect text (10+ words), is translated, not kept as a name;
+    # a piece that starts or ends with a space is part of a quoted rule that holds a name of its own,
+    # as in "There can only be 1 face-up "Malefic" monster on the field"
+    return q.rstrip().endswith((".", "!", "?")) or len(q.split()) >= 10 or q != q.strip()
 
 
 def problems(src, dst):

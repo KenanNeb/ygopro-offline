@@ -1,0 +1,40 @@
+{"id": 511002754, "desc": "Rakibin 2 veya daha fazla canavarı Özel Çağıracağı zaman: Onlardan 1 tanesini seç ve diğer canavarların Özel Çağırmasını geçersiz kıl, sonra Özel Çağırması geçersiz kılınan her canavar için 1 kart çek."}
+{"id": 511002758, "desc": "1 canavarı Kurban et ve Kurban edilen canavarın ATK'sı kadar hasar al. Sonra, o canavarı rakibinin saha tarafına Özel Çağır. (Savaş pozisyonunu rakibin seçer.)"}
+{"id": 511002766, "desc": "Elinden istediğin sayıda canavarı Özel Çağır, ancak ATK/DEF'leri 0 olur ve efektleri geçersiz kılınır. Bu kartı etkinleştirdiğin tur, başka bir kart efektiyle başka canavarları Özel Çağıramazsın."}
+{"id": 511002769, "desc": "Kontrol ettiğin 1 Xyz Canavarını sürgün et; bu efekt çözüldükten hemen sonra, Destendeki, sürgün edilen canavarın Rankına eşit Seviyeye sahip canavarları Xyz Materyali olarak kullanarak 1 Xyz Canavarını Xyz Çağır."}
+{"id": 511002770, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: Mezarlığındaki 1 Tuzak Kartını hedef al; bu kartın efekti o hedefin efekti olur."}
+{"id": 511002778, "desc": "3 Seviye 4 TOPRAK Makine Tipi canavar\nBu karttan 1 Xyz Materyali ayırabilir, sonra kontrol ettiğin başka 1 yüzü açık canavarı hedef alabilirsin; 500 ATK kazanır. Bitiş Aşamanda, bu kartın hiç Xyz Materyali yoksa: Kontrol ettiğin en düşük ATK'ya sahip canavarı yok et (eşitlik durumunda sen seçersin) ve edersen, her iki oyuncuya onun orijinal ATK'sı kadar hasar ver."}
+{"id": 511002780, "desc": "Kontrol ettiğin 1 Seviye 3 Makine Tipi canavarı hedef al; elinden o hedefle aynı ada sahip 1 canavarı Özel Çağır."}
+{"id": 511002781, "desc": "Kaldırılacak - destek sonlandırıldı"}
+{"id": 511002782, "desc": "Kaldırılacak - destek sonlandırıldı"}
+{"id": 511002783, "desc": "Kaldırılacak - destek sonlandırıldı"}
+{"id": 511002784, "desc": "Kaldırılacak - destek sonlandırıldı"}
+{"id": 511002785, "desc": "Kaldırılacak - destek sonlandırıldı"}
+{"id": 511002786, "desc": "Kaldırılacak - destek sonlandırıldı"}
+{"id": 511002787, "desc": "Kaldırılacak - destek sonlandırıldı"}
+{"id": 511002788, "desc": "Kaldırılacak - destek sonlandırıldı"}
+{"id": 511002789, "desc": "Kontrol ettiğin, hiç Xyz Materyali olmayan yüzü açık bir Xyz Canavarı rakibin bir canavarı tarafından bir saldırı için hedeflendiğinde: Kendi canavarını hedef al; rakibinin canavarının ATK'sı kadar ATK kazanır."}
+{"id": 511002790, "desc": "Kontrol ettiğin, bir Kuşanma Büyüsü kuşanmış bir canavar yok edildiğinde: O canavarı Mezarlıktan Özel Çağır ve çağırırsan, ona kuşanmış olduğu Kuşanma Kartını kuşan. Bu tur savaşla veya kart efektleriyle yok edilemez."}
+{"id": 511002791, "desc": "Kaldırılacak - destek sonlandırıldı"}
+{"id": 511002792, "desc": "Kaldırılacak - destek sonlandırıldı"}
+{"id": 511002797, "desc": "Rakibinin eline bak. Elinde bir Büyü varsa, o kartlardan 1 tanesini rakibinin saha tarafına Kapalı Koy."}
+{"id": 511002798, "desc": "Rakibinin kontrol ettiği bir \"Number C\" canavarının dahil olduğu bir saldırıdan 2000 veya daha fazla savaş hasarı alırsan: Ekstra Destenden rastgele 1 \"Number C\" canavarını Özel Çağır."}
+{"id": 511002799, "desc": "Bu kartı etkinleştirmek için rakibinin elinden 2 kartı sürgün et. Kuşanılan canavar 500 ATK kazanır. Bu kart sahadan ayrıldığında: Bu kartın efektiyle sürgün edilen kartları ele geri döndür."}
+{"id": 511002800, "desc": "Savaş hasarı alacağın zaman: Alacağın o savaş hasarını yarıya indir. Sonra, Savaş Aşamasının sonunda, kontrol ettiğin 1 canavar o miktar kadar ATK kazanır."}
+{"id": 511002801, "desc": "Bir canavar saldırırken bir Büyü/Tuzak Kartı veya efekti etkinleştirildiğinde: O efekti geçersiz kıl ve kılarsan, o kartı yok et."}
+{"id": 511002802, "desc": "Senkro Canavarları ve Tuner canavarları dahil, Mezarlığındaki tüm kartları sürgün et. Seviyesi sürgün edilen kart sayısına eşit olan 1 Senkro Canavarını Özel Çağır."}
+{"id": 511002803, "desc": "Hasar hesaplaması sırasında: 1 canavarın DEF'i 0 olur ve kontrol ettiğin 1 canavar, ilk canavarın önceki DEF'i kadar ATK kazanır."}
+{"id": 511002804, "desc": "Bir Senkro Canavarı yok edildiğinde: Bu efekt çözüldükten hemen sonra, o canavarı ve elindeki 1 Tuner'ı kullanarak 1 Senkro Canavarını yüzü açık Saldırı Pozisyonunda Senkro Çağır."}
+{"id": 511002805, "desc": "Rakibin bir Efekt Canavarının efekti etkinleştirildiğinde: O efekti geçersiz kıl."}
+{"id": 511002806, "desc": "Rakibin bir canavar efekti etkinleştirdiğinde: 1000 LP öde; o efekti geçersiz kıl."}
+{"id": 511002812, "desc": "Rakibinin canavarı doğrudan saldırı ilan ettiğinde: Bu kartı Mezarlığından sürgün edebilir, sonra Mezarlığındaki 1 \"Photon\" canavarını hedef alabilirsin; o hedefi yüzü açık Saldırı Pozisyonunda Özel Çağır. 1000 ATK kaybeder, ayrıca efektleri geçersiz kılınır. Bu tur savaşla yok edilemez."}
+{"id": 511002815, "desc": "Kontrol ettiğin tüm Xyz Canavarlarının ATK'sı rakibinin canavarlarının ATK'sından düşükse: Kontrol ettiğin 1 canavarı hedef al; ATK'sını iki katına çıkar."}
+{"id": 511002817, "desc": "Bu tur, rakibinin kontrol ettiği tüm canavarlar sadece ATK sırasına göre, en yüksekten başlayarak saldırabilir."}
+{"id": 511002820, "desc": "Kontrol ettiğin tüm Seviye 4 veya daha düşük canavarlar \"Morphtronic\" canavarları olarak kabul edilir."}
+{"id": 511002822, "desc": "2 \"Angel\" ve/veya \"Darklord\" canavarını (1 tanesi Mezarlığından ve 1 tanesi elinden) Füzyon Materyali olarak kullanarak Ekstra Destendeki 1 Füzyon canavarını Füzyon Çağır.\n\n(Bu kart her zaman bir \"Sky\" kartı olarak kabul edilir.)"}
+{"id": 511002823, "desc": "Mezarlığındaki canavarları Füzyon Materyali olarak kullanarak Ekstra Destenden 1 \"Ancient Gear\" Füzyon Canavarını Füzyon Çağır, ancak efektleri geçersiz kılınır."}
+{"id": 511002840, "desc": "Bitiş Aşaması sırasında: Kuşanılan canavar 1000 ATK kaybeder. Bu efektle ATK'sı 0 olduğunda, yok edilir. Kuşanılan canavar sürgün edilemez."}
+{"id": 511002842, "desc": "Sahadaki bir canavar savaştığında: Mezarlığındaki tüm Senkro Canavarlarını sürgün et; o canavar, Hasar Adımının sonuna kadar bu efektle sürgün edilen her canavar için 300 ATK kazanır."}
+{"id": 511002843, "desc": "Bir Xyz Canavarının efektlerini Bitiş Aşamasına kadar geçersiz kıl."}
+{"id": 511002847, "desc": "Rakibin bir canavarı bir SU canavarını saldırı için hedef aldığında: Saldırıyı geçersiz kıl."}
+{"id": 511002867, "desc": "Turda bir kez, Bitiş Aşaması sırasında: Her oyuncunun kontrol ettiği tüm canavarların toplam Seviyelerini karşılaştır ve bu efekti uygula.\n● Toplam Seviyesi en düşük olan oyuncu, toplam Seviyeler arasındaki farkın x100 katı kadar hasar alır.\n● Toplam Seviyesi en yüksek olan sensen ve bir \"Destiny HERO\" canavarı kontrol ediyorsan: O canavarlardan 1 tanesini hedef alabilirsin; toplam Seviyeler arasındaki farkın x100 katı kadar ATK kazanır."}
