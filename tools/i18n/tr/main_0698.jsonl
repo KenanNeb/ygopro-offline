@@ -1,0 +1,40 @@
+{"id": 511000797, "desc": "Kontrol ettiğin bir canavar yok edildiğinde: Elinden, Seviyesi yok edilen canavarınkinden düşük olan 1 Böcek Tipi canavar Özel Çağır."}
+{"id": 511000798, "desc": "1 Tuner + 1 Tuner olmayan canavar\nSenkro olmayan canavarlar saldıramaz. Bu kart savaşırsa, yalnızca Hasar Adımı sırasında ATK'sini ikiye katla."}
+{"id": 511000800, "desc": "Bir oyuncu canavar(lar) Senkro Çağırdığında: 1 kart çekebilir."}
+{"id": 511000801, "desc": "Turda bir kez, rakibine sahadaki canavar sayısı x100 kadar hasar verebilirsin."}
+{"id": 511000803, "desc": "Bir Senkro Canavar başka bir Senkro Canavarla savaşta yok edildiğinde: Elinden aynı ada sahip mümkün olduğunca çok Seviye 2 canavarı Saldırı Pozisyonunda Özel Çağır. Bu turun Bitiş Aşaması sırasında onları yok et ve yok edersen, rakibine yok edilen o canavarların ATK'si kadar hasar ver."}
+{"id": 511000805, "desc": "Kontrol ettiğin bir canavar yok edildiğinde: Elinden 1 Büyü/Tuzağı Kapalı Koy."}
+{"id": 511000808, "desc": "Açık Ejderha Tipi canavarlar kart efektleriyle yok edilemez. Turda bir kez: Bir saldırıyı geçersiz kılabilirsin."}
+{"id": 511000809, "desc": "Mezarlığındaki 1 KARANLIK canavarı sürgün edebilirsin; bu kart sahadayken, kontrol ettiğin bu kart hariç kartlar kart efektlerinden etkilenmez."}
+{"id": 511000810, "desc": "Bu kartı \"Jester Puppet Circus\" ile Ritüel Çağırabilirsin. Bu kartın ATK'si savaştığı rakip canavarınkine eşit olur. Bir Senkro Canavarla savaşta yok edilemez."}
+{"id": 511000811, "desc": "Bu kart \"Jester Puppet King Pantomime\" kartını Ritüel Çağırmak için kullanılır. Ayrıca sahadan veya elinden toplam Seviyeleri 7 veya daha fazla olan canavarları Kurban etmelisin."}
+{"id": 511000812, "desc": "Tüm elini atabilirsin ve atarsan, atılan her kart için rakibine 500 hasar ver."}
+{"id": 511000813, "desc": "Rakibin her saldırı ilan ettiğinde 1 kart atmak zorundadır."}
+{"id": 511000814, "desc": "Ekstra Destendeki Füzyon canavarlarını Füzyon Materyali olarak kullanarak Ekstra Destenden 1 Füzyon Canavarını Füzyon Çağır."}
+{"id": 511000827, "desc": "Sahadaki bir canavar saldırı ilan ettiğinde: Saldırıyı geçersiz kılmak için elinden 1 kartı Mezarlığa gönderebilirsin. Bu kart açık Savunma Pozisyonundayken rakibine doğrudan saldırabilir."}
+{"id": 511000828, "desc": "Rakibinin Savaş Aşaması sırasında: 1 canavarı Kurban et veya elinden 1 canavarı Mezarlığa gönder; kontrol ettiğin tüm Savaşçı Tipi canavarların ATK'sini Bitiş Aşamasına kadar ikiye katla."}
+{"id": 511000829, "desc": "Mezarlığındaki 1 Xyz Canavarını hedef al, ardından Mezarlığındaki aynı Seviyeye sahip, o hedefi Xyz Çağırmak için gereken canavar sayısı kadar canavarı hedef al; yalnızca ikinci hedefleri kullanarak Mezarlıktaki o canavarı Xyz Çağır."}
+{"id": 511000830, "desc": "Rakibin bir Xyz Canavarı Özel Çağırdığında, elinde hiç kart yoksa: Rakibinin kontrol ettiği 1 açık canavara bağlı her Xyz Materyali için 1 kart çek."}
+{"id": 511000832, "desc": "Savaş Aşaması sırasında, herhangi bir oyuncu 2 veya daha fazla canavar kontrol ediyorsa, bu kartı yok et. Bir canavar başka bir canavarla savaşırsa, herhangi bir oyuncunun o savaştan aldığı savaş hasarı 1000 artar."}
+{"id": 511000833, "desc": "Kuşanılan canavar savaşla yok edilemez. Kuşanılan canavarın kontrolcüsünün Bekleme Aşaması sırasında, kuşanılan canavarın ATK'si orijinal ATK'sinden farklıysa, kontrolcüsü 300 hasar alır."}
+{"id": 511000834, "desc": "Rakibin bir IŞIK canavarı Çağırdığında: Rakibin Destesinin en üstteki 5 kartını Mezarlığa gönderir, ardından 1 kart çeker ve gösterir. Bitiş Aşaması sırasında, o kart veya aynı ada sahip bir kart bu tur oynanmadıysa, 2000 hasar alır."}
+{"id": 511000835, "desc": "Kuşanılan canavar yok edildiğinde, rakibine kuşanılan canavarın orijinal ATK'sinin yarısı kadar hasar ver."}
+{"id": 511000836, "desc": "1 canavar adı söyle; o kart rakibinin Ekstra Destesindeyse, rakibine o canavarın ATK'sinin yarısı kadar hasar ver."}
+{"id": 511000845, "desc": "\"Ultimate Flare\" ile Özel Çağrıldı. Bu kart yok edildiğinde, rakibine 800 hasar ver."}
+{"id": 511000853, "desc": "Rakibinin elinde hiç kart yokken bu kartın ATK'sini ikiye katla."}
+{"id": 511000854, "desc": "Mezarlıktan Xyz Materyali olmuş 2 canavarı Özel Çağır."}
+{"id": 511000866, "desc": "Kontrol ettiğin 1 Rank 4 veya daha düşük Xyz Canavarını hedef al; Rankı kadar kart çek."}
+{"id": 511000879, "desc": "\"Magical Pigeon\" efektiyle Çağrıldı."}
+{"id": 511000882, "desc": "\"Tank Corps\" ile Çağrıldı."}
+{"id": 511000884, "desc": "Rakibinin kontrol ettiği tüm açık Büyüleri/Tuzakları Kapalı Koy."}
+{"id": 511000885, "desc": "Rakibin, kontrol ettiğin bir canavarın sahadan ayrılmasına neden olacak bir kart efekti aktifleştirdiğinde: O kartın efekt(ler)ini geçersiz kıl ve kılarsan, onu yok et."}
+{"id": 511000891, "desc": "\"Cell Division\" ile Çağrıldı. \"Cell Division\" ile seçilen canavarla aynı orijinal Seviyeye, Tipe, Niteliğe, ATK ve DEF'e sahiptir."}
+{"id": 511000893, "desc": "Animedeki efekti bilinmiyor; ne kullanıldı ne de okunabilir bir metni var"}
+{"id": 511000901, "desc": "1500 veya daha fazla savaş hasarı alacaksan: O savaş hasarını yarıya indir. Bu turun Savaş Aşamasının sonunda, elinden 1 Seviye 1 canavar Özel Çağırabilirsin, ancak efektleri geçersiz kılınır."}
+{"id": 511000908, "desc": "Bu kart Normal Çağrıldığında: Destenden 1 \"Debugger Z\" Özel Çağırabilirsin. Bu efekti aktifleştirmek ve çözmek için açık bir \"Debugger Y\" kontrol etmelisin."}
+{"id": 511000909, "desc": "Bu kart Normal Çağrıldığında: Destenden 1 \"Debugger X\" Özel Çağırabilirsin. Bu efekti aktifleştirmek ve çözmek için açık bir \"Debugger Z\" kontrol etmelisin."}
+{"id": 511000910, "desc": "Bu kart Normal Çağrıldığında: Destenden 1 \"Debugger Y\" Özel Çağırabilirsin. Bu efekti aktifleştirmek ve çözmek için açık bir \"Debugger X\" kontrol etmelisin."}
+{"id": 511000917, "desc": "Bu kart Normal Çağrıldığında, Mezarlığındaki 1 \"Magic Mirror Spirit Nayuta\" kartını hedef alabilir ve onu Özel Çağırabilirsin."}
+{"id": 511000918, "desc": "Bu kart Normal Çağrıldığında, Mezarlığındaki 1 \"Magic Mirror Spirit Asogi\" kartını hedef alabilir ve onu Özel Çağırabilirsin."}
+{"id": 511000920, "desc": "Rakibin bir Büyü Kartı aktifleştirdiğinde: Efektini geçersiz kıl ve kılarsan, bu kartın efektini geçersiz kılınan efekt olarak aktifleştir."}
+{"id": 511000924, "desc": "Sahadaki 1 açık canavarı hedef al. Bitiş Aşamasına kadar ATK'sini ikiye katla."}

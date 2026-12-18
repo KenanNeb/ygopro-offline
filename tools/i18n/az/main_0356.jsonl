@@ -1,0 +1,40 @@
+{"id": 150000009, "desc": "Döyüş Fazasını bitir."}
+{"id": 150000010, "desc": "Rəqibinə əlindəki kartların sayı ilə rəqibinin əlindəki kartların sayı arasındakı fərq x 300 qədər zərər vur."}
+{"id": 150000011, "desc": "Döyüş Fazasını bitir."}
+{"id": 150000012, "desc": "Sahədəki 1 üzü açıq canavarı hədəf seç; bu növbə hər Döyüş Fazası zamanı onun ATK-sı cari ATK-sının iki qatına bərabər olur."}
+{"id": 150000013, "desc": "İdarə etdiyin 1 üzü açıq canavarı hədəf seç; o, 900 ATK itirir."}
+{"id": 150000014, "desc": "Rəqibin canavarı döyüşdə məhv edildikdə: Rəqibinə məhv edilmiş canavarın orijinal ATK-sının yarısı qədər zərər vur."}
+{"id": 150000015, "desc": "İdarə etdiyin 1 üzü açıq canavarı hədəf seç; bu növbə o, rəqibinin Sehr/Tələ effektlərindən təsirlənmir, həmçinin döyüşdə məhv edilə bilməz."}
+{"id": 150000016, "desc": "Rəqibinin idarə etdiyi 1 üzü açıq Hücum Mövqeyindəki canavarı hədəf seç; həmin hədəfi üzü açıq Müdafiə Mövqeyinə keçir."}
+{"id": 150000017, "desc": "Rəqibin kart çəkmə istisna olmaqla əlinə kart(lar) əlavə etdikdə: Həmin kart(lar)ı göstər və Sehr Kartıdırsa, həmin kart(lar)ı məhv et. Rəqibin bu kartın aktivləşdirilməsinə cavab olaraq Sehr/Tələ Kartları aktivləşdirə bilməz."}
+{"id": 150000018, "desc": "Rəqibinin əlindəki bütün Aksiya Kartlarını məhv et, həmçinin bu kart həll olunduqdan sonra bu növbənin qalanında hər dəfə oyunçu əlinə Aksiya Kartı əlavə etdikdə, həmin Aksiya Kartını məhv et."}
+{"id": 150000019, "desc": "600 zərər alırsan."}
+{"id": 150000020, "desc": "Döyüş zərəri alacaqsansa: Onu 0-a endir."}
+{"id": 150000021, "desc": "2000 və ya daha çox döyüş zərəri aldıqda: 2 kart çək."}
+{"id": 150000022, "desc": "Bu effektlərdən 1-ni aktivləşdir.\n● Qəbiristanlığındakı 1 Aksiya Sehri Kartını hədəf seç; həmin hədəfin effektlərini aktivləşdir.\n● Bu kartı məhv et."}
+{"id": 150000023, "desc": "500 Həyat Xalı qazan."}
+{"id": 150000024, "desc": "Canavar hücum elan etdikdə: Həmin canavarı hədəf seç; hücumu ləğv et."}
+{"id": 150000025, "desc": "Sahədəki 1 üzü açıq canavarı hədəf seç; o, yalnız Döyüş Fazası zamanı 1000 ATK qazanır."}
+{"id": 150000026, "desc": "Rəqibinə 600 zərər vur."}
+{"id": 150000027, "desc": "Rəqibinə 200 zərər vur."}
+{"id": 150000028, "desc": "Rəqibinin idarə etdiyi 1 üzü açıq canavarı hədəf seç; o, 400 ATK itirir."}
+{"id": 150000029, "desc": "Zərər vuracaq kart və ya effekt aktivləşdirildikdə: Heç bir oyunçu həmin effektdən zərər almır."}
+{"id": 150000030, "desc": "İdarə etdiyin 1 üzü açıq canavarı hədəf seç; o, bu növbənin sonunadək 400 ATK qazanır. Həmçinin bu növbə hər dəfə o, Müdafiə Mövqeyindəki canavarı döyüşdə məhv etdikdə: Rəqibinə məhv edilmiş canavarın DEF-i qədər zərər vur."}
+{"id": 150000031, "desc": "Bu növbə rəqibin canavarının elan etdiyi istənilən hücum ləğv edilir."}
+{"id": 150000032, "desc": "Bu növbənin qalanında bu effekti tətbiq et. Hər dəfə rəqibin idarə etdiyin düz 1 canavarı (və başqa heç bir kartı) hədəf seçən kart və ya effekt aktivləşdirdikdə: İdarə etdiyin və uyğun hədəf ola biləcək başqa canavarı hədəf seçə bilərsən; həmin kart/effekt artıq yeni hədəfi hədəf seçir."}
+{"id": 150000033, "desc": "Sahədəki 1 üzü açıq canavarı hədəf seç; həmin hədəf bu növbənin sonunadək 1000 ATK qazanır."}
+{"id": 150000034, "desc": "Bu növbənin qalanı üçün bu effektlərdən 1-ni aktivləşdir;\n● Hər növbədə bir dəfə, Adi və ya Xüsusi Çağırışı ləğv edəcək effekt həll olunduqda, həmin effekti ləğv et.\n● Hər növbədə bir dəfə, canavar(lar)ı məhv edəcək effekt həll olunduqda, həmin effekti ləğv et."}
+{"id": 150000035, "desc": "Sahədəki bütün Hücum Mövqeyindəki canavarları Müdafiə Mövqeyinə keçir. Bu effektlə Müdafiə Mövqeyinə keçirilmiş hər canavar bu növbənin sonunda Hücum Mövqeyinə keçirilir."}
+{"id": 150000036, "desc": "İdarə etdiyin 1 üzü açıq canavarı hədəf seç; bu növbə həmin hədəf idarə etdiyin digər canavarların sayı qədər hücum edə bilər, lakin bu növbə idarə etdiyin digər canavarlar hücum edə bilməz."}
+{"id": 150000037, "desc": "İdarə etdiyin 1 canavarı hədəf seç; bu növbə o, rəqibinin kart effektləri ilə hədəf seçilə bilməz, həmçinin digər kart effektlərindən təsirlənmir."}
+{"id": 150000038, "desc": "İdarə etdiyin 1 canavarı hədəf seç; o, 400 ATK itirir."}
+{"id": 150000039, "desc": "Rəqibin əlindən 1 Aksiya Kartını Qəbiristanlığa göndərənədək kart çəkə bilməz."}
+{"id": 150000040, "desc": "800 zərər alırsan."}
+{"id": 150000041, "desc": "İdarə etdiyin bütün kartları Desteyə qarışdır."}
+{"id": 150000042, "desc": "Sahədəki canavar döyüşərsə: Həmin canavarı hədəf seç; o, həmin döyüşdə məhv edilə bilməz, həmçinin istənilən döyüş zərəri yarıya enir."}
+{"id": 150000043, "desc": "Bu kartın effekti bu növbə aktivləşdirilmiş 1 Aksiya Kartının effekti ilə eyni olur."}
+{"id": 150000044, "desc": "Sahədəki 1 canavarı hədəf seç; bu növbə o, kart effektləri ilə məhv edilə bilməz."}
+{"id": 150000045, "desc": "İdarə etdiyin 1 canavarı hədəf seç; həmin hədəfi ələ qaytar və qaytarsan, əlindən Səviyyəsi 4 və ya daha aşağı 1 canavarı Xüsusi Çağırışla çağır."}
+{"id": 150000046, "desc": "İdarə etdiyin 1 üzü açıq canavarı hədəf seç; o, bu növbə 700 ATK qazanır."}
+{"id": 150000047, "desc": "Rəqibin Aksiya Sehri Kartı aktivləşdirdikdə: Aktivləşdirməni ləğv et və ləğv etsən, onu məhv et."}
+{"id": 150000048, "desc": "Sahədəki 1 üzü açıq canavarı hədəf seç; o, yalnız Döyüş Fazası zamanı 500 ATK qazanır, həmçinin onun hücumu ləğv edilə bilməz."}

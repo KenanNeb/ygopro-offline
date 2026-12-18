@@ -1,0 +1,40 @@
+{"id": 100000218, "desc": "Savaş Aşaması sırasında: Rakibinin Büyü ve Tuzak Bölgesindeki tüm kartları eline geri döndür ve Savaş Aşamasını bitir, ardından bu turun Bitiş Aşaması sırasında, geri döndürülen her kart için rakibine 500 hasar ver."}
+{"id": 100000219, "desc": "Yalnızca bir \"Heraldic\" canavarına kuşandır. Turda bir kez: Sahadaki her açık canavar için iki oyuncuya da 300 hasar verebilirsin."}
+{"id": 100000220, "desc": "\"D.D. Esper Star Sparrow\", \"Beast-Warrior Puma\", \"Phoenix Beast Gairuda\" ve \"Ironhammer the Giant\" kartlarından 1'er tane Kurban et ve ettiğinde, elinden, Destenden veya Mezarlığından 1 \"D.D. Jet Iron\" Özel Çağır."}
+{"id": 100000221, "desc": "Mezarlığındaki 1 \"Heroic\" canavarını hedef almak için 1 \"Heroic\" canavarını Kurban et; onu Özel Çağır."}
+{"id": 100000222, "desc": "Savaş hasarı aldığında: Kontrol ettiğin 1 \"Heroic Challenger\" canavarını Kurban et; ATK'sı kadar LP kazan."}
+{"id": 100000224, "desc": "Yalnızca 1 \"Scab Scar Knight\" kontrol edebilirsin. Savaşla yok edilemez. Bu kart sahada açık Savunma Konumundaysa, bu kartı yok et. Rakibinin kontrol ettiği tüm canavarlar, mümkünse bu karta saldırmalıdır. Savaş Aşamasının sonunda: Bu kartla savaşan rakip bir canavarın kontrolünü alabilirsin."}
+{"id": 100000226, "desc": "Kontrol ettiğin tüm canavarların ATK/DEF'i orijinal ATK/DEF'leri olur."}
+{"id": 100000227, "desc": "SU canavarları saldırı ilan edemez. Xyz Canavarları 100 ATK × Dereceleri kadar ATK kazanır. Turda bir kez, kontrol ettiğin tek canavar 1 Bitki Tipi canavarsa: Elinden 1 Bitki Tipi canavarı Özel Çağırabilirsin."}
+{"id": 100000228, "desc": "Savaş Aşaması sırasında, sahada bir canavar efekti aktifleştirildiğinde: O canavarı hedef al; bu Savaş Aşaması sırasında 800 ATK kazanır, ancak sahadaki tüm Efekt Canavarlarının efektleri geçersiz kılınır."}
+{"id": 100000229, "desc": "Mezarlığındaki 1 Xyz Canavarını hedef al; o hedefi açık Saldırı Konumunda Özel Çağır ve onu bu kartla kuşandır. Bu kart sahayı terk ettiğinde, kuşanılan canavarı yok et."}
+{"id": 100000238, "desc": "Bir \"Coach Captain Bearman\" kontrol ediyorsan: Destenden 1 Seviye 4 Hayvan-Savaşçı Tipi canavarı Özel Çağır."}
+{"id": 100000239, "desc": "Sahadaki her Xyz Canavarı için 1 kart çek."}
+{"id": 100000240, "desc": "OCG versiyonuyla değiştirildi"}
+{"id": 100000241, "desc": "Bir \"Photon\" canavarı saldırı için hedef alındığında: O hedefi sürgün et, ardından Savaş Aşamasını bitir."}
+{"id": 100000242, "desc": "Bir \"Photon\" canavarı Normal veya Özel Çağrıldığında: Bir \"Photon\" canavarı kontrol etmeyen tüm oyunculara Çağrılan canavarın Seviyesi x100 kadar hasar ver."}
+{"id": 100000246, "desc": "Kontrol ettiğin 1 \"Winged Kuriboh\"u Mezarlığa gönder ve Mezarlığındaki 3 canavarı sürgün et; elinden veya Destenden 1 \"Winged Kuriboh LV9\" Özel Çağır."}
+{"id": 100000248, "desc": "Savunma Konumundaki canavarların DEF'i 0 olur."}
+{"id": 100000252, "desc": "Rakibinin Bitiş Aşaması sırasında: Kontrol ettiğin 1 açık \"LV\" canavarını Mezarlığa gönder; Mezarlığından, ismi o kartta yazılı olan 1 canavarı Çağırma koşullarını yok sayarak Özel Çağır."}
+{"id": 100000255, "desc": "1000 LP öde; herhangi bir oyuncunun Mezarlığından 2 Seviye 4 veya daha düşük Yokai canavarını Özel Çağır."}
+{"id": 100000260, "desc": "Kontrol ettiğin canavarları kullanarak 1 Xyz Canavarını Xyz Çağır."}
+{"id": 100000261, "desc": "3 veya daha fazla Xyz Canavarı kontrol ediyorsan: Sahadaki 1 kartı hedef al; onu yok et."}
+{"id": 100000262, "desc": "Bir sonraki tur boyunca, Xyz olmayan Canavarlar saldırı ilan edemez."}
+{"id": 100000271, "desc": "\"D - Force\" Destenin üstünde açıkken: \"D - Force\"un altından 2 kart çek."}
+{"id": 100000277, "desc": "Mezarlığındaki 1 \"Number\" canavarını hedef almak için 1 Büyücü Tipi canavarı Kurban et; o hedefi Özel Çağır."}
+{"id": 100000278, "desc": "Her oyuncu kontrol ettiği 1 Xyz Canavarını hedef alır; rakibinin kontrol ettiği tüm açık Büyü/Tuzakları Xyz Materyali olarak rakibinin hedefine bağla, ardından senin hedef Xyz Canavarın o kartların her biri için 800 ATK kazanır."}
+{"id": 100000281, "desc": "Bir canavar savaşla yok edilirse: Kontrol eden oyuncu, yok edilen canavarın orijinal ATK'sı kadar hasar alır."}
+{"id": 100000285, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde, bir \"D.D. Esper Star Sparrow\" kontrol ediyorsan: O canavarı hedef al; saldırıyı geçersiz kıl ve Destenden 1 \"Phoenix Beast Gairuda\" Özel Çağır."}
+{"id": 100000286, "desc": "Bu kartın aktifleştirildiği tur boyunca, bir kart(lar) yok edilip Mezarlığa gönderilirse: O kartların her biri için rakibine 800 hasar ver. Bu kartı aktifleştirdiğin tur canavar Normal veya Özel Çağıramaz/Kapalı Koyamazsın. Rakibin bir canavar efekti aktifleştirdiğinde: Açık bu kartı Mezarlığa gönderebilirsin; o efekti geçersiz kıl."}
+{"id": 100000287, "desc": "Yalnızca Mezarlığından 1 \"Barian's\" kartını sürgün ederek aktifleştir. Turda en fazla iki kez: Bir canavarın saldırısını geçersiz kılabilirsin. Rakibinin Savaş Aşaması sırasında: Sahanın her iki tarafından 1'er açık Saldırı Konumundaki canavarı hedef almak için açık bu kartı Mezarlığa gönderebilirsin; hedefler arasında savaş gerçekleştir."}
+{"id": 100000290, "desc": "Turda bir kez: Destenin üstteki 3 kartını Mezarlığa gönderebilirsin ve gönderdiğinde, bu şekilde Mezarlığa gönderilen her Ateş Tipi canavar için rakibine 500 hasar ver. Bu efekti kullandığın tur saldırı ilan edemezsin."}
+{"id": 100000308, "desc": "Kontrol ettiğin bir \"Satellite Cannon\" savaşla yok edilip Mezarlığa gönderildiğinde: Sahandan veya elinden 2 \"Satellite Cannons\" Mezarlığa gönder; Ekstra Destenden 1 \"Satellite Laser Balsam\" Özel Çağır (Bu Özel Çağrı bir Füzyon Çağrısı olarak sayılır.) ve çağırdığında, o 3000 ATK kazanır."}
+{"id": 100000312, "desc": "1 canavarı Kurban et; Ekstra Destenden, Seviyesi ve ATK'sı Kurban edilen canavarınkilere eşit olan 1 canavarı Özel Çağır."}
+{"id": 100000320, "desc": "Kapalı bu kart yok edilip Mezarlığa gönderilirse: Rakibine 500 hasar ver."}
+{"id": 100000321, "desc": "Bu kartın saldırdığı kapalı Savunma Konumundaki canavarların efektlerini geçersiz kıl."}
+{"id": 100000322, "desc": "\"Flipping the Table\" efektiyle yok edilemez.\n\n(Bu kart asla bir \"Angel\" kartı olarak sayılmaz.)"}
+{"id": 100000323, "desc": "Bir \"Dizzy\" kartı kontrol ediyorsan: Kontrol ettiğin diğer tüm kartları yok edebilirsin. Ettiğinde, rakibinin sahasında bu efektle yok ettiğin kart sayısı kadar kartı yok et. Bu efekti aktifleştirdiğin tur Normal Çağıramaz/Kapalı Koyamazsın."}
+{"id": 100000331, "desc": "Tüm savaş hasarı iki katına çıkar. Bir sonraki turunun başında: Elinden, Destenden veya Mezarlığından 1 \"Fairy Tale Chapter 3: Evening Sun\" aktifleştir."}
+{"id": 100000332, "desc": "Turda bir kez: Turu oynayan oyuncu kendi Mezarlığındaki 1 Senkro Canavarını hedef alabilir; onu kendi sahasına açık Savunma Konumunda Özel Çağır. Bir sonraki turunun başında: Elinden, Destenden veya Mezarlığından 1 \"Fairy Tale Final Chapter: Moon of Oblivion\" aktifleştir."}
+{"id": 100000333, "desc": "Savunma Konumundaki bir canavarı Saldırı Konumuna değiştirirsen: ATK'sını iki katına çıkar. Bir sonraki turunun başında: Elinden, Destenden veya Mezarlığından 1 \"Fairy Tale Prologue: Journey's Dawn\" aktifleştir."}
+{"id": 100000335, "desc": "Bir \"Stardust Spark Dragon\" yok edildiğinde: Sahadaki 1 kartı hedef al; o hedefi yok et."}

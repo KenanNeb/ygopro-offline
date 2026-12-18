@@ -1,0 +1,40 @@
+{"id": 511002453, "desc": "Rakibin 2 veya daha fazla canavar kontrol ederken bir saldırı ilan ettiğinde: Rakibinin en düşük ATK'ya sahip canavarının kontrolünü al (eşitlik durumunda senin seçimin) ve alırsan, o canavar yeni saldırı hedefi olur."}
+{"id": 511002454, "desc": "Rakibinin Savaş Aşaması sırasında: Sahanın her iki tarafından 1'er Saldırı Pozisyonundaki canavarı hedef al; her oyuncuya, rakibinin kontrol ettiği hedeflenen canavarın ATK'sı kadar hasar ver, ancak rakibinin kontrol ettiği o hedeflenen canavar bu Savaş Aşamasında saldıramaz."}
+{"id": 511002455, "desc": "Gerçek efekt uygulanamaz\n\"Activate only during your opponent's Battle Phase. Two or more of your opponent's monsters engage friendly fire.\" (Sadece rakibinin Savaş Aşaması sırasında etkinleştir. Rakibinin iki veya daha fazla canavarı birbirine ateş eder.)"}
+{"id": 511002456, "desc": "Sahanın senin tarafında sadece 1 canavar kontrol ettiğinde, o canavarı rakibinin kontrol ettiği canavar sayısına eşit sayıda özdeş canavara böl. Orijinal canavarın ATK ve DEF'i bölünen canavarlar arasında eşit olarak paylaştırılır."}
+{"id": 511002457, "desc": "Sen Seviyeleri 1, 2 ve 3 olan tam olarak 3 yüzü açık canavar kontrol ederken (ve başka canavar yokken) rakibin bir canavar Çağırdığında: O Çağırmayı geçersiz kıl ve onu yok et."}
+{"id": 511002458, "desc": "Yüzü açık bir SU canavarı kontrol ediyorsan: 1 \"Crimson Token\" (Su Tipi/SU/Seviye 2/ATK 1000/DEF 1000) Özel Çağır."}
+{"id": 511002459, "desc": "\"Divine Chalice\" efektiyle Çağrılır."}
+{"id": 511002460, "desc": "Kontrol ettiğin bir canavar bir saldırı için hedeflendiğinde: O saldırıyı doğrudan saldırıya dönüştür."}
+{"id": 511002465, "desc": "Hasar Adımının başında, bu kart rakibinin bir canavarı tarafından saldırıya uğrarsa: O canavarı yok et."}
+{"id": 511002468, "desc": "Turda bir kez: Şu anda kontrol ettiğin tüm yüzü açık canavarların Seviyelerini iki katına çıkarabilirsin."}
+{"id": 511002469, "desc": "Kontrol ettiğin 1 yüzü açık Seviye 2 veya daha düşük canavarı hedef al; elinden o hedefle aynı ada sahip 2 canavarı Özel Çağır."}
+{"id": 511002472, "desc": "Turda bir kez, rakibin bir canavarı saldırı ilan ettiğinde: O saldırıyı geçersiz kılabilirsin. Rakibin bir canavarının efektinden hasar alacaksan: Bu kartı elinden etkinleştirebilirsin; o hasar 0 olur, ayrıca şu anda kontrol ettiğin tüm canavarları yüzü açık Savunma Pozisyonuna çevir."}
+{"id": 511002473, "desc": "Rakibin, ATK'sı senin LP'nden yüksek olan bir canavarı doğrudan saldırı ilan ettiğinde: 1 kart çek ve göster. Eğer bir Tuzak Kartıysa, saldırıyı geçersiz kıl ve kılarsan, o Tuzak Kartını etkinleştirebilirsin."}
+{"id": 511002474, "desc": "Hasar alacaksan: Kontrol ettiğin, ATK'sı alacağın hasardan fazla olan 1 yüzü açık Xyz Canavarını hedef al; o hedef alacağın hasar kadar ATK kaybeder ve kaybederse, o hasar 0 olur, sonra bu kartı ona Xyz Materyali olarak bağla."}
+{"id": 511002475, "desc": "Bir canavarın saldırısı geçersiz kılındığında: Rakibinin şu anda kontrol ettiği tüm canavarların efektlerini geçersiz kıl, ayrıca rakibinin şu anda kontrol ettiği tüm canavarlar 800 ATK kaybeder. Bu efektler bu turun sonuna kadar sürer."}
+{"id": 511002478, "desc": "Kontrol ettiğin 1 \"Flower Cardian\" canavarını hedef al; Seviye 2 olur, sonra 1 kart çek."}
+{"id": 511002491, "desc": "Rakibin bir kart efektinden hasar alacağı zaman: O hasarı yarıya indir, ayrıca o miktar kadar hasar al."}
+{"id": 511002492, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: Savaş Aşamasını bitir ve rakibinin kontrol ettiği her yüzü açık Saldırı Pozisyonundaki canavar için 1 \"Ambush Token\" (Savaşçı Tipi/TOPRAK/Seviye 1/ATK 100/DEF 100) Özel Çağır. Sonra, istediğin sayıda \"Ambush Tokens\" Kurban edebilir ve Kurban edilen her Jeton için rakibine 500 hasar verebilirsin."}
+{"id": 511002493, "desc": "\"Back Attack Ambush\" efektiyle Çağrılır."}
+{"id": 511002494, "desc": "Rakibinin kontrol ettiği bir canavarın ATK'sı bir canavar efektiyle değiştirildiğinde etkinleştir. Kontrol ettiğin tüm Savaşçı Tipi canavarların ATK'sını iki katına çıkar. Bir canavar Mezarlığa gönderildiğinde: Bu kartı yok et."}
+{"id": 511002495, "desc": "Sadece bir Savaşçı Tipi canavara kuşan. LP'n rakibininkinden düşükken, kuşanılan canavarın ATK'sı iki katına çıkar. LP'n rakibininkinden yüksekken, kuşanılan canavarın ATK'sı yarıya iner."}
+{"id": 511002496, "desc": "Doğrudan bir saldırıdan savaş hasarı aldığında: Destenden 1 Seviye 3 veya daha düşük \"Pixie\" veya \"Fairy\" canavarını yüzü açık Saldırı Pozisyonunda Özel Çağır."}
+{"id": 511002497, "desc": "\"Crashbug X\", \"Crashbug Y\" ve \"Crashbug Z\" Mezarlığındaysa: Kontrol ettiğin 1 yüzü açık Savunma Pozisyonundaki canavarı hedef al; onu Saldırı Pozisyonuna çevir ve çevirirsen, elinden, Destenden veya Mezarlığından 1 \"Super Crashbug\" kartını Çağırma koşullarını yok sayarak yüzü açık Savunma Pozisyonunda Özel Çağır."}
+{"id": 511002498, "desc": "Elinden 1 \"Raccoon\" canavarı Özel Çağır."}
+{"id": 511002510, "desc": "Deniz dibinde sürünen bir su yılanı. Avını gördüğünde aniden ortaya çıkar ve saldırır."}
+{"id": 511002512, "desc": "Düşmanının ensesine nefes veren bir hayvan-savaşçı. Ürken düşman, bu çevik varlık tarafından paramparça edilir."}
+{"id": 511002522, "desc": "Bu kart yok edilirse: Kontrol ettiğin tüm \"Strain\" kartlarını yok et ve edersen, rakibine 2000 hasar ver."}
+{"id": 511002536, "desc": "Kontrol ettiğin 1 yüzü açık canavarı hedef al; Seviyesini 3 artır."}
+{"id": 511002537, "desc": "Kontrol ettiğin 1 canavar, Bitiş Aşamasına kadar her iki oyuncunun elindeki her kart için 500 ATK kazanır."}
+{"id": 511002538, "desc": "Rakibin bir canavarı bir kart efektiyle yok edildiğinde: Rakibine 500 hasar ver."}
+{"id": 511002550, "desc": "Kontrol ettiğin bir İblis Tipi \"Knight\" canavarının yok edildiği turun Bitiş Aşaması sırasında: O canavarı yüzü açık Savunma Pozisyonunda Özel Çağır.\n\n(\"White Knight\", \"Fossil Knight\", \"Phantom Knights\", \"Noble Knight\", \"Legendary Knight\" ve \"Gaia the Fierce Knight\" kartları, belirtilmedikçe \"Knight\" kartı olarak sayılmaz.)"}
+{"id": 511002555, "desc": "Bekleme Aşamanda: Her iki oyuncu 1000 hasar alır.\n\n(Bu kart asla bir \"Forest\" kartı olarak kabul edilmez.)"}
+{"id": 511002556, "desc": "Bir oyuncu hiç canavar kontrol etmezken kart çektiğinde: Rakibinin elindeki her kart için rakibine 300 hasar ver."}
+{"id": 511002557, "desc": "Mezarlığındaki 1 \"Hand\" canavarını sürgün ederek kontrol ettiğin 1 yüzü açık canavarı hedef al; ATK'sı bu turun sonuna kadar iki katına çıkar."}
+{"id": 511002558, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde, eğer bir \"Hand\" canavarı kontrol ediyorsan: Saldıran canavarı hedef al; saldırıyı geçersiz kıl ve kılarsan, rakibine onun ATK'sı kadar hasar ver."}
+{"id": 511002559, "desc": "Kontrol ettiğin bir canavar aynı turda ikinci bir saldırı ilan ettiğinde: O canavarın ATK'sı, sadece Hasar Adımı sırasında iki katına çıkar."}
+{"id": 511002560, "desc": "Bir canavarın savaş pozisyonu bir kart efektiyle değiştirildiğinde: O canavarların her biri için rakibine 400 hasar ver."}
+{"id": 511002561, "desc": "Bu kartı Xyz Materyali olarak kullanarak bir canavarı Xyz Çağırdığında: Rakibine 400 hasar ver.\n\n(Bu kart her zaman bir \"Motor\" kartı olarak kabul edilir ve asla bir \"Djinn\" kartı değildir.)"}
+{"id": 511002562, "desc": "Kontrol ettiğin 1 canavarın kontrolü rakibine geçtiğinde ve o canavar Kurban edildiğinde: Rakibinin kontrol ettiği 1 Büyü/Tuzağı hedef al; onu yok et."}
+{"id": 511002563, "desc": "Rakibinin canavarı saldırı ilan ettiğinde: Rakibinin kontrol ettiği 1 Savunma Pozisyonundaki canavarı hedef al; saldıran canavarı Savunma Pozisyonuna ve hedefi Saldırı Pozisyonuna çevir. (Çevirme Efektleri bu sırada etkinleşmez.)"}

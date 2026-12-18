@@ -1,0 +1,40 @@
+{"id": 650000039, "desc": "Kuşanılan canavar saldırdığında: Hasar hesaplaması uygulamadan saldırı hedefini yok et."}
+{"id": 650000040, "desc": "Bu kart savaşla yok edilip Mezarlığa gönderilirse: Onu Bitiş Aşaması sırasında Özel Çağırabilirsin. Bu kartın efektini Düelloda sadece bir kez kullanabilirsin. Bu kart bu efektle Özel Çağrılırsa, ATK'sı 3000 olur ve kart efektleriyle yok edilemez."}
+{"id": 700000000, "desc": "Bu kudretli yaratığın inişini kavurucu rüzgarlar ve bükülmüş topraklar müjdeleyecek. Ve bu dehşetin gelişiyle, nefes alan herkes sonsuz uykunun gerçek anlamını öğrenecek."}
+{"id": 700000001, "desc": "Gökler bükülür ve gök gürler; bu kadim yaratığın gelişini ve gerçek gücün doğuşunu haber verir."}
+{"id": 700000002, "desc": "Ruhlar, mistik olan her şeye hükmeden güçlü bir yaratığın şarkısını söyler."}
+{"id": 700000003, "desc": "Bu kart Normal Çağrılamaz veya Kapalı Konamaz. Bu kart, kontrol ettiğin 1 \"Blue-Eyes Ultimate Dragon\" Kurban edilmeden Özel Çağrılamaz. Bu kart Mezarlığındaki her Ejderha Tipi canavar için 300 ATK kazanır. Bu kartı hedef alan Büyülerin, Tuzakların ve Efekt Canavarlarının efektlerini geçersiz kılabilirsin."}
+{"id": 700000004, "desc": "Her oyuncu elinde 6 kart olana kadar kart çeker."}
+{"id": 700000005, "desc": "Rakibinin saha tarafından en fazla 3 canavar seç. Bu tur, kendi saha tarafındaki bir canavarı Kurban edeceksen, bunun yerine o canavarları Kurban et."}
+{"id": 700000006, "desc": "Mezarlığındaki 1 Normal Canavarı hedef al; onu yüzü açık Savunma Pozisyonunda Özel Çağır. Saldıramaz."}
+{"id": 700000007, "desc": "Sadece saha tarafındaki ATK'sı 1000 veya daha az olan bir KARANLIK canavar savaşla yok edildiğinde etkinleştir. Rakibin, kendi saha tarafındaki, elindeki ve Destesindeki ATK'sı 1500 veya daha fazla olan tüm canavarları yok eder. (Hasar hesaplaması normal şekilde uygulanır.) O canavarlar Mezarlıktan Özel Çağrılamaz. Bu kart Mezarlığında değilse, bu efekti geçersiz kıl."}
+{"id": 700000008, "desc": "Rakibinin elinden ve Destesinden 10 Büyü Kartını Mezarlığa gönder."}
+{"id": 700000009, "desc": "Elinde 5 kart olana kadar kart çek. Etkinleştirmeden sonraki 5. Bekleme Aşaman sırasında, elindeki tüm kartları Mezarlığa gönder."}
+{"id": 700000010, "desc": "Bu efsanevi ejderha güçlü bir yıkım makinesidir. Neredeyse yenilmezdir; bu muhteşem yaratıkla karşılaşıp hikâyesini anlatmak için hayatta kalan çok az kişi vardır."}
+{"id": 700000011, "desc": "Bu kötü Hayvan-Savaşçı akla gelebilecek her korkunç şeyi yapar ve buna bayılır! Baltası sayısız kurbanının izlerini taşır."}
+{"id": 700000012, "desc": "Güçlü bir top namlusuna sahip bu canavar saldırılarını birleştirebilir. Diğer canavarlarla birleşip ayrılarak birçok şekilde saldırır."}
+{"id": 700000013, "desc": "Bu kart Normal Çağrılamaz veya Kapalı Konamaz. Bu kart sadece Mezarlığındaki 1 IŞIK ve 1 KARANLIK canavarı oyundan çıkararak Özel Çağrılabilir. 1000 Yaşam Puanı ödeyerek her iki oyuncunun elindeki ve sahadaki tüm kartları Mezarlığa gönderebilirsin. Bu efektle Mezarlığa gönderilen her kart için rakibine 300 hasar ver."}
+{"id": 700000014, "desc": "ÇEVİRME: Bu kart 500 ATK ve DEF kazanır.\nBu kart savaşla yok edilirse: Onu yok eden canavar 500 ATK ve DEF kaybeder."}
+{"id": 700000015, "desc": "Saldıran bu kart ile DEF'i bu kartın ATK'sından düşük olan Savunma Pozisyonundaki bir canavar arasındaki savaş sırasında, aradaki farkı rakibine Savaş Hasarı olarak ver. Bu kart saldırırsa, Hasar Adımının sonunda Savunma Pozisyonuna çevrilir."}
+{"id": 700000016, "desc": "Elinde 1 veya daha az kart varken, bu kart 400 ATK kazanır. Başka canavar kontrol etmiyorsan, bu kartla savaşta yok edilen Çevirme Efekt Canavarlarının efektlerini geçersiz kıl."}
+{"id": 700000017, "desc": "Turda bir kez, Ana Aşaman sırasında, bu kartı kontrol ettiğin \"X-Head Cannon\" kartına Kuşanma Kartı olarak kuşandırabilir VEYA kuşanmadan çıkarıp yüzü açık Saldırı Pozisyonunda Özel Çağırabilirsin. Bu efektle bir canavara kuşanılmışken, o canavar 400 ATK ve DEF kazanır. (Bir canavar aynı anda yalnızca 1 Birlik Canavarıyla kuşanabilir. Kuşanan canavar savaşta yok edilecekse, bunun yerine bu kartı yok et.)"}
+{"id": 700000018, "desc": "Turda bir kez, Ana Aşaman sırasında, bu kartı kontrol ettiğin \"X-Head Cannon\" veya \"Y-Dragon Head\" kartına Kuşanma Kartı olarak kuşandırabilir VEYA kuşanmadan çıkarıp yüzü açık Saldırı Pozisyonunda Özel Çağırabilirsin. Bu efektle bir canavara kuşanılmışken, o canavar 600 ATK ve DEF kazanır. (Bir canavar aynı anda yalnızca 1 Birlik Canavarıyla kuşanabilir. Kuşanan canavar savaşta yok edilecekse, bunun yerine bu kartı yok et.)"}
+{"id": 700000019, "desc": "Yüzü açık Ejderha Tipi canavarlar, hedef alan Büyü Kartları, Tuzak Kartları veya canavar efektleri tarafından hedeflenemez."}
+{"id": 700000020, "desc": "ÇEVİRME: Sahadaki tüm canavarları yok et, sonra her iki oyuncu da Destelerinin en üstündeki 5 kartı gösterir, sonra gösterilen tüm Seviye 4 veya daha düşük canavarları yüzü açık Saldırı Pozisyonunda veya yüzü kapalı Savunma Pozisyonunda Özel Çağırır, ayrıca kalan kartları ellerine ekler. (Bir oyuncunun Destesinde 5 karttan az varsa, olabildiğince çok kart gösterir.)"}
+{"id": 700000021, "desc": "Bu kart savaşla yok edilip Mezarlığa gönderildiğinde, rakibine 500 hasar ver. Ayrıca Destenden istediğin sayıda \"Giant Germs\" kartını yüzü açık Saldırı Pozisyonunda Özel Çağırabilirsin."}
+{"id": 700000022, "desc": "Bu kart sadece \"White Dragon Ritual\" Ritüel Büyü Kartıyla Ritüel Çağrılabilir. Bu kart yüzü kapalı Savunma Pozisyonundaki bir canavara saldırırsa, o canavarı yüzünü açmadan veya hasar hesaplaması uygulamadan bu kartın efektiyle derhal yok et. Bu kartı Kurban ederek elinden veya Destenden 1 \"Blue-Eyes White Dragon\" Özel Çağırabilirsin. (\"Blue-Eyes White Dragon\" o tur saldıramaz.)"}
+{"id": 700000023, "desc": "Mezarlık(lar)dan en fazla 5 kart seç ve onları oyundan çıkar."}
+{"id": 700000024, "desc": "Sahadaki tüm Büyü ve Tuzak Kartlarını yok et."}
+{"id": 700000025, "desc": "2000 Yaşam Puanı öde. Her iki oyuncu da oyundan çıkarılmış canavarlarından olabildiğince çoğunu Özel Çağırır."}
+{"id": 700000026, "desc": "Elindeki veya saha tarafındaki canavarları Füzyon Materyali olarak kullanarak Ekstra Destenden 1 Füzyon Canavarını Füzyon Çağır."}
+{"id": 700000027, "desc": "1 \"Metal Fiend Token\" (İblis Tipi/KARANLIK/Seviye 1/ATK 0/DEF 0) Özel Çağır. Saldıramaz. Onun dahil olduğu savaşlardan alacağın savaş hasarını bunun yerine rakibin alır. Her Bekleme Aşaman sırasında 1000 Yaşam Puanı öde veya bu Jetonu yok et."}
+{"id": 700000029, "desc": "Sadece \"Lord of D.\" sahada yüzü açıkken etkinleştir. Elinden en fazla 2 Ejderha Tipi canavar Özel Çağır."}
+{"id": 700000030, "desc": "2 kart çek."}
+{"id": 700000031, "desc": "3 kart çek, sonra 2 kart at."}
+{"id": 700000032, "desc": "Herhangi bir oyuncunun Mezarlığındaki 1 canavarı hedef al; onu Özel Çağır."}
+{"id": 700000033, "desc": "Bu kart \"Paladin of White Dragon\" Ritüel Çağırmak için kullanılır. Ayrıca sahadan veya elinden toplam Seviyeleri 4 veya daha fazla olan canavarları Kurban etmelisin."}
+{"id": 700000034, "desc": "Sadece hasar veren bir Tuzak Kartının efekti etkinleştirildiğinde etkinleştir. O Tuzak Kartının efekt hasarını 0 yap."}
+{"id": 700000035, "desc": "Bu efektlerden 1 tanesini etkinleştir.\n● Rakibinin kontrol ettiği 1 yüzü açık canavarı hedef al; o hedefin savaş pozisyonunu değiştir.\n● 1 canavarı Kurban et, sonra rakibinin kontrol ettiği 1 yüzü açık canavarı hedef al; Bitiş Aşamasına kadar o hedefin kontrolünü al."}
+{"id": 700000036, "desc": "1 yüzü açık canavarı seç ve yok et, ayrıca her iki oyuncuya onun ATK'sı kadar hasar ver."}
+{"id": 700000037, "desc": "Sadece rakibin hedef alınan bir canavarı saldırı ilan ettiğinde etkinleştir. Saldırıyı geçersiz kıl ve Savaş Aşamasını bitir."}
+{"id": 700000038, "desc": "Saldırı ve savunma açısından en üstün büyücü."}

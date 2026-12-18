@@ -1,0 +1,40 @@
+{"id": 511001720, "desc": "Bu kart yok edildiğinde: Destenden 1 Seviye 5 canavarı eline ekle."}
+{"id": 511001722, "desc": "\"Flower Cardian\" canavarları bu tur savaşla yok edilemez."}
+{"id": 511001727, "desc": "Yok edilemez."}
+{"id": 511001728, "desc": "ÇEVİRME: Bu kartın Seviyesini 1 artır."}
+{"id": 511001729, "desc": "Bu kart savaşla yok edildiğinde: Rakibinin şu anda kontrol ettiği tüm Saldırı Pozisyonundaki canavarlar savaş pozisyonlarını değiştiremez."}
+{"id": 511001730, "desc": "Her Bekleme Aşaman sırasında: Rakibine 500 hasar ver. Bu açık kartı Mezarlığa gönderebilirsin: Rakibine 500 hasar ver."}
+{"id": 511001733, "desc": "Bir kart efektinden hasar aldığında: Rakibin elinden 1 Seviye 5 canavar Özel Çağırabilir, aksi halde 500 hasar alır."}
+{"id": 511001734, "desc": "Bir oyuncu efekt hasarı aldığında: Rakibinin eline bak ve elinde bir canavar varsa, o kartı Desteye karıştır."}
+{"id": 511001735, "desc": "Kontrol ettiğin 1 açık Saldırı Pozisyonundaki canavarı hedef al; onu Savunma Pozisyonuna çevir."}
+{"id": 511001736, "desc": "Kontrol ettiğin 1 açık Savunma Pozisyonundaki canavarı hedef al; Seviyesini 1 artır."}
+{"id": 511001737, "desc": "Bir Xyz Canavarı Xyz Çağrıldığında: O canavarı hedef al. Saldıramaz. Hedef her efekt aktifleştirdiğinde: Kontrolcüsüne 500 hasar ver."}
+{"id": 511001738, "desc": "Bir oyuncu bir kart efektinden hasar aldığında: O oyuncu elinden 1 Seviye 5 canavar Özel Çağırabilir, aksi halde 500 hasar alır."}
+{"id": 511001739, "desc": "Kontrol ettiğin bir canavar bir saldırı için hedef alındığında: Saldırıyı geçersiz kıl ve o hedefin ATK'si kadar hasar al. Saldırı hedefi kapalıysa, onu göster."}
+{"id": 511001740, "desc": "Kontrol ettiğin bir canavar rakibin bir Tuzak Kartının efektiyle hedef alındığında: Kontrol ettiğin başka bir uygun canavarı hedef al; yeni hedef o olur."}
+{"id": 511001748, "desc": "Rakibinin kontrol ettiği 1 açık Senkro Canavarını hedef alabilirsin; 500 ATK kaybeder ve kaybederse, bu kartı elinden Özel Çağır."}
+{"id": 511001760, "desc": "Kontrol ettiğin, Xyz Materyali olan 1 açık Xyz Canavarını hedef al; tüm Xyz Materyallerini Mezarlığa gönder ve gönderirsen, bu efektle Mezarlığa gönderilen her Xyz Materyali için rakibine 500 hasar ver."}
+{"id": 511001761, "desc": "Bir oyuncu savaş hasarı aldığında: Sahadaki 1 canavar aynı miktarda ATK kaybeder."}
+{"id": 511001762, "desc": "Yalnızca bir Makine Tipi canavara kuşan. Kuşanılan canavar ATK kazandığında: Rakibine kuşanılan canavarın ATK'sinin yarısı kadar hasar ver. Bu efekti kullandığın tur Savaş Aşamanı gerçekleştiremezsin."}
+{"id": 511001765, "desc": "Sahadaki 1 Xyz Canavarını ve herhangi bir Mezarlıktaki 2 canavarı hedef al; o canavarları Mezarlıktan o Xyz Canavarına materyal olarak bağla."}
+{"id": 511001767, "desc": "Rakibinin kontrol ettiği tam olarak 1 canavar yok edildiğinde: Aşağıdaki efekti aktifleştirebilirsin.\n● Yok edilen canavar Seviye 5 veya 6 ise: 1 kart çek.\n● Yok edilen canavar Seviye 7 veya daha yüksekse: 2 kart çek."}
+{"id": 511001768, "desc": "Sahadaki 1 Xyz Canavarını hedef al; tüm Xyz Materyallerini ayır."}
+{"id": 511001772, "desc": "Savaş Adımı sırasında, kontrol ettiğin bir Xyz Canavarı rakibinin kontrol ettiği bir Xyz Canavarıyla savaşırsa, rakibin bir Tuzak Kartı aktifleştirildiğinde (Hızlı Efekt): Aktifleştirmeyi geçersiz kıl ve kılarsan, onu yok et, ardından 1 kart çek ve göster. O kart bir canavarsa, Savaş Aşamasının sonuna kadar savaşan canavarların ATK'lerini değiştir, ardından rakibinin savaşan canavarının ATK'si 0 olur. Değilse, o savaştan aldığın tüm savaş hasarını iki katına çıkar. Ardından, çekilen kartı Mezarlığa gönder."}
+{"id": 511001774, "desc": "Seviye 4 veya daha düşük bir canavar Normal Çağrıldığında: Kontrolcüsünün rakibi 1 kart çeker. Ardından, canavarın kontrolcüsü çekilen kartın türünü (Canavar, Büyü veya Tuzak) tahmin etmek zorundadır. Yanlış tahmin ederse, Çağrılan canavarı yok et."}
+{"id": 511001775, "desc": "Bu kartı sahadaki 1 canavarı hedef alarak aktifleştir; bu kartı o hedefle aynı ad, Tip, Nitelik, Seviye, ATK ve DEF ile Özel Çağır. (Bu kart hâlâ bir Büyüdür.) Saldıramaz. Bu kart bir saldırı veya kart efekti için hedef alındığında (Hızlı Efekt): Bu kartı yok et."}
+{"id": 511001790, "desc": "Rakibinin kontrol ettiği bir Xyz Canavarı savaşla yok edilirse: Sahadaki 1 Büyü/Tuzağı hedef al ve yok edilen Xyz Canavarının Xyz Materyali varsa, sahadaki başka 1 Büyü/Tuzağı da hedef alabilirsin; o hedef(ler)i yok et."}
+{"id": 511001792, "desc": "Her Bitiş Aşaması sırasında, bir veya daha fazla oyuncu bir \"Number\" canavarı kontrol etmiyorsa: 500 hasar alırlar."}
+{"id": 511001793, "desc": "Rakibin bir saldırı ilan ettiğinde: Mezarlığından 1 Büyüyü hedef almak için o saldırıyı geçersiz kılabilirsin; elinden 1 kartı Mezarlığa gönder, ardından o Büyüyü aktifleştir, ardından bu kartın aktifleştirilmesinde saldırısı geçersiz kılınan canavar arka arkaya bir kez daha saldırmak zorundadır."}
+{"id": 511001794, "desc": "Rakibinin eline bak. Elinde Seviye 4 veya daha düşük bir canavar varsa, o canavarı rakibinin saha tarafına açık Saldırı Pozisyonunda Özel Çağırabilirsin."}
+{"id": 511001797, "desc": "Kontrol ettiğin her açık Seviye 5 canavar için rakibine 500 hasar ver."}
+{"id": 511001800, "desc": "Xyz Materyali sayısı rakibinin kontrol ettiği tüm Xyz Canavarlarının toplam Xyz Materyali sayısından fazla olan bir Xyz Canavarı kontrol ediyorsan: Rakibin her Xyz Canavarından 1 Xyz Materyali ayırabilir, aksi halde rakibinin kontrol ettiği, Xyz Materyali ayırmamış tüm Xyz Canavarlarını yok et."}
+{"id": 511001802, "desc": "Rakibin Seviye 4 veya daha düşük canavar Çağıramaz. Kontrol ettiğin bir canavar saldırırsa veya rakibin kartlarından 1 tanesinden efekt hasarı alırsa, bu kartı yok et."}
+{"id": 511001804, "desc": "Bu Kapalı kart yok edildiğinde: 1 kart çek. Bu Kapalı kart rakibin bir Büyüsünün efektiyle yok edildiyse, 1 kart daha çek."}
+{"id": 511001805, "desc": "Kontrol ettiğin tüm açık \"Satellite Cannons\" 2000 ATK kazanır."}
+{"id": 511001809, "desc": "Bu kartı \"Contract of Mask\" ile Ritüel Çağırabilirsin."}
+{"id": 511001810, "desc": "Bu kart, \"Mask of Shine & Dark\" kartını Ritüel Çağırmak için kullanılır. Ayrıca elinden veya sahadan toplam Seviyeleri 6 veya daha fazla olan canavarları Kurban etmelisin."}
+{"id": 511001811, "desc": "Bu kartı \"Puppet Ritual\" ile Ritüel Çağırabilirsin."}
+{"id": 511001812, "desc": "Bu kart, \"Psycho-Puppet\" kartını Ritüel Çağırmak için kullanılır. Ayrıca elinden veya sahadan toplam Seviyeleri 7 veya daha fazla olan canavarları Kurban etmelisin."}
+{"id": 511001813, "desc": "Bu kart, elinden, Destenden veya Mezarlığından \"Millennium Shield\" kartını Ritüel Çağırmak için kullanılır. Ayrıca elinden veya sahadan toplam Seviyeleri 5 veya daha fazla olan canavarları Kurban etmelisin."}
+{"id": 511001814, "desc": "Bu kart, elinden veya Destenden \"Yamadron\" kartını Ritüel Çağırmak için kullanılır. Ayrıca elinden, Destenden veya sahadan toplam Seviyeleri 5 veya daha fazla olan canavarları Kurban etmelisin."}
+{"id": 511001815, "desc": "Bu kart, elinden veya Destenden \"Gate Guardian\" kartını Ritüel Çağırmak için kullanılır. Ayrıca elinden veya sahadan \"Sanga of the Thunder\", \"Kazejin\" ve \"Suijin\" kartlarından 1'er tane Kurban etmelisin."}

@@ -1,0 +1,40 @@
+{"id": 511008502, "desc": "Aynı ada sahip 2 veya daha fazla canavar kontrol ettiğin sürece, her tur, sahadaki her canavar savaşla veya kart efektiyle ilk kez yok edilecekse, yok edilmez."}
+{"id": 511008505, "desc": "Sadece bir \"Gladiator Beast\" canavarı kontrol ediyorsan etkinleştir. Bir kart savaşla veya kart efektiyle yok edilirse, onu kontrol eden oyuncu yok edilen her kart için 500 hasar alır."}
+{"id": 511008510, "desc": "Bir Senkro Çağırması geçersiz kılındığında: Rakibinin kontrol ettiği 1 canavarı yok et."}
+{"id": 511009003, "desc": "Yok"}
+{"id": 511009004, "desc": "[ Pendulum Efekti ]\nHiç canavar kontrol etmiyorsan: Pendulum Bölgelerindeki mümkün olduğunca çok kartı yok edebilirsin ve edersen, elinden 1 Pendulum Canavarını Özel Çağır.\n----------------------------------------\n[ Hikâye Metni ]\nYok\n\n(Bu kart asla bir \"Hell\" kartı olarak kabul edilmez.)"}
+{"id": 511009005, "desc": "Bu kart Özel Çağrılırsa: Rakibine 600 hasar ver."}
+{"id": 511009006, "desc": "Turda bir kez: Bu kart dahil, kontrol ettiğin canavarları Füzyon Materyali olarak kullanarak Ekstra Destenden 1 Füzyon Canavarını Füzyon Çağırabilirsin."}
+{"id": 511009007, "desc": "Turda bir kez: Bu kartın Seviyesini 2 azaltabilirsin ve kontrol ettiğin diğer tüm canavarlar Seviye 1 olur."}
+{"id": 511009009, "desc": "Turda bir kez, bu kart bir Füzyon Çağırması için materyal olarak kullanılırsa: Yaşam Puanlarının yarısını ödersin; o Füzyon Çağırması için kullanılan tüm Füzyon Materyallerini Mezarlıktan Özel Çağır. Turda bir kez, bu kart bir Senkro Çağırması için materyal olarak kullanılırsa: Yaşam Puanlarının yarısını ödersin; o Senkro Çağırması için kullanılan tüm Senkro Materyallerini Mezarlıktan Özel Çağır."}
+{"id": 511009010, "desc": "Bu kart etkinleştirildiğinde: Sahadaki her yüzü açık canavara Seviyesi kadar Yaşam Yıldızı Sayacı yerleştir. Bir canavar Çağrıldığında veya yüzü açık çevrildiğinde, o canavara Seviyesi kadar Yaşam Yıldızı Sayacı yerleştir. Her Bitiş Aşaması sırasında: Sahadaki her yüzü açık canavardan 1 Yaşam Yıldızı Sayacı kaldır. Bir canavarın üzerinde hiç Yaşam Yıldızı Sayacı yoksa, onu yok et."}
+{"id": 511009011, "desc": "Ana Aşaman sırasında, bu karttan 1 Yaşam Yıldızı Sayacı kaldırırsın; başka 1 yüzü açık canavara 1 Yaşam Yıldızı Sayacı ekle."}
+{"id": 511009012, "desc": "Bu kart Mezarlığa gönderildiğinde: Bu kartın üzerinde olan Yaşam Yıldızı Sayacı sayısı kadar Yaşam Yıldızı Sayacı dağıtabilirsin."}
+{"id": 511009015, "desc": "Kontrolden çıkmış bir genetik deney."}
+{"id": 511009019, "desc": "Gerçek bir canavar kartı değil"}
+{"id": 511009023, "desc": "Ekstra Canavar Bölgesinde bir \"Gouki\" Link Canavarı kontrol ediyorsan, Ana Canavar Bölgelerindeki \"Gouki\" canavarları savaşla veya kart efektleriyle yok edilemez, ayrıca senin \"Gouki\" canavarının ve rakibin bir canavarının dahil olduğu saldırılardan savaş hasarı almazsın. LP'n rakibininkinden yüksekse, bu kartı yok et."}
+{"id": 511009031, "desc": "\"Shadow Guardsmen\" efektiyle Çağrılır"}
+{"id": 511009032, "desc": "Sadece bir \"Mantis\" canavarı kontrol ediyorsan etkinleştir. Turda bir kez, Bekleme Aşaman sırasında: 1 \"Baby Mantis Token\" (Böcek Tipi/TOPRAK/Seviye 1/ATK 500/DEF 500) Özel Çağır."}
+{"id": 511009033, "desc": "Bu kart bir \"Baby Mantis Token\" olarak kullanılabilir.\n\n*Başka bir Jeton için kullanılırsa, o Jetonun Tipini/Niteliğini/Seviyesini/ATK'sini/DEF'ini uygula."}
+{"id": 511009035, "desc": "Mezarlığından 1 \"Destiny HERO\" canavarını sürgün et, sonra kontrol ettiğin 1 \"Destiny HERO\" canavarını hedef al; bu turun sonuna kadar sürgün edilen canavarınki kadar ATK kazanır."}
+{"id": 511009040, "desc": "1 \"Performapal\" canavarının ATK'sını iki katına çıkar."}
+{"id": 511009042, "desc": "Sadece bir \"Ancient Gear\" canavarına kuşan. 1200 DEF kazanır, ayrıca savaşla yok edilemez."}
+{"id": 511009052, "desc": "Bu tur bir \"Destiny HERO\" canavarı Normal Çağırdıysan: O canavarlardan 1 tanesini hedef al; elinden ATK'sı o canavarınkine eşit veya ondan az olan 1 \"Destiny HERO\" canavarını Özel Çağır."}
+{"id": 511009060, "desc": "Elinden aynı ada sahip 2 Seviye 4 veya daha düşük \"White\" canavarını Özel Çağır."}
+{"id": 511009063, "desc": "Bu kart Normal Çağrıldığında, elinden 1 Seviye 3 veya daha düşük Savaşçı Tipi canavarı Özel Çağırabilirsin."}
+{"id": 511009070, "desc": "Bir \"Gutsmaster\" canavarı kontrol ettiğin sürece, her oyuncu elini açık olarak oynamak zorundadır. Bu kart sahadan ayrılırsa: Kontrol ettiğin tüm kartları yok et."}
+{"id": 511009075, "desc": "1 Senkro Canavarını Kurban et; rakibinin kontrol ettiği tüm canavarları Savunma Pozisyonuna çevir ve çevirirsen, o canavarların her biri için rakibine 200 hasar ver."}
+{"id": 511009085, "desc": "Turda bir kez, sahada aynı ada sahip 2 veya daha fazla canavar varsa ve onlardan 1 tanesi saldırı ilan ederse: Saldırıyı geçersiz kılabilirsin."}
+{"id": 511009093, "desc": "Kontrol ettiğin ATK'sı 3000 veya daha fazla olan 1 \"Cipher\" canavarının ATK'sını 0 olarak değiştir, sonra kontrol ettiğin başka 1 \"Cipher\" canavarını hedef al; bu tur, o hedef dışındaki canavarlar saldıramaz, ayrıca o hedef her Savaş Aşaması sırasında en fazla 3 saldırı yapabilir."}
+{"id": 511009094, "desc": "Turda bir kez, rakibin bir canavarı saldırı ilan ettiğinde: Kontrol ettiğin 1 \"Destiny HERO\" canavarını hedef alabilirsin; 100 ATK kazanır."}
+{"id": 511009098, "desc": "Turda bir kez, Ana Aşama 1'in sırasında: Kontrol ettiğin başka 1 canavarı Kurban edebilirsin; bu kart bu tur doğrudan saldırabilir."}
+{"id": 511009099, "desc": "Elinden 1 Savaşçı Tipi canavarı atabilirsin; bu kartı elinden Özel Çağır."}
+{"id": 511009100, "desc": "Bu canavar savaşta yok edilip Mezarlığa gönderildiğinde, Destenden ATK'sı 1000 veya daha düşük olan bir canavarı Saldırı Pozisyonunda Özel Çağır."}
+{"id": 511009108, "desc": "Kuşanılan canavar, Seviyesi kuşanılan canavarınkine eşit veya ondan düşük olan rakibin bir canavarıyla savaşta yok edilemez. Saldıran kuşanılmış canavar, Seviyesi kuşanılan canavarınkine eşit veya ondan düşük olan rakibin bir canavarını savaşla yok ederse: Bu efekti etkinleştirebilirsin; kuşanılan canavar bu Savaş Aşaması sırasında ikinci bir saldırı yapabilir."}
+{"id": 511009113, "desc": "Yok"}
+{"id": 511009114, "desc": "Yok"}
+{"id": 511009115, "desc": "Yok"}
+{"id": 511009117, "desc": "Yok"}
+{"id": 511009118, "desc": "Yok"}
+{"id": 511009119, "desc": "Yok"}
+{"id": 511009120, "desc": "Yok"}

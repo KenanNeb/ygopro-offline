@@ -1,0 +1,40 @@
+{"id": 511001179, "desc": "Hasar hesaplaması sırasında, doğrudan bir saldırıdan savaş hasarı alacaksan: O hasar 0 olur, ardından bu kartı bir Efekt Canavarı (Balık Tipi/SU/Seviye 5/ATK ?/DEF ?) olarak Özel Çağır. (Bu kart hâlâ bir Tuzaktır.) Bu kartın ATK/DEF'i, bu kartın aktifleştirilmesi sırasında alacağın savaş hasarı miktarına eşit olur."}
+{"id": 511001180, "desc": "Rakibinin kontrol ettiği bir \"Number C\" canavarının dahil olduğu bir saldırıdan savaş hasarı aldığında: Ekstra Destenden 1 \"Number C102: Archfiend Seraph\" ve 1 \"Number C103: Ragnafinity\" Özel Çağır. (Bu, Xyz Çağırması olarak kabul edilir.) Efektleri geçersiz kılınır."}
+{"id": 511001181, "desc": "Bir veya daha fazla oyuncuya hasar verecek bir efekt aktifleştirildiğinde: O hasar 0 olur ve olursa, rakibin kontrol ettiği 1 açık kartı Desteye karıştırır, ardından o kart sahada bir canavar idiyse, rakibine sahadaki ATK'si kadar hasar ver."}
+{"id": 511001182, "desc": "Rakibinin saha tarafına bir Xyz Canavarı Özel Çağrıldığında: Kontrol ettiğin bir \"Galaxy-Eyes\" Xyz Canavarından 1 Xyz Materyali ayır; Destenden 1 Normal Büyüyü Mezarlığa gönder ve gönderirsen, bu efektle Mezarlığa gönderilen kartın efektini aktifleştirebilirsin."}
+{"id": 511001183, "desc": "Kontrol ettiğin 1 canavarı hedef al; onu sürgün et, ardından sahaya geri döndür."}
+{"id": 511001184, "desc": "Şu anda sahadaki tüm açık canavarların Niteliği SU olur."}
+{"id": 511001185, "desc": "Kontrol ettiğin 1 IŞIK canavarını yok et. Kendi turunda, bu kartın Mezarlığa gönderildiği tur hariç: Bu kartı Mezarlığından sürgün edebilirsin; kontrol ettiğin 1 canavar 2000 ATK kazanır, ayrıca rakibinin o canavarın dahil olduğu saldırılardan aldığı tüm savaş hasarı sana da verilir. Bu değişiklikler bu turun Bitiş Aşamasına kadar sürer.\n\n(Bu kart asla bir \"Celestial\" kartı olarak kabul edilmez.)"}
+{"id": 511001187, "desc": "Bir \"Number C\" canavarı kontrol ediyorsan: Kontrol ettiğin 1 \"Contract with Don Thousand\" kartını Mezarlığa gönder; Ekstra Destenden adında \"Number C101\" ile \"Number C107\" arasında bir ifade bulunan 3 Xyz Canavarını Çağırma koşullarını yok sayarak Özel Çağır, ancak efektleri geçersiz kılınır."}
+{"id": 511001188, "desc": "Mezarlığındaki 1 \"Galaxy\" canavarını hedef al; onu Özel Çağır ve bu kartla kuşan. ATK'si yarıya iner. Bitiş Aşaman sırasında, kuşanılan canavar bu tur rakibine savaş hasarı vermediyse: Onu yok et. Kuşanılan canavar bir Xyz Çağırması için Xyz Materyali olarak kullanılırsa, bu kartı kuşanılan canavarın Seviyesine eşit Seviyeye sahip bir canavar olarak kabul edebilir ve o Xyz Çağırması için Xyz Materyali olarak kullanabilirsin."}
+{"id": 511001189, "desc": "Hem bir \"C\" Xyz Canavarı hem de Büyü ve Tuzak Bölgende bir kart kontrol ediyorsan: Sahadaki tüm Büyü/Tuzakları yok et ve edersen, yok edilen her kart için 1 kart çek. Bu efektle çekilen kartlar bu tur aktifleştirilemez."}
+{"id": 511001191, "desc": "Rakibin bir canavarı kontrol ettiğin bir canavara saldırı ilan ettiğinde: Saldırının hedefini hedef al; hedef alınan canavar o savaşta yok edilemez. Hedef alınan canavarla savaşan rakip canavar bu tur ikinci bir saldırı yapabilir. Ardından, hedef alınan canavar rakibin bir canavarı tarafından bir saldırı için hedef alınırsa, ATK'si savaştığı rakip canavarın ATK'si + 100'e eşit olur."}
+{"id": 511001194, "desc": "Rakibinin Destesinden 1 kart seç ve onu bu kartın altına yerleştir, ardından rakibinin Destesini karıştır. Bu kartın sahadan ayrıldığı turun Bitiş Aşaması sırasında, bu kartın altındaki kartı rakibinin eline ekle."}
+{"id": 511001195, "desc": "Mevcut ATK'si orijinal ATK'sinden farklı olan 1 açık canavarı hedef al; ATK'si orijinal ATK'si olur ve olursa, ATK'deki değişim kadar LP kazan."}
+{"id": 511001196, "desc": "Kontrol ettiğin bir \"Umbral Horror\" canavarı savaşla yok edildiğinde: Onu yok eden canavarı yok et."}
+{"id": 511001197, "desc": "Bir SU canavarı kontrol ediyorsan: Bu kartı rakibinin kontrol ettiği 1 açık canavarı hedef alarak aktifleştir; efekt(ler)i geçersiz kılınır, ayrıca saldıramaz. Sahadan ayrıldığında, bu kartı yok et."}
+{"id": 511001198, "desc": "Rakibin bir canavarı doğrudan saldırı ilan ettiğinde: Saldırıyı geçersiz kıl ve kılarsan, Savaş Aşamasını bitir."}
+{"id": 511001199, "desc": "Bir canavar Kapalı Koyulduğunda: O canavarı açık Savunma Pozisyonuna çevir. (Çevirme Efektleri aktifleşmez.)"}
+{"id": 511001201, "desc": "Mezarlığındaki 1 Tuzak Kartını hedef al; onu eline ekle."}
+{"id": 511001203, "desc": "Bir canavar Özel Çağrıldığında: O canavarı yok et ve o canavarın ATK'si kadar LP kazan."}
+{"id": 511001205, "desc": "Bu kart savaşla yok edilip Mezarlığa gönderildiğinde: Rakibine 800 hasar ver."}
+{"id": 511001206, "desc": "Bu açık kart bir saldırı için hedef alındığında: Mezarlığındaki 1 \"Slime\" canavarını hedef almak için bu kartı Mezarlığa gönderebilirsin; o canavarı bu kartla aynı Savaş Pozisyonunda Özel Çağır ve saldırının hedefini o canavara değiştir."}
+{"id": 511001207, "desc": "Bu kart Mezarlığa gönderildiğinde: 1 kart çek."}
+{"id": 511001208, "desc": "Bu kart savaşla yok edilip Mezarlığa gönderildiğinde: Saldırı Pozisyonunda 3 \"Slime Tokens\" (Su Tipi/SU/Seviye 1/ATK 500/DEF 500) Özel Çağır."}
+{"id": 511001209, "desc": "Elinden 1 \"Slime\" canavarı Özel Çağır."}
+{"id": 511001210, "desc": "Rakibin bir Büyü/Tuzak Kartı aktifleştirildiğinde: 1 \"Slime\" canavarını at; aktifleştirmeyi geçersiz kıl ve kılarsan, onu yok et."}
+{"id": 511001213, "desc": "Normal Çağrılamaz/Kapalı Koyulamaz. Kontrol ettiğin bir Karşı Tuzak Kartı rakibin bir kartının/kartlarının veya efektinin/efektlerinin aktifleştirmesini geçersiz kıldığında (elinden) Özel Çağrılmalıdır ve başka yollarla Özel Çağrılamaz. Bu kart açık Savunma Pozisyonundayken, hiçbir oyuncu Özel Çağırma yapamaz."}
+{"id": 511001214, "desc": "Yalnızca rakibinin turu sırasında aktifleştir. Rakibin Destesinden 1 Seviye 4 veya daha düşük canavar Özel Çağırabilir. Çağırırsa, sen 2 kart çekersin. Çağırmazsa, 1000 hasar alırsın."}
+{"id": 511001215, "desc": "Bir patates adam. Havuç Adam ve Soğan Adam'ın arkadaşıdır."}
+{"id": 511001216, "desc": "Bir havuç adam. Patates Adam ve Soğan Adam'ın arkadaşıdır."}
+{"id": 511001217, "desc": "Bir soğan adam. Havuç Adam ve Patates Adam'ın arkadaşıdır."}
+{"id": 511001218, "desc": "Bu kart, Mezarlığındaki her \"Spice\" kartı için 200 ATK ve sürgün edilmiş her canavar için 300 ATK kazanır."}
+{"id": 511001219, "desc": "Mezarlığa gönderilen herhangi bir canavar bunun yerine sürgün edilir. Sahip olduğun \"Carrotman\", \"Potatoman\" ve \"Onionman\" şu anda bu efektle sürgün edilmişse (Hızlı Efekt): Sahadaki tüm canavarları sürgün edebilirsin; elinden veya Destenden 1 \"Curry Fiend Roo\" Özel Çağır."}
+{"id": 511001220, "desc": "Destenden 3 \"Spell Spice\" kartını eline ekle."}
+{"id": 511001221, "desc": "Rakibine 200 hasar ver ve 200 LP kazan."}
+{"id": 511001222, "desc": "Kontrol ettiğin tüm canavarlar 300 ATK kazanır ve rakibinin kontrol ettiği tüm canavarlar 300 ATK kaybeder. Bu değişiklikler Bitiş Aşamasına kadar sürer.\n\n(Bu kart her zaman bir \"Spell Spice\" kartı olarak kabul edilir.)"}
+{"id": 511001223, "desc": "Kontrol ettiğin 1 açık Saldırı Pozisyonundaki canavarı ve rakibinin kontrol ettiği 1 açık Savunma Pozisyonundaki canavarı hedef al; kendi canavarını açık Savunma Pozisyonuna, rakibinin canavarını ise açık Saldırı Pozisyonuna çevir."}
+{"id": 511001224, "desc": "Kontrol ettiğin bir canavar yok edildiğinde: Elinden 1 Seviye 4 veya daha düşük canavarı Saldırı Pozisyonunda Özel Çağır."}
+{"id": 511001225, "desc": "Yalnızca bir Xyz Canavarına kuşan. Rank'ı bunun yerine Seviyesi olarak kabul edilir. Kuşanılan canavar Xyz Materyali olarak kullanılırsa, onu 2 canavar olarak kabul edebilirsin."}
+{"id": 511001226, "desc": "Bu kart bir Kurbanlı Çağırma için Kurban edilirse: 1 kart çekebilirsin."}
+{"id": 511001227, "desc": "Kontrol ettiğin 1 açık Saldırı Pozisyonundaki canavarı açık Savunma Pozisyonuna çevir, ardından 1 kart çek."}

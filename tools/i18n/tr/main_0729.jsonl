@@ -1,0 +1,40 @@
+{"id": 511009121, "desc": "Ruhuyla bedel ödeyene, düşmanları tek hamlede yok eden bir çekiş gücü bahşedilecektir."}
+{"id": 511009122, "desc": "Zamanının en büyük divası olduğu söylenir. Şarkı söyleyen sesinin melekleri büyülediği söylenir."}
+{"id": 511009123, "desc": "(Bu kart her zaman bir \"Priestess\" kartı olarak kabul edilir.)\nBu kartı Kurban vermeden Normal Çağırabilirsin, ancak ATK'sı 0 olur."}
+{"id": 511009124, "desc": "Bir \"Priestess\" canavarı kontrol ediyorsan, bu kartı (elinden) Özel Çağırabilirsin, ancak bu tur saldıramaz."}
+{"id": 511009125, "desc": "Düşmanlarını ezip çiğnemeyi sever."}
+{"id": 511009128, "desc": "Mezarlığında 3 \"Decago Knight\" varsa: Mezarlığındaki tüm \"Decago Knight\" kartlarını Desteye karıştırabilirsin."}
+{"id": 511009130, "desc": "Bu kart yok edilip Mezarlığa gönderildiğinde: Rakibinin Büyü ve Tuzak Bölgesindeki tüm kartları yok et."}
+{"id": 511009131, "desc": "Bu kart yok edilip Mezarlığa gönderildiğinde, rakibinin kontrol ettiği tüm canavarları yok et."}
+{"id": 511009132, "desc": "Bu kart yok edilip Mezarlığa gönderildiğinde, rakibinin elindeki tüm kartları yok et."}
+{"id": 511009137, "desc": "Sadece rakibin bir canavar kontrol ediyorsa, bu kartı (elinden) Özel Çağırabilirsin. Rakibin ATK'sı bu karttan yüksek olan bir canavar kontrol ediyorsa, bu kartı yok et."}
+{"id": 511009138, "desc": "2 veya daha fazla \"Cipher\" canavarı kontrol ettiğin sürece, kontrol ettiğin \"Cipher\" canavarları savaşla yok edilemez, ayrıca efekt hasarı almazsın."}
+{"id": 511009139, "desc": "Bu kart bir saldırı için hedeflendiğinde: Saldıran canavarı bu karta kuşanabilirsin. Kuşanılan o kartların toplam ATK'sı kadar ATK kazanır."}
+{"id": 511009141, "desc": "Mezarlığında 5 veya daha fazla \"Doll\" canavarı varken: 1 yüzü açık Savunma Pozisyonundaki canavarı yok et."}
+{"id": 511009144, "desc": "Sahandan 1 Ejderha Tipi veya \"Power Tool\" canavarını Mezarlığa gönder; kontrol ettiğin tüm Kapalı Konmuş Büyü/Tuzakları yüzü kapalı olarak yeniden Kapalı Koy."}
+{"id": 511009146, "desc": "Sadece bir Balık Tipi veya Deniz Yılanı Tipi canavara kuşan. 500 ATK kazanır."}
+{"id": 511009147, "desc": "Yok"}
+{"id": 511009149, "desc": "Yok"}
+{"id": 511009153, "desc": "Elinden 1 kartı at; 2 \"Junk Tokens\" (Savaşçı Tipi/TOPRAK/Seviye 2/ATK 0/DEF 0) Özel Çağır."}
+{"id": 511009154, "desc": "\"Junk Ball\" efektiyle Çağrılır."}
+{"id": 511009156, "desc": "Bu kart savaşla yok edilirse: Rakibine 200 hasar ver."}
+{"id": 511009157, "desc": "Hasar Adımının başında, bu kart rakibin bir canavarıyla savaşırsa: Her iki canavarı da (hasar hesaplaması yapmadan) ele geri döndürebilirsin."}
+{"id": 511009159, "desc": "Kontrol ettiğin 1 yüzü açık canavarı hedef al; bu kartı o hedefe kuşan. 1000 ATK kazanır. Bu kartı etkinleştirdiğin tur kontrol ettiğin diğer canavarlar saldıramaz."}
+{"id": 511009160, "desc": "Kuşanılan canavar 300 ATK kazanır. Bu kart sahadayken, tüm Jetonları yok et ve kuşanılan canavar onların ATK'sı kadar ATK kazanır."}
+{"id": 511009166, "desc": "Turda bir kez, Bitiş Aşaması sırasında: Sırası gelen oyuncu kullanılmayan Canavar Bölgelerinden 1 tanesini seçer ve o Bölge kullanılamaz. Hasar Adımı sırasında, kontrol ettiğin bir canavar savaştığında (Hızlı Efekt): LP'nin yarısını ödeyip o canavarı hedef alabilirsin; kullanılmayan tüm Canavar Bölgelerin kullanılamaz ve hedeflenen canavar o Bölgelerin her biri için 800 ATK kazanır, ancak Hasar Adımının sonunda yok edilir ve edilirse, rakibinin kontrol ettiği tüm canavarları Savunma Pozisyonuna çevir. Savaş Aşamasının sonunda: Her oyuncu, bu kartın efektiyle kullanılamayan Canavar Bölgelerinin sayısı x 500 kadar hasar alır. Bu kart sahadan ayrılırsa: Bu kartın efektiyle kullanılamayan tüm Canavar Bölgeleri yeniden kullanılabilir."}
+{"id": 511009168, "desc": "Sadece bir \"Destiny HERO\" canavarına kuşan. Savaşla yok edilemez. Kuşanılan canavar rakibin bir canavarını savaşla yok ederse: Rakibinin kontrol ettiği, Seviyesi yok edilen canavarınkine eşit veya ondan düşük olan 1 canavarı yok edebilir, sonra rakibine 500 hasar verebilirsin. (Hızlı Efekt): Bir canavara kuşanılmış bu kartı Mezarlığa gönderebilirsin; bu kartı kuşanmış olan canavar bu turun sonuna kadar savaşla veya kart efektleriyle yok edilemez."}
+{"id": 511009181, "desc": "Mezarlığında tam olarak 2 \"Yomi\" canavarı varsa: Destenden 1 \"Yomi\" canavarını Özel Çağır."}
+{"id": 511009182, "desc": "Bu kartın savaşla yok edildiği turun Bitiş Aşaması sırasında, elinden veya Destenden rastgele 1 \"Mystic Baby Dragon\", \"Mystic Baby Knight\" veya \"Mystic Baby Magician\" Özel Çağırabilirsin."}
+{"id": 511009183, "desc": "Normal Çağrılamaz/Kapalı Konamaz. Bu kart \"Mystic Egg\" ile olmadıkça Özel Çağrılamaz. Bu kartı \"Mystic Revolution\" efekti için Kurban edersen, \"Mystic Dragon\" Çağrılır."}
+{"id": 511009186, "desc": "Normal Çağrılamaz/Kapalı Konamaz. Bu kart sadece \"Mystic Revolution\" ile Özel Çağrılabilir."}
+{"id": 511009189, "desc": "Kontrol ettiğin 1 yüzü açık \"Mystic Baby Dragon\", \"Mystic Baby Knight\" veya \"Mystic Baby Magician\" kartını Kurban et. Elinden, Destenden veya Mezarlığından, seçilen kartın kart metninde yazan 1 canavarı Çağırma koşullarını yok sayarak Özel Çağır."}
+{"id": 511009190, "desc": "Kontrol ettiğin 1 canavarı hedef al; bu turun sonuna kadar Peri Tipi olur, ayrıca Seviyesini 1 artır. Hedeflenen canavar Xyz Materyali olarak kullanılarak Çağrılan bir Peri Tipi Xyz Canavarı bu efekti kazanır.\n● Xyz Çağrılırsa: Bu efekti etkinleştirebilirsin; 500 ATK kazanır, ayrıca savaşla yok edilemez."}
+{"id": 511009198, "desc": "1 \"Galaxy-Eyes\" canavarını Kurban et, sonra Mezarlığındaki 1 \"Galaxy-Eyes\" canavarını hedef al; onu Özel Çağır."}
+{"id": 511009200, "desc": "Bu kart Çağrıldığında, elindeki tüm kartları Mezarlığa gönder."}
+{"id": 511009202, "desc": "Kaldırılacak - destek sonlandırıldı"}
+{"id": 511009203, "desc": "Kuşanılan canavar 300 ATK kazanır. Hasar Adımının sonunda, kuşanılan canavar rakibin bir canavarını savaşla yok ettiyse, Savaş Aşamasının sonuna kadar ATK'sını yarıya indirebilirsin ve arka arkaya bir kez daha saldırabilir."}
+{"id": 511009204, "desc": "Hiç canavar kontrol etmiyorsan: Destenden 1 \"Strain\" canavarını Özel Çağır."}
+{"id": 511009208, "desc": "LP'nin yarısını öde, sonra rakibinin kontrol ettiği 1 Efekt Canavarını hedef al; bu tur, o canavarın efektlerini ve o efektlerin etkinleştirmelerini geçersiz kıl."}
+{"id": 511009209, "desc": "Turda bir kez, bir oyuncu bir Makine Tipi canavarı Normal Çağırdığında: Elinden 1 \"Super Defense Robot\" canavarını Özel Çağırabilir."}
+{"id": 511009210, "desc": "Hasar hesaplamasından sonra, rakibin bir canavarı savaştığında: 600 LP ödeyebilirsin; rakibin elinden 1 kartı Mezarlığa gönderir."}
+{"id": 511009212, "desc": "Rakibinin Çekme Aşamasının başında: Rakibin normal çekişini yapmak yerine Destesinden 1 Büyüyü eline ekler."}

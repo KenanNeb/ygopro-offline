@@ -1,0 +1,40 @@
+{"id": 511002187, "desc": "Əlindəki 1 \"Ice Doll\" kartını göstər; 1 \"Ice Doll\" kartını sahənin öz tərəfinə yerləşdir.\nVƏ YA\nDestendən 1 \"Ice Doll\" Xüsusi Çağırışla çağır."}
+{"id": 511002189, "desc": "Yoxdur"}
+{"id": 511002190, "desc": "Yoxdur"}
+{"id": 511002196, "desc": "Bu kart Xüsusi Çağırışla çağırılarsa: Destendən 1 Sehri əlinə əlavə et."}
+{"id": 511002197, "desc": "Sahədə \"Mobius the Frost Monarch\" yoxdursa, bu kartı məhv et. Rəqibinin idarə etdiyi bütün Heyvan, Heyvan-Döyüşçü, Qanadlı Heyvan, Bitki, Həşərat və Dinozavr Tipli canavarlar Hücum Mövqeyinə keçirilir və onlar hücum elan edə bilməz."}
+{"id": 511002198, "desc": "Əlindən 1 canavarı Qəbiristanlığa göndərə bilərsən; əlindən 1 Səviyyə 4 \"Jester Puppet\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511002199, "desc": "Rəqibinin idarə etdiyi canavarlar döyüşdə məhv edilə bilməz. Rəqibinin idarə etdiyi canavar daxil olmaqla 2 canavar arasında zərər hesablanmasından sonra, əgər hər iki canavar döyüşdə məhv edilməyibsə: Rəqibin öz canavar(lar)ının ATK-sı qədər zərər alır."}
+{"id": 511002204, "desc": "Bu kart məhv edildikdə: Təchiz edilmiş canavarı məhv et, sonra rəqibinə həmin canavarın ATK-sı qədər zərər vur.\n\n(Bu kart heç vaxt \"Forest\" kartı sayılmır.)"}
+{"id": 511002205, "desc": "Təchiz edilmiş canavar idarə etdiyin hər \"Morphtronic\" kartı üçün 300 ATK qazanır."}
+{"id": 511002206, "desc": "Təchiz edilmiş canavar 500 ATK qazanır. Bu kart canavara təchiz edildikdə: Sahədəki 1 Sehr/Tələni məhv et."}
+{"id": 511002207, "desc": "Bu növbənin sonunadək idarə etdiyin 1 üzüyuxarı Sinxro Canavarının ATK-sı 0 olur və rəqibinin idarə etdiyi 1 canavar sənin Sinxro Canavarının itirdiyi ATK qədər ATK itirir."}
+{"id": 511002208, "desc": "Rəqibin canavarı döyüşdə məhv edilmədikdə: Rəqibinə həmin canavarın ATK-sı qədər zərər vur."}
+{"id": 511002209, "desc": "Canavar hücum elan etdikdə: Hücum edən canavardan başqa digər canavarı hədəf al; o, yeni hücum hədəfi olur."}
+{"id": 511002210, "desc": "Hücum Mövqeyində 2 və ya daha çox \"Morphtronic\" canavarı idarə edirsənsə: həmin canavarlar bu növbə döyüşdə məhv edilə bilməz."}
+{"id": 511002211, "desc": "Sahədəki 1 canavarın effektlərini ləğv et. Qəbiristanlığında fərqli adlara malik 4 və ya daha çox \"Blackwing\" kartı varsa, bu kartı əlindən aktivləşdirə bilərsən."}
+{"id": 511002212, "desc": "Yoxdur"}
+{"id": 511002215, "desc": "Kart effektindən zərər alacaqsansa: bu kartı əlindən Qəbiristanlığa göndərə bilərsən; həmin zərəri bunun əvəzinə rəqibin alır."}
+{"id": 511002216, "desc": "Zərər hesablanması zamanı, \"Rose\" canavarın rəqibin canavarı ilə döyüşərsə: sənin canavarın yalnız zərər hesablanması zamanı 800 ATK/DEF qazanır."}
+{"id": 511002217, "desc": "Bu növbə Destendən əlinə əlavə etdiyin kartların sayı qədər \"Plant Tokens\" (Bitki Tipli/TORPAQ/Səviyyə 1/ATK 800/DEF 500) Xüsusi Çağırışla çağır."}
+{"id": 511002218, "desc": "Bu kart aktivləşdirildikdə: Əlindəki hər kart üçün rəqibinə 300 xal zərər vur. Təchiz edilmiş canavar məhv ediləcəksə, bunun əvəzinə bu kartı məhv et."}
+{"id": 511002224, "desc": "Yalnız \"Goyo\" canavarına təchiz et. Növbədə bir dəfə: Rəqibinə təchiz edilmiş canavarın Səviyyəsi x100 qədər zərər vura bilərsən."}
+{"id": 511002226, "desc": "1 Maşın Tipli canavar + 1 Piro Tipli canavar"}
+{"id": 511002231, "desc": "Bu kart rəqibin canavarına hücum edərsə, bu kart Zərər Mərhələsi zamanı 400 ATK qazanır."}
+{"id": 511002232, "desc": "Bu kart canavarla döyüşdükdə, həmin digər canavar 800 ATK itirir."}
+{"id": 511002233, "desc": "Bu kart məhv edildikdə: rəqibinə 800 zərər vur."}
+{"id": 511002234, "desc": "Növbədə bir dəfə: 1 kart ata bilərsən; rəqibinin idarə etdiyi 1 Sehr/Tələni məhv et."}
+{"id": 511002235, "desc": "Zərər hesablanmasından sonra, bu kart canavarla döyüşübsə: Həmin canavar bu kartın ATK/DEF-i qədər ATK/DEF itirir."}
+{"id": 511002236, "desc": "İdarə etdiyin digər 1 üzüyuxarı canavarı hədəf ala bilərsən; ona bu kartı təchiz et. Təchiz edilmiş canavar 500 ATK qazanır və birbaşa hücum edə bilər."}
+{"id": 511002237, "desc": "Sahədəki \"Missile Roid\" birbaşa hücum edə bilər."}
+{"id": 511002238, "desc": "Bu kart sahədən Qəbiristanlığa göndərildikdə: 1 kart çək."}
+{"id": 511002240, "desc": "Yoxdur"}
+{"id": 511002241, "desc": "Bu kart döyüşdə məhv edilərsə: 1 kart at; Destendən 1 Sehri əlinə əlavə et."}
+{"id": 511002243, "desc": "1 kart ata bilərsən; bu kart 1000 ATK qazanır."}
+{"id": 511002244, "desc": "\"Strikeroid\" + \"Stealthroid \" + \"Turboroid\"\nSahəndə yalnız 1 \"Solidroid\" canavarı ola bilər. Bu kartı yuxarıdakı kartları əlindən Qəbiristanlığa göndərərək (Əlavə Destendən) Xüsusi Çağırışla da çağıra bilərsən. (\"Polymerization\" istifadə etmirsən.) Bu kart çağırıldıqda: Son Fazayadək rəqibinin idarə etdiyi 1 üzüyuxarı canavarın orijinal ATK-sı qədər ATK qazanır."}
+{"id": 511002245, "desc": "\"Stealthroid \" + \"Turboroid\" + \"Strikeroid\"\nSahəndə yalnız 1 \"Solidroid\" canavarı ola bilər. Əvvəlcə Qəbiristanlığındakı yuxarıdakı kartları sürgün edərək (Əlavə Destendən) Xüsusi Çağırışla çağırılmalıdır. (\"Polymerization\" istifadə etmirsən.) Bu kart çağırıldıqda: rəqibinin idarə etdiyi 1 canavarı məhv et."}
+{"id": 511002246, "desc": "\"Turboroid\" + \"Strikeroid\" + \"Stealthroid\"\nSahəndə yalnız 1 \"Solidroid\" canavarı ola bilər. Əvvəlcə idarə etdiyin yuxarıdakı kartları sürgün edərək (Əlavə Destendən) Xüsusi Çağırışla çağırılmalıdır. (\"Polymerization\" istifadə etmirsən.) Bu kart çağırıldıqda: rəqibinin idarə etdiyi bütün qoyulmuş kartları məhv et."}
+{"id": 511002247, "desc": "İdarə etdiyin 1 canavarı ələ qaytar."}
+{"id": 511002248, "desc": "\"roid\" kart(lar)ı idarə etdiyin müddətdə: Əlindən 1 Səviyyə 4 və ya daha aşağı \"roid\" canavarını Xüsusi Çağırışla çağır."}
+{"id": 511002249, "desc": "Qəbiristanlıqdakı 1 Maşın Tipli canavarı hədəf al; onu Xüsusi Çağırışla çağır."}
+{"id": 511002250, "desc": "İdarə etdiyin 1 Maşın Tipli canavar 300 ATK/DEF qazanır."}

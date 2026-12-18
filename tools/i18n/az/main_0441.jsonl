@@ -1,0 +1,40 @@
+{"id": 511002663, "desc": "Canavar hücum elan etdikdə: Hücumu ləğv et və rəqibinə 800 zərər vur."}
+{"id": 511002666, "desc": "Əlindən 1 kartı Qəbiristanlığa göndərə bilərsən; bu kart bu növbə birbaşa hücum edə bilər.\n\n(Bu kart heç vaxt \"Mosquito\" kartı sayılmır.)"}
+{"id": 511002667, "desc": "\"Junk\" canavarı döyüşdükdə: Döyüşən canavarların ATK/DEF-lərini dəyişdir."}
+{"id": 511002668, "desc": "Rəqibinin idarə etdiyi Müdafiə Mövqeyindəki 1 canavarı hədəf al; onu Hücum Mövqeyinə keçir. Həmçinin o, döyüşdə məhv edilə bilməz."}
+{"id": 511002669, "desc": "Qəbiristanlığındakı döyüşdə məhv edilmiş 1 Döyüşçü Tipli canavarı hədəf al; onu Xüsusi Çağırışla çağır. O, bu növbə döyüşdə məhv edilə bilməz."}
+{"id": 511002671, "desc": "Digər böcəklər hesabına yaşayan elektrik pərisi. Böcək dostları hesabına yaşadığı üçün son dərəcə güclü olur. Deyilənə görə, onun bədirlənmiş aya bənzər görünüşünü görənlər əbədi xoşbəxt yaşaya bilər."}
+{"id": 511002672, "desc": "Növbədə bir dəfə, Bitki Tipli canavar hücum üçün hədəf alındıqda: Hücumu ləğv et."}
+{"id": 511002677, "desc": "Növbədə bir dəfə: Əlindən 1 \"Gutsmaster\" canavarını Xüsusi Çağırışla çağıra bilərsən. Növbədə bir dəfə, bu kart istisna olmaqla, idarə etdiyin Hücum Mövqeyindəki \"Gutsmaster\" canavarı hücum üçün hədəf alındıqda: Hücum edən canavarı hədəf ala bilərsən; zərər hesablanmasından sonra həmin hədəfi məhv et."}
+{"id": 511002678, "desc": "Növbədə bir dəfə: Əlindən 1 \"Gutsmaster\" canavarını Xüsusi Çağırışla çağıra bilərsən. Hər növbə, bu kart istisna olmaqla, döyüşdə məhv ediləcək idarə etdiyin ilk Hücum Mövqeyindəki \"Gutsmaster\" canavarı məhv edilmir."}
+{"id": 511002679, "desc": "ÇEVİRMƏ: Rəqibinə 400 zərər vur."}
+{"id": 511002680, "desc": "ÇEVİRMƏ: Rəqibinin idarə etdiyi Müdafiə Mövqeyindəki 1 canavarı hədəf al; onu Hücum Mövqeyinə keçir."}
+{"id": 511002682, "desc": "Bu kartı Qurban verə, sonra idarə etdiyin 1 üzüyuxarı canavarı hədəf ala bilərsən; onun Səviyyəsini 2 artır."}
+{"id": 511002683, "desc": "Bu kart rəqibinə döyüş zərəri vurduqda: Bu kartın Səviyyəsini 2 artır (maks. 12) və onu üzüyuxarı Müdafiə Mövqeyinə keçir."}
+{"id": 511002684, "desc": "Təchiz edilmiş canavar əlindəki hər kart üçün 400 ATK qazanır."}
+{"id": 511002686, "desc": "Zərər hesablanmasından sonra, bu karta hücum edilibsə: Ona hücum edən canavarı üzüaşağı Müdafiə Mövqeyinə çevir.\n\n(Bu kart həmişə \"Heavy Industry\" və \"Earth\" kartı sayılır.)"}
+{"id": 511002687, "desc": "Bu kart Qəbiristanlıqdan Xüsusi Çağırışla çağırıldıqda: Onun Səviyyəsini 1 artır.\n\n(Bu kart həmişə \"Heavy Industry\" kartı sayılır.)"}
+{"id": 511002688, "desc": "İdarə etdiyin Döyüşçü Tipli canavarların iştirak etdiyi döyüşlərdən Döyüş Zərəri almırsan."}
+{"id": 511002691, "desc": "Bu kart Hücum Mövqeyində olarkən başqa \"Fuse Ray Blaster\" çağırıldıqda: Rəqibinə 800 zərər vur."}
+{"id": 511002693, "desc": "Əlindən başqa 1 \"Bubble Breeder\" kartını Qəbiristanlığa göndərərək bu kartı (əlindən) Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511002694, "desc": "Bu kart döyüşdə məhv edildikdə: 1 \"Enigma Token\" (Pəri Tipli/İŞIQ/Səviyyə 1/ATK 0/DEF 0) Xüsusi Çağırışla çağır."}
+{"id": 511002695, "desc": "\"Enigma the Creator\" effekti ilə çağırılır."}
+{"id": 511002696, "desc": "Rəqibin üzüyuxarı Xyz Canavarı idarə edirsə, bu kartı (əlindən) Xüsusi Çağırışla çağıra bilərsən."}
+{"id": 511002697, "desc": "Sahədəki bu kartı Xyz Materialı kimi istifadə edərək çağırılan Xyz Canavarı bu effekti qazanır.\n● Xyz Çağırışı ilə çağırıldıqda: Rəqibinin idarə etdiyi 1 üzüyuxarı canavarı hədəf al; o, 1000 DEF itirir."}
+{"id": 511002700, "desc": "Hər oyunçunun Son Fazası zamanı: Sahədəki 1 Səviyyə 3 və ya daha aşağı canavarı məhv et. Bu kart birbaşa hücum edə bilər. Növbədə bir dəfə, sahədə üzüyuxarı \"Wasteland\" olarkən rəqibin canavarı hücum elan etdikdə: Həmin hücumu ləğv edə bilərsən.\n\n(Bu kart heç vaxt \"Doodle\" kartı sayılmır.)"}
+{"id": 511002705, "desc": "\"Beastborg\" canavarı idarə etmirsənsə, bu kartı məhv et. Rəqibinin sahə tərəfinə canavar(lar) Xüsusi Çağırışla çağırılarsa: Bu effekti aktivləşdirə bilərsən; həmin canavarlar hücum edə, döyüş mövqelərini dəyişə və ya döyüşdə məhv edilə bilməz. Bu effekt bu kart sahədə üzüyuxarı olduqca yalnız bir dəfə istifadə edilə bilər. Rəqibin zərər alarsa: Rəqibinin idarə etdiyi bütün üzüyuxarı canavarlar onun aldığı zərər qədər ATK itirir."}
+{"id": 511002714, "desc": "Sən Sahə Zonanda üzüyuxarı kart idarə edərkən rəqibin Sehr Kartı aktivləşdirdikdə: Aktivləşdirməni ləğv et, belə etsən, onu məhv et."}
+{"id": 511002720, "desc": "2 \"Earthbound\" canavarı\nNövbədə bir dəfə, Sahə Zonasında üzüyuxarı kart olarkən rəqibin canavar(lar)ı kart effekti ilə məhv edilərsə: İdarə etdiyin mümkün qədər çox canavarı məhv edə bilərsən, belə etsən, rəqibinə həmin məhv edilmiş canavarların ATK-ları cəmi qədər zərər vur."}
+{"id": 511002725, "desc": "Sahə Zonasında üzüyuxarı kart varsa: Qəbiristanlığından 1 \"Earthbound\" canavarını və 1 Sehri əlinə əlavə et."}
+{"id": 511002730, "desc": "Həyat Xalın 0 olacaqsa: İdarə etdiyin 1 \"Utopia\" canavarını Qəbiristanlığa göndər; bunun əvəzinə Həyat Xalın 1 olur."}
+{"id": 511002733, "desc": "Əlindən Səviyyəsi cüt olan 1 Səviyyə 8 və ya daha yüksək canavarı Xüsusi Çağırışla çağır. Onun Səviyyəsi və ATK-sı yarıya enir, həmçinin Xyz Çağırışı üçün Xyz Materialı kimi istifadə edilərsə, onu 2 canavar kimi saya bilərsən."}
+{"id": 511002735, "desc": "Döyüş Fazası zamanı: İdarə etdiyin Xyz Canavar(lar)ına birləşdirilmiş istənilən sayda Xyz Materialını ayır; ayrılan hər Xyz Materialı üçün rəqibinin idarə etdiyi 1 canavarı sürgün et. Bu effektlə sürgün edilən canavarlar Döyüş Fazasının sonunda sahəyə qayıdır."}
+{"id": 511002736, "desc": "Bu kart əlindəki yeganə kart olduqda: 3 kart çək. Bu növbə \"Hell\" canavarı çağırmasan, 3000 zərər al."}
+{"id": 511002742, "desc": "Növbədə bir dəfə, rəqibinin Gözləmə Fazası zamanı, bu kart Qəbiristanlığındakı yeganə kartdırsa: Rəqibinin idarə etdiyi bütün canavarları məhv et, həmçinin rəqibinə 1000 zərər vur."}
+{"id": 511002743, "desc": "Rəqibinin növbəsi zamanı, \"Silent Pain\" Qəbiristanlığında olarkən: Rəqibinin idarə etdiyi 1 canavarı hədəf almaq üçün bu kartı sürgün edərək onu əlindən aktivləşdirə bilərsən; onu məhv et."}
+{"id": 511002744, "desc": "Rəqibinin növbəsi zamanı, \"Silent Pain\" Qəbiristanlığında olarkən: bu kartı sürgün edərək onu əlindən aktivləşdirə bilərsən; rəqibinə 1000 zərər vur."}
+{"id": 511002745, "desc": "İdarə etdiyin canavar hücum üçün hədəf alındıqda: Hücum edən canavar istisna olmaqla, rəqibinin idarə etdiyi Səviyyə 4 və ya daha aşağı canavarın nəzarətini ələ keçir."}
+{"id": 511002747, "desc": "İdarə etdiyin Xyz Materialı olan 1 üzüyuxarı Xyz Canavarını hədəf al, sonra ondan 1 Xyz Materialı ayır; rəqibinin idarə etdiyi 1 canavarın effektlərini ləğv et. Həmin Xyz Canavarı sahəni tərk etdikdə, bu effekt artıq tətbiq olunmur."}
+{"id": 511002748, "desc": "Bu növbə sənin nəzarətindəki Xyz Canavarı döyüşdə məhv edilib Qəbiristanlığa göndərilibsə: Həmin canavarı Qəbiristanlığından Xüsusi Çağırışla çağır. Onun effektləri ləğv edilir, həmçinin o, bu növbə hücum elan edə bilməz."}
+{"id": 511002752, "desc": "Bu kartı rəqibinin idarə etdiyi canavara təchiz et. Təchiz edilmiş canavarın ATK/DEF-i 0 olur və onun effekt(lər)i ləğv edilir."}
+{"id": 511002753, "desc": "Növbədə bir dəfə: Altıüzlü zər ata bilərsən, nəticə 6 olarsa, Həyat Xalını 5-ə vur. Əks halda, Həyat Xalın bu kart aktivləşdirildiyi zamankı miqdara bərabər olur, bu effekti yenidən aktivləşdirə bilməzsən, həmçinin hər Gözləmə Fazan zamanı 1000 zərər alırsan."}

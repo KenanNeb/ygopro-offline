@@ -1,0 +1,40 @@
+{"id": 511002875, "desc": "\"Schwarzchild Limit Dragon\" kontrol ediyorsan: Destenden 1 \"Schwarzschild Limit Dragon\" kartını eline ekle."}
+{"id": 511002885, "desc": "Kaldırılacak - destek sonlandırıldı"}
+{"id": 511002889, "desc": "Bir \"Hand\" canavarı kontrol ederken bir kart efektinden hasar alacaksan: O hasar 0 olur."}
+{"id": 511002890, "desc": "Kontrol ettiğin 1 yüzü açık canavarı hedef almak için 1 canavarı Kurban et; Bitiş Aşamasına kadar ATK'sı 1000 olur ve Kurban edilen canavarın sahip olduğu her 1000 ATK için bir kez saldırabilir."}
+{"id": 511002892, "desc": "Kontrol ettiğin, hiç Xyz Materyali olmayan 1 Xyz Canavarını hedef al; Mezarlığındaki tüm \"Mosquito\" canavarlarını sürgün et ve edersen, o hedef sürgün edilen her canavar için 1000 ATK kazanır. Bitiş Aşamanda: O hedefi sürgün et ve edersen, rakibine onun ATK'sı kadar hasar ver.\n\n(Bu kart asla bir \"Mosquito\" kartı olarak kabul edilmez.)"}
+{"id": 511002893, "desc": "Her oyuncu, kontrol ettiği Halüsinasyon Sayacı olan her canavar için 600 hasar alır.\n\n(Bu kart asla bir \"Mosquito\" kartı olarak kabul edilmez.)"}
+{"id": 511002897, "desc": "Mezarlığında aynı ada sahip 3 veya daha fazla canavar varken, bu kart yok edilemez."}
+{"id": 511002898, "desc": "Bu kartın ATK'sına eşit veya ondan az savaş hasarı alacaksan: Bu kartı elinden Mezarlığa gönderebilirsin; saldırıyı geçersiz kıl ve Savaş Aşamasını bitir. Sonra, bu kartın ATK'sı kadar hasar al."}
+{"id": 511002900, "desc": "Bir \"Blackwing Tamer\" canavarı kontrol ederken bir Büyü/Tuzak etkinleştirildiğinde: Etkinleştirmesini geçersiz kıl ve onu yok et."}
+{"id": 511002902, "desc": "Rakibin bir Büyü Kartı etkinleştirdiğinde: Bu kartı o Büyüyü hedef alarak etkinleştir; etkinleştirmeyi geçersiz kıl ve kılarsan, o hedefi eline ekle. Bu kart sahada yüzü açıkken, o kart senin kendi kartın olarak kabul edilir. Bu kart sahadan ayrılırsa, o kartı rakibinin eline geri döndür."}
+{"id": 511002903, "desc": "Turda bir kez, Bekleme Aşamanda, bu karta 1 Dişli Yay Sayacı yerleştir. Bu karttan 1 Dişli Yay Sayacı kaldırabilir, sonra kontrol ettiğin 1 canavarı hedef alabilirsin; Bitiş Aşamasına kadar 500 ATK kazanır."}
+{"id": 511002904, "desc": "Bu kartı etkinleştirdiğinde: Üzerine 2 Dişli Yay Sayacı yerleştir. Turda bir kez, Bekleme Aşamanda, bu karta 1 Dişli Yay Sayacı yerleştir. Ana Aşaman sırasında: Yüzü açık bu kartı Mezarlığa gönderebilirsin; Dişli Yay Sayacı yerleştirebileceğin başka bir karta, bu kartın üzerindeki Dişli Yay Sayacı sayısı kadar Dişli Yay Sayacı yerleştir."}
+{"id": 511002905, "desc": "Senin turun sırasında, kontrol ettiğin bir karta Dişli Yay Sayacı yerleştirildiğinde: Senin saha tarafındaki her Dişli Yay Sayacı için rakibine 800 hasar ver."}
+{"id": 511002908, "desc": "Bir canavarın efektiyle hasar alacağın zaman: Hasar almazsın, ayrıca o canavarın ATK'sını yarıya indir."}
+{"id": 511002918, "desc": "Rakibinin kontrol ettiği, sahibi sen olan 1 yüzü açık canavarı hedef al; onun kontrolünü al. Bu kartın etkinleştirmesi ve efekti geçersiz kılınamaz."}
+{"id": 511002919, "desc": "Tam olarak 1 \"Comics Hero\" canavarı savaşla yok edilecekse, bunun yerine 500 ATK kazanır."}
+{"id": 511002920, "desc": "Kontrol ettiğin, Seviyesi olan 1 canavarı hedef al; Bitiş Aşamasına kadar o hedefin Seviyesini 2 azalt."}
+{"id": 511002921, "desc": "Rakibinin Savaş Aşaması sırasında: Savaş Aşamasını bitir, sonra rakibin 1 kart çeker. Bu turun Bitiş Aşamasında, LP'n 0 olur."}
+{"id": 511002922, "desc": "Kontrol ettiğin 2 veya daha fazla canavarı Mezarlığa gönder; elinden Seviyesi gönderilen canavarların toplam Seviyelerine eşit olan 1 canavarı Özel Çağır."}
+{"id": 511002923, "desc": "3 kart çek ve çekersen, hepsini Mezarlığa gönder, sonra bu efektle Mezarlığa herhangi bir canavar gönderildiyse, rakibinin Destesinin üstünden o canavarların toplam Seviyeleri kadar kart yok et."}
+{"id": 511002924, "desc": "Rakibinin kontrol ettiği bir canavar sahadan ayrıldığında: Elinden 1 Seviye 2 veya daha düşük Normal Canavarı at; rakibine, sahadan ayrılan canavarın Seviyesi x 200 kadar hasar ver."}
+{"id": 511002925, "desc": "Kuşanılan canavar savaş pozisyonunu değiştiremez ve savaşla yok edilemez."}
+{"id": 511002926, "desc": "Kontrol ettiğin, Seviyesi olan 2 \"Gagaga\" canavarını hedef al; rakibine, o hedeflerin Seviyeleri arasındaki fark ×300 kadar hasar ver."}
+{"id": 511002927, "desc": "Bu kartı kontrol ettiğin 1 \"Gagaga\" canavarını hedef alarak etkinleştir. Bu kart, o canavarla aynı Seviyeye sahip bir Xyz Çağırması için Xyz Materyali olarak kabul edilebilir."}
+{"id": 511002928, "desc": "Kontrol ettiğin (tam olarak) 1 Savunma Pozisyonundaki canavar Saldırı Pozisyonuna çevrildiğinde: O canavarı hedef al; senin bir sonraki Bekleme Aşamana kadar ATK'sı iki katına çıkar."}
+{"id": 511002929, "desc": "Sahadaki 1 yüzü kapalı Savunma Pozisyonundaki canavarı hedef al; onu yüzü açık Savunma Pozisyonuna çevir."}
+{"id": 511002930, "desc": "1 canavarı Kurban et; kontrol ettiğin 1 canavar, Kurban edilen canavarın ATK'sı kadar DEF kazanır."}
+{"id": 511002931, "desc": "Kontrol ettiğin Saldırı Pozisyonundaki bir canavar savaşla yok edilecekse: O savaşla yok edilemez ve hasar hesaplamasından sonra, onu Savunma Pozisyonuna çevir."}
+{"id": 511002932, "desc": "Rakibin hiç canavar kontrol etmiyorsa, bu kartı Kurban vermeden Normal Çağırabilirsin."}
+{"id": 511002933, "desc": "Turda bir kez, Mezarlığında bir Zombi Tipi canavar varsa: Rakibine 800 hasar verebilirsin. Bu kart yok edilip Mezarlığa gönderildiğinde: Elinden, Destenden veya Mezarlığından 1 \"Hollow Ghost\" kartını Özel Çağırabilirsin."}
+{"id": 511002934, "desc": "Normal Çağrılamaz/Kapalı Konamaz. \"Hollow Spirit\" ile Özel Çağrılmalıdır ve başka yollarla Özel Çağrılamaz. Mezarlığa her kart gönderildiğinde: Rakibine 600 hasar ver. \"Hollow Spirit\" Mezarlığında değilse, bu kartın ATK'sı 0 olur."}
+{"id": 511002935, "desc": "Bu kart savaşla yok edilecekse, o savaştan savaş hasarı almazsın."}
+{"id": 511002936, "desc": "Turda bir kez: Kuşanılan canavarın efektiyle rakibine verilen efekt hasarını iki katına çıkarabilirsin."}
+{"id": 511002937, "desc": "Bu kart Normal Çağrıldığında: Elinden en fazla 2 \"Goblin Dancers\" kartını Özel Çağırabilirsin. Bir \"Goblin Dancers\" saldırırsa, kontrol ettiğin tüm \"Goblin Dancers\" kartları Savaş Aşamasının sonunda Savunma Pozisyonuna çevrilir ve savaş pozisyonu senin bir sonraki turunun sonuna kadar değiştirilemez."}
+{"id": 511002940, "desc": "Mezarlığındaki 1 Seviye 3 veya daha düşük Makine Tipi canavarı hedef al; onu Özel Çağır, ancak bu tur saldıramaz."}
+{"id": 511002941, "desc": "Rakibinin canavarı saldırı ilan ettiğinde: Mezarlığındaki ATK'sı 1000 veya daha az olan 1 Seviye 4 veya daha düşük canavarı hedef al; Savaş Aşamasının sonuna kadar, saldıran canavar o hedefin ATK'sı kadar ATK kaybeder."}
+{"id": 511002942, "desc": "Mezarlığında aynı ada sahip 3 veya daha fazla canavar varken: Kontrol ettiğin 1 yüzü açık canavarı hedef al; Bitiş Aşamasına kadar rakibinin kontrol ettiği 1 yüzü açık canavarın ATK'sı kadar DEF kazanır."}
+{"id": 511002943, "desc": "Bu kart Mezarlığa gönderildiğinde: Elinden 1 kartı Mezarlığa gönder."}
+{"id": 511002944, "desc": "Kontrol ettiğin 1 yüzü açık Kuşanma Kartını yok et; bu tur, sahadaki tüm canavarların ATK'sı orijinal ATK'ları olur."}
+{"id": 511002948, "desc": "Bu kart savaşla yok edilip Mezarlığa gönderildiğinde: Mezarlığındaki 3 kartı hedef alabilirsin; o kartları Desteye karıştır."}

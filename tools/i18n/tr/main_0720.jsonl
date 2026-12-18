@@ -1,0 +1,40 @@
+{"id": 511002663, "desc": "Bir canavar saldırı ilan ettiğinde: Saldırıyı geçersiz kıl ve rakibine 800 hasar ver."}
+{"id": 511002666, "desc": "Elinden 1 kartı Mezarlığa gönderebilirsin; bu kart bu tur doğrudan saldırabilir.\n\n(Bu kart asla bir \"Mosquito\" kartı olarak kabul edilmez.)"}
+{"id": 511002667, "desc": "Bir \"Junk\" canavarı savaştığında: Savaşan canavarların ATK/DEF'ini değiştir."}
+{"id": 511002668, "desc": "Rakibinin kontrol ettiği 1 Savunma Pozisyonundaki canavarı hedef al; onu Saldırı Pozisyonuna çevir. Ayrıca, savaşla yok edilemez."}
+{"id": 511002669, "desc": "Mezarlığındaki, savaşla yok edilmiş 1 Savaşçı Tipi canavarı hedef al; onu Özel Çağır. Bu tur savaşla yok edilemez."}
+{"id": 511002671, "desc": "Diğer böceklerle beslenen elektrikli bir peri. Böcek arkadaşlarıyla beslendiği için son derece güçlü hale gelir. Dolunaya benzeyen görünümünü görenlerin sonsuza dek mutlu yaşayabileceği söylenir."}
+{"id": 511002672, "desc": "Turda bir kez, bir Bitki Tipi canavar bir saldırı için hedeflendiğinde: Saldırıyı geçersiz kıl."}
+{"id": 511002677, "desc": "Turda bir kez: Elinden 1 \"Gutsmaster\" canavarı Özel Çağırabilirsin. Turda bir kez, bu kart hariç kontrol ettiğin Saldırı Pozisyonundaki bir \"Gutsmaster\" canavarı bir saldırı için hedeflendiğinde: Saldıran canavarı hedef alabilirsin; hasar hesaplamasından sonra o hedefi yok et."}
+{"id": 511002678, "desc": "Turda bir kez: Elinden 1 \"Gutsmaster\" canavarı Özel Çağırabilirsin. Her tur, bu kart hariç kontrol ettiğin ve savaşla yok edilecek olan ilk Saldırı Pozisyonundaki \"Gutsmaster\" canavarı yok edilmez."}
+{"id": 511002679, "desc": "ÇEVİRME: Rakibine 400 hasar ver."}
+{"id": 511002680, "desc": "ÇEVİRME: Rakibinin kontrol ettiği 1 Savunma Pozisyonundaki canavarı hedef al; onu Saldırı Pozisyonuna çevir."}
+{"id": 511002682, "desc": "Bu kartı Kurban edebilir, sonra kontrol ettiğin 1 yüzü açık canavarı hedef alabilirsin; Seviyesini 2 artır."}
+{"id": 511002683, "desc": "Bu kart rakibine savaş hasarı verdiğinde: Bu kartın Seviyesini 2 artır (en fazla 12) ve onu yüzü açık Savunma Pozisyonuna çevir."}
+{"id": 511002684, "desc": "Kuşanılan canavar elindeki her kart için 400 ATK kazanır."}
+{"id": 511002686, "desc": "Hasar hesaplamasından sonra, bu karta saldırıldıysa: Ona saldıran canavarı yüzü kapalı Savunma Pozisyonuna çevir.\n\n(Bu kart her zaman bir \"Heavy Industry\" ve bir \"Earth\" kartı olarak kabul edilir.)"}
+{"id": 511002687, "desc": "Bu kart Mezarlıktan Özel Çağrıldığında: Seviyesini 1 artır.\n\n(Bu kart her zaman bir \"Heavy Industry\" kartı olarak kabul edilir.)"}
+{"id": 511002688, "desc": "Kontrol ettiğin Savaşçı Tipi canavarların dahil olduğu savaşlardan Savaş Hasarı almazsın."}
+{"id": 511002691, "desc": "Bu kart Saldırı Pozisyonundayken başka bir \"Fuse Ray Blaster\" Çağrıldığında: Rakibine 800 hasar ver."}
+{"id": 511002693, "desc": "Elinden başka 1 \"Bubble Breeder\" kartını Mezarlığa göndererek bu kartı (elinden) Özel Çağırabilirsin."}
+{"id": 511002694, "desc": "Bu kart savaşla yok edildiğinde: 1 \"Enigma Token\" (Peri Tipi/IŞIK/Seviye 1/ATK 0/DEF 0) Özel Çağır."}
+{"id": 511002695, "desc": "\"Enigma the Creator\" efektiyle Çağrılır."}
+{"id": 511002696, "desc": "Rakibin yüzü açık bir Xyz Canavarı kontrol ediyorsa, bu kartı (elinden) Özel Çağırabilirsin."}
+{"id": 511002697, "desc": "Sahadaki bu kart Xyz Materyali olarak kullanılarak Çağrılan bir Xyz Canavarı bu efekti kazanır.\n● Xyz Çağrıldığında: Rakibinin kontrol ettiği 1 yüzü açık canavarı hedef al; 1000 DEF kaybeder."}
+{"id": 511002700, "desc": "Her oyuncunun Bitiş Aşaması sırasında: Sahadaki 1 Seviye 3 veya daha düşük canavarı yok et. Bu kart doğrudan saldırabilir. Turda bir kez, sahada yüzü açık \"Wasteland\" varken rakibin bir canavarı saldırı ilan ettiğinde: O saldırıyı geçersiz kılabilirsin.\n\n(Bu kart asla bir \"Doodle\" kartı olarak kabul edilmez.)"}
+{"id": 511002705, "desc": "Hiç \"Beastborg\" canavarı kontrol etmiyorsan, bu kartı yok et. Rakibinin saha tarafına bir canavar Özel Çağrılırsa: Bu efekti etkinleştirebilirsin; o canavarlar saldıramaz, savaş pozisyonlarını değiştiremez veya savaşla yok edilemez. Bu efekt, bu kart sahada yüzü açıkken sadece bir kez kullanılabilir. Rakibin hasar alırsa: Rakibinin kontrol ettiği tüm yüzü açık canavarlar, aldığı hasar kadar ATK kaybeder."}
+{"id": 511002714, "desc": "Sen Alan Bölgende yüzü açık bir kart kontrol ederken rakibin bir Büyü Kartı etkinleştirdiğinde: Etkinleştirmeyi geçersiz kıl ve kılarsan, onu yok et."}
+{"id": 511002720, "desc": "2 \"Earthbound\" canavar\nTurda bir kez, Alan Bölgesinde yüzü açık bir kart varken rakibin bir canavarı bir kart efektiyle yok edilirse: Kontrol ettiğin mümkün olduğunca çok canavarı yok edebilirsin ve edersen, rakibine yok edilen o canavarların toplam ATK'sı kadar hasar ver."}
+{"id": 511002725, "desc": "Alan Bölgesinde yüzü açık bir kart varsa: Mezarlığından 1 \"Earthbound\" canavarı ve 1 Büyüyü eline ekle."}
+{"id": 511002730, "desc": "LP'n 0 olacaksa: Kontrol ettiğin 1 \"Utopia\" canavarını Mezarlığa gönder; bunun yerine LP'n 1 olur."}
+{"id": 511002733, "desc": "Elinden Seviyesi çift sayı olan 1 Seviye 8 veya daha yüksek canavarı Özel Çağır. Seviyesi ve ATK'sı yarıya iner, ayrıca bir Xyz Çağırması için Xyz Materyali olarak kullanılırsa, onu 2 canavar olarak sayabilirsin."}
+{"id": 511002735, "desc": "Savaş Aşaması sırasında: Kontrol ettiğin Xyz Canavarlarına bağlı istediğin sayıda Xyz Materyalini ayır; ayrılan her Xyz Materyali için rakibinin kontrol ettiği 1 canavarı sürgün et. Bu efektle sürgün edilen canavarlar Savaş Aşamasının sonunda sahaya geri döner."}
+{"id": 511002736, "desc": "Bu kart elindeki tek kartken: 3 kart çek. Bu tur bir \"Hell\" canavarı Çağırmazsan, 3000 hasar al."}
+{"id": 511002742, "desc": "Turda bir kez, rakibinin Bekleme Aşaması sırasında, bu kart Mezarlığındaki tek kartsa: Rakibinin kontrol ettiği tüm canavarları yok et, ayrıca rakibine 1000 hasar ver."}
+{"id": 511002743, "desc": "Rakibinin turu sırasında, \"Silent Pain\" Mezarlığındayken: Bu kartı sürgün ederek elinden etkinleştirip rakibinin kontrol ettiği 1 canavarı hedef alabilirsin; onu yok et."}
+{"id": 511002744, "desc": "Rakibinin turu sırasında, \"Silent Pain\" Mezarlığındayken: Bu kartı sürgün ederek elinden etkinleştirebilirsin; rakibine 1000 hasar ver."}
+{"id": 511002745, "desc": "Kontrol ettiğin bir canavar bir saldırı için hedeflendiğinde: Saldıran canavar hariç, rakibinin kontrol ettiği Seviye 4 veya daha düşük bir canavarın kontrolünü al."}
+{"id": 511002747, "desc": "Kontrol ettiğin, Xyz Materyali olan 1 yüzü açık Xyz Canavarını hedef al, sonra ondan 1 Xyz Materyali ayır; rakibinin kontrol ettiği 1 canavarın efektlerini geçersiz kıl. O Xyz Canavarı sahadan ayrıldığında, bu efekt artık uygulanmaz."}
+{"id": 511002748, "desc": "Bu tur kontrolündeki bir Xyz Canavarı savaşla yok edilip Mezarlığa gönderildiyse: O canavarı Mezarlığından Özel Çağır. Efektleri geçersiz kılınır, ayrıca bu tur saldırı ilan edemez."}
+{"id": 511002752, "desc": "Bu kartı rakibinin kontrol ettiği bir canavara kuşan. Kuşanılan canavarın ATK/DEF'i 0 olur ve efektleri geçersiz kılınır."}
+{"id": 511002753, "desc": "Turda bir kez: Altı yüzlü bir zar atabilirsin ve sonuç 6 ise, LP'ni 5 ile çarp. Aksi takdirde, LP'n bu kart etkinleştirildiğinde sahip olduğun miktara eşit olur, bu efekti bir daha etkinleştiremezsin, ayrıca her Bekleme Aşamanda 1000 hasar alırsın."}

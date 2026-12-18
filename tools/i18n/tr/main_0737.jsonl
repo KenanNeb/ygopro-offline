@@ -1,0 +1,40 @@
+{"id": 700000084, "desc": "Sadece bir yavrudan çok daha fazlası olan bu ejderha, henüz kullanılmamış bir güçle donatılmıştır."}
+{"id": 700000085, "desc": "Çıplak elleriyle dövüşen bir savaşçı."}
+{"id": 700000086, "desc": "Kılıç konusunda acemi olan bu peri savaşçı, gizemli güçlerine güvenir."}
+{"id": 700000087, "desc": "Bu kartı Kurbanlı Çağırmak için 3 canavarı Kurban edebilirsin. Edersen, rakibinin kontrol ettiği tüm canavarları yok et."}
+{"id": 700000088, "desc": "1 canavarı Kurban etmedikçe bu kart saldırı ilan edemez. Bu kart sahadaki her Böcek Tipi canavar için 200 ATK kazanır. Bitiş Aşaması sırasında, bu kart bu tur rakibin bir canavarını savaşla yok ettiyse: 1 \"Insect Monster Token\" (Böcek Tipi/TOPRAK/Seviye 1/ATK 100/DEF 100) Saldırı Pozisyonunda Özel Çağır."}
+{"id": 700000089, "desc": "\"Insect Queen\" efektiyle Özel Çağrılır"}
+{"id": 700000090, "desc": "Sahada \"Umi\" varken, bu kart Büyü efektlerinden etkilenmez ve saldırı için hedeflenemez, ancak bu, rakibinin sana doğrudan saldırmasını engellemez."}
+{"id": 700000091, "desc": "Bu kart kontrol ettiğin her \"Lava Battleguard\" için 500 ATK kazanır."}
+{"id": 700000092, "desc": "Bu kart kontrol ettiğin her \"Swamp Battleguard\" için 500 ATK kazanır."}
+{"id": 700000093, "desc": "Bu kart saldırırsa, Savaş Aşamasının sonunda Savunma Pozisyonuna çevrilir ve bir sonraki turunun Bitiş Aşamasına kadar savaş pozisyonu değiştirilemez."}
+{"id": 700000094, "desc": "1 canavarı Kurban etmedikçe bu kart saldıramaz."}
+{"id": 700000095, "desc": "Bu karta bir Kuşanma Kart(lar)ı kuşanıldığında: O Kuşanma Kart(lar)ını yok et."}
+{"id": 700000096, "desc": "Savaş Aşaman sırasında, bu kart savaşla yok edilemez, ayrıca bu kartın dahil olduğu saldırılardan savaş hasarı almazsın. Bu kart bir canavara saldırırsa, hasar hesaplamasından sonra: O saldırı hedefi Bitiş Aşamasına kadar 500 ATK kaybeder."}
+{"id": 700000097, "desc": "Turda bir kez, Bitiş Aşaman sırasında: Bu kartın savaş pozisyonunu değiştirebilirsin."}
+{"id": 700000098, "desc": "Turda bir kez: Yazı tura atıp tahmin edebilirsin. Doğru tahmin edersen, rakibinin kontrol ettiği tüm canavarları yok et. Yanlış tahmin edersen, kontrol ettiğin tüm canavarları yok et ve edersen, yok edilen o canavarların sahadayken sahip olduğu toplam ATK'nın yarısı kadar hasar alırsın."}
+{"id": 700000099, "desc": "Bu kart Çağrıldığında: Rakibinin kontrol ettiği 1 yüzü açık canavarı hedef al; bu kartın ATK ve DEF'i o canavarın orijinal ATK ve DEF'ine eşit olur."}
+{"id": 700000100, "desc": "Rakibinin kontrol ettiği tüm Büyü ve Tuzak Kartlarını yok et."}
+{"id": 700000101, "desc": "2 kart at, sonra Mezarlığındaki 1 Büyü Kartını hedef al; onu eline ekle."}
+{"id": 700000102, "desc": "Tuzak Kartları ve sahadaki efektleri etkinleştirilemez. Sahadaki tüm Tuzak Kartı efektlerini geçersiz kıl."}
+{"id": 700000103, "desc": "Sahadaki tüm Büyü ve Tuzak Kartlarını ele geri döndür."}
+{"id": 700000104, "desc": "Bitiş Aşamasına kadar, şu anda sahadaki tüm yüzü açık canavarların orijinal ATK ve DEF'ini yer değiştir."}
+{"id": 700000105, "desc": "Destenden 1 canavarı Mezarlığa gönder."}
+{"id": 700000106, "desc": "4 \"Sheep Tokens\" (Hayvan Tipi/TOPRAK/Seviye 1/ATK 0/DEF 0) Savunma Pozisyonunda Özel Çağır. Bu Jetonlar Kurbanlı Çağırma için Kurban edilemez. Bu kartı etkinleştirdiğin tur başka canavar Çağıramazsın (ancak Kapalı Koyabilirsin)."}
+{"id": 700000107, "desc": "\"Scapegoat\" efektiyle Çağrılır"}
+{"id": 700000108, "desc": "\"Scapegoat\" efektiyle Çağrılır"}
+{"id": 700000109, "desc": "\"Scapegoat\" efektiyle Çağrılır"}
+{"id": 700000110, "desc": "\"Scapegoat\" efektiyle Çağrılır"}
+{"id": 700000111, "desc": "Bu kart sadece rakibinin Hasar Adımı sırasında etkinleştirilebilir. Bu tur, 2000 puan veya daha fazla Savaş Hasarı alırsan, hasar Yaşam Puanından düşülmeden önce Yaşam Puanını 4000 puan artır."}
+{"id": 700000112, "desc": "Rakibin ATK'sı 1500 veya daha fazla olan bir canavar(lar) Çağırdığında: ATK'sı 1500 veya daha fazla olan o canavar(lar)ı yok et ve edersen, Mezarlığa göndermek yerine sürgün et."}
+{"id": 700000113, "desc": "Bu efektlerden 1 tanesini veya ikisini birden (aynı anda) etkinleştir.\n● Rakibin bir canavarı saldırı ilan ettiğinde: Saldıran canavarı hedef al; o hedefi Savunma Pozisyonuna çevir.\n● Kontrol ettiğin 1 yüzü açık canavarı hedef al; bu kartı o hedefe kuşandır. 500 ATK kazanır."}
+{"id": 700000114, "desc": "Rakibinin canavarı saldırı ilan ettiğinde: Yazı tura at ve tahmin et. Doğru tahmin edersen, saldıran canavarın ATK'sı Savaş Aşamasının sonuna kadar 0 olur. Her Bekleme Aşaman sırasında, 500 Yaşam Puanı öde veya bu kartı yok et."}
+{"id": 700000115, "desc": "Altı yüzlü bir zar at. Rakibinin şu anda kontrol ettiği tüm canavarlar Bitiş Aşamasına kadar sonuç x 100 kadar ATK ve DEF kaybeder."}
+{"id": 700000116, "desc": "\"Time Wizard\" + \"Baby Dragon\""}
+{"id": 700000117, "desc": "\"Flame Manipulator\" + \"Masaki the Legendary Swordsman\""}
+{"id": 700000118, "desc": "\"Baby Dragon\" + \"Alligator's Sword\"\nRakibinin kontrol ettiği yüzü açık canavarların hepsi TOPRAK, SU veya ATEŞ ise, bu kart rakibine doğrudan saldırabilir."}
+{"id": 700000119, "desc": "Bu kart Normal Çağrılamaz veya Kapalı Konamaz. Bu kart sadece \"Orichalcos Shunoros\" efektiyle Özel Çağrılabilir. Bu kart Büyülerin, Tuzakların ve Canavar Efektlerinin efektleriyle yok edilemez veya oyundan çıkarılamaz."}
+{"id": 700000120, "desc": "Bu kart Normal Çağrılamaz veya Kapalı Konamaz. Bu kart sadece \"Orichalcos Kyutora\" efektiyle Özel Çağrılabilir. Bu kart Çağrıldığında: Elinden, Destenden veya Mezarlığından 1 \"Orichalcos Aristeros\" ve 1 \"Orichalcos Dexia\" Özel Çağır. Bu kart sahadaki her canavar için 1000 ATK kazanır. Bu kart sahadan ayrıldığında: Elinden, Destenden veya Mezarlığından 1 \"Divine \nSerpent\" Özel Çağır."}
+{"id": 700000121, "desc": "Turda bir kez, rakibinin kontrol ettiği Savunma Pozisyonundaki 1 canavarı seçip yüzü açık Saldırı Pozisyonuna çevirebilirsin."}
+{"id": 700000122, "desc": "Bu kart yok edildiğinde, onu derhal Özel Çağırabilirsin. Bu kart, kendi efektiyle Özel Çağrılma sayısı x 500 ATK kazanır. Bu kart oyundan çıkarılamaz."}
+{"id": 700000123, "desc": "Bu kart Normal Çağrılamaz veya Kapalı Konamaz. Bu kart sadece sahada yüzü açık bir \"Orichalcos\" Alan Büyüsü varken 500 Yaşam Puanı ödenerek (elinden) Özel Çağrılabilir. Savaş veya Efekt Hasarı alacağında, hasar geçersiz kılınır. Bu kart yok edilip Mezarlığa gönderildiğinde, Elinden, Destenden veya Mezarlığından 1 \"Orichalcos Shunoros\" Özel Çağır. Bu kart savaşla yok edilemez."}

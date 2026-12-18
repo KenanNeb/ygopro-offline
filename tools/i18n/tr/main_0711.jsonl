@@ -1,0 +1,40 @@
+{"id": 511001909, "desc": "Turda bir kez: Bir yazı tura atıp tahmin edebilirsin. Doğru tahmin edersen, rakibine 1000 hasar ver. Aksi halde, 1000 hasar al."}
+{"id": 511001911, "desc": "Kontrol ettiğin 1 kapalı Sürekli Büyü Kartını veya Alan Büyüsü Kartını aktifleştir."}
+{"id": 511001912, "desc": "Bu kart, sahadaki her açık Gök Gürültüsü Tipi canavar için 400 ATK kazanır."}
+{"id": 511001914, "desc": "Bu kart bir kart efektiyle yok edildiğinde: Rakibinin Mezarlığındaki 1 canavarı hedef al; rakibine onun ATK'si kadar hasar ver.\n\n(Bu kart her zaman bir \"King\" kartı olarak kabul edilir.)"}
+{"id": 511001915, "desc": "Bu kartı sahadaki 1 açık canavarı hedef alarak aktifleştir. O hedefin orijinal ATK'si yarıya iner. Sahadan ayrıldığında, bu kartı yok et."}
+{"id": 511001916, "desc": "Rakibine 600 hasar ver. Bu kartın aktifleştirilmesinden sonraki rakibinin bir sonraki turu sırasında, rakibin açık Saldırı Pozisyonunda bir canavar Normal Çağırırsa, 600 hasar alır."}
+{"id": 511001917, "desc": "Rakibinin kontrol ettiği 1 Seviye 5 veya daha yüksek canavarı ve kontrol ettiğin 1 açık Xyz Canavarını Kurban et; rakibinin kontrol ettiği 1 açık canavar, Kurban edilen canavarların sahadaki toplam ATK'si kadar ATK kazanır. O canavarın savaştığı turun Bitiş Aşaması sırasında: Onu yok et ve edersen, rakibine onun sahadaki ATK'si kadar hasar ver."}
+{"id": 511001918, "desc": "Seviye 5 veya daha düşük bir canavarla savaşta yok edilemez. Turda bir kez, Bitiş Aşaman sırasında: Bu kart 1000 DEF kazanır. Hasar hesaplamasından sonra, rakibin bir canavarı bu karta saldırırsa, bu kartın DEF'i 0 olur."}
+{"id": 511001927, "desc": "Bu kartı aktifleştirmek için 1000 LP öde. Kontrol ettiğin açık Saldırı Pozisyonundaki canavarlar, sahadaki ATK'lerinden 1000 veya daha fazla ATK'ye sahip rakip bir canavarla savaş dışında savaşla yok edilemez. (Hasar hesaplaması normal şekilde uygulanır.)"}
+{"id": 511001928, "desc": "Yalnızca bir \"Dyson\" canavarı kontrol ediyorsan aktifleştir. Rakibinin kontrol ettiği canavarlar saldıramaz."}
+{"id": 511001929, "desc": "Mezarlığındaki 1 \"Number\" canavarını hedef al; o hedefi Özel Çağır. Efektleri geçersiz kılınır."}
+{"id": 511001930, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: Saldırının hedefini kontrol ettiğin başka bir \"Chronomaly\" canavarına değiştir."}
+{"id": 511001931, "desc": "Her oyuncu Destesinden 1 Seviye 4 veya daha düşük canavar seçer ve onu rakibinin saha tarafına Özel Çağırır. Bu canavarların savaş pozisyonlarını rakibin seçer."}
+{"id": 511001933, "desc": "Bu kart Mezarlığa gönderildiğinde: Mezarlığından bu kartla aynı ada sahip diğer tüm kartları sürgün et."}
+{"id": 511001934, "desc": "Savaş hasarı aldığında: Elinden veya Destenden 1 \"Sinister Doctrine\" Büyüsünü Mezarlığa gönderebilirsin. Kontrol ettiğin bu açık kartı ve Mezarlığındaki tüm \"Sinister Doctrine\" kartlarını sürgün edebilirsin; Destenden, Seviyesi sürgün edilen \"Sinister Doctrine\" Büyülerinin sayısı x2'ye eşit veya ondan az olan ve Ekstra Destendeki bir Füzyon Canavarında listelenen 1 Füzyon Materyali Özel Çağır."}
+{"id": 511001935, "desc": "Bu kart Mezarlığa gönderildiğinde: Mezarlığından bu kartla aynı ada sahip diğer tüm kartları sürgün et."}
+{"id": 511001936, "desc": "Bu kart Mezarlığa gönderildiğinde: Mezarlığından bu kartla aynı ada sahip diğer tüm kartları sürgün et."}
+{"id": 511001937, "desc": "Bu kart Mezarlığa gönderildiğinde: Mezarlığından bu kartla aynı ada sahip diğer tüm kartları sürgün et."}
+{"id": 511001938, "desc": "Bu kart Mezarlığa gönderildiğinde: Mezarlığından bu kartla aynı ada sahip diğer tüm kartları sürgün et."}
+{"id": 511001940, "desc": "ÇEVİRME: Rakibin aşağıdaki soruyu 10 saniye içinde cevaplamak zorundadır. Ardından, bu kartı yok et. Doğru cevap verirse, 1200 hasar al. Vermezse, saldıran canavarı (varsa) yok et ve rakibine 1200 hasar ver.\n● Soru: Alternatif bir Kazanma Koşuluna neden olabilecek 3 kart say."}
+{"id": 511001953, "desc": "\"Ultimitl Bishbalkin the Ultimate Legendary God\" ile Çağrılır."}
+{"id": 511001958, "desc": "Rakibinin saldırılarının saldırı hedeflerini sen seçersin."}
+{"id": 511001959, "desc": "Rakibin canavarlara saldıramaz."}
+{"id": 511001960, "desc": "Kontrol ettiğin 1'er \"Sign Vehicle\", \"Gate Vehicle\" ve \"Signal Vehicle\" kartını Kurban et; elinden veya Destenden 1 \"Speeding Roaring Road Guardian\" Özel Çağır."}
+{"id": 511001968, "desc": "Rakibin açık bir IŞIK canavarı kontrol ediyorsa: Bu kartı Kurban edebilirsin; Destenden 2 \"Ally of Justice\" canavarını eline ekle."}
+{"id": 511001970, "desc": "Yalnızca rakibin bir canavar kontrol ediyorsa, bu kartı (elinden) Özel Çağırabilirsin.\n\n(Bu kart her zaman bir \"Sky\" kartı olarak kabul edilir.)"}
+{"id": 511001971, "desc": "Turda bir kez: Rakibinin kontrol ettiği istediğin sayıda canavarı hedef alabilirsin; bu turun sonuna kadar onların kontrolünü al, ayrıca ATK'leri 100 olur."}
+{"id": 511001972, "desc": "Bu kart Normal veya Özel Çağrılırsa: Elinden 1 \"Jutte\" canavarı Özel Çağırabilirsin."}
+{"id": 511001985, "desc": "Yok"}
+{"id": 511001987, "desc": "Bu kart rakibin bir canavarını savaşla yok ederse: Rakibinin Destesinin en üstteki kartına bak."}
+{"id": 511001990, "desc": "Bu kartı kontrol ettiğin 1 \"Battlewasp\" canavarını hedef alarak aktifleştir. Rakibin her bir veya daha fazla canavar Normal veya Özel Çağırdığında, o hedef 400 ATK kazanır. O hedef sahadan ayrılırsa, bu kartı yok et."}
+{"id": 511001991, "desc": "Bu kart yok edildiğinde: Destenden 1 \"Great Poseidon Beetle\" Özel Çağırabilirsin."}
+{"id": 511001994, "desc": "Bu kart bir Senkro Çağırması için kullanılırsa: Rakibine 500 hasar ver."}
+{"id": 511001995, "desc": "Bu kart Savunma Pozisyonundaki bir canavara saldırırsa, delici savaş hasarı ver. Savaş Aşamasının sonunda, bu kart saldırdıysa, bir sonraki Bekleme Aşamana kadar ATK'si 0 olur."}
+{"id": 511001996, "desc": "Bu kart Mezarlığındayken, elindeki tüm Zombi Tipi canavarların Seviyesini 1 düşür."}
+{"id": 511002010, "desc": "Eline bir veya daha fazla Büyü eklenirse: O Büyülerden 1 tanesini Mezarlığa gönderebilirsin ve gönderirsen, kuşanılan canavar 100 ATK kazanır."}
+{"id": 511002015, "desc": "1 \"Sky\" canavarı + 1 \"Earth\" canavarı\nTurda bir kez, Bitiş Aşaması sırasında: Sahadaki her Savaşçı Tipi canavar için rakibine 500 hasar ver."}
+{"id": 511002022, "desc": "Yok"}
+{"id": 511002025, "desc": "Turda bir kez, Hasar Adımının başında, bu kart rakibinin turu sırasında savaşırsa: Rakibin aşağıdaki soruyu cevaplamak zorundadır. Savaş Aşamasının sonunda, cevaba göre uygun efekti uygula.\n(Soru: Savaş Aşamasının sonunda benim saha tarafımda kaç açık \"Quiz\" canavarı olacak?)\n● Doğru cevap: Rakibin 1000 LP kazanır.\n● Yanlış cevap: Bu kartı Mezarlığından Özel Çağır, ayrıca ardından rakibinin kontrol ettiği 1 canavarı yok et ve edersen, bu kartın ATK/DEF'i yok edilen canavarın ATK/DEF'ine eşit olur."}
+{"id": 511002026, "desc": "Bir \"Quiz\" canavarı savaş hasarı verdiğinde: Bu kartı elinden Özel Çağırabilirsin. Başka bir \"Quiz\" canavarı kontrol ediyorsan, rakibin bu kartı bir saldırı için hedef alamaz. Turda bir kez, bir \"Quiz\" canavarı bir saldırı için hedef alındığında: Aşağıdaki sorulardan 1 tanesini seç:\n● Her iki oyuncunun elinde ve Destesinde en yüksek Seviyeli canavar hangisidir?\n● Her iki oyuncunun Ekstra Destesinde en yüksek Seviyeli canavar hangisidir?\n● Her iki oyuncunun Ekstra Destesinde en yüksek Rank'lı canavar hangisidir?\nRakibin o soruyu cevaplamak zorundadır. Ardından, cevaba göre uygun efekti uygula.\n● Doğru cevap: Sahadaki Seviyesi en yüksek olan canavarı yok et (eşitlik varsa sen seçersin) ve edersen, kontrolcüsü yok edilen canavarın ATK'si kadar hasar alır.\n● Yanlış cevap: Savaş Aşamasını bitir."}

@@ -1,0 +1,13 @@
+{"id": 810000059, "desc": "Sahədə \"Stadium of Dreams\" olduğu müddətcə bu kartın Səviyyəsi 1 artır."}
+{"id": 810000060, "desc": "İdarə etdiyin 1 üzüyuxarı canavarı hədəf al; onun döyüşdüyü istənilən canavarın effektlərini ləğv et, həmçinin o, DEF-i həmin hədəfin ATK-sından yüksək olan rəqib canavarına hücum edərsə, həmin hədəfin ATK-sını iki qat artır. Bu dəyişikliklər Son Fazayadək qüvvədə qalır."}
+{"id": 810000061, "desc": "Qəbiristanlığındakı 1 \"Offside Trap\" kartını hədəf al; onu əlinə əlavə et."}
+{"id": 810000062, "desc": "Heç bir oyunçu əlindən Qəbiristanlığa canavar göndərə bilməz."}
+{"id": 810000064, "desc": "(Bu kart heç vaxt \"Synchron\" kartı sayılmır.)\nTəchiz edilmiş canavar sahədəki, təchiz edilmiş canavarla eyni Tipə malik bütün canavarların effektlərini qazanır."}
+{"id": 810000069, "desc": "Təchiz edilmiş canavar 1000 DEF qazanır. Təchiz edilmiş canavar döyüşdə məhv ediləcəksə, bunun əvəzinə bu kartı məhv et, belə etsən, həmin döyüşdən döyüş zərəri almırsan."}
+{"id": 810000080, "desc": "Rəqibinin idarə etdiyi 1 üzüyuxarı canavarı hədəf al; bu kartı Normal Canavar kimi Xüsusi Çağırışla çağır. (Onun adı, Tipi, Atributu, Səviyyəsi, ATK və DEF-i müvafiq olaraq həmin hədəfin adı, Tipi, Atributu, orijinal ATK-sı və orijinal DEF-i olur). Həmin hədəf sahəni tərk etdikdə, bu kartı məhv et."}
+{"id": 810000084, "desc": "İdarə etdiyin Müdafiə Mövqeyindəki 1 Həşərat Tipli canavarı hədəf alaraq bu kartı aktivləşdir. O, döyüşdə məhv edilə bilməz. Onun döyüş mövqeyi dəyişdirildikdə: O, DEF-inə bərabər ATK qazanır. O, sahəni tərk etdikdə, bu kartı məhv et."}
+{"id": 810000085, "desc": "Yalnız 1 canavar idarə edirsənsə: Həmin 1 canavarı Qurban ver; Destendən 1 Səviyyə 3 canavarı əlinə əlavə et."}
+{"id": 810000091, "desc": "Gözləmə Fazan zamanı, Hücum Mövqeyindəki bu üzüyuxarı kart əvvəlki növbəndə hücum etməyibsə: o, 300 ATK qazanır. Bu kart bu yolla ATK qazandıqdan sonra hücum edərsə, Son Faza zamanı 300 ATK itirir."}
+{"id": 810000092, "desc": "1 \"Master Kyonshee\" və 1 \"Kung Fu Nyan Nyan\" kartını Qurban ver; əlindən və ya Destendən 1 \"Dragon Lady\" kartını Xüsusi Çağırışla çağır."}
+{"id": 810000093, "desc": "Adi Çağırışla çağırıla/qoyula bilməz. \"Luminous Clouds\" ilə Xüsusi Çağırışla çağırılmalıdır. Bu kartın çağırıldığı növbə başqa canavarları Xüsusi Çağırışla çağıra bilməzsən. Növbədə bir dəfə: Rəqibinin idarə etdiyi 1 Sehr/Tələ kartını hədəf ala bilərsən; onu məhv et. Bu effekti aktivləşdirdiyin növbə bu kart hücum elan edə bilməz."}
+{"id": 810000113, "desc": "Rəqibin SU Xyz Canavarını Xüsusi Çağırışla çağırdıqda: Növbənin sonunadək rəqibinin hazırda idarə etdiyi bütün üzüyuxarı kartların effektlərini ləğv et."}

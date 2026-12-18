@@ -1,0 +1,40 @@
+{"id": 511002312, "desc": "Kontrol ettiğin Peri Tipi canavarlar, kontrol ettiğin her Peri Tipi canavar için 400 ATK/DEF kazanır."}
+{"id": 511002313, "desc": "(Bu kart asla bir \"Angel\" kartı olarak kabul edilmez.)"}
+{"id": 511002314, "desc": "Yok"}
+{"id": 511002315, "desc": "Kontrol ettiğin tüm Peri Tipi canavarlar 500 ATK kazanır."}
+{"id": 511002316, "desc": "Yalnızca bir Seviye 3 veya daha düşük Peri Tipi canavara kuşan. Rakibinin kontrol ettiği canavarların tümü Savunma Pozisyonundaysa, kuşanılan canavar doğrudan saldırabilir.\n\n(Bu kart asla bir \"Angel\" kartı olarak kabul edilmez.)"}
+{"id": 511002317, "desc": "Sahadaki tüm Peri Tipi canavarlar 200 ATK kazanır."}
+{"id": 511002318, "desc": "Peri Tipi olmayan canavarlar 500 ATK kaybeder. Seviye 5 ve 6 Peri Tipi canavarlar Kurban vermeden Normal Çağrılabilir. Seviye 7 veya daha yüksek Peri Tipi canavarlar 1 Kurbanla Normal Çağrılabilir."}
+{"id": 511002320, "desc": "Şu anda kontrol ettiğin tüm Peri Tipi canavarlar, kontrol ettiğin her Peri Tipi canavar için 300 ATK kazanır."}
+{"id": 511002322, "desc": "Elinden 1 \"Valhalla, Hall of the Fallen\" kartını sahana yerleştir."}
+{"id": 511002323, "desc": "Bir Peri Tipi canavar saldırı ilan ettiğinde: Mezarlığındaki 4 Seviye 1 Peri Tipi canavarı sürgün et; herhangi bir oyuncunun Mezarlığından 1 Peri Tipi canavar Özel Çağır. Bu tur saldıramaz."}
+{"id": 511002324, "desc": "Mezarlığındaki 4 Peri Tipi canavarı sürgün et; Mezarlığından 1 Peri Tipi canavar Özel Çağır.\n\n(Bu kart asla bir \"Angel\" kartı olarak kabul edilmez.)"}
+{"id": 511002325, "desc": "Bir canavar saldırdığında: Saldırının hedefini kontrol ettiğin bir Peri Tipi canavara değiştir."}
+{"id": 511002326, "desc": "1 \"Divine Sanctuary\" kartını Mezarlığa gönder; bu tur alacağın tüm savaş hasarını yarıya indir."}
+{"id": 511002327, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: Destenden Seviyesi saldıran canavarınkine eşit olan 1 Peri Tipi canavarı Mezarlığına gönder; o canavarı yok et."}
+{"id": 511002328, "desc": "Rakibinin kontrol ettiği 1 Savunma Pozisyonundaki canavarı Saldırı Pozisyonuna çevir ve ATK'sini yarıya indir."}
+{"id": 511002329, "desc": "Rakibin bir canavarı doğrudan saldırı ilan ettiğinde: Destenden 2 Seviye 4 veya daha düşük Peri Tipi canavarı Mezarlığa gönderebilirsin; saldırıyı geçersiz kıl.\n\n(Bu kart her zaman bir \"Sky\" kartı olarak kabul edilir.)"}
+{"id": 511002330, "desc": "Yok"}
+{"id": 511002331, "desc": "Yok"}
+{"id": 511002332, "desc": "Açık bir Seviye 2 veya daha düşük canavar bir saldırı için hedef alındığında: Saldırıyı geçersiz kıl."}
+{"id": 511002333, "desc": "Hasar hesaplaması sırasında: O savaştan hiç savaş hasarı almazsın."}
+{"id": 511002334, "desc": "Bir canavar saldırı ilan ettiğinde: Saldırıyı geçersiz kıl ve kılarsan, o canavar bu kartın aktifleştirilmesinden sonraki 3. turun sonuna kadar saldıramaz veya savaş pozisyonunu değiştiremez."}
+{"id": 511002336, "desc": "\"Division (Manga)\" efektiyle Çağrılır."}
+{"id": 511002337, "desc": "Kontrol ettiğin Makine Tipi canavarlar 300 ATK kazanır."}
+{"id": 511002338, "desc": "Bir Makine Tipi canavar kontrol ederken rakibin bir canavarı saldırı ilan ettiğinde: O saldırıyı geçersiz kıl ve kılarsan, saldıran canavar 500 ATK kaybeder."}
+{"id": 511002339, "desc": "Turda bir kez, bu kart savaşla yok edilemez."}
+{"id": 511002340, "desc": "Bu kartın dahil olduğu bir savaş hasarı alırsan: Rakibinin kontrol ettiği canavarlar aldığın hasar kadar ATK/DEF kaybeder."}
+{"id": 511002341, "desc": "(Bu kart asla bir \"Papillon\" kartı olarak kabul edilmez.)"}
+{"id": 511002342, "desc": "2 \"Papillon\" canavarını Kurban ederek bu kartı (elinden) Özel Çağırabilirsin.\n\n(Bu kart her zaman bir \"Pixie\" kartı olarak kabul edilir ve asla bir \"Fairy\" kartı değildir.)"}
+{"id": 511002343, "desc": "1 açık canavarı hedef al; her Savaş Aşaması sırasında iki kez saldırabilir."}
+{"id": 511002344, "desc": "Bir canavar saldırdığında: 500 ATK kaybeder."}
+{"id": 511002345, "desc": "Bir Böcek Tipi canavar saldırıya uğradığında ve savaşla yok edilecekken: Bunun yerine 500 ATK kaybeder."}
+{"id": 511002346, "desc": "Yok"}
+{"id": 511002347, "desc": "Rakibin bir canavarı saldırı ilan ettiğinde: LP'ni yarıya indir, ayrıca rakibinin kontrol ettiği tüm canavarları yok et."}
+{"id": 511002348, "desc": "LP'ni yarıya indir, ayrıca rakibinin kontrol ettiği 1 canavarı yok et, ardından rakibine o canavarın ATK'sinin yarısı kadar hasar ver."}
+{"id": 511002349, "desc": "Kontrol ettiğin tüm canavarları yok et."}
+{"id": 511002354, "desc": "Rakibinin kontrol ettiği 1 açık canavar, 300 x kontrol ettiğin açık \"Elemental HERO\" canavarlarının sayısı kadar ATK veya DEF kaybeder."}
+{"id": 511002355, "desc": "Mezarlığından 2 canavarı sürgün et; bu tur hiç hasar almazsın."}
+{"id": 511002356, "desc": "Yalnızca bir Savaşçı Tipi canavara kuşan. 300 ATK kazanır. Kuşanılan canavar \"Elemental HERO Voltic\" ise, bunun yerine 1000 ATK kazanır."}
+{"id": 511002357, "desc": "Bir \"Elemental HERO\" canavarı bir saldırı için hedef alındığında: O saldırıyı geçersiz kıl ve rakibine Mezarlığındaki \"Elemental HERO\" canavarlarının sayısı x500 kadar hasar ver."}
+{"id": 511002360, "desc": "Mezarlığından 2 ATEŞ canavarını sürgün et; Ekstra Destenden 1 ATEŞ \"Elemental HERO\" Füzyon Canavarı Özel Çağır."}

@@ -1,0 +1,40 @@
+{"id": 150000092, "desc": "Sahadaki 1 açık canavarı hedef al; bu turun sonuna kadar 500 ATK kazanır ve bir Savunma Pozisyonundaki canavara saldırırsa, rakibine delici savaş hasarı ver."}
+{"id": 150000094, "desc": "Bu kartı yalnızca saha tarafında veya elinde bir \"Haunted Legend Pair Card 2\" varken aktifleştirebilirsin. Sahadaki 1 açık canavarı hedef al; 200 ATK kazanır."}
+{"id": 150000095, "desc": "Bu kartı yalnızca saha tarafında veya elinde bir \"Haunted Legend Pair Card 1\" varken aktifleştirebilirsin. Sahadaki 1 açık canavarı hedef al; 200 ATK kazanır."}
+{"id": 150000096, "desc": "Rakibine 1000 hasar ver."}
+{"id": 150000097, "desc": "Rakibine 100 hasar ver."}
+{"id": 150000098, "desc": "Sahadaki 1 açık canavarı hedef al; 1000 ATK kazanır."}
+{"id": 150000099, "desc": "Bir kartı(ları) yok edecek bir canavar efekti aktifleştirildiğinde: Bunun yerine kart(lar) o efektle yok edilmez."}
+{"id": 150000100, "desc": "Bu kart yok edildiğinde: 1 kart çek."}
+{"id": 150000101, "desc": "Sana hasar verecek bir Aksiyon Kartı aktifleştirildiğinde: O efektten hasar almazsın, ayrıca rakibine alacağın hasar miktarı kadar hasar ver."}
+{"id": 150000102, "desc": "Rakibinin kontrol ettiği Kapalı Konmuş Büyü/Tuzak Kartları bu tur aktifleştirilemez."}
+{"id": 150000103, "desc": "Mezarlığındaki, bu tur aktifleştirilip oraya gönderilmiş 1 Tuzak Kartını hedef al; o hedefi Kapalı Koy. Bu tur aktifleştirilebilir."}
+{"id": 150000104, "desc": "Sahadaki 1 canavarı hedef al; bu tur her Savaş Aşaması sırasında ikinci bir saldırı yapabilir."}
+{"id": 150000105, "desc": "Rakibinin 2 Aksiyon Kartını al."}
+{"id": 150000106, "desc": "Rakibinin tüm Aksiyon Kartlarını yok et ve bunu yaparsan, rakibine 300 hasar ver."}
+{"id": 150000107, "desc": "Sahadaki ATK'sı 2500 veya daha fazla olan 1 canavarı hedef al; onu sürgün et."}
+{"id": 150000108, "desc": "Rakibine, bu tur kullanılan diğer Aksiyon Kartlarının sayısı x 500 kadar hasar ver."}
+{"id": 150000109, "desc": "Sana hasar verecek bir Aksiyon Kartı aktifleştirildiğinde: O efektten hasar almazsın."}
+{"id": 150000110, "desc": "Sana hasar verecek bir Aksiyon Kartı aktifleştirildiğinde: O efektten hasar almazsın, ayrıca rakibine alacağın hasar miktarının iki katı kadar hasar ver."}
+{"id": 150000111, "desc": "Bir Tuzak Kartı aktifleştirildiğinde: Aktivasyonu geçersiz kıl ve bunu yaparsan, o kartı Desteye karıştır."}
+{"id": 151000000, "desc": "Tüm Aksiyon Sahası temel işlevleri\n- Düellonun başında, bu kartı her iki oyuncunun saha tarafında aktifleştir.\n- Bu kart, bir Saha Büyüsü aktifleştirmek dışında sahadan ayrılamaz. Bu kart sahadan ayrılacaksa, bunun yerine onu Düellodan çıkar.\n- Saha Bölgesinde hiç Saha Büyüsü yoksa, bu kartı Düello dışından Saha Bölgesine yerleştir.\n- Herhangi bir oyuncunun turu sırasında, elinden Aksiyon Kartları aktifleştirebilirsin.\n- Bu Düellonun geri kalanında, Saha Bölgesindeki bir Saha Büyüsü(leri) bu efekti kazanır.\n● Elinde hiç Aksiyon Kartı yoksa (Hızlı Efekt): Bu efekti aktifleştirebilirsin; rakibinin de elinde hiç Aksiyon Kartı yoksa, seninle taş-kağıt-makas oynayabilir. Düello dışından rastgele 1 Aksiyon Kartını kazanan oyuncunun eline ekle. Ayrıca, bundan sonra, her iki oyuncu da yazı tura atar. Bir oyuncunun sonucu yazı ise, bu turun geri kalanında bu efekti aktifleştiremez. Rakibin seninle taş-kağıt-makas oynamadıysa, yazı tura at. Sonuç tura ise, Düello dışından rastgele 1 Aksiyon Kartını eline ekle. Ayrıca, bundan sonra, yazı tura at. Sonuç yazı ise, bu turun geri kalanında bu efekti aktifleştiremezsin."}
+{"id": 151000002, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000004, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000006, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000008, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000009, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000011, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000012, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000013, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000014, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000017, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000023, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000032, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000034, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000035, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000036, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000037, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000038, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000039, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000042, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}
+{"id": 151000045, "desc": "Aksiyon Kartlarını kullanabilirsin, ancak elinde yalnızca 1 Aksiyon Kartı bulundurabilirsin."}

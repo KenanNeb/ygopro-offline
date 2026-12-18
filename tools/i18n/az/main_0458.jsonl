@@ -1,0 +1,40 @@
+{"id": 700000084, "desc": "Sadəcə bir balaca olmaqdan çox uzaq olan bu əjdaha hələ üzə çıxmamış güclə doludur."}
+{"id": 700000085, "desc": "Çılpaq əlləri ilə döyüşən döyüşçü."}
+{"id": 700000086, "desc": "Qılınc işində həvəskar olan bu pəri döyüşçü öz sirli güclərinə arxalanır."}
+{"id": 700000087, "desc": "Bu kartı Qurbanlı Çağırışla çağırmaq üçün 3 canavarı Qurban verə bilərsən. Belə etsən, rəqibinin idarə etdiyi bütün canavarları məhv et."}
+{"id": 700000088, "desc": "1 canavarı Qurban vermədikcə bu kart hücum elan edə bilməz. Bu kart sahədəki hər Həşərat Tipli canavar üçün 200 ATK qazanır. Son Faza zamanı, bu kart bu növbə döyüşdə rəqibin canavarını məhv edibsə: 1 \"Insect Monster Token\" (Həşərat Tipli/TORPAQ/Səviyyə 1/ATK 100/DEF 100) Hücum Mövqeyində Xüsusi Çağırışla çağır."}
+{"id": 700000089, "desc": "\"Insect Queen\" effekti ilə Xüsusi Çağırışla çağırılır"}
+{"id": 700000090, "desc": "Sahədə \"Umi\" olduğu müddətcə bu kart Sehr effektlərindən təsirlənmir və hücum üçün hədəf alına bilməz, lakin bu, rəqibinin sənə birbaşa hücum etməsinə mane olmur."}
+{"id": 700000091, "desc": "Bu kart idarə etdiyin hər \"Lava Battleguard\" üçün 500 ATK qazanır."}
+{"id": 700000092, "desc": "Bu kart idarə etdiyin hər \"Swamp Battleguard\" üçün 500 ATK qazanır."}
+{"id": 700000093, "desc": "Bu kart hücum edərsə, Döyüş Fazasının sonunda Müdafiə Mövqeyinə keçirilir və növbəti növbənin Son Fazasınadək döyüş mövqeyi dəyişdirilə bilməz."}
+{"id": 700000094, "desc": "1 canavarı Qurban vermədikcə bu kart hücum edə bilməz."}
+{"id": 700000095, "desc": "Bu karta Təchizat Kart(lar)ı təchiz edildikdə: Təchizat Kart(lar)ını məhv et."}
+{"id": 700000096, "desc": "Döyüş Fazan zamanı bu kart döyüşdə məhv edilə bilməz, həmçinin bu kartın iştirak etdiyi hücumlardan döyüş zərəri almırsan. Bu kart canavara hücum edərsə, zərər hesablanmasından sonra: Həmin hücum hədəfi Son Fazayadək 500 ATK itirir."}
+{"id": 700000097, "desc": "Növbədə bir dəfə, Son Fazan zamanı: Bu kartın döyüş mövqeyini dəyişə bilərsən."}
+{"id": 700000098, "desc": "Növbədə bir dəfə: Sikkə atıb nəticəni təxmin edə bilərsən. Düz təxmin etsən, rəqibinin idarə etdiyi bütün canavarları məhv et. Səhv təxmin etsən, idarə etdiyin bütün canavarları məhv et, belə etsən, məhv edilmiş həmin canavarların sahədə malik olduğu ümumi ATK-nın yarısı qədər zərər alırsan."}
+{"id": 700000099, "desc": "Bu kart çağırıldıqda: Rəqibinin idarə etdiyi 1 üzüyuxarı canavarı hədəf al; bu kartın ATK və DEF-i həmin canavarın orijinal ATK və DEF-inə bərabər olur."}
+{"id": 700000100, "desc": "Rəqibinin idarə etdiyi bütün Sehr və Tələ Kartlarını məhv et."}
+{"id": 700000101, "desc": "2 kart at, sonra Qəbiristanlığındakı 1 Sehr Kartını hədəf al; onu əlinə əlavə et."}
+{"id": 700000102, "desc": "Tələ Kartları və onların sahədəki effektləri aktivləşdirilə bilməz. Sahədəki bütün Tələ Kartı effektlərini ləğv et."}
+{"id": 700000103, "desc": "Sahədəki bütün Sehr və Tələ Kartlarını ələ qaytar."}
+{"id": 700000104, "desc": "Hazırda sahədə olan bütün üzüyuxarı canavarların orijinal ATK və DEF-ini Son Fazayadək dəyişdir."}
+{"id": 700000105, "desc": "Destendən 1 canavarı Qəbiristanlığa göndər."}
+{"id": 700000106, "desc": "4 \"Sheep Tokens\" (Heyvan Tipli/TORPAQ/Səviyyə 1/ATK 0/DEF 0) Müdafiə Mövqeyində Xüsusi Çağırışla çağır. Bu Tokenlər Qurbanlı Çağırış üçün Qurban verilə bilməz. Bu kartı aktivləşdirdiyin növbə başqa canavar çağıra bilməzsən (lakin qoya bilərsən)."}
+{"id": 700000107, "desc": "\"Scapegoat\" effekti ilə (Xüsusi Çağırışla) çağırılır."}
+{"id": 700000108, "desc": "\"Scapegoat\" effekti ilə (Xüsusi Çağırışla) çağırılır."}
+{"id": 700000109, "desc": "\"Scapegoat\" effekti ilə (Xüsusi Çağırışla) çağırılır."}
+{"id": 700000110, "desc": "\"Scapegoat\" effekti ilə (Xüsusi Çağırışla) çağırılır."}
+{"id": 700000111, "desc": "Bu kart yalnız rəqibinin Zərər Mərhələsi zamanı aktivləşdirilə bilər. Bu növbə 2000 və ya daha çox xal Döyüş Zərəri alacaqsansa, zərər Həyat Xalından çıxılmazdan əvvəl Həyat Xalını 4000 xal artır."}
+{"id": 700000112, "desc": "Rəqibin ATK-sı 1500 və ya daha çox olan canavar(lar) çağırdıqda: ATK-sı 1500 və ya daha çox olan həmin canavar(lar)ı məhv et, belə etsən, onu Qəbiristanlığa göndərmək əvəzinə sürgün et."}
+{"id": 700000113, "desc": "Bu effektlərdən 1-ni və ya hər ikisini (eyni vaxtda) aktivləşdir.\n● Rəqibin canavarı hücum elan etdikdə: Hücum edən canavarı hədəf al; həmin hədəfi Müdafiə Mövqeyinə keçir.\n● İdarə etdiyin 1 üzüyuxarı canavarı hədəf al; bu kartı həmin hədəfə təchiz et. O, 500 ATK qazanır."}
+{"id": 700000114, "desc": "Rəqibin canavarı hücum elan etdikdə: Sikkə at və nəticəni təxmin et. Düz təxmin etsən, hücum edən canavarın ATK-sı Döyüş Fazasının sonunadək 0 olur. Hər Gözləmə Fazan zamanı 500 Həyat Xalı ödə və ya bu kartı məhv et."}
+{"id": 700000115, "desc": "Altıüzlü zər at. Rəqibinin hazırda idarə etdiyi bütün canavarlar Son Fazayadək nəticə x 100 qədər ATK və DEF itirir."}
+{"id": 700000116, "desc": "\"Time Wizard\" + \"Baby Dragon\""}
+{"id": 700000117, "desc": "\"Flame Manipulator\" + \"Masaki the Legendary Swordsman\""}
+{"id": 700000118, "desc": "\"Baby Dragon\" + \"Alligator's Sword\"\nRəqibinin idarə etdiyi yeganə üzüyuxarı canavarlar TORPAQ, SU və ya ALOV canavarlarıdırsa, bu kart rəqibinə birbaşa hücum edə bilər."}
+{"id": 700000119, "desc": " Bu kart Adi Çağırışla çağırıla və ya qoyula bilməz. Bu kart yalnız \"Orichalcos Shunoros\" effekti ilə Xüsusi Çağırışla çağırıla bilər. Bu kart Sehrlərin, Tələlərin və Canavar Effektlərinin effektləri ilə məhv edilə və ya oyundan çıxarıla bilməz."}
+{"id": 700000120, "desc": "Bu kart Adi Çağırışla çağırıla və ya qoyula bilməz. Bu kart yalnız \"Orichalcos Kyutora\" effekti ilə Xüsusi Çağırışla çağırıla bilər. Bu kart çağırıldıqda: Əlindən, Destendən və ya Qəbiristanlığından 1 \"Orichalcos Aristeros\" və 1 \"Orichalcos Dexia\" kartını Xüsusi Çağırışla çağır. Bu kart sahədəki hər canavar üçün 1000 ATK qazanır. Bu kart sahəni tərk etdikdə: Əlindən, Destendən və ya Qəbiristanlığından 1 \"Divine \nSerpent\" kartını Xüsusi Çağırışla çağır."}
+{"id": 700000121, "desc": "Növbədə bir dəfə rəqibinin idarə etdiyi Müdafiə Mövqeyindəki 1 canavarı seçib onu üzüyuxarı Hücum Mövqeyinə keçirə bilərsən."}
+{"id": 700000122, "desc": "Bu kart məhv edildikdə onu dərhal Xüsusi Çağırışla çağıra bilərsən. Bu kart öz effekti ilə Xüsusi Çağırışla çağırıldığı dəfələrin sayı x 500 ATK qazanır. Bu kart oyundan çıxarıla bilməz."}
+{"id": 700000123, "desc": "Bu kart Adi Çağırışla çağırıla və ya qoyula bilməz. Bu kart yalnız sahədə üzüyuxarı \"Orichalcos\" Sahə Sehri olduğu müddətdə 500 Həyat Xalı ödəməklə (əlindən) Xüsusi Çağırışla çağırıla bilər. Döyüş və ya Effekt Zərəri alacaqsansa, zərər ləğv edilir. Bu kart məhv edilib Qəbiristanlığa göndərildikdə, Əlindən, Destendən və ya Qəbiristanlığından 1 \"Orichalcos Shunoros\" kartını Xüsusi Çağırışla çağır. Bu kart döyüşdə məhv edilə bilməz."}
