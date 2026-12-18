@@ -3,6 +3,7 @@
 
 #include "config.h"
 #include "character_view.h"
+#include "companion_view.h"
 #include "player_rank.h"
 #include "server_list.h"
 #include "mysignal.h"
@@ -78,6 +79,9 @@ struct Config {
 	uint8_t character{ 0 };	// 0 = none, 1 = Kai Valen, 2 = Nyra Vex, 3 = my own avatar
 	AvatarParts avatar;	// the look from the character editor ("avatar = o,h,f,e,g,x,d,s")
 	int border{ -1 };	// profile frame: textures/borders/<n>.png, -1 = none
+	uint32_t companion{ COMPANION_DEFAULT_CODE };	// the card shown on a stand beside the field, 0 = none
+	int companion_style{ 0 };	// the stand: textures/companion/pedestal_<n>.png
+	bool show_companions{ true };	// draw the duelists' companions in duels
 	char textfont[256]{};
 	char numfont[256]{};
 	char language[8]{ "en" };	// en, az, tr, ru: card texts from locales/<language>/cards.cdb
@@ -398,6 +402,31 @@ public:
 	void CloseAvatarEditor(bool save);
 	bool OnAvatarEditorEvent(const irr::SEvent& event);
 	void DrawAvatarPortraits();
+	//companion monster beside the field (main menu > Companion)
+	CompanionView companionView;
+	// the companions shown beside the field (0 = bottom/me, 1 = top/opponent): card code (0 = none) and stand
+	uint32_t companion_shown[2]{};
+	int companion_style_shown[2]{};
+	irr::gui::IGUIButton* btnCompanion{};
+	irr::gui::IGUIWindow* wCompanion{};
+	irr::gui::IGUIEditBox* ebCompanionSearch{};
+	irr::gui::IGUIListBox* lstCompanion{};
+	irr::gui::IGUIStaticText* stCompanionName{};
+	irr::gui::IGUIStaticText* stCompanionFound{};
+	irr::gui::IGUIButton* btnCompanionStyle[COMPANION_STYLE_COUNT]{};
+	irr::gui::IGUICheckBox* chkCompanionShow{};
+	std::vector<uint32_t> companionResults;
+	uint32_t companionEditing{};
+	int companionStyleEditing{};
+	void InitCompanionEditor();
+	void ShowCompanionEditor();
+	void SearchCompanions();
+	void RefreshCompanionEditor();
+	void CloseCompanionEditor(bool save);
+	bool OnCompanionEditorEvent(const irr::SEvent& event);
+	// sets companion_shown for both sides and asks the view for the pictures
+	void ShowCompanions(uint32_t mine, int mine_style, uint32_t opponent, int opponent_style);
+	void DrawCompanions();
 	PlayerStats playerStats;
 	int MyRank() const { return RankFromWins(playerStats.wins); }
 	// counts a finished duel (result: 0 win, 1 loss, 2 draw) and saves it
@@ -1056,4 +1085,14 @@ extern Game* mainGame;
 #define BUTTON_AVATAR_RANDOM		450
 #define BUTTON_AVATAR_SAVE			451
 #define BUTTON_AVATAR_CANCEL		452
+//companion monster
+#define BUTTON_COMPANION			455
+#define EDITBOX_COMPANION_SEARCH	456
+#define BUTTON_COMPANION_SEARCH		457
+#define LISTBOX_COMPANION			458
+#define BUTTON_COMPANION_NONE		459
+#define BUTTON_COMPANION_STYLE		460	// 460..462, one per stand
+#define CHECKBOX_COMPANION_SHOW		465
+#define BUTTON_COMPANION_SAVE		466
+#define BUTTON_COMPANION_CANCEL		467
 #endif // GAME_H

@@ -146,3 +146,47 @@ def test_late_joiner_gets_avatar(server, clients):
     guest = clients(server)
     join(guest, "Guest")
     assert look(guest.recv_until(STOC_CHARACTER)) == (0, 0, 0, 0x11111111)
+
+
+def companion(packet):
+    # STOC_Character: pos, id, border, avatar, then the companion monster's card code and its stand
+    assert len(packet.data) >= 13
+    code, style = struct.unpack("<IB", packet.data[8:13])
+    return code, style
+
+
+def test_companion_relayed(server, clients):
+    host = clients(server)
+    join(host, "Host")
+    guest = clients(server)
+    join(guest, "Guest")
+    host.send(CTOS_CHARACTER, bytes([1]) + struct.pack("<HIIB", 0, AVATAR_NONE, 89631139, 2))
+    assert companion(guest.recv_until(STOC_CHARACTER)) == (89631139, 2)
+
+
+def test_unknown_stand_is_relayed_as_first(server, clients):
+    host = clients(server)
+    join(host, "Host")
+    guest = clients(server)
+    join(guest, "Guest")
+    host.send(CTOS_CHARACTER, bytes([1]) + struct.pack("<HIIB", 0, AVATAR_NONE, 40640057, 7))
+    assert companion(guest.recv_until(STOC_CHARACTER)) == (40640057, 0)
+
+
+def test_older_client_without_companion_relays_none(server, clients):
+    host = clients(server)
+    join(host, "Host")
+    guest = clients(server)
+    join(guest, "Guest")
+    host.send(CTOS_CHARACTER, bytes([3]) + struct.pack("<HI", 2, 0x45441403))
+    assert companion(guest.recv_until(STOC_CHARACTER)) == (0, 0)
+
+
+def test_late_joiner_gets_companion(server, clients):
+    host = clients(server)
+    join(host, "Host")
+    host.send(CTOS_CHARACTER, bytes([0]) + struct.pack("<HIIB", 0, AVATAR_NONE, 46986414, 1))
+    time.sleep(0.2)
+    guest = clients(server)
+    join(guest, "Guest")
+    assert companion(guest.recv_until(STOC_CHARACTER)) == (46986414, 1)

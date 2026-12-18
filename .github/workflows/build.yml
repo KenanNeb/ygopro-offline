@@ -305,6 +305,11 @@ jobs:
         g++ -std=c++14 -Wall -I gframe -o tools/tests/websocket_test tools/tests/websocket_test.cpp gframe/websocket.cpp
         tools/tests/websocket_test
 
+    - name: Companion monster data test
+      run: |
+        g++ -std=c++14 -Wall -I gframe -o tools/tests/companion_test tools/tests/companion_test.cpp gframe/companion_data.cpp
+        tools/tests/companion_test
+
     - name: LAN protocol tests
       run: python -m pytest tools/tests -v
 

@@ -584,7 +584,15 @@ void NetServer::HandleCTOSPacket(DuelPlayer* dp, unsigned char* data, size_t len
 		uint32_t avatar = AVATAR_NONE;
 		if(len >= 1 + sizeof(uint8_t) + sizeof(uint16_t) + sizeof(uint32_t))
 			avatar = BufferIO::Read<uint32_t>(pdata);
-		dp->game->SetCharacter(dp, id, border, avatar);
+		STOC_Character info;
+		info.id = id;
+		info.border = border;
+		info.avatar = avatar;
+		if(len >= 1 + sizeof(uint8_t) + sizeof(uint16_t) + sizeof(uint32_t) + sizeof(uint32_t) + sizeof(uint8_t)) {
+			info.companion = BufferIO::Read<uint32_t>(pdata);
+			info.companion_style = BufferIO::Read<uint8_t>(pdata);
+		}
+		dp->game->SetCharacter(dp, info);
 		break;
 	}
 	case CTOS_HS_START: {
