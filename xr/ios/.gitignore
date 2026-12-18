@@ -1,0 +1,5 @@
+# Written by `npm run ios`: the web build copy and the generated Xcode project.
+/web/
+/YGOProXR.xcodeproj/
+/YGOProXR/Info.plist
+/build/

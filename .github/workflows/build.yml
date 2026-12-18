@@ -300,6 +300,11 @@ jobs:
         g++ -std=c++14 -Wall -I gframe -o tools/tests/avatar_test tools/tests/avatar_test.cpp gframe/avatar.cpp
         tools/tests/avatar_test
 
+    - name: WebSocket frame test
+      run: |
+        g++ -std=c++14 -Wall -I gframe -o tools/tests/websocket_test tools/tests/websocket_test.cpp gframe/websocket.cpp
+        tools/tests/websocket_test
+
     - name: Companion monster data test
       run: |
         g++ -std=c++14 -Wall -I gframe -o tools/tests/companion_test tools/tests/companion_test.cpp gframe/companion_data.cpp
@@ -307,6 +312,25 @@ jobs:
 
     - name: LAN protocol tests
       run: python -m pytest tools/tests -v
+
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+
+    - name: Online duel test (two browser players on the server)
+      env:
+        YGOPRO_SERVER: bin/release/ygopro_server
+        YGOPRO_E2E_REQUIRED: 1
+      run: |
+        python3 -c "
+        import json, sqlite3
+        db = sqlite3.connect('cards.cdb')
+        codes = [r[0] for r in db.execute('SELECT id FROM datas WHERE type=17 AND alias=0 AND id<100000000 AND (ot & 3)=3 ORDER BY id LIMIT 14')]
+        json.dump((codes * 3)[:40], open('$RUNNER_TEMP/deck.json', 'w'))
+        "
+        YGOPRO_TEST_DECK=$RUNNER_TEMP/deck.json node --test xr/test/online.e2e.test.js
+        (cd xr && python3 tools/export_data.py)
+        YGOPRO_TEST_DECK=xr/public/data/game.json YGOPRO_SERVER_ARGS="--no-check-deck --lp 8000" node --test xr/test/online.e2e.test.js
 
     - name: Official Clown Crew cards in a duel
       run: |

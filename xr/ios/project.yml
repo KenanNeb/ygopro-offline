@@ -1,0 +1,57 @@
+# XcodeGen project for the iPhone app. `npm run ios` in xr/ builds the web version, copies it to
+# ios/web and writes YGOProXR.xcodeproj from this file (needs XcodeGen: brew install xcodegen).
+name: YGOProXR
+options:
+  bundleIdPrefix: local.ygopro
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  YGOProXR:
+    type: application
+    platform: iOS
+    sources:
+      - path: YGOProXR
+      - path: web
+        type: folder
+        buildPhase: resources
+    info:
+      path: YGOProXR/Info.plist
+      properties:
+        CFBundleDisplayName: YGOPro XR
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSCameraUsageDescription: The camera shows your real table so the duel field can be placed on it.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.ygopro.xr
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+  YGOProXRTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: YGOProXRTests
+    dependencies:
+      - target: YGOProXR
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  YGOProXR:
+    build:
+      targets:
+        YGOProXR: all
+        YGOProXRTests: [test]
+    test:
+      targets:
+        - YGOProXRTests

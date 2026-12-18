@@ -1,0 +1,146 @@
+name: XR prototype
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+on:
+  push:
+    paths:
+      - 'xr/**'
+      - 'textures/avatar/**'
+      - 'ocgcore/**'
+      - '.github/workflows/xr.yml'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'xr/**'
+      - 'textures/avatar/**'
+      - 'ocgcore/**'
+      - '.github/workflows/xr.yml'
+  workflow_dispatch:
+
+jobs:
+  build-xr:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: xr
+
+    steps:
+    - uses: actions/checkout@v6
+
+    - name: Download lua
+      id: lua
+      uses: mercury233/action-cache-download-file@42a33307a0e00b163efaf26f29149a62d7bbd37d
+      with:
+        url: https://www.lua.org/ftp/lua-5.4.8.tar.gz
+        sha256: 4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae
+
+    - name: Extract lua
+      working-directory: .
+      run: tar xf ${{ steps.lua.outputs.filepath }}
+
+    - name: Install Emscripten
+      working-directory: ${{ runner.temp }}
+      run: |
+        git clone --depth 1 https://github.com/emscripten-core/emsdk.git
+        ./emsdk/emsdk install 3.1.74
+        ./emsdk/emsdk activate 3.1.74
+
+    - name: Build the rules engine to WebAssembly
+      run: |
+        source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+        bash core/build.sh ../lua-5.4.8/src
+
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+        cache-dependency-path: xr/package-lock.json
+
+    - name: Install
+      run: npm ci
+
+    - name: Export card data and scripts
+      run: npm run data
+
+    - name: Test
+      env:
+        XR_REQUIRE_CORE: '1'
+      run: npm test
+
+    - name: Build
+      run: npm run build
+
+    - name: Check the offline package
+      run: |
+        test -f dist/sw.js
+        test -f dist/manifest.webmanifest
+        for f in core/ocgcore.mjs core/ocgcore.wasm data/game.json data/core.json index.html icons/icon-512.png; do
+          grep -q "\"$f\"" dist/sw.js || { echo "sw.js does not keep $f"; exit 1; }
+        done
+
+    - name: Upload
+      uses: actions/upload-artifact@v6
+      with:
+        name: ygopro-xr
+        path: xr/dist/
+        retention-days: 7
+
+  ios:
+    # The iPhone app: builds it on a Mac and runs its tests in the iPhone simulator, including
+    # one that opens the duel page in WebKit and waits for the rules engine to deal the cards.
+    needs: build-xr
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: xr/ios
+
+    steps:
+    - uses: actions/checkout@v6
+
+    - name: Get the web build
+      uses: actions/download-artifact@v7
+      with:
+        name: ygopro-xr
+        path: xr/ios/web
+
+    - name: Write the Xcode project
+      run: |
+        rm -f web/sw.js
+        test -f web/core/ocgcore.wasm
+        brew install xcodegen
+        xcodegen generate
+
+    - name: Pick an iPhone simulator
+      id: sim
+      run: |
+        id=$(xcrun simctl list devices available -j | python3 -c "
+        import json, sys
+        d = json.load(sys.stdin)['devices']
+        ios = sorted((k for k in d if 'iOS' in k), key=lambda k: [int(x) for x in k.split('iOS-')[1].split('-')])
+        for k in reversed(ios):
+            for dev in d[k]:
+                if dev['name'].startswith('iPhone'):
+                    print(dev['udid']); sys.exit()
+        ")
+        test -n "$id"
+        echo "id=$id" >> "$GITHUB_OUTPUT"
+
+    - name: Build and test
+      run: |
+        set -o pipefail
+        xcodebuild test -project YGOProXR.xcodeproj -scheme YGOProXR \
+          -destination "id=${{ steps.sim.outputs.id }}" \
+          CODE_SIGNING_ALLOWED=NO | tail -n 200
+
+    - name: Build for a real iPhone (unsigned)
+      run: |
+        set -o pipefail
+        xcodebuild build -project YGOProXR.xcodeproj -scheme YGOProXR \
+          -destination 'generic/platform=iOS' \
+          CODE_SIGNING_ALLOWED=NO | tail -n 50

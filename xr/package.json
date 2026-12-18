@@ -1,0 +1,23 @@
+{
+  "name": "ygopro-xr",
+  "private": true,
+  "version": "0.1.0",
+  "description": "VR and phone AR front end for the offline duel game (prototype)",
+  "type": "module",
+  "scripts": {
+    "data": "python3 tools/export_data.py",
+    "dev": "npm run data && vite",
+    "dev:phone": "npm run data && vite --host --mode phone",
+    "build": "npm run data && vite build",
+    "test": "node --test test/*.test.js",
+    "preview:phone": "vite preview --host --mode phone",
+    "ios": "npm run build && sh tools/ios.sh"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "1.2.0",
+    "vite": "6.0.3"
+  }
+}

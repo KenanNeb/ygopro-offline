@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>YGOPro XR</title>
+  <meta name="theme-color" content="#0d0f14">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <div id="hud">
+    <div id="status"></div>
+    <div id="message" hidden></div>
+    <div id="info" hidden></div>
+    <div id="prompt" hidden></div>
+    <div id="buttons"></div>
+    <div id="start">
+      <button id="enter-vr" class="big" hidden></button>
+      <button id="enter-ar" class="big" hidden></button>
+      <div id="no-xr" hidden></div>
+      <form id="online" hidden>
+        <h2></h2>
+        <label> <input name="server" autocomplete="off" spellcheck="false" required></label>
+        <label> <input name="name" maxlength="19" autocomplete="nickname"></label>
+        <label> <select name="deck"></select></label>
+        <input name="ydk" type="file" accept=".ydk,text/plain" hidden>
+        <label> <input name="password" maxlength="19" autocomplete="off"></label>
+        <button type="submit" class="big"></button>
+      </form>
+    </div>
+    <div id="offline" hidden><span></span><button id="offline-action" hidden></button><button id="install" hidden></button></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

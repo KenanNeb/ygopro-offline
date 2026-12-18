@@ -4,10 +4,13 @@
 #include "tag_duel.h"
 #include "deck_manager.h"
 #include "mysocket.h"
+#include "websocket.h"
 #include <thread>
 #include <atomic>
 #include <set>
 #include <unordered_map>
+#include <unordered_set>
+#include <vector>
 #include <event2/event.h>
 #include <event2/listener.h>
 #include <event2/bufferevent.h>
@@ -27,7 +30,24 @@ namespace{
 	std::atomic<bool> server_running{ false };
 	std::set<bufferevent*> closing_bevs{};
 
+	// Browser players connect with WebSocket on the same port (see websocket.h). raw holds bytes
+	// not yet read as frames (or as the HTTP request before the upgrade), stream the unwrapped
+	// packet bytes not yet read as packets.
+	struct WsConnection {
+		bool open = false;
+		std::vector<unsigned char> raw;
+		std::vector<unsigned char> stream;
+	};
+	std::unordered_map<bufferevent*, WsConnection> ws_conns{};
+	std::unordered_set<bufferevent*> plain_conns{};
+
+	void ForgetConnection(bufferevent* bev) {
+		ws_conns.erase(bev);
+		plain_conns.erase(bev);
+	}
+
 	void FinishClosing(bufferevent* bev) {
+		ForgetConnection(bev);
 		closing_bevs.erase(bev);
 		bufferevent_free(bev);
 	}
@@ -50,6 +70,15 @@ size_t NetServer::last_sent{};
 bufferevent* NetServer::disconnecting_bev = nullptr;
 
 int NetServer::WriteBufferEvent(bufferevent* bufev, const void* data, size_t size) {
+	auto it = ws_conns.find(bufev);
+	if(it != ws_conns.end()) {
+		if(!it->second.open)
+			return -1;
+		unsigned char head[10];
+		size_t hlen = websocket::FrameHeader(size, websocket::OP_BINARY, head);
+		if(bufferevent_write(bufev, head, hlen) != 0)
+			return -1;
+	}
 	return bufferevent_write(bufev, data, size);
 }
 
@@ -243,6 +272,20 @@ void NetServer::ServerAcceptError(evconnlistener* listener, void* ctx) {
 void NetServer::ServerEchoRead(bufferevent *bev, void *ctx) {
 	evbuffer* input = bufferevent_get_input(bev);
 	size_t len = evbuffer_get_length(input);
+	if(!plain_conns.count(bev) && !ws_conns.count(bev)) {
+		if(len < 4)
+			return;
+		unsigned char first[4];
+		evbuffer_copyout(input, first, sizeof first);
+		if(websocket::LooksLikeHandshake(first, sizeof first))
+			ws_conns[bev];
+		else
+			plain_conns.insert(bev);
+	}
+	if(ws_conns.count(bev)) {
+		WebSocketRead(bev);
+		return;
+	}
 	if (len < 2)
 		return;
 	uint16_t packet_len = 0;
@@ -254,6 +297,60 @@ void NetServer::ServerEchoRead(bufferevent *bev, void *ctx) {
 		if (read_len > 2)
 			HandleCTOSPacket(&users[bev], &net_server_read[2], read_len - 2);
 		len -= packet_len + 2;
+	}
+}
+void NetServer::WebSocketRead(bufferevent* bev) {
+	evbuffer* input = bufferevent_get_input(bev);
+	WsConnection& conn = ws_conns[bev];
+	size_t len = evbuffer_get_length(input);
+	size_t old = conn.raw.size();
+	conn.raw.resize(old + len);
+	evbuffer_remove(input, conn.raw.data() + old, len);
+	if(!conn.open) {
+		size_t used = 0;
+		std::string answer;
+		auto result = websocket::Handshake(conn.raw.data(), conn.raw.size(), &used, &answer);
+		if(result == websocket::HandshakeResult::NeedMore)
+			return;
+		bufferevent_write(bev, answer.data(), answer.size());
+		if(result == websocket::HandshakeResult::Bad) {
+			DisconnectPlayer(&users[bev]);
+			return;
+		}
+		conn.open = true;
+		conn.raw.erase(conn.raw.begin(), conn.raw.begin() + used);
+	}
+	auto decoded = websocket::Decode(conn.raw.data(), conn.raw.size(), &conn.stream);
+	conn.raw.erase(conn.raw.begin(), conn.raw.begin() + decoded.consumed);
+	if(!decoded.control.empty())
+		bufferevent_write(bev, decoded.control.data(), decoded.control.size());
+	// Whole packets: uint16 length, then that many bytes (type and data), as on plain TCP.
+	size_t off = 0;
+	while(conn.stream.size() - off >= 2) {
+		uint16_t packet_len = conn.stream[off] | (conn.stream[off + 1] << 8);
+		if(conn.stream.size() - off < (size_t)packet_len + 2)
+			break;
+		if(packet_len > 0) {
+			std::memcpy(net_server_read, conn.stream.data() + off + 2, packet_len);
+			HandleCTOSPacket(&users[bev], net_server_read, packet_len);
+			// The packet may have closed this connection.
+			if(!users.count(bev) || !ws_conns.count(bev))
+				return;
+		}
+		off += packet_len + 2;
+	}
+	WsConnection& still = ws_conns[bev];
+	still.stream.erase(still.stream.begin(), still.stream.begin() + off);
+	if(decoded.error || decoded.close) {
+		DuelPlayer* dp = &users[bev];
+		auto* prev_disconnect = disconnecting_bev;
+		if(decoded.error)
+			disconnecting_bev = bev;
+		if(dp->game)
+			dp->game->LeaveGame(dp);
+		else
+			DisconnectPlayer(dp);
+		disconnecting_bev = prev_disconnect;
 	}
 }
 void NetServer::ServerEchoEvent(bufferevent* bev, short events, void* ctx) {
@@ -276,6 +373,8 @@ void NetServer::ServerThread() {
 		bufferevent_free(bit->first);
 	}
 	users.clear();
+	ws_conns.clear();
+	plain_conns.clear();
 	for(auto* bev : closing_bevs)
 		bufferevent_free(bev);
 	closing_bevs.clear();
@@ -308,6 +407,10 @@ void NetServer::DisconnectPlayer(DuelPlayer* dp) {
 		bufferevent* bev = dp->bev;
 		bufferevent_disable(bev, EV_READ);
 		users.erase(bit);
+		// A WebSocket connection keeps its framing until the last packets are sent.
+		if(ws_conns.count(bev) && evbuffer_get_length(bufferevent_get_output(bev)) == 0)
+			ForgetConnection(bev);
+		plain_conns.erase(bev);
 		// bufferevent_flush does nothing on socket bufferevents, so freeing right away drops
 		// packets that are still queued (e.g. the version or join error the player should see).
 		// Close only after the output buffer has been sent, or after a short timeout.

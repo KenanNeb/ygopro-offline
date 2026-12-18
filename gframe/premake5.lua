@@ -91,7 +91,7 @@ project "YGOPro_Server"
     dofile("../irrlicht/defines.lua")
     files {
         "server_main.cpp", "server_game.h", "plain_read_file.h",
-        "netserver.cpp", "netserver.h", "single_duel.cpp", "single_duel.h", "tag_duel.cpp", "tag_duel.h",
+        "netserver.cpp", "netserver.h", "websocket.cpp", "websocket.h", "single_duel.cpp", "single_duel.h", "tag_duel.cpp", "tag_duel.h",
         "data_manager.cpp", "data_manager.h", "deck_manager.cpp", "deck_manager.h",
         "replay.cpp", "replay.h", "file_system.cpp", "file_system.h",
     }

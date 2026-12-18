@@ -1,0 +1,6 @@
+node_modules/
+dist/
+public/data/
+public/avatar/
+core/obj/
+public/core/

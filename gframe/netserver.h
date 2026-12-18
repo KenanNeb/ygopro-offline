@@ -35,6 +35,7 @@ public:
 	static void ServerAccept(evconnlistener* listener, EventSocket fd, sockaddr* address, int socklen, void* ctx);
 	static void ServerAcceptError(evconnlistener *listener, void* ctx);
 	static void ServerEchoRead(bufferevent* bev, void* ctx);
+	static void WebSocketRead(bufferevent* bev);
 	static void ServerEchoEvent(bufferevent* bev, short events, void* ctx);
 	static void ServerThread();
 	static void DisconnectPlayer(DuelPlayer* dp);
