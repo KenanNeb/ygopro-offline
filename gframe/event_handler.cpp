@@ -137,7 +137,7 @@ bool ClientField::OnEvent(const irr::SEvent& event) {
 					mainGame->btnStartBot->setEnabled(true);
 					mainGame->btnBotCancel->setEnabled(true);
 					if(mainGame->bot_mode)
-						mainGame->ShowElement(mainGame->wSinglePlay);
+						mainGame->ShowBotMenu();
 					else
 						mainGame->ShowElement(mainGame->wLanWindow);
 					if(mainGame->exit_on_return)

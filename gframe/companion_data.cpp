@@ -86,6 +86,11 @@ uint8_t ArchAlpha(int x, int y, int w, int h) {
 	return (uint8_t)std::lround(a * 255);
 }
 
+int CompanionStyleString(int style) {
+	style = ClampCompanionStyle(style);
+	return style < 3 ? COMPANION_STRING_STYLE + 1 + style : 1588 + (style - 3);
+}
+
 int ClampCompanionStyle(int style) {
 	return (style >= 0 && style < COMPANION_STYLE_COUNT) ? style : 0;
 }

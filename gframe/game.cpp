@@ -267,7 +267,8 @@ bool Game::Initialize() {
 	btnQuickHost = env->addButton(irr::core::rect<irr::s32>(10, 30, 270, 60), wMainMenu, BUTTON_QUICK_HOST, dataManager.GetSysString(1265));
 	btnLanMode = env->addButton(irr::core::rect<irr::s32>(10, 65, 270, 95), wMainMenu, BUTTON_LAN_MODE, dataManager.GetSysString(1266));
 	btnAnimeGames = env->addButton(irr::core::rect<irr::s32>(10, 100, 270, 130), wMainMenu, BUTTON_ANIME_GAMES, dataManager.GetSysString(1800));
-	btnSingleMode = env->addButton(irr::core::rect<irr::s32>(10, 135, 270, 165), wMainMenu, BUTTON_SINGLE_MODE, dataManager.GetSysString(1201));
+	btnSingleMode = env->addButton(irr::core::rect<irr::s32>(10, 135, 137, 165), wMainMenu, BUTTON_SINGLE_MODE, dataManager.GetSysString(1201));
+	btnStory = env->addButton(irr::core::rect<irr::s32>(143, 135, 270, 165), wMainMenu, BUTTON_STORY, dataManager.GetSysString(STORY_STRING_MENU));
 	btnReplayMode = env->addButton(irr::core::rect<irr::s32>(10, 170, 270, 200), wMainMenu, BUTTON_REPLAY_MODE, dataManager.GetSysString(1202));
 	btnDeckEdit = env->addButton(irr::core::rect<irr::s32>(10, 205, 270, 235), wMainMenu, BUTTON_DECK_EDIT, dataManager.GetSysString(1204));
 	btnAvatar = env->addButton(irr::core::rect<irr::s32>(10, 240, 137, 270), wMainMenu, BUTTON_AVATAR, dataManager.GetSysString(AVATAR_STRING_MENU));
@@ -275,6 +276,8 @@ bool Game::Initialize() {
 	btnModeExit = env->addButton(irr::core::rect<irr::s32>(10, 275, 270, 305), wMainMenu, BUTTON_MODE_EXIT, dataManager.GetSysString(1210));
 	InitAvatarEditor();
 	InitCompanionEditor();
+	LoadStory();
+	InitStoryWindow();
 	//anime games: Series -> Character -> Deck, then host with that Deck
 	wAnimeGames = env->addWindow(irr::core::rect<irr::s32>(160, 90, 860, 540), false, dataManager.GetSysString(1800));
 	wAnimeGames->getCloseButton()->setVisible(false);
@@ -1806,6 +1809,8 @@ void Game::LoadConfig(const char* file) {
 			gameConf.enable_bot_mode = std::strtol(valbuf, nullptr, 10);
 		} else if(!std::strcmp(strbuf, "bot_room_public")) {
 			gameConf.bot_room_public = std::strtol(valbuf, nullptr, 10);
+		} else if(!std::strcmp(strbuf, "story_progress")) {
+			gameConf.story_progress = std::max(0, (int)std::strtol(valbuf, nullptr, 10));
 		} else if(!std::strcmp(strbuf, "bot_level")) {
 			int level = std::strtol(valbuf, nullptr, 10);
 			gameConf.bot_level = (level >= 0 && level <= 2) ? level : 1;
@@ -1968,6 +1973,8 @@ void Game::SaveConfig() {
 	std::fprintf(fp, "bot_room_public = %d\n", gameConf.bot_room_public);
 	std::fprintf(fp, "#built-in computer opponent: 0 easy, 1 medium, 2 hard\n");
 	std::fprintf(fp, "bot_level = %d\n", gameConf.bot_level);
+	std::fprintf(fp, "#story_progress: story mode, how many chapters are won\n");
+	std::fprintf(fp, "story_progress = %d\n", gameConf.story_progress);
 	std::fprintf(fp, "quick_animation = %d\n", gameConf.quick_animation);
 	std::fprintf(fp, "auto_save_replay = %d\n", (chkAutoSaveReplay->isChecked() ? 1 : 0));
 	std::fprintf(fp, "draw_single_chain = %d\n", gameConf.draw_single_chain);
@@ -2451,6 +2458,7 @@ void Game::OnResize() {
 	wHostPrepare->setRelativePosition(ResizeWin(270, 120, 750, 440));
 	wReplay->setRelativePosition(ResizeWin(220, 100, 800, 520));
 	wSinglePlay->setRelativePosition(ResizeWin(220, 100, 800, 520));
+	wStory->setRelativePosition(ResizeWin(162, 70, 862, 570));
 
 	wHand->setRelativePosition(ResizeWin(500, 450, 825, 605));
 	wFTSelect->setRelativePosition(ResizeWin(550, 240, 780, 340));

@@ -40,6 +40,8 @@ public:
 	const AvatarParts& Parts() const { return parts_; }
 	void SetCloseUp(bool closeup) { closeup_ = closeup; }
 	void SetSelected(bool selected) { selected_ = selected; }
+	// a dark cell: the option is won in story mode and not won yet
+	void SetLocked(bool locked) { locked_ = locked; }
 	void draw() override;
 	bool OnEvent(const irr::SEvent& event) override;
 
@@ -49,6 +51,7 @@ private:
 	bool clickable_;
 	bool closeup_{};
 	bool selected_{};
+	bool locked_{};
 };
 
 }

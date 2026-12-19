@@ -47,6 +47,8 @@ void Game::ShowAvatarEditor() {
 	}
 	avatarEditing = gameConf.avatar;
 	ClampAvatar(&avatarEditing, avatarArt.Counts());
+	if(StoryRewardLocked(STORY_REWARD_DISK, avatarEditing.part[AVATAR_DISK]))
+		avatarEditing.part[AVATAR_DISK] = 0;
 	avatarTab = 0;
 	avatarPage = 0;
 	RefreshAvatarEditor();
@@ -77,6 +79,17 @@ void Game::RefreshAvatarEditor() {
 		cell->SetParts(look);
 		cell->SetCloseUp(AvatarCloseUp(category));
 		cell->SetSelected(avatarEditing.part[category] == option);
+		// a duel disk won in story mode is shown dark until its chapter is won
+		int chapter = 0;
+		bool locked = category == AVATAR_DISK && StoryRewardLocked(STORY_REWARD_DISK, option, &chapter);
+		cell->SetLocked(locked);
+		if(locked) {
+			wchar_t hint[128];
+			myswprintf(hint, dataManager.GetSysString(STORY_STRING_UNLOCK_HINT), chapter);
+			cell->setToolTipText(hint);
+		} else {
+			cell->setToolTipText(L"");
+		}
 	}
 	bool paged = pages > 1;
 	btnAvatarPrev->setVisible(paged);
@@ -120,6 +133,8 @@ bool Game::OnAvatarEditorEvent(const irr::SEvent& event) {
 		soundManager.PlaySoundEffect(SOUND_BUTTON);
 		int category = kAvatarTabOrder[avatarTab];
 		int option = avatarPage * AVATAR_GRID_CELLS + (id - BUTTON_AVATAR_ITEM);
+		if(category == AVATAR_DISK && StoryRewardLocked(STORY_REWARD_DISK, option))
+			return true;
 		if(option < avatarArt.Counts().count[category]) {
 			avatarEditing.part[category] = (uint8_t)option;
 			RefreshAvatarEditor();
@@ -136,6 +151,8 @@ bool Game::OnAvatarEditorEvent(const irr::SEvent& event) {
 	case BUTTON_AVATAR_RANDOM:
 		soundManager.PlaySoundEffect(SOUND_BUTTON);
 		avatarEditing = RandomAvatar(avatarArt.Counts(), (uint32_t)std::time(nullptr) ^ device->getTimer()->getRealTime());
+		if(StoryRewardLocked(STORY_REWARD_DISK, avatarEditing.part[AVATAR_DISK]))
+			avatarEditing.part[AVATAR_DISK] = 0;
 		RefreshAvatarEditor();
 		return true;
 	case BUTTON_AVATAR_SAVE:

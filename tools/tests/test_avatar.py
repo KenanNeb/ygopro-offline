@@ -11,7 +11,7 @@ AVATAR = os.path.join(ROOT, "textures", "avatar")
 CATEGORIES = ["outfit", "head", "face", "eyes", "glasses", "extras", "disk", "skin"]
 OPTIONAL = {"glasses", "extras", "disk"}  # option 0 = none, no picture
 IDS = [1560, 1561, 1562, 1563, 1564, 1565, 1566, 1567, 1568, 1570, 1571, 1572, 1573, 1574, 1575, 1576, 1577, 1578, 1579, 1580, 1581, 1582,
-       1583, 1584, 1585, 1586, 1587, 1814]
+       1583, 1584, 1585, 1586, 1587, 1588, 1589, 1814]
 
 
 def parts_conf():

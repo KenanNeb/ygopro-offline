@@ -107,7 +107,8 @@ void AvatarElement::draw() {
 	if(art_) {
 		irr::s32 pad = std::max(3, r.getHeight() / 40);
 		irr::core::recti inner(r.UpperLeftCorner.X + pad, r.UpperLeftCorner.Y + pad, r.LowerRightCorner.X - pad, r.LowerRightCorner.Y - pad);
-		art_->Draw(driver, parts_, inner, closeup_, clip);
+		art_->Draw(driver, parts_, inner, closeup_, clip, false,
+		           locked_ ? irr::video::SColor(255, 70, 70, 90) : irr::video::SColor(255, 255, 255, 255));
 		if(selected_ && art_->Check()) {
 			irr::s32 s = std::min(24, r.getWidth() / 4);
 			irr::core::recti mark(r.LowerRightCorner.X - s - 5, r.UpperLeftCorner.Y + 5, r.LowerRightCorner.X - 5, r.UpperLeftCorner.Y + 5 + s);

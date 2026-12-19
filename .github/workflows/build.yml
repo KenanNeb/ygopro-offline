@@ -342,6 +342,16 @@ jobs:
         g++ -O2 -std=c++14 -o tools/tests/duel_ai_test tools/tests/duel_ai_test.cpp gframe/duel_ai.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
         tools/tests/duel_ai_test 8
 
+    - name: Story mode data test
+      run: |
+        g++ -std=c++14 -Wall -I gframe -o tools/tests/story_test tools/tests/story_test.cpp gframe/story_data.cpp gframe/companion_data.cpp gframe/avatar.cpp
+        tools/tests/story_test
+
+    - name: Story mode opponents
+      run: |
+        g++ -O2 -std=c++14 -o tools/tests/story_duel_test tools/tests/story_duel_test.cpp gframe/duel_ai.cpp gframe/story_data.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
+        tools/tests/story_duel_test 6
+
     - name: Rush Duel rules test
       run: |
         g++ -O2 -std=c++17 -o tools/script_check/rush_test tools/script_check/rush_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src
@@ -526,7 +536,7 @@ jobs:
         $server = Get-ChildItem -Recurse bin/release -Filter ygopro_server.exe | Select-Object -First 1
         if (-not $server) { throw "ygopro_server.exe not found" }
         Copy-Item $server.FullName "$out/YGOPro_Server.exe"
-        foreach ($d in @("script","expansions","decks","characters","locales","textures","sound","fonts","skins","single","deck")) {
+        foreach ($d in @("script","expansions","decks","characters","locales","textures","sound","fonts","skins","single","deck","story")) {
           if (Test-Path $d) { Copy-Item -Recurse $d "$out/$d" }
         }
         foreach ($f in @("cards.cdb","strings.conf","lflist.conf","LICENSE")) { Copy-Item $f "$out/$f" }

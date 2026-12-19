@@ -49,3 +49,12 @@ Personaj (Kai Valen / Nyra Vex):
   Duel otaginda deste siyahisinin yaninda personaji sec.
   Duel zamani personajin sahenin yaninda dayanir, hucum edende hereket edir.
   Reqibin secdiyi personaj yuxari sagda gorunur.
+
+Hekaye rejimi (Story):
+  Esas menyu -> Story (Hekaye). "Odlar Kubokunun yolu": 6 fesil,
+  her fesilde komputer reqibi ile bir duel, asandan cetine dogru.
+  Fesli sec -> Duele basla -> otaqda oz desteni sec -> Ready -> Start.
+  Her ilk qelebe novbeti fesli acir ve mukafat verir: reqibin destesi
+  (deste siyahisinda "Story" qovlugu), gumus ve qizil postament
+  (Companion), alov duel diski (Character). Irelileyis system.conf-da
+  "story_progress" setrinde saxlanir (0 = yeniden basla).

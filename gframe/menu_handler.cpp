@@ -71,6 +71,8 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 			return true;
 		if(mainGame->OnCompanionEditorEvent(event))
 			return true;
+		if(mainGame->OnStoryEvent(event))
+			return true;
 		switch(event.GUIEvent.EventType) {
 		case irr::gui::EGET_BUTTON_CLICKED: {
 			if(id < 110)
@@ -297,7 +299,7 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 				mainGame->btnBotCancel->setEnabled(true);
 				mainGame->HideElement(mainGame->wHostPrepare);
 				if(mainGame->bot_mode)
-					mainGame->ShowElement(mainGame->wSinglePlay);
+					mainGame->ShowBotMenu();
 				else
 					mainGame->ShowElement(mainGame->wLanWindow);
 				mainGame->wChat->setVisible(false);
@@ -420,6 +422,8 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 				int sel = mainGame->lstBotList->getSelected();
 				if(sel == -1)
 					break;
+				mainGame->story_active = false;
+				mainGame->story_chapter = -1;
 				const bool builtin = mainGame->botInfo[sel].builtin;
 				if(builtin) {
 					// the computer opponent runs inside the room's server, with the deck chosen here
