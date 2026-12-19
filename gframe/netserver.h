@@ -3,6 +3,7 @@
 
 #include "config.h"
 #include "network.h"
+#include <vector>
 
 namespace ygo {
 
@@ -18,6 +19,8 @@ private:
 	static bool CanWriteToPlayer(DuelPlayer* dp) {
 		return dp && dp->bev && dp->bev != disconnecting_bev;
 	}
+	// the computer opponent gets the packet in net_server_write instead of a socket
+	static void DeliverToAI(DuelPlayer* dp);
 
 public:
 	static bool StartServer(unsigned short port, unsigned int ip = 0, unsigned short* out_actual_port = nullptr, bool enable_broadcast = true);
@@ -25,6 +28,10 @@ public:
 	static bool StartDedicated(unsigned short port, const HostInfo& info, const wchar_t* name, const wchar_t* pass);
 	// False once the server thread has finished (the room was closed).
 	static bool IsRunning();
+	// Next rooms get the built-in computer opponent (single and match only): level 0-2 (duel_ai.h),
+	// deck = main and extra deck codes (mainc of them), then the side deck. Call before starting the server.
+	static void SetAIOpponent(int level, const std::vector<uint32_t>& deck, uint32_t mainc, const wchar_t* name);
+	static void ClearAIOpponent();
 	static bool StartBroadcast();
 	static void StopServer();
 	static void StopBroadcast();
@@ -57,7 +64,9 @@ public:
 		BufferIO::Write<uint16_t>(p, 1);
 		BufferIO::Write<uint8_t>(p, proto);
 		last_sent = 3;
-		if (CanWriteToPlayer(dp))
+		if (dp && dp->ai)
+			DeliverToAI(dp);
+		else if (CanWriteToPlayer(dp))
 			WriteBufferEvent(dp->bev, net_server_write, 3);
 	}
 	template<typename ST>
@@ -68,7 +77,9 @@ public:
 		BufferIO::Write<uint8_t>(p, proto);
 		std::memcpy(p, &st, sizeof(ST));
 		last_sent = sizeof(ST) + 3;
-		if (CanWriteToPlayer(dp))
+		if (dp && dp->ai)
+			DeliverToAI(dp);
+		else if (CanWriteToPlayer(dp))
 			WriteBufferEvent(dp->bev, net_server_write, sizeof(ST) + 3);
 	}
 	static void SendBufferToPlayer(DuelPlayer* dp, unsigned char proto, void* buffer, size_t len) {
@@ -79,11 +90,15 @@ public:
 		BufferIO::Write<uint8_t>(p, proto);
 		std::memcpy(p, buffer, len);
 		last_sent = len + 3;
-		if (CanWriteToPlayer(dp))
+		if (dp && dp->ai)
+			DeliverToAI(dp);
+		else if (CanWriteToPlayer(dp))
 			WriteBufferEvent(dp->bev, net_server_write, len + 3);
 	}
 	static void ReSendToPlayer(DuelPlayer* dp) {
-		if (CanWriteToPlayer(dp))
+		if (dp && dp->ai)
+			DeliverToAI(dp);
+		else if (CanWriteToPlayer(dp))
 			WriteBufferEvent(dp->bev, net_server_write, last_sent);
 	}
 };

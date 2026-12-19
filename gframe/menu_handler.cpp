@@ -10,6 +10,7 @@
 #include "sound_manager.h"
 #include "game.h"
 #include "local_ip.h"
+#include <sstream>
 
 namespace ygo {
 
@@ -17,6 +18,39 @@ void UpdateDeck() {
 	BufferIO::CopyWideString(mainGame->cbCategorySelect->getText(), mainGame->gameConf.lastcategory);
 	BufferIO::CopyWideString(mainGame->cbDeckSelect->getText(), mainGame->gameConf.lastdeck);
 	DuelClient::SendUpdateDeck(deckManager.current_deck);
+}
+// The deck picked for the built-in computer opponent, as main+extra codes then side codes.
+// Read into its own Deck so the player's current deck stays as it is.
+static bool LoadBotDeck(std::vector<uint32_t>& codes, uint32_t& mainc) {
+	int category = mainGame->cbBotDeckCategory->getSelected();
+	if(category < 0 || mainGame->cbBotDeck->getSelected() < 0)
+		return false;
+	wchar_t file[256];
+	DeckManager::GetDeckFile(file, category, mainGame->cbBotDeckCategory->getText(), mainGame->cbBotDeck->getText());
+	if(!file[0])
+		return false;
+	auto reader = DeckManager::OpenDeckReader(file);
+	if(!reader)
+		return false;
+	std::vector<char> text(DeckManager::MAX_YDK_SIZE);
+	int size = reader->read(text.data(), text.size() - 1);
+	reader->drop();
+	if(size <= 0 || size >= (int)text.size() - 1)
+		return false;
+	std::istringstream stream(std::string(text.data(), size));
+	Deck deck;
+	DeckManager::LoadDeckFromStream(deck, stream, category == DECK_CATEGORY_PACK);
+	if(deck.main.empty())
+		return false;
+	codes.clear();
+	for(const auto& card : deck.main)
+		codes.push_back(card->code);
+	for(const auto& card : deck.extra)
+		codes.push_back(card->code);
+	mainc = (uint32_t)codes.size();
+	for(const auto& card : deck.side)
+		codes.push_back(card->code);
+	return true;
 }
 bool MenuHandler::OnEvent(const irr::SEvent& event) {
 	if(mainGame->dField.OnCommonEvent(event))
@@ -162,6 +196,7 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 			case BUTTON_HOST_CONFIRM: {
 				mainGame->bot_mode = false;
 				BufferIO::CopyWideString(mainGame->ebServerName->getText(), mainGame->gameConf.gamename);
+				NetServer::ClearAIOpponent();
 				if(!NetServer::StartServer(mainGame->gameConf.serverport)) {
 					// Usually another host or YGOPro_Server already uses the port.
 					wchar_t msg[256];
@@ -385,6 +420,20 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 				int sel = mainGame->lstBotList->getSelected();
 				if(sel == -1)
 					break;
+				const bool builtin = mainGame->botInfo[sel].builtin;
+				if(builtin) {
+					// the computer opponent runs inside the room's server, with the deck chosen here
+					std::vector<uint32_t> codes;
+					uint32_t mainc = 0;
+					if(!LoadBotDeck(codes, mainc)) {
+						soundManager.PlaySoundEffect(SOUND_INFO);
+						mainGame->env->addMessageBox(L"", dataManager.GetSysString(1398));
+						break;
+					}
+					NetServer::SetAIOpponent(mainGame->cbBotLevel->getSelected(), codes, mainc, dataManager.GetSysString(1393));
+				} else {
+					NetServer::ClearAIOpponent();
+				}
 				mainGame->bot_mode = true;
 				mainGame->show_host_ips = false;
 				constexpr unsigned int localhost = 0x7f000001;
@@ -398,6 +447,19 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 				if(!NetServer::StartServer(bot_server_port, bot_server_listen, &bot_server_port, bot_server_public)) {
 					soundManager.PlaySoundEffect(SOUND_INFO);
 					mainGame->env->addMessageBox(L"", dataManager.GetSysString(1402));
+					break;
+				}
+				if(builtin) {
+					mainGame->pending_bot_executable.clear();
+					mainGame->pending_bot_args.clear();
+					if(!DuelClient::StartClient(localhost, bot_server_port)) {
+						NetServer::StopServer();
+						soundManager.PlaySoundEffect(SOUND_INFO);
+						mainGame->env->addMessageBox(L"", dataManager.GetSysString(1402));
+						break;
+					}
+					mainGame->btnStartBot->setEnabled(false);
+					mainGame->btnBotCancel->setEnabled(false);
 					break;
 				}
 				std::vector<std::wstring> processArgs;
@@ -654,9 +716,7 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 				int sel = mainGame->lstBotList->getSelected();
 				if(sel == -1)
 					break;
-				mainGame->SetStaticText(mainGame->stBotInfo, 200, mainGame->guiFont, mainGame->botInfo[sel].desc);
-				mainGame->cbBotDeckCategory->setVisible(mainGame->botInfo[sel].select_deckfile);
-				mainGame->cbBotDeck->setVisible(mainGame->botInfo[sel].select_deckfile);
+				mainGame->ShowBotInfo(sel);
 				break;
 			}
 			}
@@ -716,6 +776,14 @@ bool MenuHandler::OnEvent(const irr::SEvent& event) {
 			}
 			case COMBOBOX_BOT_RULE: {
 				mainGame->RefreshBot();
+				break;
+			}
+			case COMBOBOX_BOT_LEVEL: {
+				int level = mainGame->cbBotLevel->getSelected();
+				if(level >= 0 && level <= 2) {
+					mainGame->gameConf.bot_level = level;
+					mainGame->SaveConfig();
+				}
 				break;
 			}
 			case COMBOBOX_HP_CHARACTER: {

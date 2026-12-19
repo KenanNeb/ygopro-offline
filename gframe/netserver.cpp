@@ -3,6 +3,7 @@
 #include "single_duel.h"
 #include "tag_duel.h"
 #include "deck_manager.h"
+#include "ai_player.h"
 #include "mysocket.h"
 #include "websocket.h"
 #include <thread>
@@ -46,6 +47,24 @@ namespace{
 		plain_conns.erase(bev);
 	}
 
+	// built-in computer opponent for the next rooms
+	struct AIConfig {
+		bool enabled{ false };
+		int level{ AI_LEVEL_MEDIUM };
+		std::vector<uint32_t> deck;
+		uint32_t mainc{};
+		wchar_t name[20]{};
+	} ai_config;
+	AIPlayer* ai_player{};
+
+	// seats the computer opponent once the room has its first human player
+	void AddAIPlayer() {
+		if(!ai_config.enabled || ai_player || !duel_mode || duel_mode->host_info.mode == MODE_TAG)
+			return;
+		ai_player = new AIPlayer(net_evbase, ai_config.level, ai_config.deck, ai_config.mainc, ai_config.name);
+		ai_player->Join(duel_mode->pass);
+	}
+
 	void FinishClosing(bufferevent* bev) {
 		ForgetConnection(bev);
 		closing_bevs.erase(bev);
@@ -69,6 +88,21 @@ unsigned char NetServer::net_server_write[SIZE_NETWORK_BUFFER]{};
 size_t NetServer::last_sent{};
 bufferevent* NetServer::disconnecting_bev = nullptr;
 
+void NetServer::DeliverToAI(DuelPlayer* dp) {
+	if(last_sent < 3)
+		return;
+	dp->ai->Receive(net_server_write[2], net_server_write + 3, last_sent - 3);
+}
+void NetServer::SetAIOpponent(int level, const std::vector<uint32_t>& deck, uint32_t mainc, const wchar_t* name) {
+	ai_config.enabled = true;
+	ai_config.level = (level < AI_LEVEL_EASY || level > AI_LEVEL_HARD) ? AI_LEVEL_MEDIUM : level;
+	ai_config.deck = deck;
+	ai_config.mainc = mainc;
+	BufferIO::CopyWideString(name, ai_config.name);
+}
+void NetServer::ClearAIOpponent() {
+	ai_config = AIConfig();
+}
 int NetServer::WriteBufferEvent(bufferevent* bufev, const void* data, size_t size) {
 	auto it = ws_conns.find(bufev);
 	if(it != ws_conns.end()) {
@@ -393,11 +427,19 @@ void NetServer::ServerThread() {
 	if(duel_mode)
 		delete duel_mode;
 	duel_mode = nullptr;
+	delete ai_player;
+	ai_player = nullptr;
 	event_base_free(net_evbase);
 	net_evbase = nullptr;
 	server_running = false;
 }
 void NetServer::DisconnectPlayer(DuelPlayer* dp) {
+	if(dp->ai) {
+		if(dp->game)
+			dp->game->OnPlayerDisconnected(dp);
+		dp->ai->Detach();
+		return;
+	}
 	auto bit = users.find(dp->bev);
 	if(bit != users.end()) {
 		if(dp->game) {
@@ -522,6 +564,7 @@ void NetServer::HandleCTOSPacket(DuelPlayer* dp, unsigned char* data, size_t len
 		BufferIO::CopyCharArray(pkt->pass, duel_mode->pass);
 		duel_mode->JoinGame(dp, 0, true);
 		StartBroadcast();
+		AddAIPlayer();
 		break;
 	}
 	case CTOS_JOIN_GAME: {
@@ -530,6 +573,8 @@ void NetServer::HandleCTOSPacket(DuelPlayer* dp, unsigned char* data, size_t len
 		if (len < 1 + sizeof(CTOS_JoinGame))
 			return;
 		duel_mode->JoinGame(dp, pdata, false);
+		if(dp->game && !dp->ai)
+			AddAIPlayer();
 		break;
 	}
 	case CTOS_LEAVE_GAME: {

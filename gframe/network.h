@@ -235,6 +235,7 @@ check_trivially_copyable(STOC_HS_WatchChange);
 static_assert(sizeof(STOC_HS_WatchChange) == 2, "size mismatch: STOC_HS_WatchChange");
 
 class DuelMode;
+class AIPlayer;
 
 struct DuelPlayer {
 	uint16_t name[20]{};
@@ -242,6 +243,7 @@ struct DuelPlayer {
 	uint8_t type{};
 	uint8_t state{};
 	bufferevent* bev{};
+	AIPlayer* ai{}; // the built-in computer opponent, which has no socket
 };
 
 inline unsigned int GetPosition(unsigned char* qbuf, size_t offset) {

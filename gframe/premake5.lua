@@ -94,6 +94,7 @@ project "YGOPro_Server"
         "netserver.cpp", "netserver.h", "websocket.cpp", "websocket.h", "single_duel.cpp", "single_duel.h", "tag_duel.cpp", "tag_duel.h",
         "data_manager.cpp", "data_manager.h", "deck_manager.cpp", "deck_manager.h",
         "replay.cpp", "replay.h", "file_system.cpp", "file_system.h",
+        "duel_ai.cpp", "duel_ai.h", "ai_player.cpp", "ai_player.h",
     }
 
     includedirs { "../ocgcore" }

@@ -109,6 +109,7 @@ struct Config {
 	int defaultOT{ 1 };
 	int enable_bot_mode{ 0 };
 	int bot_room_public{ 0 };
+	int bot_level{ 1 }; // built-in computer opponent: 0 easy, 1 medium, 2 hard
 	int quick_animation{ 0 };
 	int auto_save_replay{ 0 };
 	int draw_single_chain{ 0 };
@@ -172,6 +173,7 @@ struct BotInfo {
 	bool support_new_master_rule{ false };
 	bool support_master_rule_2020{ false };
 	bool select_deckfile{ false };
+	bool builtin{ false }; // the computer opponent built into the game (no external program)
 };
 
 struct FadingUnit {
@@ -203,6 +205,7 @@ public:
 	void RefreshReplay();
 	void RefreshSingleplay();
 	void RefreshBot();
+	void ShowBotInfo(int sel);
 	void Draw2DImageQuad(irr::video::IVideoDriver* driver, irr::video::ITexture* texture, const irr::core::recti& sourceRect,
 						 const irr::core::vector2di corner[4], bool useAlphaChannel = true, irr::video::SColor color = 0xffffffff);
 	void DrawSelectionLine(irr::video::S3DVertex* vec, bool stipple, irr::video::SColor color);
@@ -630,6 +633,7 @@ public:
 	irr::gui::IGUIComboBox* cbBotDeckCategory{};
 	irr::gui::IGUIComboBox* cbBotDeck{};
 	irr::gui::IGUIComboBox* cbBotRule{};
+	irr::gui::IGUIComboBox* cbBotLevel{};
 	irr::gui::IGUICheckBox* chkBotHand{};
 	irr::gui::IGUICheckBox* chkBotNoCheckDeck{};
 	irr::gui::IGUICheckBox* chkBotNoShuffleDeck{};
@@ -908,6 +912,7 @@ extern Game* mainGame;
 #define BUTTON_BOT_START			154
 #define COMBOBOX_BOT_RULE			155
 #define COMBOBOX_BOT_DECKCATEGORY	156
+#define COMBOBOX_BOT_LEVEL			157
 #define EDITBOX_CHAT				199
 
 #define BUTTON_MSG_OK				200

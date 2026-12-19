@@ -282,7 +282,8 @@ void SingleDuel::PlayerReady(DuelPlayer* dp, bool is_ready) {
 		return;
 	if(is_ready) {
 		uint32_t deckerror = 0;
-		if(!host_info.no_check_deck) {
+		// the computer opponent plays the deck it was given, whatever the room's card pool
+		if(!host_info.no_check_deck && !dp->ai) {
 			if(deck_error[dp->type]) {
 				deckerror = (DECKERROR_UNKNOWNCARD << 28) | deck_error[dp->type];
 			} else {
