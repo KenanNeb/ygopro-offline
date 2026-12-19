@@ -6,6 +6,7 @@
 #include "companion_view.h"
 #include "player_rank.h"
 #include "server_list.h"
+#include "story_data.h"
 #include "mysignal.h"
 #include "client_field.h"
 #include "deck_con.h"
@@ -110,6 +111,7 @@ struct Config {
 	int enable_bot_mode{ 0 };
 	int bot_room_public{ 0 };
 	int bot_level{ 1 }; // built-in computer opponent: 0 easy, 1 medium, 2 hard
+	int story_progress{ 0 }; // story mode: how many chapters are won
 	int quick_animation{ 0 };
 	int auto_save_replay{ 0 };
 	int draw_single_chain{ 0 };
@@ -427,6 +429,33 @@ public:
 	void RefreshCompanionEditor();
 	void CloseCompanionEditor(bool save);
 	bool OnCompanionEditorEvent(const irr::SEvent& event);
+	//story mode (main menu > Story): chapters against the built-in computer opponent, see story_data.h
+	StoryBook storyBook;
+	StoryTexts storyTexts;        // in the chosen language
+	StoryTexts storyTextsEnglish; // fills in what a translation lacks
+	bool storyReady{ false };
+	bool story_active{ false };   // the bot room was started from the story window: duels return there
+	int story_chapter{ -1 };      // chapter (from 0) of the story duel being played
+	int story_result{ 0 };        // of that duel: 0 not finished, 1 won, 2 lost or draw
+	irr::gui::IGUIButton* btnStory{};
+	irr::gui::IGUIWindow* wStory{};
+	irr::gui::IGUIListBox* lstStoryChapters{};
+	irr::gui::IGUIStaticText* stStoryHeader{};
+	irr::gui::IGUIStaticText* stStoryText{};
+	irr::gui::IGUIStaticText* stStoryReward{};
+	irr::gui::IGUIStaticText* stStorySeals{};
+	irr::gui::IGUIButton* btnStoryStart{};
+	void LoadStory();
+	std::wstring StoryW(const std::string& key) const;
+	std::wstring StoryRewardText(int chapter) const;
+	void InitStoryWindow();
+	void ShowStory();
+	void RefreshStory();
+	bool StartStoryChapter(int chapter);
+	void FinishStoryDuel(); // caller must hold gMutex
+	void ShowBotMenu();     // the window a bot duel returns to: the story or Single Mode; caller must hold gMutex
+	bool StoryRewardLocked(StoryRewardKind kind, int option, int* chapter = nullptr) const;
+	bool OnStoryEvent(const irr::SEvent& event);
 	// sets companion_shown for both sides and asks the view for the pictures
 	void ShowCompanions(uint32_t mine, int mine_style, uint32_t opponent, int opponent_style);
 	void DrawCompanions();
@@ -1096,8 +1125,13 @@ extern Game* mainGame;
 #define BUTTON_COMPANION_SEARCH		457
 #define LISTBOX_COMPANION			458
 #define BUTTON_COMPANION_NONE		459
-#define BUTTON_COMPANION_STYLE		460	// 460..462, one per stand
+#define BUTTON_COMPANION_STYLE		460	// 460..464, one per stand
 #define CHECKBOX_COMPANION_SHOW		465
 #define BUTTON_COMPANION_SAVE		466
 #define BUTTON_COMPANION_CANCEL		467
+//story mode
+#define BUTTON_STORY				470
+#define LISTBOX_STORY_CHAPTERS		471
+#define BUTTON_STORY_START			472
+#define BUTTON_STORY_BACK			473
 #endif // GAME_H

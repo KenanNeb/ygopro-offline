@@ -587,10 +587,23 @@ def make_disk(kind):
         L.piece(lambda d: d.polygon(sc(hexa), fill=(40, 70, 60, 255)),
                 lambda d: d.polygon(sc([hexa[0], hexa[1], hexa[2], (cx, cy)]), fill=(30, 52, 46, 255)))
         L.lines(lambda d: [d.polygon(sc(inner), outline=(120, 240, 120, 255), width=S * 2), d.ellipse(box(cx - 5, cy - 5, cx + 5, cy + 5), fill=(120, 240, 120, 255))])
+    elif kind == 6:  # flame disk (story mode reward): a blade of three flame tongues around a gold core
+        red, orange, gold = (196, 48, 30, 255), (250, 130, 40, 255), (255, 214, 90, 255)
+        flame = [(cx + 6, cy - 12), (cx - 22, cy - 30), (cx - 30, cy - 58), (cx - 40, cy - 30), (cx - 58, cy - 40),
+                 (cx - 52, cy - 10), (cx - 74, cy + 4), (cx - 46, cy + 12), (cx - 56, cy + 34), (cx - 22, cy + 18), (cx + 6, cy + 12)]
+        inner = [(cx, cy - 8), (cx - 22, cy - 20), (cx - 28, cy - 38), (cx - 36, cy - 18), (cx - 50, cy - 6),
+                 (cx - 38, cy + 6), (cx - 42, cy + 22), (cx - 18, cy + 10), (cx, cy + 8)]
+        L.piece(lambda d: d.polygon(sc(flame), fill=red),
+                lambda d: d.polygon(sc([(cx + 6, cy), (cx - 74, cy + 4), (cx - 46, cy + 12), (cx - 56, cy + 34), (cx - 22, cy + 18), (cx + 6, cy + 12)]),
+                                    fill=shade(red, .75)))
+        L.lines(lambda d: d.polygon(sc(inner), fill=orange))
+        L.piece(lambda d: d.ellipse(box(cx - 13, cy - 13, cx + 13, cy + 13), fill=(70, 40, 30, 255)))
+        L.lines(lambda d: [d.ellipse(box(cx - 8, cy - 8, cx + 8, cy + 8), fill=gold),
+                           d.ellipse(box(cx - 3, cy - 3, cx + 3, cy + 3), fill=(255, 250, 220, 255))])
     return L
 
 
-DISKS = 6
+DISKS = 7  # option 6 is unlocked in story mode (story/story.conf)
 
 
 def check_mark(path):

@@ -8,11 +8,13 @@
 
 namespace ygo {
 
-// the light of each stand: crystal teal, stone gold, ember orange
+// the light of each stand: crystal teal, stone gold, ember orange, silver moon blue, gold warm white
 static const irr::video::SColor kStyleLight[COMPANION_STYLE_COUNT] = {
 	irr::video::SColor(255, 80, 255, 225),
 	irr::video::SColor(255, 240, 196, 92),
 	irr::video::SColor(255, 255, 150, 50),
+	irr::video::SColor(255, 160, 214, 255),
+	irr::video::SColor(255, 255, 226, 130),
 };
 
 static const int kPictureW = 128, kPictureH = 160;   // the arch is 4:5

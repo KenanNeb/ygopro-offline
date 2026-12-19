@@ -89,8 +89,11 @@ int main() {
 		CHECK(ArchAlpha(x, 30, 128, 160) == ArchAlpha(127 - x, 30, 128, 160));
 
 	// saved values
-	CHECK(ClampCompanionStyle(0) == 0 && ClampCompanionStyle(2) == 2);
-	CHECK(ClampCompanionStyle(3) == 0 && ClampCompanionStyle(-1) == 0);
+	CHECK(ClampCompanionStyle(0) == 0 && ClampCompanionStyle(2) == 2 && ClampCompanionStyle(4) == 4);
+	CHECK(ClampCompanionStyle(COMPANION_STYLE_COUNT) == 0 && ClampCompanionStyle(-1) == 0);
+	// stand names: 1581..1583, then 1588.. (1584..1587 are other texts of the window)
+	CHECK(CompanionStyleString(0) == 1581 && CompanionStyleString(2) == 1583);
+	CHECK(CompanionStyleString(3) == 1588 && CompanionStyleString(4) == 1589);
 	CHECK(ParseCompanionCode("89631139") == 89631139u);
 	CHECK(ParseCompanionCode("0") == 0u);
 	CHECK(ParseCompanionCode("") == COMPANION_DEFAULT_CODE);

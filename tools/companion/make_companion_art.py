@@ -3,7 +3,7 @@
 Usage: python3 tools/companion/make_companion_art.py [out_dir]   (default: textures/companion)
 
 Writes:
-    pedestal_<n>.png  the stands, 256 x 128, seen from slightly above; the monster stands on the
+    pedestal_<n>.png  the stands (0 crystal, 1 stone, 2 ember, 3 silver, 4 gold), 256 x 128, seen from slightly above; the monster stands on the
                       middle of the top face at (128, TOP_Y) (see PEDESTAL_TOP_Y in gframe/companion_data.h)
     frame.png         white arched frame (160 x 200) drawn around the monster's picture, tinted in the game
     beam.png          white light rising from the stand (64 x 128), tinted in the game
@@ -123,7 +123,59 @@ def pedestal(style):
         front = [p for p in band if p[1] >= TOP_Y + BODY * 0.55 - 1]
         front.sort()
         d.line(scale(front), fill=(220, 178, 84, 255), width=int(2 * S))
-    else:
+    elif style == 3:
+        # "Silver" (story mode reward): an octagonal dais of polished silver with a moon-blue ring and star marks
+        rot = math.pi / 8
+        base = polygon_pts(cx, TOP_Y + BODY + 6, RX + 12, RY + 6, 8, rot)
+        wall(d, base, shift(base, 8), (70, 76, 88, 255), (170, 178, 192, 255), (52, 56, 66, 255))
+        d.polygon(scale(base), fill=(120, 128, 142, 255))
+        top = polygon_pts(cx, TOP_Y, RX, RY, 8, rot)
+        wall(d, top, shift(top, BODY), (86, 92, 106, 255), (214, 222, 236, 255), (60, 64, 76, 255))
+        for x, y in top:  # bright edges of the octagon on the front
+            if y >= TOP_Y - 1:
+                d.line(scale([(x, y), (x, y + BODY)]), fill=(236, 242, 255, 255), width=int(1.2 * S))
+        d.polygon(scale(top), fill=(176, 184, 198, 255))
+        inner = polygon_pts(cx, TOP_Y, RX - 12, RY - 3, 8, rot)
+        d.polygon(scale(inner), fill=(132, 140, 156, 255))
+        d.line(scale(ellipse_pts(cx, TOP_Y, RX - 22, RY - 6)), fill=(150, 210, 255, 255), width=int(2.6 * S))
+        d.line(scale(ellipse_pts(cx, TOP_Y, RX - 34, RY - 9)), fill=(210, 236, 255, 200), width=int(1.2 * S))
+        for k in range(8):  # four-pointed stars between the rings
+            a = 2 * math.pi * k / 8 + rot
+            x = cx + (RX - 28) * math.cos(a)
+            y = TOP_Y + (RY - 7.5) * math.sin(a)
+            d.polygon(scale([(x - 4, y), (x - 0.8, y - 0.6), (x, y - 2.6), (x + 0.8, y - 0.6), (x + 4, y),
+                             (x + 0.8, y + 0.6), (x, y + 2.6), (x - 0.8, y + 0.6)]), fill=(240, 250, 255, 255))
+        d.line(scale(top + top[:1]), fill=(240, 246, 255, 255), width=int(1.5 * S))
+        band = shift(top, BODY * 0.5)
+        front = sorted(p for p in band if p[1] >= TOP_Y + BODY * 0.5 - 1)
+        d.line(scale(front), fill=(150, 210, 255, 255), width=int(1.8 * S))
+    elif style == 4:
+        # "Gold" (story mode final reward): a stepped round dais of gold with a ring of sun rays on top
+        base = ellipse_pts(cx, TOP_Y + BODY + 6, RX + 16, RY + 7)
+        wall(d, base, shift(base, 8), (96, 64, 16, 255), (220, 170, 60, 255), (72, 46, 10, 255))
+        d.polygon(scale(base), fill=(170, 124, 36, 255))
+        mid = ellipse_pts(cx, TOP_Y + BODY * 0.55, RX + 7, RY + 3)
+        wall(d, mid, shift(mid, BODY * 0.45 + 2), (110, 74, 18, 255), (236, 190, 76, 255), (80, 52, 12, 255))
+        d.polygon(scale(mid), fill=(196, 148, 48, 255))
+        top = ellipse_pts(cx, TOP_Y, RX - 4, RY - 1)
+        wall(d, top, shift(top, BODY * 0.55), (120, 82, 20, 255), (255, 214, 104, 255), (88, 58, 14, 255))
+        for k in range(10):  # dark grooves on the upper step
+            a = math.pi * (0.06 + 0.88 * k / 9)
+            x = cx + (RX - 4) * math.cos(a)
+            y = TOP_Y + (RY - 1) * math.sin(a)
+            d.line(scale([(x, y + 4), (x, y + BODY * 0.55 - 3)]), fill=(140, 96, 24, 255), width=int(1.6 * S))
+        d.polygon(scale(top), fill=(226, 178, 64, 255))
+        d.polygon(scale(ellipse_pts(cx, TOP_Y, RX - 12, RY - 3)), fill=(150, 100, 24, 255))
+        for k in range(16):  # sun rays
+            a = 2 * math.pi * k / 16
+            r0, r1 = (RX - 46, RX - 16) if k % 2 == 0 else (RX - 40, RX - 22)
+            ry0, ry1 = r0 * RY / RX, r1 * RY / RX
+            d.line(scale([(cx + r0 * math.cos(a), TOP_Y + ry0 * math.sin(a)), (cx + r1 * math.cos(a), TOP_Y + ry1 * math.sin(a))]),
+                   fill=(255, 236, 150, 255), width=int(1.8 * S))
+        d.ellipse([(cx - 14) * S, (TOP_Y - 3.5) * S, (cx + 14) * S, (TOP_Y + 3.5) * S], fill=(255, 226, 120, 255))
+        d.line(scale(top), fill=(255, 232, 150, 255), width=int(1.5 * S))
+        d.line(scale(mid), fill=(255, 220, 120, 255), width=int(1.2 * S))
+    elif style == 2:
         # "Ember": a bronze bowl-shaped dais with a ring of embers on top
         base = ellipse_pts(cx, TOP_Y + BODY + 6, RX - 10, RY - 2)
         wall(d, base, shift(base, 8), (40, 20, 12, 255), (110, 62, 30, 255), (30, 14, 8, 255))
@@ -238,7 +290,7 @@ def spark():
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join("textures", "companion")
     os.makedirs(out, exist_ok=True)
-    for style in range(3):
+    for style in range(5):  # 3 silver and 4 gold are story mode rewards
         pedestal(style).save(os.path.join(out, "pedestal_%d.png" % style), optimize=True)
     frame().save(os.path.join(out, "frame.png"), optimize=True)
     beam().save(os.path.join(out, "beam.png"), optimize=True)

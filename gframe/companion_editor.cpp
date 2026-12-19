@@ -13,7 +13,7 @@ namespace ygo {
 static const size_t kMaxResults = 300;
 
 void Game::InitCompanionEditor() {
-	wCompanion = env->addWindow(irr::core::rect<irr::s32>(192, 85, 832, 555), false, dataManager.GetSysString(COMPANION_STRING_TITLE));
+	wCompanion = env->addWindow(irr::core::rect<irr::s32>(192, 70, 832, 570), false, dataManager.GetSysString(COMPANION_STRING_TITLE));
 	wCompanion->getCloseButton()->setVisible(false);
 	wCompanion->setDraggable(false);
 	wCompanion->setVisible(false);
@@ -22,10 +22,11 @@ void Game::InitCompanionEditor() {
 	stCompanionName = env->addStaticText(L"", irr::core::recti(15, 334, 255, 372), false, true, wCompanion);
 	stCompanionName->setTextAlignment(irr::gui::EGUIA_CENTER, irr::gui::EGUIA_UPPERLEFT);
 	env->addStaticText(dataManager.GetSysString(COMPANION_STRING_STYLE), irr::core::recti(15, 378, 255, 396), false, false, wCompanion);
+	// three stands on the first row, the two won in story mode on the second
 	for(int i = 0; i < COMPANION_STYLE_COUNT; ++i) {
-		int x = 15 + i * 81;
-		btnCompanionStyle[i] = env->addButton(irr::core::recti(x, 398, x + 78, 424), wCompanion, BUTTON_COMPANION_STYLE + i,
-		                                      dataManager.GetSysString(COMPANION_STRING_STYLE + 1 + i));
+		int x = 15 + (i % 3) * 81, y = 398 + (i / 3) * 30;
+		btnCompanionStyle[i] = env->addButton(irr::core::recti(x, y, x + 78, y + 26), wCompanion, BUTTON_COMPANION_STYLE + i,
+		                                      dataManager.GetSysString(CompanionStyleString(i)));
 		btnCompanionStyle[i]->setIsPushButton(true);
 	}
 	ebCompanionSearch = env->addEditBox(L"", irr::core::recti(270, 30, 520, 55), true, wCompanion, EDITBOX_COMPANION_SEARCH);
@@ -35,14 +36,16 @@ void Game::InitCompanionEditor() {
 	lstCompanion = env->addListBox(irr::core::recti(270, 84, 625, 384), wCompanion, LISTBOX_COMPANION, true);
 	lstCompanion->setItemHeight(22);
 	env->addButton(irr::core::recti(270, 392, 450, 420), wCompanion, BUTTON_COMPANION_NONE, dataManager.GetSysString(COMPANION_STRING_NONE));
-	chkCompanionShow = env->addCheckBox(true, irr::core::recti(15, 434, 390, 458), wCompanion, CHECKBOX_COMPANION_SHOW, dataManager.GetSysString(COMPANION_STRING_SHOW));
-	env->addButton(irr::core::recti(400, 430, 508, 460), wCompanion, BUTTON_COMPANION_SAVE, dataManager.GetSysString(AVATAR_STRING_SAVE));
-	env->addButton(irr::core::recti(517, 430, 625, 460), wCompanion, BUTTON_COMPANION_CANCEL, dataManager.GetSysString(AVATAR_STRING_CANCEL));
+	chkCompanionShow = env->addCheckBox(true, irr::core::recti(15, 464, 390, 488), wCompanion, CHECKBOX_COMPANION_SHOW, dataManager.GetSysString(COMPANION_STRING_SHOW));
+	env->addButton(irr::core::recti(400, 460, 508, 490), wCompanion, BUTTON_COMPANION_SAVE, dataManager.GetSysString(AVATAR_STRING_SAVE));
+	env->addButton(irr::core::recti(517, 460, 625, 490), wCompanion, BUTTON_COMPANION_CANCEL, dataManager.GetSysString(AVATAR_STRING_CANCEL));
 }
 
 void Game::ShowCompanionEditor() {
 	companionEditing = gameConf.companion;
 	companionStyleEditing = ClampCompanionStyle(gameConf.companion_style);
+	if(StoryRewardLocked(STORY_REWARD_STAND, companionStyleEditing))
+		companionStyleEditing = 0;
 	chkCompanionShow->setChecked(gameConf.show_companions);
 	ebCompanionSearch->setText(L"");
 	companionResults.clear();
@@ -110,8 +113,21 @@ void Game::SearchCompanions() {
 
 void Game::RefreshCompanionEditor() {
 	companionView.Request(COMPANION_SLOT_PREVIEW, companionEditing, companionStyleEditing);
-	for(int i = 0; i < COMPANION_STYLE_COUNT; ++i)
+	wchar_t hint[128];
+	for(int i = 0; i < COMPANION_STYLE_COUNT; ++i) {
 		btnCompanionStyle[i]->setPressed(i == companionStyleEditing);
+		// stands won in story mode stay greyed out until their chapter is won
+		int chapter = 0;
+		bool locked = StoryRewardLocked(STORY_REWARD_STAND, i, &chapter);
+		btnCompanionStyle[i]->setEnabled(!locked);
+		btnCompanionStyle[i]->setText(dataManager.GetSysString(locked ? STORY_STRING_LOCKED : CompanionStyleString(i)));
+		if(locked) {
+			myswprintf(hint, dataManager.GetSysString(STORY_STRING_UNLOCK_HINT), chapter);
+			btnCompanionStyle[i]->setToolTipText(hint);
+		} else {
+			btnCompanionStyle[i]->setToolTipText(L"");
+		}
+	}
 	if(!companionEditing) {
 		stCompanionName->setText(dataManager.GetSysString(COMPANION_STRING_NONE));
 		return;
@@ -164,7 +180,8 @@ bool Game::OnCompanionEditorEvent(const irr::SEvent& event) {
 		return false;
 	if(id >= BUTTON_COMPANION_STYLE && id < BUTTON_COMPANION_STYLE + COMPANION_STYLE_COUNT) {
 		soundManager.PlaySoundEffect(SOUND_BUTTON);
-		companionStyleEditing = id - BUTTON_COMPANION_STYLE;
+		if(!StoryRewardLocked(STORY_REWARD_STAND, id - BUTTON_COMPANION_STYLE))
+			companionStyleEditing = id - BUTTON_COMPANION_STYLE;
 		RefreshCompanionEditor();
 		return true;
 	}

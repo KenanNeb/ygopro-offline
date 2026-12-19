@@ -115,8 +115,8 @@ void DuelClient::ConnectTimeout(EventSocket fd, short events, void* arg) {
 		mainGame->btnStartBot->setEnabled(true);
 		mainGame->btnBotCancel->setEnabled(true);
 		mainGame->gMutex.lock();
-		if(mainGame->bot_mode && !mainGame->wSinglePlay->isVisible())
-			mainGame->ShowElement(mainGame->wSinglePlay);
+		if(mainGame->bot_mode && !mainGame->wSinglePlay->isVisible() && !mainGame->wStory->isVisible())
+			mainGame->ShowBotMenu();
 		else if(!mainGame->bot_mode && !mainGame->wLanWindow->isVisible())
 			mainGame->ShowElement(mainGame->wLanWindow);
 		soundManager.PlaySoundEffect(SOUND_INFO);
@@ -179,6 +179,12 @@ void DuelClient::ClientEvent(bufferevent* bev, short events, void* ctx) {
 				cscg.info.duel_rule = mainGame->cbBotRule->getSelected() + 3;
 				cscg.info.no_check_deck = mainGame->chkBotNoCheckDeck->isChecked();
 				cscg.info.no_shuffle_deck = mainGame->chkBotNoShuffleDeck->isChecked();
+				if(mainGame->story_chapter >= 0) {
+					// story duels: newest rules, any deck of the player's (story decks need not be legal either)
+					cscg.info.duel_rule = 5;
+					cscg.info.no_check_deck = true;
+					cscg.info.no_shuffle_deck = false;
+				}
 			}
 			else {
 				BufferIO::CopyCharArray(mainGame->ebServerName->getText(), cscg.name);
@@ -214,8 +220,8 @@ void DuelClient::ClientEvent(bufferevent* bev, short events, void* ctx) {
 				mainGame->btnStartBot->setEnabled(true);
 				mainGame->btnBotCancel->setEnabled(true);
 				mainGame->gMutex.lock();
-				if(mainGame->bot_mode && !mainGame->wSinglePlay->isVisible())
-					mainGame->ShowElement(mainGame->wSinglePlay);
+				if(mainGame->bot_mode && !mainGame->wSinglePlay->isVisible() && !mainGame->wStory->isVisible())
+					mainGame->ShowBotMenu();
 				else if(!mainGame->bot_mode && !mainGame->wLanWindow->isVisible())
 					mainGame->ShowElement(mainGame->wLanWindow);
 				soundManager.PlaySoundEffect(SOUND_INFO);
@@ -234,7 +240,7 @@ void DuelClient::ClientEvent(bufferevent* bev, short events, void* ctx) {
 					mainGame->gMutex.lock();
 					mainGame->HideElement(mainGame->wHostPrepare);
 					if(mainGame->bot_mode)
-						mainGame->ShowElement(mainGame->wSinglePlay);
+						mainGame->ShowBotMenu();
 					else
 						mainGame->ShowElement(mainGame->wLanWindow);
 					mainGame->wChat->setVisible(false);
@@ -271,7 +277,7 @@ void DuelClient::ClientEvent(bufferevent* bev, short events, void* ctx) {
 					mainGame->ResizeChatInputWindow();
 					mainGame->device->setEventReceiver(&mainGame->menuHandler);
 					if(mainGame->bot_mode)
-						mainGame->ShowElement(mainGame->wSinglePlay);
+						mainGame->ShowBotMenu();
 					else
 						mainGame->ShowElement(mainGame->wLanWindow);
 					mainGame->gMutex.unlock();
@@ -574,6 +580,7 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 		mainGame->HideElement(mainGame->wCreateHost);
 		mainGame->HideElement(mainGame->wLanWindow);
 		mainGame->HideElement(mainGame->wSinglePlay);
+		mainGame->HideElement(mainGame->wStory);
 		mainGame->stHostIPs->setVisible(mainGame->show_host_ips);
 		mainGame->ShowElement(mainGame->wHostPrepare);
 		mainGame->ResizeChatInputWindow();
@@ -680,7 +687,7 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 				mainGame->btnBotCancel->setEnabled(true);
 				mainGame->gMutex.lock();
 				mainGame->HideElement(mainGame->wHostPrepare);
-				mainGame->ShowElement(mainGame->wSinglePlay);
+				mainGame->ShowBotMenu();
 				mainGame->wChat->setVisible(false);
 				soundManager.PlaySoundEffect(SOUND_INFO);
 				mainGame->env->addMessageBox(L"", dataManager.GetSysString(1439));
@@ -812,7 +819,7 @@ void DuelClient::HandleSTOCPacketLan(unsigned char* data, size_t len) {
 		mainGame->ResizeChatInputWindow();
 		mainGame->device->setEventReceiver(&mainGame->menuHandler);
 		if(mainGame->bot_mode)
-			mainGame->ShowElement(mainGame->wSinglePlay);
+			mainGame->ShowBotMenu();
 		else
 			mainGame->ShowElement(mainGame->wLanWindow);
 		mainGame->gMutex.unlock();
@@ -1173,7 +1180,7 @@ bool DuelClient::ClientAnalyze(unsigned char* msg, size_t len) {
 			mainGame->stTip->setVisible(false);
 			mainGame->device->setEventReceiver(&mainGame->menuHandler);
 			if(mainGame->bot_mode)
-				mainGame->ShowElement(mainGame->wSinglePlay);
+				mainGame->ShowBotMenu();
 			else
 				mainGame->ShowElement(mainGame->wLanWindow);
 			mainGame->gMutex.unlock();
@@ -1355,6 +1362,8 @@ bool DuelClient::ClientAnalyze(unsigned char* msg, size_t len) {
 		// count my own duels (not replays, Single Mode or watching) for the rank badge
 		if(!mainGame->dInfo.isReplay && !mainGame->dInfo.isSingleMode && selftype < 4) {
 			int result = player == 2 ? 2 : (mainGame->LocalPlayer(player) == 0 ? 0 : 1);
+			if(mainGame->story_chapter >= 0)
+				mainGame->story_result = result == 0 ? 1 : 2;
 			int old_rank = mainGame->MyRank();
 			mainGame->gMutex.lock();
 			mainGame->RecordDuelResult(result);
