@@ -31,7 +31,10 @@ to `anime.cdb` (ot=4, card pool "Anime"); cards that `cards.cdb` already has are
 Official cards that Konami has printed also keep their OCG/TCG marks, so they are legal in the OCG, TCG
 and OCG/TCG card pools as well, as printed.
 - official: Clown Crew (13, printed: 12 in the OCG and TCG, "Clown Crew Cappello" in the OCG only) and the
-  Sun God cards from "Immortal Phoenix" (Project Ignis pre-release IMPH, Anime pool only until printed)
+  Sun God cards from "Immortal Phoenix" (Project Ignis pre-release IMPH, Anime pool only until printed),
+  and the December 2026 Egyptian God support (Project Ignis pre-release, Anime pool only until printed):
+  "The Three Skyblaster Musketeers of Summoning God", "Counterattack Hand", "Lightning Blast" (Slifer) and
+  "Obelisk the Tormentor, the Pharaoh's Memory"
 - custom: Egyptian God support proposed by TeamSamuraiX1 (IDs 260000101-260000106, scripts in
   `tools/edopro_compat/custom/`)
 
