@@ -75,7 +75,7 @@ export function readPrompt(duel, type) {
     case PROCESSOR.ANNOUNCE_ATTRIB:
       return { ...base, kind: 'flags', family: type === PROCESSOR.ANNOUNCE_RACE ? 'race' : 'attribute', count: Math.max(a1 >>> 16, 1), available: a2 };
     case PROCESSOR.ANNOUNCE_NUMBER: return { ...base, kind: 'number', numbers: duel.choiceOptions() };
-    case PROCESSOR.ANNOUNCE_CARD: return { ...base, kind: 'name', codes: duel.codes };
+    case PROCESSOR.ANNOUNCE_CARD: return { ...base, kind: 'name', codes: duel.nameable ? duel.nameable(duel.choiceOptions()) : duel.codes };
     case PROCESSOR.ROCK_PAPER_SCISSORS: return { ...base, kind: 'rps' };
     default: return { ...base, kind: 'unknown' };
   }

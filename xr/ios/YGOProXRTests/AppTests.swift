@@ -80,6 +80,30 @@ final class GamePageTests: XCTestCase, WKScriptMessageHandler {
         return value
     }
 
+    // Asks the page until the answer is true, for up to `seconds`. While the page is still loading
+    // (the card list, the rules engine) it may not answer a question at once; that is no failure.
+    private func waitFor(_ web: WKWebView, _ condition: String, seconds: Double) -> Bool {
+        let end = Date().addingTimeInterval(seconds)
+        while Date() < end {
+            let done = XCTestExpectation(description: condition)
+            var value: Any?
+            web.evaluateJavaScript(condition) { v, _ in
+                value = v
+                done.fulfill()
+            }
+            _ = XCTWaiter().wait(for: [done], timeout: max(1, min(20, end.timeIntervalSinceNow)))
+            if value as? Bool == true { return true }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.5))
+        }
+        return false
+    }
+
+    private func press(_ web: WKWebView, _ action: String) {
+        let found = evaluate(web, "(() => { const b = document.querySelector('#menu [data-action=\"\(action)\"]'); if (b) b.click(); return !!b; })()") as? Bool
+        XCTAssertEqual(found, true, "a button \(action)")
+        RunLoop.current.run(until: Date().addingTimeInterval(0.4))
+    }
+
     private func openDuel(as app: PhoneApp) throws {
         ready = expectation(description: "the page says it is ready (\(app))")
         result = [:]
@@ -92,6 +116,22 @@ final class GamePageTests: XCTestCase, WKScriptMessageHandler {
         screen.view.addSubview(web)
         window.makeKeyAndVisible()
         web.load(URLRequest(url: WebFiles.startURL))
+        // The app opens on the menu; story mode, the deck editor and the character editor draw,
+        // and a duel against the computer starts from it.
+        XCTAssertTrue(waitFor(web, "document.body.dataset.menu === 'ready'", seconds: 180), "\(app): the menu opens; page errors: \(errors)")
+        XCTAssertEqual(evaluate(web, "document.querySelectorAll('#menu .menu-main button').length") as? Int, 4, "\(app): four ways to play")
+        press(web, "story")
+        XCTAssertEqual(evaluate(web, "document.querySelectorAll('#menu .chapters button').length") as? Int, 6, "\(app): six chapters")
+        press(web, "back")
+        press(web, "editor")
+        XCTAssertTrue(waitFor(web, "document.querySelectorAll('#menu .card-row').length > 0", seconds: 30), "\(app): the deck editor lists cards")
+        press(web, "back")
+        press(web, "character")
+        XCTAssertEqual(evaluate(web, "document.querySelector('#menu .avatar-preview') !== null") as? Bool, true, "\(app): the character editor")
+        press(web, "back")
+        XCTAssertEqual(evaluate(web, "(() => { localStorage.setItem('ygo-test', '1'); return localStorage.getItem('ygo-test'); })()") as? String, "1", "\(app): the page keeps its saves")
+        press(web, "vs")
+        press(web, "start")
         wait(for: [ready!], timeout: 180)
         XCTAssertEqual(result["rules"] as? Bool, true, "\(app): rules engine running; page errors: \(errors), result: \(result)")
         XCTAssertGreaterThan(result["cards"] as? Int ?? 0, 0)

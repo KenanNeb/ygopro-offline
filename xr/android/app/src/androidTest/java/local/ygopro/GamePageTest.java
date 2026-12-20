@@ -15,8 +15,10 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
- * Opens the real duel page in the phone's web view (on the CI's Android emulator) and waits
- * until the rules engine (WebAssembly) has dealt the cards. Each of the three apps runs it.
+ * Opens the real duel page in the phone's web view (on the CI's Android emulator): the menu
+ * opens, story mode, the deck editor and the character editor draw, and a duel against the
+ * computer starts from the menu, with the rules engine (WebAssembly) dealing the cards. Each of
+ * the three apps runs it.
  */
 @RunWith(AndroidJUnit4.class)
 public class GamePageTest {
@@ -31,13 +33,50 @@ public class GamePageTest {
         return result.get();
     }
 
+    // Asks the page until the answer is "true", for up to `seconds`.
+    private static boolean waitFor(ActivityScenario<GameActivity> scenario, String condition, int seconds) throws InterruptedException {
+        long end = System.currentTimeMillis() + seconds * 1000L;
+        while (System.currentTimeMillis() < end) {
+            if ("true".equals(js(scenario, condition))) return true;
+            Thread.sleep(500);
+        }
+        return false;
+    }
+
+    private static void press(ActivityScenario<GameActivity> scenario, String action) throws InterruptedException {
+        assertEquals("a button " + action, "true",
+                js(scenario, "(() => { const b = document.querySelector('#menu [data-action=\"" + action + "\"]'); if (b) b.click(); return !!b; })()"));
+        Thread.sleep(400);
+    }
+
     @Test
     public void theDuelStartsInsideTheApp() throws Exception {
         try (ActivityScenario<GameActivity> scenario = ActivityScenario.launch(GameActivity.class)) {
             AtomicReference<GameActivity> activity = new AtomicReference<>();
             scenario.onActivity(activity::set);
             GameActivity a = activity.get();
-            assertTrue("the page says it is ready; page errors: " + a.errors, a.ready.await(300, TimeUnit.SECONDS));
+            assertTrue("the menu opens; page errors: " + a.errors, waitFor(scenario, "document.body.dataset.menu === 'ready'", 300));
+            assertEquals("four ways to play", "4", js(scenario, "document.querySelectorAll('#menu .menu-main button').length"));
+
+            // Story mode: six chapters, the first one open.
+            press(scenario, "story");
+            assertEquals("6", js(scenario, "document.querySelectorAll('#menu .chapters button').length"));
+            press(scenario, "chapter-1");
+            assertEquals("the first chapter's page", "true", js(scenario, "document.querySelector('#menu [data-action=start]') !== null"));
+            press(scenario, "back");
+            press(scenario, "back");
+            // The deck editor finds cards in the whole card list.
+            press(scenario, "editor");
+            assertTrue("cards are listed", waitFor(scenario, "document.querySelectorAll('#menu .card-row').length > 0", 30));
+            press(scenario, "back");
+            // The character editor.
+            press(scenario, "character");
+            assertEquals("true", js(scenario, "document.querySelector('#menu .avatar-preview') !== null"));
+            press(scenario, "back");
+            // A duel against the computer.
+            press(scenario, "vs");
+            press(scenario, "start");
+            assertTrue("the page says the duel is ready; page errors: " + a.errors, a.ready.await(300, TimeUnit.SECONDS));
             JSONObject r = new JSONObject(a.readyMessage);
             assertTrue("rules engine running: " + r + ", page errors: " + a.errors, r.optBoolean("rules"));
             assertTrue("cards loaded: " + r, r.optInt("cards") > 0);

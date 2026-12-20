@@ -19,6 +19,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-basic-ssl": "1.2.0",
+    "jsdom": "25.0.1",
     "vite": "6.0.3"
   }
 }

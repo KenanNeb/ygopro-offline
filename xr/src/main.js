@@ -1,7 +1,9 @@
 // VR / phone AR / desktop front end for the duel table (prototype).
-// By default the duel is run by the real rules engine (ocgcore in WebAssembly) against a
-// computer opponent; ?opp=human lets two people take turns on one device, and ?mode=free opens
-// the rules-free table where cards are moved by hand.
+// It opens on a menu (menu.js): a duel against the computer opponent at the chosen level, story
+// mode, the deck editor and the character editor. Duels are run by the real rules engine (ocgcore
+// in WebAssembly) and the desktop client's computer opponent built into it; ?opp=human lets two
+// people take turns on one device with the first two decks, and ?mode=free opens the rules-free
+// table where cards are moved by hand.
 // The same scene runs three ways:
 //   - desktop browser: mouse, orbit camera (for testing without a headset)
 //   - immersive-vr (Meta Quest browser, PC VR): table in front of you, controller or pinch to pick
@@ -28,6 +30,10 @@ import { snapshot, changes, soundsFor, dropIntent, dropAnswer } from './fx.js';
 import { createSound } from './sound.js';
 import { nativeBridge } from './native.js';
 import { HeadTracker } from './phonevr.js';
+import { CardLibrary } from './cards.js';
+import { openStory } from './story.js';
+import { createMenu, readStand } from './menu.js';
+import { menuStrings } from './menutext.js';
 
 const params = new URLSearchParams(location.search);
 const lang = pickLanguage(location.search, navigator.language);
@@ -37,6 +43,7 @@ const hotseat = params.get('opp') === 'human';
 const online = params.has('online') || params.has('server');
 let rules = false;
 const T = strings(lang);
+const M = menuStrings(lang);
 // Inside the phone apps (xr/ios, xr/android): the game, VR or AR app, with ARKit or ARCore from
 // the app instead of WebXR (see native.js).
 const native = nativeBridge();
@@ -50,6 +57,10 @@ const AXIS_Z = new THREE.Vector3(0, 0, 1);
 
 // ---------- renderer and scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+// The built game does not read the shader compiler's log: a phone (or the iPhone simulator) that
+// loses the WebGL context while shaders compile answers null there, and three.js would throw on it
+// instead of waiting for the context to come back.
+renderer.debug.checkShaderErrors = !import.meta.env.PROD;
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.xr.enabled = true;
@@ -325,28 +336,50 @@ function showMarks(placed) {
 const zoneOf = z => ({ player: z.player, zone: z.zone, index: z.index });
 
 // ---------- characters beside the table ----------
+// Your character stands on the companion stand picked in the character editor; the computer's
+// is a random look (in story mode, the same one for each chapter).
 const figures = [];
-async function addFigures() {
-  let parts;
-  try {
-    parts = parseParts(await (await fetch('avatar/parts.conf')).text());
-  } catch { return; }
+const figureParts = [];
+let avatarParts = null;
+const loadParts = fetch('avatar/parts.conf').then(r => r.text()).then(parseParts).catch(() => null);
+let figureTicket = 0;
+async function addFigures(opponentSeed = 77) {
+  const parts = avatarParts = await loadParts;
   if (!parts) return;
+  const ticket = ++figureTicket;
   const params = new URLSearchParams(location.search);
   const own = parseAvatar(params.get('avatar') ?? localStorage.getItem('ygo-avatar'));
   if (params.get('avatar') && own) localStorage.setItem('ygo-avatar', params.get('avatar'));
-  const looks = [own ? clampAvatar(own, parts) : randomAvatar(parts, 1), randomAvatar(parts, 77)];
+  const looks = [own ? clampAvatar(own, parts) : randomAvatar(parts, 1), randomAvatar(parts, opponentSeed)];
+  const canvases = await Promise.all(looks.map(l => drawAvatar('avatar/', l, parts)));
+  const stand = readStand(localStorage, story);
+  const standTex = await new THREE.TextureLoader().loadAsync(`avatar/pedestal_${stand}.png`).catch(() => null);
+  if (ticket !== figureTicket) return;
+  for (const m of figureParts) { tableRoot.remove(m); m.geometry.dispose(); m.material.map?.dispose(); m.material.dispose(); }
+  figureParts.length = 0;
+  figures.length = 0;
   for (let p = 0; p < 2; p++) {
-    const canvas = await drawAvatar('avatar/', looks[p], parts);
-    const tex = new THREE.CanvasTexture(canvas);
+    const tex = new THREE.CanvasTexture(canvases[p]);
     tex.colorSpace = THREE.SRGBColorSpace;
     const h = 0.3, w = h * parts.canvas.w / parts.canvas.h;
     const fig = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.05, side: THREE.DoubleSide }));
     const side = p === 0 ? 1 : -1;
     fig.position.set(-side * (mat.width / 2 + 0.07), h / 2, side * mat.depth * 0.25);
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.008, 32), new THREE.MeshStandardMaterial({ color: p === 0 ? 0x2d5fb8 : 0xb83a3a }));
-    base.position.set(fig.position.x, 0.004, fig.position.z);
+    let base;
+    if (p === 0 && standTex) {
+      // The stand picture (256 x 128) faces the camera like the figure, which stands on its top.
+      standTex.colorSpace = THREE.SRGBColorSpace;
+      const sw = 0.13, sh = sw / 2;
+      base = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), new THREE.MeshBasicMaterial({ map: standTex, transparent: true, alphaTest: 0.05, side: THREE.DoubleSide }));
+      base.position.set(fig.position.x, sh / 2, fig.position.z + 0.002);
+      fig.position.y += sh * 0.55;
+      figures.push(base);
+    } else {
+      base = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.008, 32), new THREE.MeshStandardMaterial({ color: p === 0 ? 0x2d5fb8 : 0xb83a3a }));
+      base.position.set(fig.position.x, 0.004, fig.position.z);
+    }
     tableRoot.add(fig, base);
+    figureParts.push(fig, base);
     figures.push(fig);
   }
 }
@@ -565,7 +598,8 @@ function announce(events) {
   if (game.stuck) { say(T.stuck); return; }
   if (game.ended) {
     const w = game.winner();
-    say(w === null ? T.duelOver : `${T.duelOver}: ${w === viewSide ? T.youWin : T.youLose}`);
+    if (game.surrendered >= 0) say(`${T.duelOver}: ${M.surrendered}`);
+    else say(w === null ? T.duelOver : `${T.duelOver}: ${w === viewSide ? T.youWin : T.youLose}`);
     return;
   }
   const lines = [];
@@ -600,7 +634,11 @@ function buttons() {
     out.push({ id: 'lp-opp', label: T.lpOpp, run: () => report(game.changeLp(1 - viewSide, -500)) });
     out.push({ id: 'lp-up', label: T.lpUp, run: () => report(game.changeLp(viewSide, 500)) });
   }
-  if (rules && !online && game.ended) out.push({ id: 'again', label: T.newDuel, action: true, run: () => location.reload() });
+  if (rules && !online && game.ended && currentSetup) {
+    out.push({ id: 'result', label: currentSetup.story !== null ? M.toStory : M.toMenu, action: true, run: finishDuel });
+    if (currentSetup.story === null) out.push({ id: 'again', label: M.again, run: () => { exitImmersive(); menu.again(); } });
+  } else if (rules && !online && game.ended) out.push({ id: 'again', label: T.newDuel, action: true, run: () => location.reload() });
+  if (rules && !online && !game.ended && currentSetup && selected === null && !promptView()) out.push({ id: 'menu', label: M.menu, run: leaveDuel });
   if (phoneVR && selected === null && !promptView()) out.push({ id: 'recenter', label: T.recenter, run: () => phoneVR.tracker.recenter() });
   if (selected === null && !promptView()) out.push({ id: 'sound', label: sound.muted ? T.soundOff : T.soundOn, on: !sound.muted, run: () => sound.setMuted(!sound.muted) });
   if (mode === 'ar' && native?.active) out.push({ id: 'exit-ar', label: T.exitAR, run: leaveNativeAR });
@@ -1233,6 +1271,12 @@ if (native) {
   native.onBack = () => {
     if (phoneVR) { leavePhoneVR(); return true; }
     if (mode === 'ar' && native.active) { leaveNativeAR(); return true; }
+    // Then a menu screen goes back to the main menu, and a duel asks before it ends.
+    if (menu?.visible && menu.screen !== 'main') { menu.show('main'); return true; }
+    if (menu && !menu.visible && game && currentSetup) {
+      if (game.ended) finishDuel(); else leaveDuel();
+      return true;
+    }
     return false;
   };
 }
@@ -1277,10 +1321,92 @@ renderer.setAnimationLoop((time, frame) => {
 });
 
 // ---------- start ----------
+let library = null, core = null, story = null, menu = null, currentSetup = null, readySent = false;
+
+function sendReady() {
+  if (readySent || !game) return;
+  readySent = true;
+  native?.ready({ rules, cards: cardInfo.size, placed: game.placements().length });
+}
+
+// Leaves VR, the camera or a headset session, so the menu (HTML) can be seen.
+function exitImmersive() {
+  if (phoneVR) leavePhoneVR();
+  if (mode === 'ar' && native?.active) leaveNativeAR();
+  const session = renderer.xr.getSession?.();
+  if (session) session.end().catch(() => {});
+}
+
+// Takes every card of the last duel off the table.
+function clearTable() {
+  for (const m of cardMeshes.values()) tableRoot.remove(m);
+  cardMeshes.clear();
+  selected = null;
+  setMode = false;
+  view = null;
+  if (viewSide !== 0) { tableRoot.rotation.y += Math.PI; viewSide = 0; }
+}
+
+function endCurrentDuel() {
+  if (game?.duel) game.duel.end();
+  game?.opponent?.free();
+  game = null;
+  rules = false;
+  currentSetup = null;
+  clearTable();
+  refresh();
+}
+
+// A duel from the menu: setup = { decks: [yours, theirs], level, story (chapter index or null) }.
+async function startDuel(setup) {
+  if (!core) throw new Error(T.noRules);
+  await library.prepareDuel(setup.decks);
+  endCurrentDuel();
+  const seed = (Date.now() ^ (Math.random() * 0x7fffffff)) >>> 0;
+  const decks = setup.decks.map(d => ({ main: d.main, extra: d.extra ?? [] }));
+  const opponent = core.newOpponent(setup.level, seed ^ 0x9e3779b9);
+  game = new RulesGame(core, decks, cardInfo, { seed, bot: true, opponent });
+  rules = true;
+  currentSetup = setup;
+  addFigures(setup.story !== null ? 1000 + setup.story : (seed % 9973) + 2);
+  announce(game.events);
+  refresh();
+  sendReady();
+}
+
+// The duel is over and the player looked at the table: the result in the menu.
+function finishDuel() {
+  if (!game || !currentSetup) return;
+  exitImmersive();
+  const setup = currentSetup;
+  const w = game.winner();
+  const text = game.surrendered >= 0 ? `${T.duelOver}: ${M.surrendered}` : (w === null ? T.duelOver : `${T.duelOver}: ${w === 0 ? T.youWin : T.youLose}`);
+  menu.finished(setup, w === 0, text);
+}
+
+// The Menu button during a duel: ask, then end it.
+function leaveDuel() {
+  exitImmersive();
+  menu.confirmLeave(() => { endCurrentDuel(); menu.show('main'); }, () => menu.hide());
+}
+
 async function main() {
-  const data = await (await fetch('data/game.json')).json();
-  cardInfo = new Map(Object.values(data.cards).map(c => [c.code, c]));
+  const fetchJson = async path => {
+    const r = await fetch(`data/${path}`);
+    if (!r.ok) throw new Error(`data/${path}: ${r.status}`);
+    return r.json();
+  };
+  const data = await fetchJson('game.json');
   systemStrings = data.strings ?? {};
+  const [catalog, coreData, bundled] = await Promise.all([
+    fetchJson('cards.json').catch(() => null),
+    freeTable || online ? null : fetchJson('core.json').catch(() => null),
+    fetchJson('decks.json').catch(() => ({ folders: [], decks: [] })),
+  ]);
+  library = new CardLibrary(data, catalog, coreData ?? { cards: {}, scripts: {} }, fetchJson);
+  library.game.bundled = bundled;
+  cardInfo = library.info;
+  story = openStory(data.story, lang);
   const decks = data.decks.slice(0, 2);
   const seed = Number(params.get('seed')) || Date.now();
   if (online) {
@@ -1290,20 +1416,33 @@ async function main() {
     addFigures();
     return;
   }
-  if (!freeTable) {
+  if (!freeTable && coreData) {
     try {
       const url = new URL('core/ocgcore.mjs', location.href).href;
-      const [{ default: createOcgcore }, coreData] = await Promise.all([
-        import(/* @vite-ignore */ url),
-        fetch('data/core.json').then(r => r.json()),
-      ]);
-      const core = await loadCore(createOcgcore, coreData);
-      game = new RulesGame(core, decks, cardInfo, { seed, bot: !hotseat });
-      rules = true;
+      const { default: createOcgcore } = await import(/* @vite-ignore */ url);
+      core = await loadCore(createOcgcore, library.core);
     } catch (err) {
       console.error(err);
-      game = null;
+      core = null;
     }
+  }
+  if (core && !hotseat) {
+    // The menu; the first duel starts from it.
+    menu = createMenu({
+      root: menuEl, M, lang, library, storage: localStorage, story, parts: await loadParts, avatarBase: 'avatar/',
+      sys: id => systemStrings[lang]?.[id] ?? systemStrings.en?.[id] ?? `#${id}`,
+      onDuel: startDuel, onLook: () => addFigures(), say,
+    });
+    menu.show('main');
+    document.body.dataset.menu = 'ready';
+    refresh();
+    setupXrButtons();
+    addFigures();
+    return;
+  }
+  if (core) {
+    game = new RulesGame(core, decks, cardInfo, { seed, bot: !hotseat, opponent: hotseat ? null : core.newOpponent(1, seed) });
+    rules = true;
   }
   if (!game) {
     game = new Sandbox(decks, cardInfo, seed);
@@ -1313,8 +1452,9 @@ async function main() {
   refresh();
   setupXrButtons();
   addFigures();
-  native?.ready({ rules, cards: cardInfo.size, placed: game.placements().length });
+  sendReady();
 }
+const menuEl = document.getElementById('menu');
 main().catch(err => { say(String(err)); native?.ready({ rules: false, error: String(err) }); });
 
 // ---------- online duel ----------

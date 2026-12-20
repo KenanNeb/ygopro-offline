@@ -10,7 +10,7 @@
 //
 // Players are numbered from this side: 0 is always this player, 1 the opponent, whichever of
 // them the engine calls player 0. Before the duel, game.lobby says how the room stands.
-import { PROCESSOR, LOCATION, IDLE, BATTLE, LIST, openPlaces } from './core.js';
+import { PROCESSOR, LOCATION, IDLE, BATTLE, LIST, openPlaces, declarable } from './core.js';
 import { answerPrompt, POSITIONS } from './prompt.js';
 import { DuelTable, emptySide } from './rules.js';
 import { CTOS, STOC, ERRMSG, PLAYERCHANGE, packets, readUtf16 } from './net.js';
@@ -798,38 +798,5 @@ export function trivialPicks(p) {
   return undefined;
 }
 
-const OP = {
-  ADD: 0x40000000, SUB: 0x40000001, MUL: 0x40000002, DIV: 0x40000003, AND: 0x40000004, OR: 0x40000005,
-  NEG: 0x40000006, NOT: 0x40000007, ISCODE: 0x40000100, ISSETCARD: 0x40000101, ISTYPE: 0x40000102,
-  ISRACE: 0x40000103, ISATTRIBUTE: 0x40000104,
-};
-const TYPE_TOKEN = 0x4000;
-
-// Whether a card can be named for a "declare a card name" choice: the engine sends the rule as
-// a small stack program (the same test as is_declarable in ocgcore). Archetypes are not in the
-// card data here, so an archetype test counts as passed; the engine checks again.
-export function declarable(card, ops) {
-  if (card.type & TYPE_TOKEN) return false;
-  const st = [];
-  const two = f => { if (st.length >= 2) { const b = st.pop(), a = st.pop(); st.push(f(a, b)); } };
-  const one = f => { if (st.length >= 1) st.push(f(st.pop())); };
-  for (const op of ops) {
-    switch (op >>> 0) {
-      case OP.ADD: two((a, b) => a + b); break;
-      case OP.SUB: two((a, b) => a - b); break;
-      case OP.MUL: two((a, b) => a * b); break;
-      case OP.DIV: two((a, b) => (b ? Math.trunc(a / b) : 0)); break;
-      case OP.AND: two((a, b) => (a && b ? 1 : 0)); break;
-      case OP.OR: two((a, b) => (a || b ? 1 : 0)); break;
-      case OP.NEG: one(a => -a); break;
-      case OP.NOT: one(a => (a ? 0 : 1)); break;
-      case OP.ISCODE: one(a => (card.code === a ? 1 : 0)); break;
-      case OP.ISSETCARD: one(() => 1); break;
-      case OP.ISTYPE: one(a => card.type & a); break;
-      case OP.ISRACE: one(a => card.race & a); break;
-      case OP.ISATTRIBUTE: one(a => card.attribute & a); break;
-      default: st.push(op | 0);
-    }
-  }
-  return st.length === 1 && st[0] !== 0;
-}
+// declarable (the engine's "can this card be named" test) lives in core.js, for local duels too.
+export { declarable };
