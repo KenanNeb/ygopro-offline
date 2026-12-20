@@ -57,6 +57,10 @@ const AXIS_Z = new THREE.Vector3(0, 0, 1);
 
 // ---------- renderer and scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+// The built game does not read the shader compiler's log: a phone (or the iPhone simulator) that
+// loses the WebGL context while shaders compile answers null there, and three.js would throw on it
+// instead of waiting for the context to come back.
+renderer.debug.checkShaderErrors = !import.meta.env.PROD;
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.xr.enabled = true;
