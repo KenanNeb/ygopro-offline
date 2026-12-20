@@ -80,11 +80,19 @@ final class GamePageTests: XCTestCase, WKScriptMessageHandler {
         return value
     }
 
-    // Asks the page until the answer is true, for up to `seconds`.
+    // Asks the page until the answer is true, for up to `seconds`. While the page is still loading
+    // (the card list, the rules engine) it may not answer a question at once; that is no failure.
     private func waitFor(_ web: WKWebView, _ condition: String, seconds: Double) -> Bool {
         let end = Date().addingTimeInterval(seconds)
         while Date() < end {
-            if evaluate(web, condition) as? Bool == true { return true }
+            let done = XCTestExpectation(description: condition)
+            var value: Any?
+            web.evaluateJavaScript(condition) { v, _ in
+                value = v
+                done.fulfill()
+            }
+            _ = XCTWaiter().wait(for: [done], timeout: max(1, min(20, end.timeIntervalSinceNow)))
+            if value as? Bool == true { return true }
             RunLoop.current.run(until: Date().addingTimeInterval(0.5))
         }
         return false
