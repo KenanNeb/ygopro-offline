@@ -14,6 +14,14 @@ env.Duel=setmetatable({},{__index=G.Duel})
 env.Debug=setmetatable({},{__index=G.Debug})
 env.Auxiliary={}
 env.aux=env.Auxiliary
+-- load() without an environment runs the chunk in the real globals. EDOPro's deprecated_functions.lua
+-- builds its wrappers with load("Auxiliary.X=..."), which replaced TDOANE's own Auxiliary.IsCodeListed,
+-- nzatk, EnableSpiritReturn, ... with functions that only raise an error. Chunks loaded from EDOPro
+-- code run in EDO_ENV instead.
+function env.load(chunk,name,mode,chunkenv)
+	if chunkenv==nil then chunkenv=env end
+	return G.load(chunk,name,mode or "bt",chunkenv)
+end
 
 local loaded={}
 function env.Duel.LoadScript(name)
