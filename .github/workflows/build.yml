@@ -337,6 +337,11 @@ jobs:
         g++ -O2 -std=c++17 -o tools/script_check/clowncrew_test tools/script_check/clowncrew_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
         tools/script_check/clowncrew_test
 
+    - name: Swordstalker's anime versions in a duel
+      run: |
+        g++ -O2 -std=c++17 -o tools/script_check/swordstalker_test tools/script_check/swordstalker_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
+        tools/script_check/swordstalker_test
+
     - name: Anime cards leave TDOANE helpers working
       run: |
         g++ -O2 -std=c++17 -o tools/script_check/edo_isolation_test tools/script_check/edo_isolation_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3

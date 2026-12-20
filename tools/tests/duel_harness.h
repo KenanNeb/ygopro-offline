@@ -19,6 +19,7 @@
 #include "../../ocgcore/card.h"
 #include "../../gframe/duel_ai.h"
 
+static constexpr uint32_t CARD_ARTWORK_VERSIONS_OFFSET = 20; // same as gframe/data_manager.cpp
 static std::unordered_map<uint32_t, card_data> g_cards;
 static std::vector<uint8_t> g_buf;
 static int g_script_errors = 0;
@@ -81,10 +82,27 @@ static void load_db(const char* path) {
 		cd.rscale = (level >> 16) & 0xff;
 		cd.race = sqlite3_column_int(st, 7);
 		cd.attribute = sqlite3_column_int(st, 8);
+		// same rule as the game (gframe/data_manager.cpp): an alias that is not an alternative artwork
+		// is the card's duel name, and the card keeps its own script. Without this, an anime card such as
+		// Swordstalker (Anime) ran the script of the card it names instead of its own.
+		if(cd.code == 5405695 || (cd.alias && !(cd.type & TYPE_TOKEN) &&
+		    !(cd.alias < cd.code + CARD_ARTWORK_VERSIONS_OFFSET && cd.code < cd.alias + CARD_ARTWORK_VERSIONS_OFFSET))) {
+			cd.rule_code = cd.alias;
+			cd.alias = 0;
+		}
 		g_cards[cd.code] = cd;
 	}
 	sqlite3_finalize(st);
 	sqlite3_close(db);
+	// an alternative artwork shares the duel name of the card it is an artwork of
+	for(auto& entry : g_cards) {
+		auto& cd = entry.second;
+		if(cd.rule_code || !cd.alias || (cd.type & TYPE_TOKEN))
+			continue;
+		auto it = g_cards.find(cd.alias);
+		if(it != g_cards.end())
+			cd.rule_code = it->second.rule_code;
+	}
 }
 
 struct Deck {
