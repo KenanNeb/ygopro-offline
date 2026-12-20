@@ -52,7 +52,27 @@ Eyni veb versiya (qayda mühərriki də daxil) hər telefonda üç ayrı tətbiq
 | **YGOPro AR** | `local.ygopro.ar` | `YGOProXR` | kamera ilə həqiqi stolun üstündə duel (Android-də ARCore, iPhone-da ARKit) |
 
 Səhifə hansı tətbiqdə açıldığını tətbiqdən öyrənir (`src/native.js`): oyun tətbiqində VR/AR düyməsi yoxdur,
-VR tətbiqində **VR-a gir**, AR tətbiqində **AR-ı aç** düyməsi var. Duel bitəndə **Yeni duel** düyməsi çıxır.
+VR tətbiqində **VR-a gir**, AR tətbiqində **AR-ı aç** düyməsi var.
+
+### Menyu
+
+Tətbiq (və veb versiya) menyu ilə açılır (`src/menu.js`). Hamısı masaüstü oyunun öz faylları və qaydaları ilədir:
+
+- **Kompüterə qarşı duel:** öz destəni və rəqibin destəsini (və ya təsadüfi destə) seçirsən, rəqibin səviyyəsi
+  **Asan**, **Orta** və ya **Çətin** olur. Kompüter rəqibi masaüstü oyunun özününküdür (`gframe/duel_ai.cpp`):
+  qayda mühərriki ilə birlikdə WebAssembly-yə yığılır, ona görə telefonda da eyni cür oynayır.
+- **Hekayə:** "Odlar Kubokunun yolu", masaüstündəki 6 fəsil (`story/`). Fəsillər bir-bir açılır, ilk qələbə
+  rəqibin destəsini ("Hekayədən qazanılan" siyahısına), gümüş və qızıl postamenti və alov duel diskini verir.
+- **Destə redaktoru:** oyunun bütün kartları (`cards.cdb` və `expansions/*.cdb`) arasında ad ilə axtarış,
+  əsas və əlavə destə, masaüstündəki qaydalar (40-60 kart, əlavə destə 15, bir kartdan 3, qadağan siyahısı
+  `lflist.conf`). Hazır destələrdən (`deck/`) köçürmək olar.
+- **Personaj:** personaj redaktoru (geyim, saç, üz ... duel diski) və postament; seçilən personaj masanın yanında
+  postamentin üstündə dayanır.
+
+Destələr, hekayədə irəliləyiş və personaj telefonda (səhifənin `localStorage`-ında) saxlanır. Duel zamanı
+**Menyu** düyməsi duelin bitəcəyini soruşub menyuya qaytarır, duel bitəndə nəticə menyuda göstərilir.
+Kartların mətnləri və skriptləri hissə-hissə (`data/text/`, `data/script/`) yazılır və duel yalnız öz destələrinə
+lazım olanları oxuyur; veb versiya onları hamısını əvvəlcədən yükləmir, oxuduqca saxlayır.
 
 **Telefon VR:** **VR-a gir** basın və telefonu yan tutub başlığa qoyun. Masa qarşınızda açılır, ortadakı sarı halqa
 göstəricidir: karta və ya paneldəki düyməyə baxıb ekrana (başlığın düyməsinə) toxunun. **Masanı qarşına gətir**

@@ -22,7 +22,7 @@ OUT="$XR/public/core"
 mkdir -p "$OBJ" "$OUT"
 
 FLAGS=(-O2 -fexceptions)
-CXXFLAGS=("${FLAGS[@]}" -std=c++17 -I"$LUA" -I"$ROOT/ocgcore")
+CXXFLAGS=("${FLAGS[@]}" -std=c++17 -I"$LUA" -I"$ROOT/ocgcore" -I"$ROOT/gframe")
 
 jobs="$(nproc 2>/dev/null || echo 2)"
 compile() {
@@ -41,7 +41,8 @@ for src in "$LUA"/*.c; do
 	pids+=($!)
 	if [ "${#pids[@]}" -ge "$jobs" ]; then wait "${pids[0]}"; pids=("${pids[@]:1}"); fi
 done
-for src in "$ROOT"/ocgcore/*.cpp "$HERE/glue.cpp"; do
+# gframe/duel_ai.cpp is the desktop client's computer opponent; it needs only the engine.
+for src in "$ROOT"/ocgcore/*.cpp "$ROOT/gframe/duel_ai.cpp" "$HERE/glue.cpp"; do
 	name="$(basename "$src" .cpp)"
 	compile "$src" "$OBJ/core_$name.o" "${CXXFLAGS[@]}" &
 	pids+=($!)
@@ -49,7 +50,7 @@ for src in "$ROOT"/ocgcore/*.cpp "$HERE/glue.cpp"; do
 done
 for pid in "${pids[@]}"; do wait "$pid"; done
 
-EXPORTS='["_malloc","_free","_xr_init","_xr_wait_type","_xr_wait_player","_xr_free_zone","_xr_state","_xr_cards","_xr_list","_xr_wait_info","_xr_choice_cards","_xr_choice_options","_create_duel","_start_duel","_preset_duel_options","_end_duel","_set_player_info","_get_log_message","_get_message","_process","_new_card","_query_card","_query_field_count","_query_field_card","_query_field_info","_set_responsei","_set_responseb"]'
+EXPORTS='["_malloc","_free","_xr_init","_xr_wait_type","_xr_wait_player","_xr_free_zone","_xr_state","_xr_cards","_xr_list","_xr_wait_info","_xr_choice_cards","_xr_choice_options","_xr_ai_new","_xr_ai_free","_xr_ai_hint","_xr_ai_respond","_xr_ai_hand","_create_duel","_start_duel","_preset_duel_options","_end_duel","_set_player_info","_get_log_message","_get_message","_process","_new_card","_query_card","_query_field_count","_query_field_card","_query_field_info","_set_responsei","_set_responseb"]'
 
 em++ "${FLAGS[@]}" "$OBJ"/*.o -o "$OUT/ocgcore.mjs" \
 	-sMODULARIZE=1 -sEXPORT_ES6=1 -sEXPORT_NAME=createOcgcore \

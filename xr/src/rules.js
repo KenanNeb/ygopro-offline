@@ -5,7 +5,8 @@
 // change phase), and answers every other choice the engine asks for (targets, zones,
 // positions, chains, yes/no ...) through game.prompt and game.answer(picks); see prompt.js.
 // Choices with a single possible answer are answered without asking. With bot on, player 2 is
-// played by the computer.
+// played by the computer: the desktop client's computer opponent at the chosen level when the
+// engine has it (opponent, from core.newOpponent), else the plain botCommand.
 import { PROCESSOR, LOCATION, PHASE, IDLE, BATTLE, LIST, botCommand, makeAnswerer } from './core.js';
 import { readPrompt, answerPrompt, answerTrivial } from './prompt.js';
 
@@ -23,6 +24,19 @@ export function phaseIndex(phase) {
   if (phase & PHASE.MAIN2) return 4;
   if (phase & PHASE.END) return 5;
   return 3;
+}
+
+// What a Main Phase or Battle Phase answer (bytes of (index << 16) | command) did, from the
+// lists the engine offered: { kind, code } with kind as in cardActions, or null for a phase move.
+const IDLE_KINDS = ['summon', 'spsummon', 'reposition', 'mset', 'sset', 'activate'];
+const BATTLE_KINDS = ['activate', 'attack'];
+export function readCommand(type, bytes, lists) {
+  if (!bytes || bytes.length < 4) return null;
+  const v = (bytes[0] | (bytes[1] << 8) | (bytes[2] << 16) | (bytes[3] << 24)) >>> 0;
+  const command = v & 0xffff, index = v >>> 16;
+  const kinds = type === PROCESSOR.SELECT_IDLECMD ? IDLE_KINDS : BATTLE_KINDS;
+  const entry = command < kinds.length ? lists[command]?.[index] : null;
+  return entry ? { kind: kinds[command], code: entry.code } : null;
 }
 
 export function emptySide(lp) {
@@ -73,10 +87,12 @@ export class DuelTable {
 
 export class RulesGame extends DuelTable {
   // core: from loadCore; decks: [{ main, extra }, ...]; cards: Map code -> card info
-  constructor(core, decks, cards, { seed = Date.now(), bot = true } = {}) {
+  constructor(core, decks, cards, { seed = Date.now(), bot = true, opponent = null } = {}) {
     super();
     this.cards = cards;
     this.bot = bot;
+    this.opponent = bot ? opponent : null;
+    this.surrendered = -1;
     this.memo = {};
     this.autoAnswer = makeAnswerer();
     this.prompt = null;
@@ -106,6 +122,21 @@ export class RulesGame extends DuelTable {
       const p = this.duel.waitingPlayer();
       const human = !(this.bot && p === 1);
       const command = t === PROCESSOR.SELECT_IDLECMD || t === PROCESSOR.SELECT_BATTLECMD;
+      if (!human && this.opponent) {
+        const lists = command ? this._commandLists(t) : null;
+        const bytes = this.opponent.answer(this.duel, p);
+        if (!bytes) {
+          // The engine refused every answer: the computer gives the duel up, as on the desktop.
+          this.surrendered = p;
+          this.ended = true;
+          break;
+        }
+        if (lists) {
+          const move = readCommand(t, bytes, lists);
+          if (move) events.push({ type: 'bot', kind: move.kind, code: move.code });
+        }
+        continue;
+      }
       if (command && human) {
         this.waiting = t;
         this.waitingFor = p;
@@ -239,9 +270,22 @@ export class RulesGame extends DuelTable {
     return this.advance();
   }
 
+  // What the computer can choose from in Main Phase or Battle Phase, to tell the player what
+  // it did.
+  _commandLists(t) {
+    const kinds = t === PROCESSOR.SELECT_IDLECMD
+      ? [LIST.SUMMON, LIST.SPSUMMON, LIST.REPOSITION, LIST.MSET, LIST.SSET, LIST.ACTIVATE]
+      : [LIST.ACTIVATE, LIST.ATTACK];
+    return kinds.map(k => this.duel.list(k));
+  }
+
+  // The computer opponent's level (0 easy, 1 medium, 2 hard), or null.
+  get opponentLevel() { return this.opponent ? this.opponent.level : null; }
+
   // 0 or 1 when a player has won, null otherwise.
   winner() {
     if (!this.ended) return null;
+    if (this.surrendered === 0 || this.surrendered === 1) return 1 - this.surrendered;
     if (this.duel.winner === 0 || this.duel.winner === 1) return this.duel.winner;
     const [a, b] = this.state.lp;
     if (a <= 0 && b > 0) return 1;

@@ -33,3 +33,50 @@ html:has(body.native-ar), body.native-ar { background: transparent; }
 
 /* Phone VR: the screen shows the two eye pictures only; the buttons are on the 3D panel. */
 body.phone-vr #hud { display: none; }
+
+/* The menu (menu.js): main menu, duel setup, story, deck editor, character editor. */
+#menu { position: fixed; inset: 0; z-index: 5; display: flex; justify-content: center; background: rgba(10,12,18,.82); overflow: hidden; }
+#menu[hidden] { display: none; }
+/* Over the menu only the messages show (and the install offer of the web version). */
+body.in-menu #hud { z-index: 6; }
+body.in-menu #start, body.in-menu #buttons, body.in-menu #prompt, body.in-menu #info, body.in-menu #status { visibility: hidden; }
+.menu-page { width: min(560px, 100%); box-sizing: border-box; height: 100%; overflow-y: auto; padding: 16px 14px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; -webkit-overflow-scrolling: touch; }
+.menu-main { justify-content: center; align-items: stretch; }
+.menu-main h1 { text-align: center; margin: 0 0 12px; font-size: 30px; letter-spacing: 1px; }
+.menu-page h2 { margin: 4px 0; font-size: 20px; text-align: center; }
+.menu-page h3 { margin: 6px 0 2px; font-size: 15px; color: #cfd3dc; }
+.menu-page label, .menu-page .label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #cfd3dc; }
+.menu-page select, .menu-page input { font: inherit; font-size: 15px; padding: 8px; color: #fff; background: rgba(40,44,56,.95); border: 1px solid rgba(255,255,255,.25); border-radius: 6px; min-width: 0; }
+.menu-page button { padding: 10px 12px; }
+.menu-page button.on { background: #c98a1b; }
+.menu-page .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.menu-page .row > input, .menu-page .row > select { flex: 1 1 140px; }
+.menu-page .row > button.big { flex: 1 1 auto; }
+.menu-page .picker { display: flex; flex-direction: column; gap: 4px; }
+.menu-page .note { font-size: 13px; color: #aab1bf; white-space: pre-line; }
+.menu-page .note.strong { color: #ffd34d; }
+.menu-page .story-text { white-space: pre-line; line-height: 1.45; margin: 4px 0; }
+.menu-page .reward { padding: 8px 10px; border-radius: 8px; background: rgba(201,138,27,.18); font-size: 14px; display: flex; flex-direction: column; gap: 3px; }
+.menu-page .problems { padding: 8px 10px; border-radius: 8px; background: rgba(160,40,40,.35); font-size: 13px; display: flex; flex-direction: column; gap: 3px; }
+.chapters { display: flex; flex-direction: column; gap: 6px; }
+.chapters button { text-align: left; }
+.chapters button.won { border-color: #c98a1b; }
+.chapters button.locked { opacity: .55; }
+.levels button { flex: 1; }
+.card-row { display: flex; align-items: center; gap: 6px; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.card-row .swatch { width: 6px; align-self: stretch; border-radius: 3px; flex: none; }
+.card-row .card-name { flex: 1; text-align: left; background: none; border: none; padding: 4px 2px; display: flex; flex-direction: column; min-width: 0; }
+.card-row .card-name b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-row .card-name small { color: #aab1bf; font-size: 12px; }
+.card-row > button:not(.card-name) { width: 40px; flex: none; padding: 8px 0; font-size: 18px; }
+.card-info { position: sticky; bottom: 0; padding: 10px; border-radius: 10px; background: rgba(20,24,34,.98); border: 1px solid rgba(255,255,255,.2); display: flex; flex-direction: column; gap: 4px; max-height: 45vh; overflow-y: auto; }
+.card-info p { margin: 2px 0; font-size: 13px; line-height: 1.4; white-space: pre-line; }
+.avatar-box { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+.avatar-figure { display: flex; flex-direction: column; align-items: center; }
+.avatar-preview { width: 128px; height: 256px; }
+.stand-preview { width: 128px; height: 64px; margin-top: -30px; }
+.avatar-rows { display: flex; flex-direction: column; gap: 6px; flex: 1 1 220px; }
+.avatar-row { display: flex; align-items: center; gap: 6px; }
+.avatar-row > span:first-child { flex: 1; font-size: 14px; }
+.avatar-row .count { min-width: 64px; text-align: center; font-size: 13px; }
+.avatar-row button { width: 40px; padding: 8px 0; }

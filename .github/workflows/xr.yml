@@ -1,6 +1,7 @@
 name: XR prototype
 # The web version (VR headsets, phone AR) and the phone apps built from it: Android (game, VR and
-# AR apps) and iPhone (the same three).
+# AR apps) and iPhone (the same three). They carry every card, script and deck of the game, story
+# mode and the desktop client's computer opponent (gframe/duel_ai.cpp, built into the engine).
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -14,14 +15,34 @@ on:
     paths:
       - 'xr/**'
       - 'textures/avatar/**'
+      - 'textures/companion/**'
       - 'ocgcore/**'
+      - 'gframe/duel_ai.*'
+      - 'story/**'
+      - 'deck/**'
+      - 'script/**'
+      - 'expansions/**'
+      - 'locales/**'
+      - 'cards.cdb'
+      - 'strings.conf'
+      - 'lflist.conf'
       - '.github/workflows/xr.yml'
   pull_request:
     branches: [ "main" ]
     paths:
       - 'xr/**'
       - 'textures/avatar/**'
+      - 'textures/companion/**'
       - 'ocgcore/**'
+      - 'gframe/duel_ai.*'
+      - 'story/**'
+      - 'deck/**'
+      - 'script/**'
+      - 'expansions/**'
+      - 'locales/**'
+      - 'cards.cdb'
+      - 'strings.conf'
+      - 'lflist.conf'
       - '.github/workflows/xr.yml'
   workflow_dispatch:
 

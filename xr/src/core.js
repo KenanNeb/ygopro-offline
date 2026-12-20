@@ -77,6 +77,65 @@ const HINT_SELECTMSG = 3;
 export const MASTER_RULE_2020 = 5;
 const MESSAGE_CAP = 0x20000;
 
+// The processor types that ask a player something (all of PROCESSOR but WAITING and END).
+const QUESTIONS = new Set(Object.entries(PROCESSOR).filter(([k]) => k !== 'WAITING' && k !== 'END').map(([, v]) => v));
+
+// The question in a batch of messages: the batch without the hints written just before it
+// (MSG_HINT is 7 bytes: id, type, player, value).
+export function questionOf(batch) {
+  let at = 0;
+  while (batch.length - at > 7 && batch[at] === MSG_HINT) at += 7;
+  return at ? batch.slice(at) : batch;
+}
+
+const OP = {
+  ADD: 0x40000000, SUB: 0x40000001, MUL: 0x40000002, DIV: 0x40000003, AND: 0x40000004, OR: 0x40000005,
+  NEG: 0x40000006, NOT: 0x40000007, ISCODE: 0x40000100, ISSETCARD: 0x40000101, ISTYPE: 0x40000102,
+  ISRACE: 0x40000103, ISATTRIBUTE: 0x40000104,
+};
+const TYPE_TOKEN_BIT = 0x4000;
+
+// Whether a card can be named for a "declare a card name" choice: the engine sends the rule as
+// a small stack program (the same test as is_declarable in ocgcore). Archetypes are not in the
+// card data here, so an archetype test counts as passed; the engine checks again.
+export function declarable(card, ops) {
+  if (card.type & TYPE_TOKEN_BIT) return false;
+  const st = [];
+  const two = f => { if (st.length >= 2) { const b = st.pop(), a = st.pop(); st.push(f(a, b)); } };
+  const one = f => { if (st.length >= 1) st.push(f(st.pop())); };
+  for (const op of ops) {
+    switch (op >>> 0) {
+      case OP.ADD: two((a, b) => a + b); break;
+      case OP.SUB: two((a, b) => a - b); break;
+      case OP.MUL: two((a, b) => a * b); break;
+      case OP.DIV: two((a, b) => (b ? Math.trunc(a / b) : 0)); break;
+      case OP.AND: two((a, b) => (a && b ? 1 : 0)); break;
+      case OP.OR: two((a, b) => (a || b ? 1 : 0)); break;
+      case OP.NEG: one(a => -a); break;
+      case OP.NOT: one(a => (a ? 0 : 1)); break;
+      case OP.ISCODE: one(a => (card.code === a ? 1 : 0)); break;
+      case OP.ISSETCARD: one(() => 1); break;
+      case OP.ISTYPE: one(a => card.type & a); break;
+      case OP.ISRACE: one(a => card.race & a); break;
+      case OP.ISATTRIBUTE: one(a => card.attribute & a); break;
+      default: st.push(op | 0);
+    }
+  }
+  return st.length === 1 && st[0] !== 0;
+}
+
+// Card codes a player can name for this rule (ops, from choiceOptions()): the cards of the duel
+// first; when none of them fits, every card the engine knows. rows: the engine's card data.
+export function nameableCodes(rows, duelCodes, allCodes, ops) {
+  const fits = code => {
+    const r = rows[code];
+    if (!r || r[1] || r[27]) return false;
+    return declarable({ code, type: r[18] >>> 0, attribute: r[20], race: r[21] }, ops);
+  };
+  const mine = duelCodes.filter(fits);
+  return mine.length ? mine : allCodes.filter(fits);
+}
+
 export function shuffled(list, random) {
   const out = list.slice();
   for (let i = out.length - 1; i > 0; --i) {
@@ -123,7 +182,14 @@ export async function loadCore(factory, data, { onMessage } = {}) {
       this.ended = false;
       // The last "select the card to ..." hint each player got, as a description number.
       this.hints = [0, 0];
-      this.codes = knownCodes;
+      // Hints that came since the computer opponent last answered, for its next question.
+      this.freshHints = [0, 0];
+      // The engine's message that asks the waiting player (MSG_SELECT_* ...), and how many
+      // answers to it the engine refused in a row (it says MSG_RETRY and asks nothing new).
+      this.question = null;
+      this.retries = 0;
+      // The cards of this duel, for naming a card (see nameable).
+      this.codes = [...new Set(decks.flatMap(d => [...d.main, ...(d.extra ?? [])]))];
       const random = rng(seed ^ 0x5bd1e995);
       for (const p of [0, 1]) {
         module._set_player_info(this.ptr, p, lp, hand, draw);
@@ -147,7 +213,7 @@ export async function loadCore(factory, data, { onMessage } = {}) {
         const batch = len > 0 ? module.HEAPU8.slice(msg, msg + len) : new Uint8Array(0);
         if (onBatch && len > 0) onBatch(batch);
         if (batch.length >= 7 && batch[0] === MSG_HINT && batch[1] === HINT_SELECTMSG && batch[2] < 2)
-          this.hints[batch[2]] = (batch[3] | (batch[4] << 8) | (batch[5] << 16) | (batch[6] << 24)) >>> 0;
+          this.hints[batch[2]] = this.freshHints[batch[2]] = (batch[3] | (batch[4] << 8) | (batch[5] << 16) | (batch[6] << 24)) >>> 0;
         // The engine writes MSG_WIN (winner, reason) as the first message of its own step and
         // then carries on; the host is the one that stops the duel there.
         if (batch.length >= 3 && batch[0] === MSG_WIN) {
@@ -161,13 +227,24 @@ export async function loadCore(factory, data, { onMessage } = {}) {
           return 0;
         }
         if (r & PROCESSOR.WAITING) {
+          const type = module._xr_wait_type(this.ptr);
+          if (type < 0) return 0;
+          // A pause (the engine's PROCESSOR_WAIT, after a card is shown or an effect is
+          // announced) asks nothing: carry on, as the desktop server does.
+          if (!QUESTIONS.has(type)) continue;
           // The engine says MSG_RETRY when it did not accept the last answer.
           this.retried = batch.length > 0 && batch[0] === MSG_RETRY;
-          const type = module._xr_wait_type(this.ptr);
-          return type < 0 ? 0 : type;
+          if (this.retried) ++this.retries;
+          else { this.question = questionOf(batch); this.retries = 0; }
+          return type;
         }
       }
       throw new Error('the duel engine did not stop');
+    }
+
+    // The cards that fit a "declare a card name" rule (the engine's opcodes, choiceOptions()).
+    nameable(ops) {
+      return nameableCodes(cards, this.codes, knownCodes, ops);
     }
 
     // The player the engine waits on.
@@ -267,10 +344,49 @@ export async function loadCore(factory, data, { onMessage } = {}) {
     }
   }
 
+  // The desktop client's computer opponent (gframe/duel_ai.cpp, built into the engine): level 0
+  // easy, 1 medium, 2 hard. answer(duel, player) answers the question the duel waits on for the
+  // AI's player and returns the answer's bytes; null when the AI gives up because the engine
+  // refuses every answer.
+  const answerBuf = module._malloc(256);
+  const questionBuf = { ptr: 0, cap: 0 };
+  class Opponent {
+    constructor(level = 1, seed = 1) {
+      this.level = Math.max(0, Math.min(2, level | 0));
+      this.ptr = module._xr_ai_new(this.level, seed >>> 0);
+    }
+
+    answer(duel, player) {
+      const q = duel.question;
+      if (!q || !q.length || !this.ptr) return null;
+      if (duel.freshHints[player]) {
+        module._xr_ai_hint(this.ptr, duel.freshHints[player]);
+        duel.freshHints[player] = 0;
+      }
+      if (questionBuf.cap < q.length) {
+        if (questionBuf.ptr) module._free(questionBuf.ptr);
+        questionBuf.cap = Math.max(q.length, 1024);
+        questionBuf.ptr = module._malloc(questionBuf.cap);
+      }
+      module.HEAPU8.set(q, questionBuf.ptr);
+      const n = module._xr_ai_respond(this.ptr, duel.ptr, questionBuf.ptr, q.length, duel.retries, answerBuf, 256);
+      if (n < 0) return null;
+      const bytes = module.HEAPU8.slice(answerBuf, answerBuf + n);
+      duel.respondBytes(bytes);
+      return bytes;
+    }
+
+    free() {
+      if (this.ptr) module._xr_ai_free(this.ptr);
+      this.ptr = 0;
+    }
+  }
+
   return {
     module,
     missingScripts: missing,
     newDuel: (opts) => new Duel(opts),
+    newOpponent: (level, seed) => new Opponent(level, seed),
   };
 }
 
@@ -350,11 +466,13 @@ export function autoAnswer(duel, type, attempt = 0) {
     case PROCESSOR.ANNOUNCE_ATTRIB: duel.respond(lowestBits(a2, Math.max(a1 >>> 16, 1))); return true;
     case PROCESSOR.ANNOUNCE_NUMBER: duel.respond(attempt); return true;
     case PROCESSOR.ANNOUNCE_COIN: duel.respond(attempt % 2 === 0 ? 1 : 0); return true;
-    case PROCESSOR.ANNOUNCE_CARD:
-      // Names the cards the engine knows one by one until it accepts one.
-      if (attempt >= duel.codes.length) return false;
-      duel.respond(duel.codes[attempt]);
+    case PROCESSOR.ANNOUNCE_CARD: {
+      // Names the cards that fit one by one until the engine accepts one.
+      const codes = duel.nameable(duel.choiceOptions());
+      if (attempt >= codes.length) return false;
+      duel.respond(codes[attempt]);
       return true;
+    }
     case PROCESSOR.ROCK_PAPER_SCISSORS: duel.respond(1 + (attempt % 3)); return true;
     default: return false;
   }
@@ -362,7 +480,7 @@ export function autoAnswer(duel, type, attempt = 0) {
 
 // How many tries in a row to make before giving up on a choice.
 export function retryLimit(duel, type) {
-  return type === PROCESSOR.ANNOUNCE_CARD ? duel.codes.length + 1 : 40;
+  return type === PROCESSOR.ANNOUNCE_CARD ? duel.nameable(duel.choiceOptions()).length + 1 : 40;
 }
 
 // Keeps track of repeated choices for autoAnswer. A choice the engine refused (it says

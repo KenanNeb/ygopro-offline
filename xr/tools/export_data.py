@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""Exports what the XR front end needs from the game's own files into xr/public/:
+"""Exports what the XR front end and the phone apps need from the game's own files into xr/public/:
 
-- data/game.json: two sample decks and the data of every card in them (name and text in
-  English and in each translated locale).
+- data/game.json: the interface strings (strings.conf of each language, with the character
+  editor's avatar.conf), the two decks of the first duel and their cards, the story mode
+  (story/story.conf, its texts and decks) and the banlist (lflist.conf, the first list).
+- data/cards.json: every card of the game's databases (cards.cdb and expansions/*.cdb) with its
+  numbers and its name in each language, for the deck editor's search.
+- data/text/<n>.json: the cards' texts (English and each translated locale), card code % 1024.
 - data/core.json: what the duel rules engine (ocgcore, built to WebAssembly) reads while it
-  runs: the engine's data of every card in the decks and of the cards their scripts name
-  (tokens, for example), and the Lua scripts of those cards plus the shared ones.
+  runs: the engine's data of every card, and the shared Lua scripts.
+- data/script/<n>.json: the card scripts, card code % 2048. A duel loads the parts its decks need
+  (src/cards.js), so a phone does not read every script for every duel.
+- data/decks.json: the decks that come with the game (deck/ and its folders).
 - avatar/: the character editor's part pictures and parts.conf, so the figure beside the
-  table looks like the one in the desktop client.
+  table looks like the one in the desktop client, and the companion stands (pedestal_<n>.png).
 
 Run from anywhere: python3 xr/tools/export_data.py [deck1.ydk deck2.ydk]
 """
@@ -191,6 +197,69 @@ def export_core(dbs, deck_codes):
     return {"cards": {str(c): r for c, r in sorted(data.items())}, "scripts": scripts}
 
 
+TEXT_SHARDS = 1024
+SCRIPT_SHARDS = 2048
+CARD_FIELDS = ["code", "alias", "type", "atk", "def", "level", "race", "attribute", "ot"]
+
+
+def all_codes(dbs):
+    """Every card code of the databases, first database first."""
+    out = {}
+    for db in dbs:
+        if not os.path.exists(db):
+            continue
+        con = sqlite3.connect(db)
+        try:
+            for row in con.execute("select d.id, d.alias, d.type, d.atk, d.def, d.level, d.race, d.attribute, d.ot, t.name, t.desc "
+                                   "from datas d join texts t on t.id = d.id"):
+                out.setdefault(row[0], row)
+        finally:
+            con.close()
+    return out
+
+
+def all_scripts():
+    """Every card script by file name: script/ first, then expansions/script/."""
+    out = {}
+    for folder in (os.path.join(ROOT, "expansions", "script"), os.path.join(ROOT, "script")):
+        if not os.path.isdir(folder):
+            continue
+        for name in os.listdir(folder):
+            if re.fullmatch(r"c\d+\.lua", name):
+                out[name] = os.path.join(folder, name)
+    return out
+
+
+def read_text(path):
+    with open(path, encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
+def banlist(path):
+    """The first list of lflist.conf: its name and the limit of each card in it."""
+    name, limits = None, {}
+    if not os.path.exists(path):
+        return {"name": None, "limits": {}}
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            line = line.strip()
+            if line.startswith("!"):
+                if name is not None:
+                    break
+                name = line[1:].strip()
+            elif name is not None and line and not line.startswith("#"):
+                parts = line.split()
+                if len(parts) >= 2 and parts[0].isdigit() and parts[1].lstrip("-").isdigit():
+                    limits[parts[0]] = int(parts[1])
+    return {"name": name, "limits": limits}
+
+
+def write_json(path, value):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(value, f, ensure_ascii=False, separators=(",", ":"))
+
+
 def main():
     deck_paths = sys.argv[1:3] if len(sys.argv) >= 3 else DEFAULT_DECKS
     decks = [read_deck(p) for p in deck_paths]
@@ -239,27 +308,132 @@ def main():
             cards[str(code)]["strs"] = strs
     strings = {"en": system_strings(os.path.join(ROOT, "strings.conf"))}
     for lang in LANGS:
-        strings[lang] = system_strings(os.path.join(ROOT, "locales", lang, "strings.conf"))
+        strings[lang] = system_strings(os.path.join(ROOT, "locales", lang, "avatar.conf"))
+        strings[lang].update(system_strings(os.path.join(ROOT, "locales", lang, "strings.conf")))
 
     for d in decks:
         d["main"] = [c for c in d["main"] if str(c) in cards]
         d["extra"] = [c for c in d["extra"] if str(c) in cards]
 
-    os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
-    with open(os.path.join(OUT, "data", "game.json"), "w", encoding="utf-8") as f:
-        json.dump({"decks": decks, "cards": cards, "strings": strings}, f, ensure_ascii=False, separators=(",", ":"))
+    # Every card, for the deck editor and for any deck a player builds.
+    rows = all_codes(dbs)
+    known = set(rows)
+    catalog = {"fields": CARD_FIELDS, "rows": [], "names": {"en": []}}
+    for lang in LANGS:
+        catalog["names"][lang] = []
+    local = {}
+    for lang in LANGS:
+        db = os.path.join(ROOT, "locales", lang, "cards.cdb")
+        local[lang] = {r[0]: r for r in card_rows(db, sorted(known)).values()} if os.path.exists(db) else {}
+    texts = [dict() for _ in range(TEXT_SHARDS)]
+    all_strs = {}
+    for db in dbs:
+        for code, strs in card_strs(db, sorted(known)).items():
+            all_strs.setdefault(code, strs)
+    local_strs = {lang: card_strs(os.path.join(ROOT, "locales", lang, "cards.cdb"), sorted(known)) for lang in LANGS}
+    for code in sorted(rows):
+        _, alias, type_, atk, def_, level, race, attr, ot, name, desc = rows[code]
+        catalog["rows"].append([code, int(alias or 0), int(type_ or 0), int(atk or 0), int(def_ or 0),
+                                int(level or 0), int(race or 0), int(attr or 0), int(ot or 0)])
+        catalog["names"]["en"].append(name or "")
+        entry = {"desc": desc or ""}
+        if code in all_strs:
+            entry["strs"] = all_strs[code]
+        for lang in LANGS:
+            row = local[lang].get(code)
+            lname = row[7] if row and row[7] else ""
+            catalog["names"][lang].append(lname if lname != name else "")
+            if row and row[7]:
+                t = {"name": row[7], "desc": row[8] or ""}
+                if code in local_strs[lang]:
+                    t["strs"] = local_strs[lang][code]
+                entry.setdefault("texts", {})[lang] = t
+        texts[code % TEXT_SHARDS][str(code)] = entry
 
-    with open(os.path.join(OUT, "data", "core.json"), "w", encoding="utf-8") as f:
-        json.dump(core, f, ensure_ascii=False, separators=(",", ":"))
+    # The engine's data of every card, and every script in parts.
+    engine = {}
+    for db in dbs:
+        for code, row in core_rows(db, sorted(known - set(engine))).items():
+            engine.setdefault(code, row)
+    for row in engine.values():
+        alias, type_, rule = row[1], row[18], row[27]
+        if alias and not rule and not type_ & TYPE_TOKEN and alias in engine:
+            row[27] = engine[alias][27]
+    scripts = [dict() for _ in range(SCRIPT_SHARDS)]
+    for name, path in all_scripts().items():
+        code = int(name[1:-4])
+        scripts[code % SCRIPT_SHARDS][name] = read_text(path)
+    shared = {name: read_script(name) for name in SHARED_SCRIPTS}
+
+    # The decks that come with the game, by folder.
+    deck_root = os.path.join(ROOT, "deck")
+    folders, bundled = [], []
+    if os.path.isdir(deck_root):
+        for folder in sorted(os.listdir(deck_root)):
+            path = os.path.join(deck_root, folder)
+            if not os.path.isdir(path):
+                continue
+            files = sorted(f for f in os.listdir(path) if f.endswith(".ydk"))
+            if not files:
+                continue
+            folders.append(folder)
+            for f in files:
+                d = read_deck(os.path.join(path, f))
+                main_cards = [c for c in d["main"] if c in known]
+                if not main_cards:
+                    continue
+                bundled.append({"f": len(folders) - 1, "n": d["name"], "m": main_cards,
+                                "x": [c for c in d["extra"] if c in known]})
+
+    # Story mode: the same files the desktop client reads (story/).
+    story_root = os.path.join(ROOT, "story")
+    story = None
+    if os.path.exists(os.path.join(story_root, "story.conf")):
+        book = read_text(os.path.join(story_root, "story.conf"))
+        story = {"book": book, "texts": {}, "decks": {}}
+        for lang in ["en"] + LANGS:
+            path = os.path.join(story_root, "text", f"{lang}.conf")
+            if os.path.exists(path):
+                story["texts"][lang] = read_text(path)
+        for f in sorted(os.listdir(os.path.join(story_root, "decks"))):
+            if f.endswith(".ydk"):
+                d = read_deck(os.path.join(story_root, "decks", f))
+                story["decks"][f] = {"main": [c for c in d["main"] if c in known], "extra": [c for c in d["extra"] if c in known]}
+
+    data_dir = os.path.join(OUT, "data")
+    for sub in ("text", "script"):
+        path = os.path.join(data_dir, sub)
+        if os.path.isdir(path):
+            shutil.rmtree(path)
+    write_json(os.path.join(data_dir, "game.json"), {
+        "decks": decks, "cards": cards, "strings": strings, "story": story,
+        "banlist": banlist(os.path.join(ROOT, "lflist.conf")),
+        "shards": {"text": TEXT_SHARDS, "script": SCRIPT_SHARDS},
+    })
+    write_json(os.path.join(data_dir, "cards.json"), catalog)
+    for i, part in enumerate(texts):
+        write_json(os.path.join(data_dir, "text", f"{i}.json"), part)
+    for i, part in enumerate(scripts):
+        write_json(os.path.join(data_dir, "script", f"{i}.json"), part)
+    write_json(os.path.join(data_dir, "decks.json"), {"folders": folders, "decks": bundled})
+    # The first duel's scripts stay in core.json, so it starts without waiting for more.
+    core_all = {"cards": {str(c): r for c, r in sorted(engine.items())}, "scripts": dict(core["scripts"], **shared)}
+    write_json(os.path.join(data_dir, "core.json"), core_all)
 
     src = os.path.join(ROOT, "textures", "avatar")
     dst = os.path.join(OUT, "avatar")
     if os.path.isdir(dst):
         shutil.rmtree(dst)
     shutil.copytree(src, dst, ignore=shutil.ignore_patterns("check.png"))
+    stands = os.path.join(ROOT, "textures", "companion")
+    for n in range(16):
+        path = os.path.join(stands, f"pedestal_{n}.png")
+        if os.path.exists(path):
+            shutil.copy(path, os.path.join(dst, f"pedestal_{n}.png"))
 
-    print(f"exported {len(cards)} cards ({len(core['cards'])} for the rules engine, "
-          f"{len(core['scripts'])} scripts), decks: " + ", ".join(f"{d['name']} ({len(d['main'])}+{len(d['extra'])})" for d in decks))
+    print(f"exported {len(rows)} cards, {sum(len(p) for p in scripts)} scripts, {len(bundled)} decks; first duel: "
+          f"{len(cards)} cards ({len(core['cards'])} for the rules engine, {len(core['scripts'])} scripts), decks: "
+          + ", ".join(f"{d['name']} ({len(d['main'])}+{len(d['extra'])})" for d in decks))
 
 
 if __name__ == "__main__":

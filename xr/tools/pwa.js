@@ -6,7 +6,9 @@ import { isAbsolute, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const TEMPLATE = fileURLToPath(new URL('./sw-template.js', import.meta.url));
-const SKIP = [/^sw\.js$/, /\.map$/, /(^|\/)\./];
+// The card texts and scripts in parts (data/text/, data/script/) are kept as a duel reads them,
+// not all at install: together they are tens of megabytes.
+const SKIP = [/^sw\.js$/, /\.map$/, /(^|\/)\./, /^data\/(text|script)\//];
 
 export function collectFiles(dir) {
   const out = [];

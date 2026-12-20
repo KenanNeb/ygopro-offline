@@ -9,7 +9,9 @@
 // Besides the engine's own C API (create_duel, process, get_message, ...), a few xr_* helpers
 // read the engine's state directly, so a front end and a test can see what the engine is
 // waiting for before full message parsing exists.
+#include <algorithm>
 #include <cstring>
+#include <vector>
 #include <emscripten/emscripten.h>
 #include "ocgapi.h"
 #include "card_data.h"
@@ -17,6 +19,7 @@
 #include "field.h"
 #include "card.h"
 #include "effect.h"
+#include "duel_ai.h"
 
 EM_JS(int, host_read_script, (const char* name, uint8_t* buf, int cap), {
 	var s = "";
@@ -337,6 +340,42 @@ EMSCRIPTEN_KEEPALIVE int32_t xr_choice_options(intptr_t pduel, int32_t* out, int
 		out[n++] = (int32_t)v;
 	}
 	return n;
+}
+
+// The computer opponent: the desktop client's own (gframe/duel_ai.cpp), so a level plays the same
+// on a phone as on a computer. It reads the duel straight from the engine, like on the desktop.
+// level 0 easy, 1 medium, 2 hard.
+EMSCRIPTEN_KEEPALIVE ygo::DuelAI* xr_ai_new(int32_t level, uint32_t seed) {
+	return new ygo::DuelAI(level, seed);
+}
+
+EMSCRIPTEN_KEEPALIVE void xr_ai_free(ygo::DuelAI* ai) {
+	delete ai;
+}
+
+// A "select the card to ..." hint (HINT_SELECTMSG) for the AI's player, before its next question.
+EMSCRIPTEN_KEEPALIVE void xr_ai_hint(ygo::DuelAI* ai, uint32_t hint) {
+	ai->NoteHint(hint);
+}
+
+// The AI's answer to the question msg[0..len) (the engine's select message, starting at its id).
+// retry: how many times in a row the engine refused an answer to this question. Writes the
+// answer bytes to out and returns their count, or -1 when the AI gives up (the engine refuses
+// every answer), so the duel can end instead of freezing.
+EMSCRIPTEN_KEEPALIVE int32_t xr_ai_respond(ygo::DuelAI* ai, intptr_t pduel, const uint8_t* msg, int32_t len, int32_t retry, uint8_t* out, int32_t cap) {
+	std::vector<uint8_t> answer = ai->Respond(pduel, msg, (size_t)len, retry);
+	if (ai->Stuck())
+		return -1;
+	if (answer.empty())
+		answer.push_back(0);
+	int32_t n = (int32_t)std::min<size_t>(answer.size(), (size_t)cap);
+	std::memcpy(out, answer.data(), (size_t)n);
+	return n;
+}
+
+// Rock paper scissors (1 to 3) and, after winning it, whether the AI goes first.
+EMSCRIPTEN_KEEPALIVE int32_t xr_ai_hand(ygo::DuelAI* ai) {
+	return ai->HandChoice();
 }
 
 } // extern "C"
