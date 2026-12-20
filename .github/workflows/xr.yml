@@ -189,7 +189,7 @@ jobs:
     - name: Build the APKs and run the unit tests
       run: |
         test -f ../dist/core/ocgcore.wasm
-        ./gradlew --no-daemon assembleDebug assembleDebugAndroidTest testDebugUnitTest
+        ./gradlew --no-daemon assembleDebug assembleGameDebugAndroidTest assembleVrDebugAndroidTest assembleArDebugAndroidTest testGameDebugUnitTest testVrDebugUnitTest testArDebugUnitTest
 
     - name: Enable KVM for the emulator
       run: |
