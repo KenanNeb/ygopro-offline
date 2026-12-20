@@ -342,6 +342,11 @@ jobs:
         g++ -O2 -std=c++17 -o tools/script_check/edo_isolation_test tools/script_check/edo_isolation_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
         tools/script_check/edo_isolation_test
 
+    - name: New Egyptian God support cards in a duel
+      run: |
+        g++ -O2 -std=c++17 -o tools/script_check/egyptian_god_test tools/script_check/egyptian_god_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
+        tools/script_check/egyptian_god_test
+
     - name: Computer opponent levels
       run: |
         g++ -O2 -std=c++14 -o tools/tests/duel_ai_test tools/tests/duel_ai_test.cpp gframe/duel_ai.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3

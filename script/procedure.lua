@@ -2530,6 +2530,25 @@ function EDO_PATCH_MAXIMUM(env)
 		end
 	end
 end
+-- TDOANE scripts list the card names they mention with aux.AddCodeList (card_code_list), EDOPro
+-- scripts with s.listed_names, and EDOPro's Card.ListsCode only reads listed_names. So an anime card
+-- that searches "a Spell/Trap that mentions Slifer the Sky Dragon" would not find TDOANE cards.
+-- Called after utility.lua (which defines Card.ListsCode).
+function EDO_PATCH_LISTS(env)
+	local lists=G.Card.ListsCode
+	if not lists or G.Card.__tdoane_lists then return end
+	G.Card.__tdoane_lists=true
+	G.Card.ListsCode=function(c,...)
+		if lists(c,...) then return true end
+		local cl=c.card_code_list
+		if cl then
+			for _,code in G.ipairs({...}) do
+				if cl[code] then return true end
+			end
+		end
+		return false
+	end
+end
 G.Card.IsActionSpell=G.Card.IsActionSpell or no
 G.Card.IsActionTrap=G.Card.IsActionTrap or no
 G.Card.IsActionField=G.Card.IsActionField or no
@@ -17943,6 +17962,7 @@ function EDO_BOOT()
 	env.Duel.LoadScript("utility.lua")
 	env.Duel.LoadScript("deprecated_functions.lua")
 	EDO_PATCH_MAXIMUM(env)
+	EDO_PATCH_LISTS(env)
 	for _,msg in G.ipairs(EDO_ERRORS) do G.Debug.Message("EDOPro library: "..msg) end
 	return env
 end

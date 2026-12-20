@@ -15,6 +15,7 @@ function EDO_BOOT()
 	env.Duel.LoadScript("utility.lua")
 	env.Duel.LoadScript("deprecated_functions.lua")
 	EDO_PATCH_MAXIMUM(env)
+	EDO_PATCH_LISTS(env)
 	for _,msg in G.ipairs(EDO_ERRORS) do G.Debug.Message("EDOPro library: "..msg) end
 	return env
 end
