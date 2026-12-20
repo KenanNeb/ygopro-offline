@@ -1,6 +1,6 @@
 # YGOPro XR (prototip)
 
-Oyunun VR (Meta Quest, PC VR) və telefonla AR versiyası. Brauzerdə WebXR və three.js ilə işləyir,
+Oyunun VR (Meta Quest, PC VR), telefonla AR versiyası və telefon tətbiqləri (Android, iPhone: oyun, VR, AR). Brauzerdə WebXR və three.js ilə işləyir,
 kart bazası (`cards.cdb`, `locales/*/cards.cdb`) və personaj şəkilləri (`textures/avatar/`) əsas oyundan götürülür.
 
 Duel həqiqi qayda mühərriki ilə gedir: masaüstü oyunun nüvəsi (ocgcore) və Lua kart skriptləri WebAssembly-yə
@@ -41,25 +41,58 @@ stola toxunun: duel masası ora qoyulur.
 Halqa yalnız düz, üfüqi səthdə (stol, döşəmə) görünür, divarda yox. Telefon dəstəkləyirsə, masa lövbərə
 (anchor) bağlanır və telefon otağı daha yaxşı tanıdıqca yerindən sürüşmür.
 
-## iPhone tətbiqi (ARKit)
+## Telefon tətbiqləri (Android və iPhone)
 
-iPhone-da Safari WebXR açmır, ona görə `ios/` qovluğunda ayrıca tətbiq var. Oyunun eyni veb versiyası
-(qayda mühərriki də daxil) tətbiqin içində internetsiz işləyir, kameranı və stol tanımanı isə ARKit
-edir: səhifə kameranın şəklinin üstündə şəffaf açılır və masanı ARKit-in lövbərinə bağlayır.
+Eyni veb versiya (qayda mühərriki də daxil) hər telefonda üç ayrı tətbiq kimi yığılır və internetsiz işləyir:
+
+| Tətbiq | Android paketi | iPhone hədəfi | Nə edir |
+|---|---|---|---|
+| **YGOPro** | `local.ygopro.game` | `YGOProGame` | duel 3D masada, barmaqla oynanır |
+| **YGOPro VR** | `local.ygopro.vr` | `YGOProVR` | telefon VR: ekran iki gözə bölünür (karton və ya plastik telefon başlığı üçün), baxış başla dönür |
+| **YGOPro AR** | `local.ygopro.ar` | `YGOProXR` | kamera ilə həqiqi stolun üstündə duel (Android-də ARCore, iPhone-da ARKit) |
+
+Səhifə hansı tətbiqdə açıldığını tətbiqdən öyrənir (`src/native.js`): oyun tətbiqində VR/AR düyməsi yoxdur,
+VR tətbiqində **VR-a gir**, AR tətbiqində **AR-ı aç** düyməsi var. Duel bitəndə **Yeni duel** düyməsi çıxır.
+
+**Telefon VR:** **VR-a gir** basın və telefonu yan tutub başlığa qoyun. Masa qarşınızda açılır, ortadakı sarı halqa
+göstəricidir: karta və ya paneldəki düyməyə baxıb ekrana (başlığın düyməsinə) toxunun. **Masanı qarşına gətir**
+düyməsi baxış istiqamətini sıfırlayır, **VR-dan çıx** (Android-də Geri düyməsi də) adi ekrana qaytarır.
+Meta Quest kimi başlıqlarda isə veb versiya brauzerdə açılır (aşağıda, "VR").
+
+### Android
+
+CI ("XR prototype" iş axını) üç APK-nı yığır, `ygopro-android` artefaktında `ygopro-game.apk`, `ygopro-vr.apk`,
+`ygopro-ar.apk` olur. APK-nı telefona köçürüb açın; telefon "naməlum mənbədən quraşdırma" icazəsi istəyəcək.
+AR tətbiqi üçün telefonda "Google Play Services for AR" lazımdır (ARCore dəstəkləyən telefonlarda Play Market özü təklif edir).
+
+Özünüz yığmaq üçün JDK 17 və Android SDK (məsələn Android Studio) lazımdır: əvvəl qayda mühərrikini qurun
+(`core/build.sh`), sonra `cd xr && npm run android`. APK-lar `android/app/build/outputs/apk/` altındadır.
+`xr/android` qovluğunu Android Studio-da da açmaq olar. CI-dakı APK-lar sınaq (debug) açarı ilə imzalanır;
+Google Play üçün Android Studio-da **Build > Generate Signed App Bundle** ilə öz açarınızla imzalanmış paket yığılır.
+
+### iPhone
+
+iPhone-da Safari WebXR açmır, ona görə AR tətbiqində kameranı və stol tanımanı ARKit edir: səhifə kameranın
+şəklinin üstündə şəffaf açılır və masanı ARKit-in lövbərinə bağlayır.
 
 Lazım olanlar: Mac, Xcode və [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
 
 1. Qayda mühərrikini qurun (`core/build.sh`, yuxarıda), sonra `cd xr && npm run ios`. Bu, veb versiyanı
-   yığır, `ios/web` qovluğuna köçürür və `ios/YGOProXR.xcodeproj` faylını yaradır.
-2. `ios/YGOProXR.xcodeproj` faylını Xcode-da açın, **Signing & Capabilities** bölməsində öz Apple
+   yığır, `ios/web` qovluğuna köçürür və `ios/YGOProXR.xcodeproj` faylını yaradır (üç hədəf: `YGOProGame`, `YGOProVR`, `YGOProXR`).
+2. `ios/YGOProXR.xcodeproj` faylını Xcode-da açın, yuxarıda hədəfi seçin, **Signing & Capabilities** bölməsində öz Apple
    hesabınızı (Team) seçin, lazım olsa Bundle Identifier-i dəyişin.
-3. iPhone-u kabellə qoşun və **Run** basın. Telefonda **AR-ı aç**, kameraya icazə verin, sarı halqa düz
+3. iPhone-u kabellə qoşun və **Run** basın. AR tətbiqində **AR-ı aç**, kameraya icazə verin, sarı halqa düz
    səthdə görünəndə toxunun. **Kameranı bağla** düyməsi adi 3D masaya qaytarır.
 
 Pulsuz Apple hesabı ilə tətbiq öz iPhone-unuza 7 günlük qoyulur, sonra yenidən Xcode-dan qoymaq lazımdır.
-TestFlight və App Store üçün Apple Developer Program (ildə 99 dollar) lazımdır. CI tətbiqi hər dəfə Mac
-maşınında yığır və iPhone simulyatorunda testlərini işlədir; testlərdən biri duel səhifəsini WebKit-də açıb
-qayda mühərrikinin kartları payladığını yoxlayır. Simulyatorda kamera olmadığından AR orada sınanmır.
+TestFlight və App Store üçün Apple Developer Program (ildə 99 dollar) lazımdır. CI üç tətbiqi hər dəfə Mac
+maşınında yığır və iPhone simulyatorunda sınayır: duel səhifəsi hər üç tətbiq kimi WebKit-də açılır və
+qayda mühərrikinin kartları payladığı yoxlanır. Simulyatorda kamera olmadığından AR orada sınanmır.
+
+### Telefon tətbiqlərində hələ olmayanlar
+
+Telefon tətbiqləri bu veb versiyanın imkanları ilə işləyir. Masaüstü oyunun hekayə rejimi, çətinlik səviyyələri,
+destə redaktoru və personaj redaktoru telefon tətbiqlərində hələ yoxdur; duel iki nümunə destə ilə kompüter rəqibinə qarşı gedir.
 
 ## Oflayn paket (internetsiz)
 

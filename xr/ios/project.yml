@@ -1,5 +1,11 @@
-# XcodeGen project for the iPhone app. `npm run ios` in xr/ builds the web version, copies it to
+# XcodeGen project for the iPhone apps. `npm run ios` in xr/ builds the web version, copies it to
 # ios/web and writes YGOProXR.xcodeproj from this file (needs XcodeGen: brew install xcodegen).
+#
+# Three apps from the same code and the same web build; YGOApp in each Info.plist tells the page
+# which one it is (see xr/src/native.js):
+#   YGOProGame  "YGOPro"     the duel on the 3D table
+#   YGOProVR    "YGOPro VR"  phone VR: split screen for a phone headset
+#   YGOProXR    "YGOPro AR"  the duel on a real table through the camera (ARKit)
 name: YGOProXR
 options:
   bundleIdPrefix: local.ygopro
@@ -10,19 +16,69 @@ settings:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
-targets:
-  YGOProXR:
+targetTemplates:
+  PhoneApp:
     type: application
     platform: iOS
     sources:
       - path: YGOProXR
+        excludes:
+          - Assets.xcassets
       - path: web
         type: folder
         buildPhase: resources
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+targets:
+  YGOProGame:
+    templates: [PhoneApp]
+    sources:
+      - path: Apps/GameAssets.xcassets
     info:
-      path: YGOProXR/Info.plist
+      path: Apps/Game-Info.plist
       properties:
-        CFBundleDisplayName: YGOPro XR
+        CFBundleDisplayName: YGOPro
+        YGOApp: game
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.ygopro.game
+  YGOProVR:
+    templates: [PhoneApp]
+    sources:
+      - path: Apps/VRAssets.xcassets
+    info:
+      path: Apps/VR-Info.plist
+      properties:
+        CFBundleDisplayName: YGOPro VR
+        YGOApp: vr
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSMotionUsageDescription: The phone's motion sensor turns the view with your head in the headset.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.ygopro.vr
+  YGOProXR:
+    templates: [PhoneApp]
+    sources:
+      - path: Apps/ARAssets.xcassets
+    info:
+      path: Apps/AR-Info.plist
+      properties:
+        CFBundleDisplayName: YGOPro AR
+        YGOApp: ar
         LSRequiresIPhoneOS: true
         UILaunchScreen: {}
         UIRequiresFullScreen: true
@@ -33,9 +89,6 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: local.ygopro.xr
-        TARGETED_DEVICE_FAMILY: "1"
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        GENERATE_INFOPLIST_FILE: NO
   YGOProXRTests:
     type: bundle.unit-test
     platform: iOS
@@ -55,3 +108,11 @@ schemes:
     test:
       targets:
         - YGOProXRTests
+  YGOProGame:
+    build:
+      targets:
+        YGOProGame: all
+  YGOProVR:
+    build:
+      targets:
+        YGOProVR: all

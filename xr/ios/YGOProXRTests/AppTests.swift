@@ -45,8 +45,16 @@ final class FrameMessageTests: XCTestCase {
     }
 }
 
+final class PhoneAppTests: XCTestCase {
+    func testThePageHearsWhichAppItIsIn() {
+        XCTAssertEqual(GamePage.info(app: .game, arAvailable: false), "window.ygoNativeInfo = { app: \"game\", ar: false };")
+        XCTAssertEqual(GamePage.info(app: .ar, arAvailable: true), "window.ygoNativeInfo = { app: \"ar\", ar: true };")
+        XCTAssertEqual(PhoneApp.current, .ar, "the tests run inside the AR app")
+    }
+}
+
 /// Opens the real duel page in WebKit, the browser engine of every iPhone, and waits until the
-/// rules engine (WebAssembly) has dealt the cards.
+/// rules engine (WebAssembly) has dealt the cards: once as each of the three apps.
 final class GamePageTests: XCTestCase, WKScriptMessageHandler {
     private var ready: XCTestExpectation?
     private var result: [String: Any] = [:]
@@ -61,9 +69,22 @@ final class GamePageTests: XCTestCase, WKScriptMessageHandler {
         }
     }
 
-    func testTheDuelStartsInsideTheApp() throws {
-        ready = expectation(description: "the page says it is ready")
-        let web = GamePage.makeWebView(files: WebFiles.bundled, messages: self, arAvailable: false)
+    private func evaluate(_ web: WKWebView, _ script: String) -> Any? {
+        let done = expectation(description: script)
+        var value: Any?
+        web.evaluateJavaScript(script) { v, _ in
+            value = v
+            done.fulfill()
+        }
+        wait(for: [done], timeout: 20)
+        return value
+    }
+
+    private func openDuel(as app: PhoneApp) throws {
+        ready = expectation(description: "the page says it is ready (\(app))")
+        result = [:]
+        errors = []
+        let web = GamePage.makeWebView(files: WebFiles.bundled, messages: self, app: app, arAvailable: false)
         let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
         let screen = UIViewController()
         window.rootViewController = screen
@@ -72,9 +93,16 @@ final class GamePageTests: XCTestCase, WKScriptMessageHandler {
         window.makeKeyAndVisible()
         web.load(URLRequest(url: WebFiles.startURL))
         wait(for: [ready!], timeout: 180)
-        XCTAssertEqual(result["rules"] as? Bool, true, "rules engine running; page errors: \(errors), result: \(result)")
+        XCTAssertEqual(result["rules"] as? Bool, true, "\(app): rules engine running; page errors: \(errors), result: \(result)")
         XCTAssertGreaterThan(result["cards"] as? Int ?? 0, 0)
         XCTAssertGreaterThan(result["placed"] as? Int ?? 0, 0, "the decks are on the table")
+        XCTAssertEqual(evaluate(web, "document.getElementById('enter-vr').hidden") as? Bool, app != .vr, "\(app): VR button only in the VR app")
+        XCTAssertEqual(evaluate(web, "document.getElementById('enter-ar').hidden") as? Bool, true, "\(app): no camera without AR")
+        XCTAssertTrue(errors.isEmpty, "\(app): page errors \(errors)")
         window.isHidden = true
     }
+
+    func testTheDuelStartsInTheGameApp() throws { try openDuel(as: .game) }
+    func testTheDuelStartsInTheVRApp() throws { try openDuel(as: .vr) }
+    func testTheDuelStartsInTheARApp() throws { try openDuel(as: .ar) }
 }

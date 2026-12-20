@@ -70,20 +70,33 @@ final class WebFiles: NSObject, WKURLSchemeHandler {
     func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
 }
 
+/// Which of the three apps this build is: YGOApp in its Info.plist (see project.yml).
+enum PhoneApp: String {
+    case game, vr, ar
+
+    static var current: PhoneApp {
+        PhoneApp(rawValue: Bundle.main.object(forInfoDictionaryKey: "YGOApp") as? String ?? "") ?? .ar
+    }
+}
+
 /// Builds the web view the duel page runs in: see-through, with the app's message channel and
-/// a note telling the page whether this phone can do AR.
+/// a note telling the page which app it is in and whether this phone can do AR.
 enum GamePage {
     static let channel = "ygoNative"
 
-    static func makeWebView(files: WebFiles, messages: WKScriptMessageHandler, arAvailable: Bool) -> WKWebView {
+    static func info(app: PhoneApp, arAvailable: Bool) -> String {
+        "window.ygoNativeInfo = { app: \"\(app.rawValue)\", ar: \(arAvailable ? "true" : "false") };"
+    }
+
+    static func makeWebView(files: WebFiles, messages: WKScriptMessageHandler, app: PhoneApp = .current, arAvailable: Bool) -> WKWebView {
         let config = WKWebViewConfiguration()
         config.setURLSchemeHandler(files, forURLScheme: WebFiles.scheme)
         config.allowsInlineMediaPlayback = true
         config.mediaTypesRequiringUserActionForPlayback = []
         let content = WKUserContentController()
         content.add(WeakMessages(messages), name: channel)
-        let info = "window.ygoNativeInfo = { ar: \(arAvailable ? "true" : "false") };"
-        content.addUserScript(WKUserScript(source: info, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        let script = GamePage.info(app: app, arAvailable: arAvailable)
+        content.addUserScript(WKUserScript(source: script, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         config.userContentController = content
         let view = WKWebView(frame: .zero, configuration: config)
         view.isOpaque = false

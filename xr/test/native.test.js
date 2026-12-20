@@ -43,3 +43,44 @@ test('frames are checked before they are used', () => {
   assert.equal(isLevel(I), true);
   assert.equal(isLevel(WALL), false);
 });
+
+test('the Android app talks through ygoAndroid, with JSON text both ways', () => {
+  const sent = [];
+  const win = { ygoAndroid: { postMessage: t => sent.push(JSON.parse(t)), info: () => JSON.stringify({ app: 'ar', ar: true }) } };
+  const b = nativeBridge(win);
+  assert.equal(b.platform, 'android');
+  assert.equal(b.app, 'ar');
+  assert.equal(b.ar, true);
+  b.start();
+  win.ygoNative.frame({ c: I, p: I, h: I, a: null, t: 'limited' });
+  assert.equal(b.frame.tracking, 'limited');
+  b.place(I);
+  assert.deepEqual(sent.map(m => m.type), ['start', 'place']);
+  assert.deepEqual(sent[1].m, I);
+});
+
+test('each app says which it is; only the AR app offers the camera', () => {
+  const app = (info, android) => nativeBridge(android
+    ? { ygoAndroid: { postMessage() {}, info: () => info } }
+    : { webkit: { messageHandlers: { ygoNative: { postMessage() {} } } }, ygoNativeInfo: info });
+  assert.equal(app({ app: 'game', ar: true }).app, 'game');
+  assert.equal(app({ app: 'game', ar: true }).ar, false, 'the game app never opens the camera');
+  assert.equal(app({ app: 'vr' }).app, 'vr');
+  assert.equal(app({ ar: true }).app, 'ar', 'the first iPhone app had no name for it: AR');
+  assert.equal(app({ app: 'other', ar: 'yes' }).ar, false);
+  assert.equal(app('{"app":"vr"}', true).app, 'vr');
+  assert.equal(app('not json', true).app, 'ar');
+  assert.equal(nativeBridge({ ygoAndroid: {} }), null, 'no message channel, no bridge');
+});
+
+test("the phone's Back button goes to the page first", () => {
+  const win = { ygoAndroid: { postMessage() {}, info: () => '{"app":"vr"}' } };
+  const b = nativeBridge(win);
+  assert.equal(win.ygoNative.back(), false, 'nothing to leave: the app closes');
+  let left = 0;
+  b.onBack = () => { left++; return true; };
+  assert.equal(win.ygoNative.back(), true);
+  b.onBack = () => { throw new Error('x'); };
+  assert.equal(win.ygoNative.back(), false);
+  assert.equal(left, 1);
+});
