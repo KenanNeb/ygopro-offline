@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ar_failed">The camera could not be opened for AR on this phone.</string>
+</resources>

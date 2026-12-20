@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The AR app: the camera shows the real table and ARCore finds where to put the duel on it. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.ar" android:required="true" />
+
+    <application>
+        <!-- Google Play installs "Google Play Services for AR" with the app. -->
+        <meta-data android:name="com.google.ar.core" android:value="required" />
+    </application>
+</manifest>

@@ -1,0 +1,98 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Three apps from the same code and the same web build (xr/dist, made by `npm run build`):
+//   game  the duel on the 3D table
+//   vr    phone VR: split screen for a phone headset
+//   ar    the duel on a real table through the camera (ARCore)
+android {
+    namespace 'local.ygopro'
+    compileSdk 35
+
+    defaultConfig {
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+
+    flavorDimensions = ['app']
+    productFlavors {
+        game {
+            dimension 'app'
+            applicationId 'local.ygopro.game'
+            resValue 'string', 'app_name', 'YGOPro'
+            buildConfigField 'String', 'APP', '"game"'
+            manifestPlaceholders = [orientation: 'unspecified']
+        }
+        vr {
+            dimension 'app'
+            applicationId 'local.ygopro.vr'
+            resValue 'string', 'app_name', 'YGOPro VR'
+            buildConfigField 'String', 'APP', '"vr"'
+            manifestPlaceholders = [orientation: 'sensorLandscape']
+        }
+        ar {
+            dimension 'app'
+            applicationId 'local.ygopro.ar'
+            resValue 'string', 'app_name', 'YGOPro AR'
+            buildConfigField 'String', 'APP', '"ar"'
+            manifestPlaceholders = [orientation: 'portrait']
+        }
+    }
+
+    sourceSets {
+        main.assets.srcDirs += layout.buildDirectory.dir('generated/web').get().asFile
+        game.java.srcDirs += 'src/noAr/java'
+        vr.java.srcDirs += 'src/noAr/java'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    androidResources {
+        // The page reads these itself; keep them as they are in the package.
+        noCompress += ['wasm']
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+// Copies the web build into the app (assets/web/...). The service worker only works on web
+// servers, not inside the app, so it stays out.
+def webDist = new File(rootDir, '../dist')
+def copyWeb = tasks.register('copyWeb', Sync) {
+    from(webDist) { exclude 'sw.js' }
+    into(layout.buildDirectory.dir('generated/web/web'))
+    doFirst {
+        if (!new File(webDist, 'index.html').exists()) {
+            throw new GradleException('xr/dist is missing: run `npm run build` in xr first (and core/build.sh for the rules engine)')
+        }
+    }
+}
+tasks.named('preBuild') { dependsOn copyWeb }
+
+dependencies {
+    arImplementation 'com.google.ar:core:1.45.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+
+    androidTestImplementation 'androidx.test:core:1.6.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+}

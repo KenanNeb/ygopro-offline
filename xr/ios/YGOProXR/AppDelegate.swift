@@ -1,7 +1,7 @@
 import UIKit
 
-// The iPhone app: one screen with the duel page (the same web build as the browser version)
-// and, behind it, ARKit's camera view for playing on a real table.
+// The iPhone apps (game, VR, AR): one screen with the duel page (the same web build as the
+// browser version) and, in the AR app, ARKit's camera view behind it for playing on a real table.
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?

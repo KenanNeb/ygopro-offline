@@ -1,0 +1,17 @@
+// The Android phone apps: the same web version of the duel (xr/dist) in three apps.
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = 'YGOProAndroid'
+include ':app'

@@ -2,7 +2,7 @@
   "name": "ygopro-xr",
   "private": true,
   "version": "0.1.0",
-  "description": "VR and phone AR front end for the offline duel game (prototype)",
+  "description": "Phone apps (game, VR, AR), VR headsets and phone AR front end for the offline duel game",
   "type": "module",
   "scripts": {
     "data": "python3 tools/export_data.py",
@@ -11,7 +11,8 @@
     "build": "npm run data && vite build",
     "test": "node --test test/*.test.js",
     "preview:phone": "vite preview --host --mode phone",
-    "ios": "npm run build && sh tools/ios.sh"
+    "ios": "npm run build && sh tools/ios.sh",
+    "android": "npm run build && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
     "three": "0.170.0"

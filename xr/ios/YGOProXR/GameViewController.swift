@@ -2,10 +2,12 @@ import ARKit
 import UIKit
 import WebKit
 
-/// The duel page on top, ARKit's camera view behind it. The page asks for the camera with
-/// "start"; from then on every ARKit frame sends the page where the phone is, its lens, the
-/// level spot in the middle of the screen and where the table's anchor is (FrameMessage).
-final class GameViewController: UIViewController, WKScriptMessageHandler, ARSessionDelegate {
+/// The duel page on top and, in the AR app, ARKit's camera view behind it. The page asks for
+/// the camera with "start"; from then on every ARKit frame sends the page where the phone is,
+/// its lens, the level spot in the middle of the screen and where the table's anchor is
+/// (FrameMessage). The game and VR apps are the same screen without the camera.
+final class GameViewController: UIViewController, WKScriptMessageHandler, WKUIDelegate, ARSessionDelegate {
+    private let app = PhoneApp.current
     private let sceneView = ARSCNView()
     private var webView: WKWebView!
     private let files = WebFiles.bundled
@@ -13,7 +15,13 @@ final class GameViewController: UIViewController, WKScriptMessageHandler, ARSess
     private var running = false
 
     override var prefersStatusBarHidden: Bool { true }
-    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .portrait }
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
+        switch app {
+        case .game: return .allButUpsideDown
+        case .vr: return .landscape
+        case .ar: return .portrait
+        }
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -25,7 +33,8 @@ final class GameViewController: UIViewController, WKScriptMessageHandler, ARSess
         sceneView.session.delegate = self
         view.addSubview(sceneView)
 
-        webView = GamePage.makeWebView(files: files, messages: self, arAvailable: ARWorldTrackingConfiguration.isSupported)
+        webView = GamePage.makeWebView(files: files, messages: self, app: app, arAvailable: app == .ar && ARWorldTrackingConfiguration.isSupported)
+        webView.uiDelegate = self
         webView.frame = view.bounds
         webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.addSubview(webView)
@@ -47,8 +56,13 @@ final class GameViewController: UIViewController, WKScriptMessageHandler, ARSess
         }
     }
 
+    /// The VR app turns the view with the phone's motion sensor; the page asks for it from a tap.
+    func webView(_ webView: WKWebView, requestDeviceOrientationAndMotionPermissionFor origin: WKSecurityOrigin, initiatedByFrame frame: WKFrameInfo, decisionHandler: @escaping (WKPermissionDecision) -> Void) {
+        decisionHandler(app == .vr ? .grant : .deny)
+    }
+
     private func startCamera() {
-        guard ARWorldTrackingConfiguration.isSupported else { return }
+        guard app == .ar, ARWorldTrackingConfiguration.isSupported else { return }
         let config = ARWorldTrackingConfiguration()
         config.planeDetection = [.horizontal]
         sceneView.isHidden = false

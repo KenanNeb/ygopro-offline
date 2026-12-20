@@ -10,6 +10,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
+import { StereoEffect } from 'three/addons/effects/StereoEffect.js';
 import { Sandbox, PHASES } from './sandbox.js';
 import { loadCore } from './core.js';
 import { RulesGame } from './rules.js';
@@ -26,6 +27,7 @@ import { isMonster, isTrap } from './cardtypes.js';
 import { snapshot, changes, soundsFor, dropIntent, dropAnswer } from './fx.js';
 import { createSound } from './sound.js';
 import { nativeBridge } from './native.js';
+import { HeadTracker } from './phonevr.js';
 
 const params = new URLSearchParams(location.search);
 const lang = pickLanguage(location.search, navigator.language);
@@ -35,7 +37,8 @@ const hotseat = params.get('opp') === 'human';
 const online = params.has('online') || params.has('server');
 let rules = false;
 const T = strings(lang);
-// Inside the iPhone app: ARKit from the app instead of WebXR (see native.js and xr/ios).
+// Inside the phone apps (xr/ios, xr/android): the game, VR or AR app, with ARKit or ARCore from
+// the app instead of WebXR (see native.js).
 const native = nativeBridge();
 document.documentElement.lang = lang;
 
@@ -486,6 +489,7 @@ const buttonsEl = document.getElementById('buttons');
 const promptEl = document.getElementById('prompt');
 let messageTimer = 0;
 let mode = 'desktop'; // desktop | vr | ar
+let phoneVR = null; // the VR app's split screen, see enterPhoneVR
 let arPlaced = false;
 
 function say(text) {
@@ -596,8 +600,11 @@ function buttons() {
     out.push({ id: 'lp-opp', label: T.lpOpp, run: () => report(game.changeLp(1 - viewSide, -500)) });
     out.push({ id: 'lp-up', label: T.lpUp, run: () => report(game.changeLp(viewSide, 500)) });
   }
+  if (rules && !online && game.ended) out.push({ id: 'again', label: T.newDuel, action: true, run: () => location.reload() });
+  if (phoneVR && selected === null && !promptView()) out.push({ id: 'recenter', label: T.recenter, run: () => phoneVR.tracker.recenter() });
   if (selected === null && !promptView()) out.push({ id: 'sound', label: sound.muted ? T.soundOff : T.soundOn, on: !sound.muted, run: () => sound.setMuted(!sound.muted) });
   if (mode === 'ar' && native?.active) out.push({ id: 'exit-ar', label: T.exitAR, run: leaveNativeAR });
+  if (phoneVR) out.push({ id: 'exit-vr', label: T.exitVR, run: leavePhoneVR });
   if (mode === 'ar') {
     out.push({ id: 'replace', label: T.replace, run: () => { arPlaced = false; tableRoot.visible = false; dropAnchor(); } });
     out.push({ id: 'smaller', label: T.smaller, run: () => tableRoot.scale.multiplyScalar(0.8) });
@@ -890,6 +897,7 @@ function dropFollowUp() {
 
 // Desktop and phone screen: a click that did not drag the camera, or a card dragged.
 let downAt = null, mouseDrag = null;
+const SCREEN_CENTRE = new THREE.Vector2(0, 0);
 function pointerRay(e) {
   raycaster.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera);
 }
@@ -899,7 +907,7 @@ addEventListener('pointerdown', () => sound.unlock(), { capture: true });
 renderer.domElement.addEventListener('pointerdown', e => {
   downAt = [e.clientX, e.clientY];
   mouseDrag = null;
-  if (renderer.xr.isPresenting || !game) return;
+  if (renderer.xr.isPresenting || phoneVR || !game) return;
   pointerRay(e);
   mouseDrag = startDrag(pick());
   if (mouseDrag) controls.enabled = false;
@@ -913,6 +921,8 @@ renderer.domElement.addEventListener('pointerup', e => {
   const drag = mouseDrag;
   mouseDrag = null;
   if (drag) controls.enabled = true;
+  // Phone VR: a tap anywhere (or the headset's button) picks what the ring in the middle points at.
+  if (phoneVR) { if (game) { raycaster.setFromCamera(SCREEN_CENTRE, camera); handleHit(pick()); } return; }
   if (renderer.xr.isPresenting || !downAt || !game) return;
   if (mode === 'ar' && !arPlaced) { if (Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) <= 6) placeTable(); return; }
   pointerRay(e);
@@ -1030,9 +1040,10 @@ arButton.textContent = T.enterAR;
 async function setupXrButtons() {
   const xr = navigator.xr;
   if (native) {
-    vrButton.hidden = true;
+    // The game app has neither; the VR app splits the phone's screen; the AR app opens the camera.
+    vrButton.hidden = native.app !== 'vr';
     arButton.hidden = !native.ar;
-    if (!native.ar) { noXr.textContent = T.noXR; noXr.hidden = false; setTimeout(() => { noXr.hidden = true; }, 4000); }
+    if (native.app === 'ar' && !native.ar) { noXr.textContent = T.noXR; noXr.hidden = false; setTimeout(() => { noXr.hidden = true; }, 4000); }
     return;
   }
   const [vr, ar] = xr ? await Promise.all([
@@ -1051,7 +1062,7 @@ async function setupXrButtons() {
 // Stops taps on the HTML buttons from also counting as taps on the 3D scene in AR.
 hud.addEventListener('beforexrselect', e => e.preventDefault());
 
-vrButton.addEventListener('click', () => enterVR().catch(err => say(String(err.message ?? err))));
+vrButton.addEventListener('click', () => (native?.app === 'vr' ? enterPhoneVR() : enterVR()).catch(err => say(String(err.message ?? err))));
 arButton.addEventListener('click', () => (native ? enterNativeAR() : enterAR()).catch(err => say(String(err.message ?? err))));
 
 function showPanel(position) {
@@ -1172,11 +1183,66 @@ function followNativeFrame() {
   }
 }
 
+// ---------- phone VR (the VR app on a phone in a headset) ----------
+// The screen is split into one picture per eye, the view follows the head (phonevr.js), the
+// buttons are on the floating panel as in VR, and the ring in the middle is the pointer.
+const pointer = new THREE.Mesh(
+  new THREE.RingGeometry(0.004, 0.0065, 32),
+  new THREE.MeshBasicMaterial({ color: 0xffd34d, depthTest: false, transparent: true }),
+);
+pointer.position.set(0, 0, -0.5);
+pointer.renderOrder = 10;
+pointer.visible = false;
+camera.add(pointer);
+scene.add(camera);
+
+async function enterPhoneVR() {
+  const tracker = new HeadTracker(window);
+  try { await tracker.start(); } catch { say(T.noMotion); return; }
+  const stereo = new StereoEffect(renderer);
+  stereo.setSize(innerWidth, innerHeight);
+  phoneVR = { tracker, stereo };
+  mode = 'vr';
+  selected = null;
+  document.getElementById('start').hidden = true;
+  document.getElementById('offline').style.visibility = 'hidden';
+  document.body.classList.add('phone-vr');
+  controls.enabled = false;
+  camera.position.set(0, 1.25, 0.12);
+  pointer.visible = true;
+  panel.visible = true;
+  panel.position.set(0, TABLE_HEIGHT + 0.32, TABLE_Z - mat.depth / 2 - 0.08);
+  panel.lookAt(camera.position);
+  setTimeout(() => { if (phoneVR?.tracker === tracker && !tracker.readings) say(T.noMotion); }, 2500);
+  refresh();
+}
+
+function leavePhoneVR() {
+  if (!phoneVR) return;
+  phoneVR.tracker.stop();
+  phoneVR = null;
+  pointer.visible = false;
+  document.body.classList.remove('phone-vr');
+  renderer.setScissorTest(false);
+  renderer.setViewport(0, 0, innerWidth, innerHeight);
+  backToDesktop();
+}
+
+// The phone's Back button leaves VR or the camera before it closes the app.
+if (native) {
+  native.onBack = () => {
+    if (phoneVR) { leavePhoneVR(); return true; }
+    if (mode === 'ar' && native.active) { leaveNativeAR(); return true; }
+    return false;
+  };
+}
+
 // ---------- loop ----------
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
+  phoneVR?.stereo.setSize(innerWidth, innerHeight);
 });
 
 let last = performance.now();
@@ -1204,8 +1270,10 @@ renderer.setAnimationLoop((time, frame) => {
     const pose = frame.getPose(tableAnchor.anchorSpace, renderer.xr.getReferenceSpace());
     if (pose) tableRoot.position.set(pose.transform.position.x, pose.transform.position.y, pose.transform.position.z);
   }
+  if (phoneVR) camera.quaternion.copy(phoneVR.tracker.quaternion);
   faceFiguresToCamera();
-  renderer.render(scene, camera);
+  if (phoneVR) phoneVR.stereo.render(scene, camera);
+  else renderer.render(scene, camera);
 });
 
 // ---------- start ----------
@@ -1347,7 +1415,8 @@ function showOffline(text, action) {
 }
 offlineAction.textContent = T.offline.reload;
 installButton.textContent = T.offline.install;
-if (import.meta.env.PROD) {
+// The phone apps carry every file already; the service worker is for the web version.
+if (import.meta.env.PROD && !native) {
   registerOffline({
     onReady: () => showOffline(T.offline.ready, null),
     onUpdate: apply => showOffline(T.offline.update, () => { offlineAction.disabled = true; apply(); }),
