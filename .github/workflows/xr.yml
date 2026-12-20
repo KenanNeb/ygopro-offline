@@ -206,7 +206,10 @@ jobs:
         emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
         disable-animations: true
         working-directory: xr/android
-        script: ./gradlew --no-daemon connectedGameDebugAndroidTest connectedVrDebugAndroidTest connectedArDebugAndroidTest
+        # On a failure, print what the app wrote before it stopped (crash stack, page errors).
+        script: |
+          adb logcat -c
+          ./gradlew --no-daemon connectedGameDebugAndroidTest connectedVrDebugAndroidTest connectedArDebugAndroidTest || { adb logcat -d -b crash | tail -n 120; adb logcat -d -s YGOPro "YGOPro AR" AndroidRuntime chromium | tail -n 200; exit 1; }
 
     - name: Name the APKs
       if: always()

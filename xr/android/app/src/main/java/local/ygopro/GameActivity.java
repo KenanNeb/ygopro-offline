@@ -41,6 +41,7 @@ public class GameActivity extends Activity {
 
     WebView web;
     private ArSupport ar;
+    private volatile boolean arAvailable;
     private volatile boolean framePending;
 
     // For the app's tests: the page's "ready" message and any script errors.
@@ -58,6 +59,7 @@ public class GameActivity extends Activity {
         setContentView(root);
 
         ar = new ArSupport(this, root, this::sendFrame);
+        arAvailable = ArSupport.check(this);
 
         web = new WebView(this);
         web.setBackgroundColor(Color.TRANSPARENT);
@@ -203,7 +205,7 @@ public class GameActivity extends Activity {
     final class Bridge {
         @JavascriptInterface
         public String info() {
-            return "{\"app\":\"" + BuildConfig.APP + "\",\"ar\":" + ArSupport.available(GameActivity.this) + "}";
+            return "{\"app\":\"" + BuildConfig.APP + "\",\"ar\":" + arAvailable + "}";
         }
 
         @JavascriptInterface

@@ -12,7 +12,7 @@ final class ArSupport {
 
     ArSupport(Activity activity, FrameLayout root, Frames frames) {}
 
-    static boolean available(Context context) {
+    static boolean check(Context context) {
         return false;
     }
 

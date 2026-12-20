@@ -74,12 +74,13 @@ final class ArSupport implements GLSurfaceView.Renderer {
         root.addView(view, 0, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
 
-    /** Whether this phone can run ARCore (or can get it from Google Play). */
-    static boolean available(Context context) {
+    /** Whether this phone can run ARCore (or can get it from Google Play). Main thread only. */
+    static boolean check(Context context) {
         try {
             ArCoreApk.Availability a = ArCoreApk.getInstance().checkAvailability(context);
             return a.isSupported() || a == ArCoreApk.Availability.UNKNOWN_CHECKING || a == ArCoreApk.Availability.UNKNOWN_TIMED_OUT;
-        } catch (RuntimeException e) {
+        } catch (Throwable e) {
+            Log.w(TAG, "ARCore check", e);
             return false;
         }
     }
