@@ -56,11 +56,11 @@ public class GamePageTest {
             scenario.onActivity(activity::set);
             GameActivity a = activity.get();
             assertTrue("the menu opens; page errors: " + a.errors, waitFor(scenario, "document.body.dataset.menu === 'ready'", 300));
-            assertEquals("four ways to play", "4", js(scenario, "String(document.querySelectorAll('#menu .menu-main button').length)"));
+            assertEquals("four ways to play", "4", js(scenario, "document.querySelectorAll('#menu .menu-main button').length"));
 
             // Story mode: six chapters, the first one open.
             press(scenario, "story");
-            assertEquals("6", js(scenario, "String(document.querySelectorAll('#menu .chapters button').length)"));
+            assertEquals("6", js(scenario, "document.querySelectorAll('#menu .chapters button').length"));
             press(scenario, "chapter-1");
             assertEquals("the first chapter's page", "true", js(scenario, "document.querySelector('#menu [data-action=start]') !== null"));
             press(scenario, "back");
