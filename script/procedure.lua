@@ -2697,6 +2697,86 @@ if not E.edo_table_label then
 	end
 end
 end
+-- Fixes for anime cards that the duel tests (tools/tests/duel_ai_test.cpp, story_duel_test.cpp) caught
+do
+local G=_G
+local D=EDO_ENV.Duel
+local C=G.Card
+-- EDOPro's Duel.HintSelection takes a Card or a Group (and a second argument we have no use for);
+-- ours only takes a Group. Attack Guidance Armor (Anime) and others pass a single card.
+function D.HintSelection(obj)
+	if obj==nil then return end
+	if G.aux.GetValueType(obj)=="Card" then obj=G.Group.FromCards(obj) end
+	return G.Duel.HintSelection(obj)
+end
+-- EDOPro's c:CanAttack(): the monster could declare an attack now, by the same checks our engine
+-- uses when it lists the monsters that can attack in the Battle Phase. Used by the anime Egyptian Gods.
+function C.CanAttack(c)
+	if not c:IsLocation(G.LOCATION_MZONE) or c:GetControler()~=G.Duel.GetTurnPlayer() then return false end
+	if not c:IsAttackable() or c:IsHasEffect(G.EFFECT_CANNOT_ATTACK_ANNOUNCE)
+		or G.Duel.IsPlayerAffectedByEffect(c:GetControler(),G.EFFECT_CANNOT_ATTACK_ANNOUNCE) then
+		return false
+	end
+	local g,direct=c:GetAttackableTarget()
+	return g:GetCount()>0 or direct
+end
+-- Our engine only moves an attack onto one of the opponent's monsters. EDOPro scripts that send an
+-- attack onto the attacker's own monster first register EFFECT_SELF_ATTACK; then the battle with
+-- that monster is played out at once, as the TDOANE version of Attack Guidance Armor does.
+function D.ChangeAttackTarget(tc,...)
+	if G.Duel.ChangeAttackTarget(tc) then return true end
+	local a=G.Duel.GetAttacker()
+	local self_attack=G.rawget(EDO_ENV,"EFFECT_SELF_ATTACK")
+	if tc and a and self_attack and tc~=a and tc:IsLocation(G.LOCATION_MZONE) and tc:IsControler(a:GetControler())
+		and a:IsAttackable() and G.Duel.IsPlayerAffectedByEffect(a:GetControler(),self_attack) then
+		G.Duel.CalculateDamage(a,tc)
+		return true
+	end
+	return false
+end
+-- Called after utility.lua has loaded EDOPro's summon procedures (proc_normal.lua) and helpers.
+function EDO_PATCH_PROCS(env)
+	local A=env.Auxiliary
+	if A.__edo_procs then return end
+	A.__edo_procs=true
+	-- EDOPro picks the Tributes of a Normal Summon/Set procedure (aux.AddNormalSummonProcedure,
+	-- aux.AddNormalSetProcedure) in the procedure's target; our engine never calls the target of a
+	-- summon procedure, only its operation. So the operation runs the target first. Without this the
+	-- anime Egyptian Gods (3 Tributes) and many other anime cards could not be Normal Summoned.
+	-- Our engine passes the releasable zones as 0 when nothing limits them (EDOPro: 0xff00ff), and a
+	-- Set procedure gets no Tribute count or zones at all.
+	local function with_target(make)
+		if not make then return nil end
+		return function(...)
+			local op=make(...)
+			return function(e,tp,eg,ep,ev,re,r,rp,c,minc,zone,relzone,exeff)
+				minc=minc or 0
+				zone=zone or 0x1f
+				if not relzone or relzone==0 then relzone=0xff00ff end
+				local tg=e:GetTarget()
+				if tg and not tg(e,tp,eg,ep,ev,re,r,rp,1,c,minc,zone,relzone,exeff) then return end
+				return op(e,tp,eg,ep,ev,re,r,rp,c,minc,zone,relzone,exeff)
+			end
+		end
+	end
+	A.NormalSummonOperation=with_target(A.NormalSummonOperation)
+	A.NormalSetOperation=with_target(A.NormalSetOperation)
+	-- EDOPro keeps a Group alive while an effect holds it as its label object; ours deletes it when the
+	-- script call ends unless it is kept alive. aux.DelayedOperation (and aux.RemoveUntil, which calls
+	-- it) holds the affected cards that way until the phase it waits for, e.g. the anime Egyptian Gods
+	-- returning to where they were Special Summoned from in the End Phase.
+	local delayed=A.DelayedOperation
+	if delayed then
+		A.DelayedOperation=function(card_or_group,...)
+			local g=card_or_group
+			local t=G.aux.GetValueType(g)
+			if t=="Card" then g=G.Group.FromCards(g) elseif t=="Group" then g=g:Clone() end
+			if t=="Card" or t=="Group" then g:KeepAlive() end
+			return delayed(g,...)
+		end
+	end
+end
+end
 
 EDO_LIBS["archetype_setcode_constants.lua"]=function() local _ENV=EDO_ENV
 --[[
@@ -17963,6 +18043,7 @@ function EDO_BOOT()
 	env.Duel.LoadScript("deprecated_functions.lua")
 	EDO_PATCH_MAXIMUM(env)
 	EDO_PATCH_LISTS(env)
+	EDO_PATCH_PROCS(env)
 	for _,msg in G.ipairs(EDO_ERRORS) do G.Debug.Message("EDOPro library: "..msg) end
 	return env
 end

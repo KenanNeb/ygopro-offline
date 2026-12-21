@@ -347,6 +347,10 @@ jobs:
         g++ -O2 -std=c++17 -o tools/script_check/edo_isolation_test tools/script_check/edo_isolation_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
         tools/script_check/edo_isolation_test
 
+    - name: Anime Egyptian Gods and Attack Guidance Armor in a duel
+      run: |
+        g++ -O2 -std=c++17 -o tools/script_check/anime_god_test tools/script_check/anime_god_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
+        tools/script_check/anime_god_test
     - name: New Egyptian God support cards in a duel
       run: |
         g++ -O2 -std=c++17 -o tools/script_check/egyptian_god_test tools/script_check/egyptian_god_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
@@ -365,7 +369,7 @@ jobs:
     - name: Story mode opponents
       run: |
         g++ -O2 -std=c++14 -o tools/tests/story_duel_test tools/tests/story_duel_test.cpp gframe/duel_ai.cpp gframe/story_data.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
-        tools/tests/story_duel_test 6
+        tools/tests/story_duel_test 12
 
     - name: Rush Duel rules test
       run: |
