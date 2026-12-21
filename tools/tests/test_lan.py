@@ -354,3 +354,32 @@ def test_tcg_pool_rejects_ocg_only_clown_crew(server, clients):
 @pytest.mark.parametrize("server", [["--cards", "custom"]], indirect=True)
 def test_clown_crew_still_in_anime_pool(server, clients):
     start_duel_with(server, clients, clown_crew_deck(anime_filler()))
+
+
+# ---- New Egyptian God support (expansions/anime.cdb, pre-release IDs): printed in the OCG only ----
+EGYPTIAN_GOD_OCG = [100200300, 100457005, 100457006, 100463001]  # Musketeers, Counterattack Hand,
+# Lightning Blast, Obelisk the Tormentor, the Pharaoh's Memory
+
+
+def egyptian_god_deck(filler):
+    cards = EGYPTIAN_GOD_OCG * 2
+    return cards + filler[: 40 - len(cards)]
+
+
+@pytest.mark.parametrize("server", [["--cards", "ocg"]], indirect=True)
+def test_new_egyptian_god_support_in_ocg_pool(server, clients):
+    start_duel_with(server, clients, egyptian_god_deck(valid_deck()))
+
+
+@pytest.mark.parametrize("server", [["--cards", "tcg"]], indirect=True)
+def test_tcg_pool_rejects_ocg_only_egyptian_god_support(server, clients):
+    c = clients(server)
+    join(c, "TCG")
+    code = rejected(c, egyptian_god_deck(valid_deck()))
+    assert code >> 28 == DECKERROR_OCGONLY
+    assert code & 0x0FFFFFFF in EGYPTIAN_GOD_OCG
+
+
+@pytest.mark.parametrize("server", [["--cards", "custom"]], indirect=True)
+def test_new_egyptian_god_support_still_in_anime_pool(server, clients):
+    start_duel_with(server, clients, egyptian_god_deck(anime_filler()))
