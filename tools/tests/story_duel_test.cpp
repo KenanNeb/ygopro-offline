@@ -8,6 +8,8 @@
 // Build and run from the repository root (after building ocgcore):
 //   g++ -O2 -std=c++14 -o tools/tests/story_duel_test tools/tests/story_duel_test.cpp gframe/duel_ai.cpp gframe/story_data.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
 //   tools/tests/story_duel_test [rounds]
+// rounds defaults to 12 (288 duels): with 6, one duel more or less could flip the "no chapter is much easier"
+// check between the two easy chapters, whose real win rates are about the same (20% and 19% over 20 rounds)
 #include "duel_harness.h"
 #include "../../gframe/story_data.h"
 
@@ -18,7 +20,7 @@ static void check(bool ok, const char* what) {
 }
 
 int main(int argc, char** argv) {
-	int rounds = argc > 1 ? std::atoi(argv[1]) : 6;
+	int rounds = argc > 1 ? std::atoi(argv[1]) : 12;
 	g_verbose = argc > 2;
 	init_engine();
 	std::ifstream in("story/story.conf");
