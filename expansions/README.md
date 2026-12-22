@@ -32,9 +32,11 @@ Official cards that Konami has printed also keep their OCG/TCG marks, so they ar
 and OCG/TCG card pools as well, as printed.
 - official: Clown Crew (13, printed: 12 in the OCG and TCG, "Clown Crew Cappello" in the OCG only) and the
   Sun God cards from "Immortal Phoenix" (Project Ignis pre-release IMPH, Anime pool only until printed),
-  and the December 2026 Egyptian God support (Project Ignis pre-release, Anime pool only until printed):
-  "The Three Skyblaster Musketeers of Summoning God", "Counterattack Hand", "Lightning Blast" (Slifer) and
-  "Obelisk the Tormentor, the Pharaoh's Memory"
+  and the December 2026 Egyptian God support (Project Ignis pre-release IDs, official OCG text), legal in
+  the OCG pool as Konami printed them in the OCG (`printed_ot` in `extra_cards.json`):
+  "Obelisk the Tormentor, the Pharaoh's Memory" (MVB1-JP001, DSOD 10th Anniversary Movie Box, 2026-12-19),
+  "The Three Skyblaster Musketeers of Summoning God" (VJMP-JP300, V Jump February 2027, 2026-12-21),
+  "Counterattack Hand" and "Lightning Blast" (VP26-JP005/006, "The God of Osiris Pack", 2026-12-28)
 - custom: Egyptian God support proposed by TeamSamuraiX1 (IDs 260000101-260000106, scripts in
   `tools/edopro_compat/custom/`)
 

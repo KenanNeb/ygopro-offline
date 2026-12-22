@@ -6,7 +6,11 @@
 //     for Slifer's Tribute Summon
 //   - "Counterattack Hand": while you control Slifer, draw 2
 //   - "Lightning Blast": add Slifer from the GY to the hand
-//   - "Obelisk the Tormentor, the Pharaoh's Memory": its script loads without errors
+//   - "Lightning Blast": when Slifer activates its effect (the opponent Normal Summons), negate and destroy
+//     a face-up effect monster the opponent controls
+//   - "Obelisk the Tormentor, the Pharaoh's Memory": drawn by "Pot of Greed" after "Dark Hole" destroyed
+//     3 of your monsters this turn: Special Summon them, Tribute them, Special Summon Obelisk, destroy the
+//     opponent's monsters and halve their LP
 // Build and run from the repository root:
 //   g++ -O2 -std=c++17 -o tools/script_check/egyptian_god_test tools/script_check/egyptian_god_test.cpp \
 //       bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3 && tools/script_check/egyptian_god_test
@@ -26,6 +30,9 @@ static constexpr uint32_t MUSKETEERS = 100200300, COUNTERATTACK = 100457005, LIG
 static constexpr uint32_t PHARAOH_OBELISK = 100463001;
 static constexpr uint32_t SLIFER = 10000020, THUNDERFORCE = 42469671; // TDOANE cards
 static constexpr uint32_t FILLER = 89631139; // Blue-Eyes White Dragon
+static constexpr uint32_t CYBER_DRAGON = 70095154, WARWOLF = 69247929; // Effect / Normal Monster
+static constexpr uint32_t DARK_HOLE = 53129443, POT_OF_GREED = 55144522;
+static constexpr uint32_t DAI_SOJO = 41090784; // Ice Barrier monsters can't be destroyed by Spell/Trap effects
 static std::unordered_map<uint32_t, card_data> g_cards;
 static std::vector<uint8_t> g_buf;
 static std::vector<std::string> g_errors;
@@ -92,13 +99,14 @@ static void load_db(const char* path) {
 }
 
 static int g_fail = 0;
+static uint32_t g_chain_code = 0;
 static void check(bool ok, const char* what, long got, long want) {
 	std::printf("%s %s (got %ld, want %ld)\n", ok ? "ok  " : "FAIL", what, got, want);
 	if(!ok) ++g_fail;
 }
 
 // Answers every choice except the idle command and tributes with the first possible answer;
-// a yes/no question gets "yes".
+// a yes/no question gets "yes"; a chance to chain is passed unless it offers g_chain_code.
 static uint16_t run(intptr_t pduel) {
 	field* f = ((duel*)pduel)->game_field;
 	uint8_t msg[0x20000];
@@ -138,7 +146,15 @@ static uint16_t run(intptr_t pduel) {
 			break;
 		}
 		case PROCESSOR_SELECT_POSITION: set_responsei(pduel, POS_FACEUP_ATTACK); break;
-		case PROCESSOR_SELECT_CHAIN: set_responsei(pduel, -1); break;
+		case PROCESSOR_SELECT_CHAIN: {
+			// chain only the card a check asks for (g_chain_code), once
+			int pick = -1;
+			for(size_t i = 0; g_chain_code && i < f->core.select_chains.size(); ++i)
+				if(f->core.select_chains[i].triggering_effect->get_handler()->data.code == g_chain_code) pick = (int)i;
+			if(pick >= 0) g_chain_code = 0;
+			set_responsei(pduel, pick);
+			break;
+		}
 		case PROCESSOR_SELECT_YESNO:
 		case PROCESSOR_SELECT_EFFECTYN: set_responsei(pduel, 1); break;
 		case PROCESSOR_SELECT_OPTION: set_responsei(pduel, 0); break;
@@ -171,12 +187,8 @@ static int activate(intptr_t pduel, field* f, uint32_t code, const char* what) {
 	return run(pduel);
 }
 
-int main() {
-	load_db("cards.cdb");
-	load_db("expansions/anime.cdb");
-	set_script_reader(reader);
-	set_card_reader(cc_read_card);
-	set_message_handler(on_message);
+static void musketeers_duel() {
+	std::printf("-- Musketeers, Counterattack Hand, Lightning Blast's search\n");
 	intptr_t pduel = create_duel(7);
 	field* f = ((duel*)pduel)->game_field;
 	set_player_info(pduel, 0, 8000, 5, 1);
@@ -235,9 +247,91 @@ int main() {
 
 	check(count(p0.list_hand, PHARAOH_OBELISK) == 1, "Obelisk, the Pharaoh's Memory is in the hand",
 		count(p0.list_hand, PHARAOH_OBELISK), 1);
+	end_duel(pduel);
+}
+
+// Player 0 (the opponent of Slifer's owner) Normal Summons a monster: Slifer's effect activates, and
+// "Lightning Blast" (face-up) negates and destroys player 0's face-up "Cyber Dragon"
+static void lightning_negate_duel() {
+	std::printf("-- Lightning Blast's negate\n");
+	intptr_t pduel = create_duel(11);
+	field* f = ((duel*)pduel)->game_field;
+	set_player_info(pduel, 0, 8000, 5, 1);
+	set_player_info(pduel, 1, 8000, 5, 1);
+	for(int i = 0; i < 35; ++i) new_card(pduel, FILLER, 0, 0, LOCATION_DECK, 0, POS_FACEDOWN_DEFENSE);
+	for(int i = 0; i < 35; ++i) new_card(pduel, FILLER, 1, 1, LOCATION_DECK, 0, POS_FACEDOWN_DEFENSE);
+	new_card(pduel, WARWOLF, 0, 0, LOCATION_HAND, 0, POS_FACEDOWN_DEFENSE);
+	new_card(pduel, CYBER_DRAGON, 0, 0, LOCATION_MZONE, 0, POS_FACEUP_ATTACK);
+	new_card(pduel, SLIFER, 1, 1, LOCATION_MZONE, 0, POS_FACEUP_ATTACK);
+	new_card(pduel, LIGHTNING, 1, 1, LOCATION_SZONE, 0, POS_FACEUP);
+	start_duel(pduel, (4u << 16) | DUEL_PSEUDO_SHUFFLE);
+
+	uint16_t t = run(pduel);
+	check(t == PROCESSOR_SELECT_IDLECMD, "player 0 is in Main Phase 1", t, PROCESSOR_SELECT_IDLECMD);
+	int s = -1;
+	for(size_t i = 0; i < f->core.summonable_cards.size(); ++i)
+		if(f->core.summonable_cards[i]->data.code == WARWOLF) s = (int)i;
+	check(s >= 0, "player 0 can Normal Summon Gene-Warped Warwolf", s, 0);
+	if(s >= 0) {
+		set_responsei(pduel, (s << 16) | 0);
+		t = run(pduel);
+	}
+	auto& p0 = f->player[0];
+	check(count(p0.list_grave, CYBER_DRAGON) == 1, "Cyber Dragon was negated and destroyed by Lightning Blast",
+		count(p0.list_grave, CYBER_DRAGON), 1);
+	check(count(f->player[1].list_szone, LIGHTNING) == 1, "Lightning Blast stays face-up",
+		count(f->player[1].list_szone, LIGHTNING), 1);
+	end_duel(pduel);
+}
+
+static void pharaoh_obelisk_duel() {
+	std::printf("-- Obelisk, the Pharaoh's Memory\n");
+	intptr_t pduel = create_duel(13);
+	field* f = ((duel*)pduel)->game_field;
+	set_player_info(pduel, 0, 8000, 5, 1);
+	set_player_info(pduel, 1, 8000, 5, 1);
+	// the first 5 cards from the top are the opening hand; "Pot of Greed" then draws Obelisk and 1 more
+	for(int i = 0; i < 29; ++i) new_card(pduel, FILLER, 0, 0, LOCATION_DECK, 0, POS_FACEDOWN_DEFENSE);
+	new_card(pduel, FILLER, 0, 0, LOCATION_DECK, 0, POS_FACEDOWN_DEFENSE);
+	new_card(pduel, PHARAOH_OBELISK, 0, 0, LOCATION_DECK, 0, POS_FACEDOWN_DEFENSE);
+	for(int i = 0; i < 5; ++i) new_card(pduel, FILLER, 0, 0, LOCATION_DECK, 0, POS_FACEDOWN_DEFENSE);
+	for(int i = 0; i < 35; ++i) new_card(pduel, FILLER, 1, 1, LOCATION_DECK, 0, POS_FACEDOWN_DEFENSE);
+	new_card(pduel, DARK_HOLE, 0, 0, LOCATION_HAND, 0, POS_FACEDOWN_DEFENSE);
+	new_card(pduel, POT_OF_GREED, 0, 0, LOCATION_HAND, 0, POS_FACEDOWN_DEFENSE);
+	for(uint8_t z = 0; z < 3; ++z) new_card(pduel, FILLER, 0, 0, LOCATION_MZONE, z, POS_FACEUP_ATTACK);
+	new_card(pduel, DAI_SOJO, 1, 1, LOCATION_MZONE, 0, POS_FACEUP_ATTACK);
+	start_duel(pduel, (4u << 16) | DUEL_PSEUDO_SHUFFLE);
+
+	uint16_t t = run(pduel);
+	check(t == PROCESSOR_SELECT_IDLECMD, "player 0 is in Main Phase 1", t, PROCESSOR_SELECT_IDLECMD);
+	auto& p0 = f->player[0];
+	auto& p1 = f->player[1];
+	t = activate(pduel, f, DARK_HOLE, "Dark Hole can be activated");
+	check(count(p0.list_grave, FILLER) == 3, "Dark Hole destroyed player 0's 3 monsters", count(p0.list_grave, FILLER), 3);
+	check(count(p1.list_mzone, DAI_SOJO) == 1, "Dai-sojo was not destroyed by Dark Hole", count(p1.list_mzone, DAI_SOJO), 1);
+	g_chain_code = PHARAOH_OBELISK; // its effect when it is drawn
+	t = activate(pduel, f, POT_OF_GREED, "Pot of Greed can be activated");
+	check(g_chain_code == 0, "Obelisk's effect could be activated when it was drawn", (long)g_chain_code, 0);
+	check(count(p0.list_mzone, PHARAOH_OBELISK) == 1, "Obelisk, the Pharaoh's Memory was Special Summoned",
+		count(p0.list_mzone, PHARAOH_OBELISK), 1);
+	check(count(p0.list_mzone, FILLER) == 0 && count(p0.list_grave, FILLER) == 3,
+		"the 3 destroyed monsters were Special Summoned, then Tributed", count(p0.list_grave, FILLER), 3);
+	check(count(p1.list_grave, DAI_SOJO) == 1, "player 1's monster was destroyed", count(p1.list_grave, DAI_SOJO), 1);
+	check(p1.lp == 4000, "player 1's LP were halved", (long)p1.lp, 4000);
+	end_duel(pduel);
+}
+
+int main() {
+	load_db("cards.cdb");
+	load_db("expansions/anime.cdb");
+	set_script_reader(reader);
+	set_card_reader(cc_read_card);
+	set_message_handler(on_message);
+	musketeers_duel();
+	lightning_negate_duel();
+	pharaoh_obelisk_duel();
 	for(auto& e : g_errors) std::printf("script: %s\n", e.c_str());
 	check(g_errors.empty(), "no script errors", (long)g_errors.size(), 0);
-	end_duel(pduel);
 	std::printf(g_fail ? "FAILED %d\n" : "PASSED\n", g_fail);
 	return g_fail ? 1 : 0;
 }

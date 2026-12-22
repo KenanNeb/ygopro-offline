@@ -29,6 +29,13 @@
   100457005,
   100457006
  ],
+ "printed_ot": {
+  "_note": "pre-release cards that Konami has announced with their printing: OCG/TCG marks to keep (1 OCG, 2 TCG)",
+  "100463001": 1,
+  "100200300": 1,
+  "100457005": 1,
+  "100457006": 1
+ },
  "custom": [
   {
    "id": 260000101,

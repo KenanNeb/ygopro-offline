@@ -12,6 +12,8 @@ Cards that the repo's cards.cdb already has are skipped (they stay where they ar
 All added cards get ot=4, so they are in the "Anime" card pool. Official cards that Konami has printed
 (found in BabelCDB's cards.cdb, not in a pre-release database) also keep their OCG/TCG marks, so they are
 legal in the OCG, TCG and OCG/TCG card pools too, as printed (e.g. an OCG-only card stays OCG-only).
+"printed_ot" gives those marks for pre-release cards whose printing Konami has announced (their set and
+text are official, BabelCDB still has them in a pre-release database), e.g. {"100457005": 1} = OCG.
 Run it after build_bundle.py (which rewrites anime.cdb).
 """
 import glob
@@ -50,6 +52,7 @@ def main():
     anime = sqlite3.connect(os.path.join(repo, "expansions", "anime.cdb"))
     out_dir = os.path.join(repo, "expansions", "script")
     consts = card_constants(src)
+    printed = {int(k): v for k, v in spec.get("printed_ot", {}).items() if not k.startswith("_")}
     added = skipped = 0
 
     def put(d, t, printed_ot=0):
@@ -62,7 +65,7 @@ def main():
             skipped += 1
             continue
         d, t, db_name = find_rows(babel, code)
-        put(d, t, d[1] & 3 if db_name == "cards.cdb" else 0)
+        put(d, t, d[1] & 3 if db_name == "cards.cdb" else printed.get(code, 0) & 3)
         for sub in ("official", "pre-release"):
             path = os.path.join(src, sub, "c%d.lua" % code)
             if os.path.exists(path):
