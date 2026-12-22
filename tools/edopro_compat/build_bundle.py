@@ -14,7 +14,11 @@ Does three things:
      cards in the repo's cards.cdb are moved to 650000000, 650000001, ... and every
      script reference to the old ID is rewritten (TDOANE cards keep their IDs).
      All anime cards get ot=4 (shown as "Anime" in the card pool setting).
-  4. Prints counts.
+  4. Cards of expansions/anime.cdb that unofficial/ has no script for (the "(Pre-Errata)" cards)
+     get theirs from CardScripts pre-errata/ or official/, converted the same way, and the
+     database's helper entries with no card type (EDOPro keeps empty scripts for them) get a
+     script with an empty initial_effect, so every card in the database loads.
+  5. Prints counts.
 """
 import glob
 import shutil
@@ -32,6 +36,12 @@ BOOT = ["constant.lua", "archetype_setcode_constants.lua", "card_counter_constan
         "utility.lua"]
 # card-like helper scripts that anime cards load with Duel.LoadScript
 EXTRA_FROM_UNOFFICIAL = ["c420.lua"]
+# library files kept in unofficial/ (utility.lua loads proc_unofficial.lua: Armor, Plus/Minus,
+# rank-up checks, LP 0 activation, ...)
+LIBS_FROM_UNOFFICIAL = ["proc_unofficial.lua"]
+# where cards that unofficial/ has no script for are looked for, in this order
+MORE_SCRIPT_DIRS = ["pre-errata", "official"]
+EMPTY_CARD_SCRIPT = "local s,id=GetID()\nfunction s.initial_effect(c)\nend\n"
 
 
 def wrap(name, text):
@@ -128,6 +138,8 @@ def main():
              open(os.path.join(HERE, "shims.lua"), encoding="utf-8").read()]
     for name in libs:
         parts.append(wrap(name, open(os.path.join(src, name), encoding="utf-8", errors="replace").read()))
+    for name in LIBS_FROM_UNOFFICIAL:
+        parts.append(wrap(name, open(os.path.join(src, "unofficial", name), encoding="utf-8", errors="replace").read()))
     for name in EXTRA_FROM_UNOFFICIAL:
         parts.append(wrap(name, convert_card(open(os.path.join(src, "unofficial", name), encoding="utf-8").read())))
     parts.append(open(os.path.join(HERE, "boot.lua"), encoding="utf-8").read())
@@ -155,7 +167,55 @@ def main():
         text = resolve_alias(text, os.path.join(src, "unofficial"), consts)
         open(os.path.join(out_dir, name), "w", encoding="utf-8").write(convert_card(text))
         count += 1
-    print(f"libraries={len(libs)} bundle_bytes={len(bundle)} anime_scripts={count} remapped_ids={len(remap)}")
+    more = add_missing_scripts(src, repo, remap, fix_ids, consts)
+    print(f"libraries={len(libs) + len(LIBS_FROM_UNOFFICIAL)} bundle_bytes={len(bundle)} anime_scripts={count} "
+          f"remapped_ids={len(remap)} more_scripts={more}")
+
+
+def remap_from_database(repo, babel_db):
+    """The ID moves of an earlier build_database run (same rule: sorted collisions)."""
+    ours = {r[0] for r in sqlite3.connect(os.path.join(repo, "cards.cdb")).execute("select id from datas")}
+    theirs = {r[0] for r in sqlite3.connect(babel_db).execute("select id from datas")}
+    return {old: REMAP_BASE + n for n, old in enumerate(sorted(theirs & ours))}
+
+
+def add_missing_scripts(src, repo, remap, fix_ids, consts):
+    """Scripts for the cards of anime.cdb that unofficial/ has none for.
+
+    The "(Pre-Errata)" cards' scripts are in CardScripts pre-errata/ (two of them in official/);
+    a script already in the repo (TDOANE's script/ or expansions/script/) is never replaced.
+    Helper entries with no card type (EDOPro's "Anime Functions/Constants", token placeholders,
+    ...) have empty scripts in EDOPro; our engine needs an initial_effect for every card it
+    creates, so they get an empty one.
+    """
+    db = sqlite3.connect(os.path.join(repo, "expansions", "anime.cdb"))
+    back = {new: old for old, new in remap.items()}
+    out_dir = os.path.join(repo, "expansions", "script")
+    count = 0
+    for code, type_ in db.execute("select id, type from datas"):
+        name = "c%d.lua" % code
+        out = os.path.join(out_dir, name)
+        if os.path.exists(os.path.join(repo, "script", name)):
+            continue
+        if os.path.exists(out):
+            if type_ == 0 and "initial_effect" not in open(out, encoding="utf-8", errors="replace").read():
+                open(out, "w", encoding="utf-8").write(convert_card(EMPTY_CARD_SCRIPT))
+                count += 1
+            continue
+        src_name = "c%d.lua" % back.get(code, code)
+        for d in MORE_SCRIPT_DIRS:
+            path = os.path.join(src, d, src_name)
+            if os.path.exists(path):
+                text = fix_ids(open(path, encoding="utf-8", errors="replace").read())
+                text = resolve_alias(text, os.path.join(src, d), consts)
+                open(out, "w", encoding="utf-8").write(convert_card(text))
+                count += 1
+                break
+        else:
+            if type_ == 0:
+                open(out, "w", encoding="utf-8").write(convert_card(EMPTY_CARD_SCRIPT))
+                count += 1
+    return count
 
 
 if __name__ == "__main__":

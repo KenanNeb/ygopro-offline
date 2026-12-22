@@ -79,7 +79,6 @@ G.Card.MoveToDeckMasterZone=G.Card.MoveToDeckMasterZone or noop
 -- old trap-monster scripts finish with it; our engine needs no second step
 G.Card.AddMonsterAttributeComplete=G.Card.AddMonsterAttributeComplete or noop
 G.Card.IsVirus=G.Card.IsVirus or no
-G.Card.IsPlusOrMinus=G.Card.IsPlusOrMinus or no
 G.Card.IsActionCard=G.Card.IsActionCard or no
 -- EDOPro's engine has Card.IsExactType (the card has all of the given type bits). utility.lua copies
 -- it into Card.IsCompositeType (IsRitualMonster, IsQuickPlaySpell, IsFusionMonster, ...) before it
@@ -166,6 +165,17 @@ function D.HasFlagEffect(p,code,ct) return G.Duel.GetFlagEffect(p,code)>=(ct or 
 function D.GetMetatable(code) return G.rawget(G,"c"..code) end
 function D.LoadCardScript(code) return G.rawget(G,"c"..G.tostring(code):gsub("^c",""):gsub("%.lua$","")) end
 D.LoadCardScriptAlias=D.LoadCardScript
+-- utility.lua replaces both with EDOPro's versions, which set self_table and self_code as globals while
+-- they load a script. In EDO_ENV those globals stayed behind as fields of EDO_ENV, so GetID() went on
+-- returning the first such card's table: every anime card loaded after it in the duel (97 scripts call
+-- Duel.LoadCardScript) got no effects. EDO_BOOT puts ours back.
+local load_card_script=D.LoadCardScript
+function EDO_PATCH_LOAD(env)
+	env.Duel.LoadCardScript=load_card_script
+	env.Duel.LoadCardScriptAlias=load_card_script
+	G.rawset(env,"self_table",nil)
+	G.rawset(env,"self_code",nil)
+end
 function D.GetMasterRule() return 5 end
 function D.IsDamageStep() return G.Duel.GetCurrentPhase()==G.PHASE_DAMAGE end
 function D.GetTargetCards(e)
@@ -309,13 +319,21 @@ function D.HintSelection(obj)
 end
 -- EDOPro's c:CanAttack(): the monster could declare an attack now, by the same checks our engine
 -- uses when it lists the monsters that can attack in the Battle Phase. Used by the anime Egyptian Gods.
+-- Plus/Minus monsters (proc_unofficial.lua) ask it in the condition of their "must attack this monster"
+-- effect, and listing the attack targets checks that condition again: inside that check the targets
+-- are not asked a second time (without this: endless recursion, "C stack overflow" on every check).
+local listing_targets={}
 function C.CanAttack(c)
 	if not c:IsLocation(G.LOCATION_MZONE) or c:GetControler()~=G.Duel.GetTurnPlayer() then return false end
 	if not c:IsAttackable() or c:IsHasEffect(G.EFFECT_CANNOT_ATTACK_ANNOUNCE)
 		or G.Duel.IsPlayerAffectedByEffect(c:GetControler(),G.EFFECT_CANNOT_ATTACK_ANNOUNCE) then
 		return false
 	end
-	local g,direct=c:GetAttackableTarget()
+	if listing_targets[c] then return true end
+	listing_targets[c]=true
+	local ok,g,direct=G.pcall(c.GetAttackableTarget,c)
+	listing_targets[c]=nil
+	if not ok then G.error(g,0) end
 	return g:GetCount()>0 or direct
 end
 -- Our engine only moves an attack onto one of the opponent's monsters. EDOPro scripts that send an

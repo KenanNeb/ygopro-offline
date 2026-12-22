@@ -47,6 +47,7 @@ public:
 	static int32_t card_get_card_type(lua_State *L);
 	static int32_t card_get_type(lua_State *L);
 	static int32_t card_get_origin_type(lua_State *L);
+	static int32_t card_type(lua_State *L);
 	static int32_t card_get_fusion_type(lua_State *L);
 	static int32_t card_get_synchro_type(lua_State *L);
 	static int32_t card_get_xyz_type(lua_State *L);

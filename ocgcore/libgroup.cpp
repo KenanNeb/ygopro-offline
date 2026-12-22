@@ -77,29 +77,49 @@ int32_t scriptlib::group_clear(lua_State *L) {
 	}
 	return 0;
 }
+// AddCard/RemoveCard/Merge/Sub take a card or a group and return the group, as in EDOPro: its libraries
+// write Group.CreateGroup():AddCard(card_or_group) (proc_workaround.lua wraps Duel.Overlay this way)
+static void group_change(lua_State* L, bool add) {
+	group* pgroup = *(group**) lua_touserdata(L, 1);
+	card* pcard = nullptr;
+	group* other = nullptr;
+	if (scriptlib::check_param(L, PARAM_TYPE_CARD, 2, TRUE))
+		pcard = *(card**) lua_touserdata(L, 2);
+	else if (scriptlib::check_param(L, PARAM_TYPE_GROUP, 2, TRUE))
+		other = *(group**) lua_touserdata(L, 2);
+	else
+		luaL_error(L, "Parameter 2 should be \"Card\" or \"Group\".");
+	if (pgroup->is_readonly == GTYPE_READ_ONLY)
+		return;
+	pgroup->is_iterator_dirty = true;
+	if (pcard) {
+		if (add) pgroup->container.insert(pcard);
+		else pgroup->container.erase(pcard);
+		return;
+	}
+	if (other == pgroup) {
+		if (!add) pgroup->container.clear();
+		return;
+	}
+	if (add)
+		pgroup->container.insert(other->container.begin(), other->container.end());
+	else
+		for (auto& pcard : other->container)
+			pgroup->container.erase(pcard);
+}
 int32_t scriptlib::group_add_card(lua_State *L) {
 	check_param_count(L, 2);
 	check_param(L, PARAM_TYPE_GROUP, 1);
-	check_param(L, PARAM_TYPE_CARD, 2);
-	group* pgroup = *(group**) lua_touserdata(L, 1);
-	card* pcard = *(card**) lua_touserdata(L, 2);
-	if (pgroup->is_readonly != GTYPE_READ_ONLY) {
-		pgroup->is_iterator_dirty = true;
-		pgroup->container.insert(pcard);
-	}
-	return 0;
+	group_change(L, true);
+	lua_settop(L, 1);
+	return 1;
 }
 int32_t scriptlib::group_remove_card(lua_State *L) {
 	check_param_count(L, 2);
 	check_param(L, PARAM_TYPE_GROUP, 1);
-	check_param(L, PARAM_TYPE_CARD, 2);
-	group* pgroup = *(group**) lua_touserdata(L, 1);
-	card* pcard = *(card**) lua_touserdata(L, 2);
-	if (pgroup->is_readonly != GTYPE_READ_ONLY) {
-		pgroup->is_iterator_dirty = true;
-		pgroup->container.erase(pcard);
-	}
-	return 0;
+	group_change(L, false);
+	lua_settop(L, 1);
+	return 1;
 }
 int32_t scriptlib::group_get_next(lua_State *L) {
 	check_param_count(L, 1);
@@ -688,33 +708,23 @@ int32_t scriptlib::group_remove(lua_State *L) {
 		else
 			++cit;
 	}
-	return 0;
+	// returns the group, as in EDOPro (its proc_xyz.lua calls g:Remove(...):Remove(...))
+	lua_settop(L, 1);
+	return 1;
 }
 int32_t scriptlib::group_merge(lua_State *L) {
 	check_param_count(L, 2);
 	check_param(L, PARAM_TYPE_GROUP, 1);
-	check_param(L, PARAM_TYPE_GROUP, 2);
-	group* pgroup = *(group**) lua_touserdata(L, 1);
-	group* mgroup = *(group**) lua_touserdata(L, 2);
-	if(pgroup->is_readonly == GTYPE_READ_ONLY)
-		return 0;
-	pgroup->is_iterator_dirty = true;
-	pgroup->container.insert(mgroup->container.begin(), mgroup->container.end());
-	return 0;
+	group_change(L, true);
+	lua_settop(L, 1);
+	return 1;
 }
 int32_t scriptlib::group_sub(lua_State *L) {
 	check_param_count(L, 2);
 	check_param(L, PARAM_TYPE_GROUP, 1);
-	check_param(L, PARAM_TYPE_GROUP, 2);
-	group* pgroup = *(group**) lua_touserdata(L, 1);
-	group* sgroup = *(group**) lua_touserdata(L, 2);
-	if(pgroup->is_readonly == GTYPE_READ_ONLY)
-		return 0;
-	pgroup->is_iterator_dirty = true;
-	for (auto& pcard : sgroup->container) {
-		pgroup->container.erase(pcard);
-	}
-	return 0;
+	group_change(L, false);
+	lua_settop(L, 1);
+	return 1;
 }
 int32_t scriptlib::group_equal(lua_State *L) {
 	check_param_count(L, 2);

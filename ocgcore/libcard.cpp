@@ -276,6 +276,19 @@ int32_t scriptlib::card_get_origin_type(lua_State *L) {
 	lua_pushinteger(L, pcard->data.type);
 	return 1;
 }
+// EDOPro's Card.Type: with one argument the card's printed type, with two it replaces it
+// (anime scripts such as "Quiz Quest - Extra Stage" turn themselves into a Field Spell)
+int32_t scriptlib::card_type(lua_State *L) {
+	check_param_count(L, 1);
+	check_param(L, PARAM_TYPE_CARD, 1);
+	card* pcard = *(card**) lua_touserdata(L, 1);
+	if(lua_gettop(L) > 1 && !lua_isnil(L, 2)) {
+		pcard->data.type = (uint32_t)lua_tointeger(L, 2);
+		return 0;
+	}
+	lua_pushinteger(L, pcard->data.type);
+	return 1;
+}
 int32_t scriptlib::card_get_fusion_type(lua_State *L) {
 	check_param_count(L, 1);
 	check_param(L, PARAM_TYPE_CARD, 1);
@@ -3452,6 +3465,7 @@ static const struct luaL_Reg cardlib[] = {
 	{ "GetCardType", scriptlib::card_get_card_type },
 	{ "GetType", scriptlib::card_get_type },
 	{ "GetOriginalType", scriptlib::card_get_origin_type },
+	{ "Type", scriptlib::card_type },
 	{ "GetFusionType", scriptlib::card_get_fusion_type },
 	{ "GetSynchroType", scriptlib::card_get_synchro_type },
 	{ "GetXyzType", scriptlib::card_get_xyz_type },
