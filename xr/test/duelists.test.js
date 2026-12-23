@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { movesFor, parseManifest, pickAnimation, keepTrack } from '../src/duelists.js';
+import { movesFor, parseManifest, pickAnimation, keepTrack, moveSpeed } from '../src/duelists.js';
 
 test('a draw plays the draw move, a summon, set or activation the place move', () => {
   assert.deepEqual(movesFor([{ kind: 'draw', uid: 1, player: 0 }]), [{ player: 0, clip: 'draw' }]);
@@ -46,4 +46,10 @@ test('a move from the other character keeps bone turns and the hips movement onl
   assert.equal(keepTrack('LeftArm.scale', bones), false);
   assert.equal(keepTrack('Tail.quaternion', bones), false);
   assert.equal(keepTrack('nodot', bones), false);
+});
+
+test('a long move is sped up to last at most 2.5 seconds, a short one plays as made', () => {
+  assert.equal(moveSpeed(6), 2.4);
+  assert.equal(moveSpeed(2.7).toFixed(2), '1.08');
+  assert.equal(moveSpeed(1.5), 1);
 });

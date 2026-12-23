@@ -66,6 +66,11 @@ export function keepTrack(trackName, boneNames) {
   return false;
 }
 
+// How fast to play a move so it lasts at most `most` seconds (never slower than as made).
+export function moveSpeed(duration, most = 2.5) {
+  return duration > most ? duration / most : 1;
+}
+
 // ---------- three.js part ----------
 // Loads the duelists and returns { group, play(player, clip), setTurn(player), update(dt) },
 // or null when the files are missing (then the flat figures stay).
@@ -125,7 +130,11 @@ export async function loadDuelists({ THREE, GLTFLoader, SkeletonUtils, base = 'd
       const c = own ? clip : new THREE.AnimationClip(name, clip.duration, clip.tracks.filter(t => keepTrack(t.name, bones)));
       if (!c.tracks.length) continue;
       const action = mixer.clipAction(c);
-      if (name !== 'idle') { action.setLoop(THREE.LoopOnce, 1); action.clampWhenFinished = true; }
+      if (name !== 'idle') {
+        action.setLoop(THREE.LoopOnce, 1);
+        action.clampWhenFinished = true;
+        action.timeScale = moveSpeed(c.duration); // a long move is sped up to keep the duel moving
+      }
       actions[name] = action;
     }
     actions.idle?.play();
