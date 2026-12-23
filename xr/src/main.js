@@ -388,8 +388,14 @@ async function addFigures(opponentSeed = 77) {
 }
 
 // The 3D duelists (duelists.js) take the flat figures' places in VR, when their files are there.
-let duelists = null;
-loadDuelists({ THREE, GLTFLoader, SkeletonUtils }).then(d => {
+// They are loaded the first time VR starts, so the game and AR apps never load them.
+let duelists = null, duelistsLoading = false;
+function ensureDuelists() {
+  if (duelistsLoading) return;
+  duelistsLoading = true;
+  loadDuelists({ THREE, GLTFLoader, SkeletonUtils }).then(placeDuelists).catch(() => {});
+}
+function placeDuelists(d) {
   if (!d) return;
   duelists = d;
   d.people.forEach((h, p) => {
@@ -400,7 +406,7 @@ loadDuelists({ THREE, GLTFLoader, SkeletonUtils }).then(d => {
   d.group.visible = false;
   tableRoot.add(d.group);
   if (game) d.setTurn(turnPlayerOf(game));
-}).catch(() => {});
+}
 function turnPlayerOf(g) { return g?.turnPlayer ?? g?.state?.turnPlayer ?? null; }
 function showDuelists() {
   const on = !!duelists && mode === 'vr';
@@ -1148,6 +1154,7 @@ async function enterVR() {
   renderer.xr.setReferenceSpaceType('local-floor');
   await renderer.xr.setSession(session);
   mode = 'vr';
+  ensureDuelists();
   startSession(session);
   showPanel(new THREE.Vector3(0, TABLE_HEIGHT + 0.32, TABLE_Z - mat.depth / 2 - 0.08));
   panel.lookAt(0, 1.3, 0);
@@ -1275,6 +1282,7 @@ async function enterPhoneVR() {
   stereo.setSize(innerWidth, innerHeight);
   phoneVR = { tracker, stereo };
   mode = 'vr';
+  ensureDuelists();
   selected = null;
   document.getElementById('start').hidden = true;
   document.getElementById('offline').style.visibility = 'hidden';
