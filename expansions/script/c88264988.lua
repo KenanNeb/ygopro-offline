@@ -23,8 +23,9 @@ function s.initial_effect(c)
 	e2:SetOperation(s.spop)
 	c:RegisterEffect(e2)
 end
+--first print (JUMP-EN030): "remove from play 1 Dragon-Type monster you control", face-up or face-down
 function s.spfilter(c,ft)
-	return c:IsFaceup() and c:IsRace(RACE_DRAGON) and c:IsAbleToRemoveAsCost() and (ft>0 or c:GetSequence()<5)
+	return c:IsRace(RACE_DRAGON) and c:IsAbleToRemoveAsCost() and (ft>0 or c:GetSequence()<5)
 end
 function s.spcon1(e,c)
 	if c==nil then return true end
