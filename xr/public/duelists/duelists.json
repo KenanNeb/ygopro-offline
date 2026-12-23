@@ -1,0 +1,9 @@
+{
+  "height": 0.32,
+  "characters": ["duelist-a.glb", "duelist-b.glb"],
+  "clips": [
+    { "name": "idle", "file": "duelist-a-idle.glb", "match": "Idle" },
+    { "name": "draw", "file": "duelist-a.glb", "match": "Collect" },
+    { "name": "place", "file": "duelist-b.glb", "match": "Spell" }
+  ]
+}
