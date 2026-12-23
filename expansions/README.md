@@ -7,6 +7,12 @@
 - Source: https://github.com/ProjectIgnis/CardScripts and https://github.com/ProjectIgnis/BabelCDB
 - License of these scripts: GNU AGPL v3 (`ANIME-SCRIPTS-LICENSE.txt`).
 - IDs that collided with TDOANE cards were moved to 650000000+ (42 cards).
+- The "(Pre-Errata)" cards' scripts come from CardScripts `pre-errata/` (two from `official/`), and
+  `unofficial/proc_unofficial.lua` (Armor, Plus/Minus, rank-up checks, ...) is in the bundle too. The
+  database's helper entries with no card type get an empty `initial_effect`. Check that every card loads:
+  `tools/script_check/script_check --data cards.cdb expansions/anime.cdb expansions/script script`
+- 18 "(Pre-Errata)" cards have an ID within 20 of the card they are a version of, so the game treats them
+  as alternative artworks: they play with the current card's script, not with their own.
 
 Rebuild:
 ```

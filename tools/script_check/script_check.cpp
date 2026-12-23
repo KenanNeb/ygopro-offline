@@ -1,6 +1,9 @@
 // Loads every card in a cards.cdb into ocgcore and reports Lua script errors.
-// Usage: script_check [--rush] <cards.cdb> <script_dir> [more script dirs searched in order]
+// Usage: script_check [--rush] [--data <other.cdb>]... <cards.cdb> <script_dir> [more script dirs searched in order]
 // --rush: cards load in a Rush Duel (DUEL_RUSH), as Rush card scripts expect
+// --data: more card data the engine can read (as in the game, which loads every database), but
+//         whose cards are not checked; e.g. an anime card that is an alternative artwork of a
+//         card in cards.cdb runs that card's script
 #include <cstdio>
 #include <cstring>
 #include <string>
@@ -45,16 +48,49 @@ static uint32_t msg_handler(intptr_t pduel, uint32_t type) {
 	return 0;
 }
 
+static bool read_db(const char* path, std::vector<uint32_t>* codes);
+
 int main(int argc, char** argv) {
-	bool rush = argc > 1 && !std::strcmp(argv[1], "--rush");
-	if (rush) { --argc; ++argv; }
-	if (argc < 3) { std::fprintf(stderr, "usage: %s cards.cdb script_dir\n", argv[0]); return 2; }
+	bool rush = false;
+	std::vector<const char*> data;
+	while (argc > 1 && argv[1][0] == '-') {
+		if (!std::strcmp(argv[1], "--rush")) { rush = true; --argc; ++argv; }
+		else if (!std::strcmp(argv[1], "--data") && argc > 2) { data.push_back(argv[2]); argc -= 2; argv += 2; }
+		else break;
+	}
+	if (argc < 3) { std::fprintf(stderr, "usage: %s [--rush] [--data other.cdb]... cards.cdb script_dir...\n", argv[0]); return 2; }
 	for (int i = 2; i < argc; ++i) g_script_dirs.push_back(argv[i]);
+	for (const char* path : data)
+		if (!read_db(path, nullptr)) return 2;
+	std::vector<uint32_t> codes;
+	if (!read_db(argv[1], &codes)) return 2;
+	set_script_reader(reader);
+	set_card_reader(sc_read_card);
+	set_message_handler(msg_handler);
+	int fail = 0;
+	for (uint32_t code : codes) {
+		g_errors.clear();
+		intptr_t pduel = create_duel(code);
+		set_player_info(pduel, 0, 8000, 5, 1);
+		set_player_info(pduel, 1, 8000, 5, 1);
+		if (rush) preset_duel_options(pduel, DUEL_RUSH);
+		new_card(pduel, code, 0, 0, LOCATION_DECK, 0, POS_FACEDOWN_DEFENSE);
+		end_duel(pduel);
+		if (!g_errors.empty()) {
+			++fail;
+			std::printf("FAIL %u %s\n", code, g_errors[0].c_str());
+		}
+	}
+	std::printf("TOTAL %zu FAIL %d\n", codes.size(), fail);
+	return fail ? 1 : 0;
+}
+
+// reads a card database into g_cards; codes (if given) gets the codes to check
+static bool read_db(const char* path, std::vector<uint32_t>* codes) {
 	sqlite3* db;
-	if (sqlite3_open_v2(argv[1], &db, SQLITE_OPEN_READONLY, nullptr) != SQLITE_OK) return 2;
+	if (sqlite3_open_v2(path, &db, SQLITE_OPEN_READONLY, nullptr) != SQLITE_OK) return false;
 	sqlite3_stmt* st;
 	sqlite3_prepare_v2(db, "SELECT id,alias,setcode,type,atk,def,level,race,attribute FROM datas", -1, &st, nullptr);
-	std::vector<uint32_t> codes;
 	while (sqlite3_step(st) == SQLITE_ROW) {
 		card_data cd;
 		cd.code = sqlite3_column_int(st, 0);
@@ -82,26 +118,8 @@ int main(int argc, char** argv) {
 			cd.alias = 0;
 		}
 		g_cards[cd.code] = cd;
-		if (!(cd.type & TYPE_TOKEN)) codes.push_back(cd.code);
+		if (codes && !(cd.type & TYPE_TOKEN)) codes->push_back(cd.code);
 	}
 	sqlite3_finalize(st); sqlite3_close(db);
-	set_script_reader(reader);
-	set_card_reader(sc_read_card);
-	set_message_handler(msg_handler);
-	int fail = 0;
-	for (uint32_t code : codes) {
-		g_errors.clear();
-		intptr_t pduel = create_duel(code);
-		set_player_info(pduel, 0, 8000, 5, 1);
-		set_player_info(pduel, 1, 8000, 5, 1);
-		if (rush) preset_duel_options(pduel, DUEL_RUSH);
-		new_card(pduel, code, 0, 0, LOCATION_DECK, 0, POS_FACEDOWN_DEFENSE);
-		end_duel(pduel);
-		if (!g_errors.empty()) {
-			++fail;
-			std::printf("FAIL %u %s\n", code, g_errors[0].c_str());
-		}
-	}
-	std::printf("TOTAL %zu FAIL %d\n", codes.size(), fail);
-	return fail ? 1 : 0;
+	return true;
 }

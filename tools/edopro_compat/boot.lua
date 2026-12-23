@@ -14,6 +14,7 @@ function EDO_BOOT()
 	end
 	env.Duel.LoadScript("utility.lua")
 	env.Duel.LoadScript("deprecated_functions.lua")
+	EDO_PATCH_LOAD(env)
 	EDO_PATCH_MAXIMUM(env)
 	EDO_PATCH_LISTS(env)
 	EDO_PATCH_PROCS(env)
