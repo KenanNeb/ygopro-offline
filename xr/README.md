@@ -68,6 +68,8 @@ Tətbiq (və veb versiya) menyu ilə açılır (`src/menu.js`). Hamısı masaüs
   `lflist.conf`). Hazır destələrdən (`deck/`) köçürmək olar.
 - **Personaj:** personaj redaktoru (geyim, saç, üz ... duel diski) və postament; seçilən personaj masanın yanında
   postamentin üstündə dayanır.
+- **Arena:** duelin keçdiyi yer: Kolizey, Vulkan, Buz məbədi, Səma adaları, Neon şəhər. **Təsadüfi** (ilkin seçim)
+  hər duelə başqa arena verir. Arena VR-da görünür; oyun və AR tətbiqlərində bu düymə yoxdur və şəkillər yüklənmir.
 
 Destələr, hekayədə irəliləyiş və personaj telefonda (səhifənin `localStorage`-ında) saxlanır. Duel zamanı
 **Menyu** düyməsi duelin bitəcəyini soruşub menyuya qaytarır, duel bitəndə nəticə menyuda göstərilir.
@@ -113,6 +115,25 @@ qayda mühərrikinin kartları payladığı yoxlanır. Simulyatorda kamera olmad
 
 Telefon tətbiqləri bu veb versiyanın imkanları ilə işləyir. Masaüstü oyunun hekayə rejimi, çətinlik səviyyələri,
 destə redaktoru və personaj redaktoru telefon tətbiqlərində hələ yoxdur; duel iki nümunə destə ilə kompüter rəqibinə qarşı gedir.
+
+## Arenalar (Blender)
+
+Vulkan, Buz məbədi, Səma adaları və Neon şəhər arenaları Blender-də kodla qurulur: hər birinin öz faylı var
+(`tools/arenas/volcano.py`, `ice.py`, `islands.py`, `neon.py`), ortaq hissələr `common.py`-dədir. Hər arena iki şəkil verir:
+otağın ətrafını dolanan divar (4096x1024, `src/duelists.js`-dəki silindrə dəqiq uyğun) və masanın altındakı döşəmə
+(1024x1024); üstəlik menyu üçün kiçik şəkil. Şəkillər `public/arenas/` qovluğundadır.
+
+Yenidən qurmaq üçün (Blender 5.x):
+
+```sh
+cd xr
+blender -b --python tools/arenas/build.py                                # dördü də
+blender -b --python tools/arenas/build.py -- ice --size 0.25 --out /tmp  # birinin tez, kiçik sınağı
+```
+
+Blender-in Python modulu ilə də olur: `pip install bpy`, sonra `python tools/arenas/build.py`. `--blend qovluq` səhnəni
+Blender-də açılan `.blend` faylı kimi də saxlayır. Yeni arena üçün `build()` funksiyası olan bir fayl yazın, onu `build.py`-dəki
+siyahıya, `src/arenas.js`-ə (skriptin yazdığı `sky` rəngi ilə) və `src/menutext.js`-dəki adlara əlavə edin.
 
 ## Oflayn paket (internetsiz)
 
@@ -173,6 +194,7 @@ Eyni ünvanı Quest brauzerində açıb **VR-a gir** düyməsinə basın. Kartla
 
 - `?lang=az|ru|tr|en` — dil (standart: brauzerin dili, yoxdursa az)
 - `?avatar=o,h,f,e,g,x,d,s` — personaj, `system.conf`-dakı `avatar =` dəyəri ilə eyni format
+- `?arena=ice` — arena (`colosseum`, `volcano`, `ice`, `islands`, `neon`), VR-da menyudakı seçimdən üstündür
 - `?seed=123` — eyni qarışdırma
 - `?opp=human` — kompüter yerinə iki nəfər bir cihazda növbə ilə oynayır
 - `?mode=free` — qaydasız sərbəst masa: kartları əl ilə çəkir, qoyur və köçürürsünüz

@@ -34,7 +34,7 @@ html:has(body.native-ar), body.native-ar { background: transparent; }
 /* Phone VR: the screen shows the two eye pictures only; the buttons are on the 3D panel. */
 body.phone-vr #hud { display: none; }
 
-/* The menu (menu.js): main menu, duel setup, story, deck editor, character editor. */
+/* The menu (menu.js): main menu, duel setup, story, deck editor, character editor, arena. */
 #menu { position: fixed; inset: 0; z-index: 5; display: flex; justify-content: center; background: rgba(10,12,18,.82); overflow: hidden; }
 #menu[hidden] { display: none; }
 /* Over the menu only the messages show (and the install offer of the web version). */
@@ -63,6 +63,9 @@ body.in-menu #start, body.in-menu #buttons, body.in-menu #prompt, body.in-menu #
 .chapters button.won { border-color: #c98a1b; }
 .chapters button.locked { opacity: .55; }
 .levels button { flex: 1; }
+.arenas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.arenas button { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 6px 6px 8px; font-size: 15px; }
+.arenas img { width: 100%; aspect-ratio: 2.4; object-fit: cover; border-radius: 5px; }
 .card-row { display: flex; align-items: center; gap: 6px; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
 .card-row .swatch { width: 6px; align-self: stretch; border-radius: 3px; flex: none; }
 .card-row .card-name { flex: 1; text-align: left; background: none; border: none; padding: 4px 2px; display: flex; flex-direction: column; min-width: 0; }

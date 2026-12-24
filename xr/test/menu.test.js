@@ -41,10 +41,11 @@ function storage() {
 function open(st = storage()) {
   const root = document.getElementById('menu');
   const duels = [];
+  const arenas = [];
   const sys = id => game.strings.az[id] ?? game.strings.en[id] ?? `#${id}`;
-  const menu = createMenu({ root, M, sys, lang: 'az', library, storage: st, story, parts, avatarBase: 'avatar/', onDuel: async s => { duels.push(s); }, say: () => {} });
+  const menu = createMenu({ root, M, sys, lang: 'az', library, storage: st, story, parts, avatarBase: 'avatar/', onDuel: async s => { duels.push(s); }, onArena: () => arenas.push(st.getItem('ygo-arena')), say: () => {} });
   menu.show('main');
-  return { menu, root, duels, st, sys };
+  return { menu, root, duels, arenas, st, sys };
 }
 const buttons = root => [...root.querySelectorAll('button')];
 const press = (root, label) => {
@@ -54,9 +55,9 @@ const press = (root, label) => {
 };
 const settle = () => new Promise(r => setTimeout(r, 0));
 
-test('the main menu has the four ways to play', { skip }, () => {
+test('the main menu has the ways to play, the character and the arena', { skip }, () => {
   const { root, sys } = open();
-  assert.deepEqual(buttons(root).map(b => b.textContent), [M.vsComputer, sys(1630), M.deckEditor, M.character]);
+  assert.deepEqual(buttons(root).map(b => b.textContent), [M.vsComputer, sys(1630), M.deckEditor, M.character, M.arena.title]);
 });
 
 test('a duel against the computer takes your deck, theirs and the level', { skip }, async () => {
@@ -158,4 +159,20 @@ test('the character editor keeps the story rewards locked until they are won', {
   press(root, game.strings.az[1571]);
   assert.equal(st.getItem('ygo-stand'), '4');
   assert.match(st.getItem('ygo-avatar'), /^\d+(,\d+){7}$/);
+});
+
+test('the arena screen keeps the arena picked and shows it at once', { skip }, () => {
+  const { root, st, arenas } = open();
+  press(root, M.arena.title);
+  const on = () => [...root.querySelectorAll('.arenas button.on')].map(b => b.textContent);
+  assert.deepEqual(on(), [M.arena.names.random], 'a new one for every duel, until one is picked');
+  assert.equal(root.querySelectorAll('.arenas img').length, 5);
+  press(root, M.arena.names.ice);
+  assert.deepEqual(on(), [M.arena.names.ice]);
+  assert.deepEqual(arenas, ['ice']);
+  press(root, M.back);
+  press(root, M.arena.title);
+  assert.deepEqual(on(), [M.arena.names.ice]);
+  press(root, M.arena.names.random);
+  assert.equal(st.getItem('ygo-arena'), 'random');
 });

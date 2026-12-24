@@ -32,7 +32,8 @@ import { snapshot, changes, soundsFor, dropIntent, dropAnswer } from './fx.js';
 import { createSound } from './sound.js';
 import { nativeBridge } from './native.js';
 import { HeadTracker } from './phonevr.js';
-import { loadDuelists, movesFor, arenaBackdrop } from './duelists.js';
+import { loadDuelists, movesFor } from './duelists.js';
+import { createArenaRoom, nextArena, readArena } from './arenas.js';
 import { CardLibrary } from './cards.js';
 import { openStory } from './story.js';
 import { createMenu, readStand } from './menu.js';
@@ -391,15 +392,11 @@ async function addFigures(opponentSeed = 77) {
 // They are loaded the first time VR starts, so the game and AR apps never load them.
 let duelists = null, duelistsLoading = false;
 function ensureDuelists() {
+  arenas?.show(arenaId ??= nextArena(arenaChoice()));
   if (duelistsLoading) return;
   duelistsLoading = true;
   loadDuelists({ THREE, GLTFLoader, SkeletonUtils }).then(placeDuelists).catch(() => {});
-  // The arena around the room in VR (a picture made with Higgsfield), when its file is there.
-  new THREE.TextureLoader().loadAsync('duelists/arena.jpg')
-    .then(tex => { arena = arenaBackdrop(THREE, tex); arena.visible = mode === 'vr'; room.add(arena); })
-    .catch(() => {});
 }
-let arena = null;
 function placeDuelists(d) {
   if (!d) return;
   duelists = d;
@@ -416,11 +413,20 @@ function turnPlayerOf(g) { return g?.turnPlayer ?? g?.state?.turnPlayer ?? null;
 function showDuelists() {
   const on = !!duelists && mode === 'vr';
   if (duelists) duelists.group.visible = on;
-  if (arena) arena.visible = mode === 'vr';
+  arenas?.setVisible(mode === 'vr');
   for (const f of figureParts) f.visible = !on;
   for (const f of figures) f.visible = !on;
 }
 
+// The arena around the table in VR (arenas.js): the one picked in the menu, or another one for
+// every duel. Its pictures are loaded when VR starts, so the game and AR apps never load them.
+const arenas = native && native.app !== 'vr' ? null : createArenaRoom({ THREE, room, floor, background: roomBackground });
+let arenaId = null;
+const arenaChoice = () => new URLSearchParams(location.search).get('arena') ?? readArena(localStorage);
+function pickArena() {
+  arenaId = nextArena(arenaChoice(), arenaId);
+  if (mode === 'vr') arenas?.show(arenaId);
+}
 
 const camWorld = new THREE.Vector3();
 const figWorld = new THREE.Vector3();
@@ -1414,6 +1420,7 @@ async function startDuel(setup) {
   game = new RulesGame(core, decks, cardInfo, { seed, bot: true, opponent });
   rules = true;
   currentSetup = setup;
+  pickArena();
   addFigures(setup.story !== null ? 1000 + setup.story : (seed % 9973) + 2);
   announce(game.events);
   refresh();
@@ -1477,7 +1484,7 @@ async function main() {
     menu = createMenu({
       root: menuEl, M, lang, library, storage: localStorage, story, parts: await loadParts, avatarBase: 'avatar/',
       sys: id => systemStrings[lang]?.[id] ?? systemStrings.en?.[id] ?? `#${id}`,
-      onDuel: startDuel, onLook: () => addFigures(), say,
+      onDuel: startDuel, onLook: () => addFigures(), onArena: arenas ? pickArena : null, say,
     });
     menu.show('main');
     document.body.dataset.menu = 'ready';
