@@ -1420,6 +1420,52 @@ std::wstring Game::SetStaticText(irr::gui::IGUIStaticText* pControl, irr::u32 cW
 		pControl->setText(result.c_str());
 	return result;
 }
+// The text of a question or an option: whole words on each line, in a window high enough for all of them.
+void Game::SetPromptText(irr::gui::IGUIWindow* window, irr::gui::IGUIStaticText* control, const wchar_t* text) {
+	constexpr irr::u32 width = 310;
+	std::wstring wrapped, line;
+	for(const wchar_t* word = text; ; ) {
+		size_t len = std::wcscspn(word, L" \r\n");
+		std::wstring next(word, len);
+		if(!line.empty() && guiFont->getDimension((line + L" " + next).c_str()).Width > width) {
+			wrapped += line + L"\n";
+			line.clear();
+		}
+		line += (line.empty() ? L"" : L" ") + next;
+		word += len;
+		if(*word == L' ') {
+			++word;
+			continue;
+		}
+		wrapped += line;
+		line.clear();
+		if(!*word)
+			break;
+		word += (word[0] == L'\r' && word[1] == L'\n') ? 2 : 1;
+		wrapped += L"\n";
+	}
+	SetStaticText(control, width, guiFont, wrapped.c_str()); // a word longer than a line is broken here
+	FitPromptWindow(window, control);
+}
+void Game::FitPromptWindow(irr::gui::IGUIWindow* window, irr::gui::IGUIStaticText* control) {
+	constexpr irr::s32 textHeight = 80, windowHeight = 140, buttonTop = 105; // the size for a short text
+	irr::s32 extra = std::max(0, (irr::s32)guiFont->getDimension(control->getText()).Height - textHeight);
+	irr::core::recti pos = window->getRelativePosition();
+	for(const auto& unit : fadingList) // while it opens or closes, the window is smaller than its real size
+		if(unit.guiFading == window)
+			pos = unit.fadingSize;
+	pos.UpperLeftCorner.Y = std::max(0, pos.getCenter().Y - (windowHeight + extra) / 2);
+	pos.LowerRightCorner.Y = pos.UpperLeftCorner.Y + windowHeight + extra;
+	window->setRelativePosition(pos);
+	for(auto& unit : fadingList)
+		if(unit.guiFading == window && unit.isFadein)
+			unit.fadingSize = pos;
+	control->setRelativePosition(irr::core::recti(20, 20, 350, 20 + textHeight + extra));
+	for(auto button : { btnYes, btnNo, btnOptionOK, btnOptionp, btnOptionn }) {
+		if(button->getParent() == window)
+			button->setRelativePosition(irr::core::position2di(button->getRelativePosition().UpperLeftCorner.X, buttonTop + extra));
+	}
+}
 void Game::LoadExpansions() {
 	FileSystem::TraversalDir("./expansions", [](const char* name, bool isdir) {
 		if (isdir)
@@ -2465,8 +2511,11 @@ void Game::OnResize() {
 	wMessage->setRelativePosition(ResizeWin(490, 200, 840, 340));
 	wACMessage->setRelativePosition(ResizeWin(490, 240, 840, 300));
 	wQuery->setRelativePosition(ResizeWin(490, 200, 840, 340));
+	FitPromptWindow(wQuery, stQMessage);
 	wSurrender->setRelativePosition(ResizeWin(490, 200, 840, 340));
 	wOptions->setRelativePosition(ResizeWin(490, 200, 840, 340));
+	if(stOptions->isVisible())
+		FitPromptWindow(wOptions, stOptions);
 	wANNumber->setRelativePosition(ResizeWin(550, 180, 780, 430));
 	wANCard->setRelativePosition(ResizeWin(510, 120, 820, 420));
 	wANAttribute->setRelativePosition(ResizeWin(500, 200, 830, 285));

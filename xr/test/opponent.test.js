@@ -10,7 +10,7 @@ import { loadCore } from '../src/core.js';
 import { CardLibrary, promptCode } from '../src/cards.js';
 import { RulesGame, readCommand } from '../src/rules.js';
 import { defaultPicks } from '../src/prompt.js';
-import { PromptView, describeText } from '../src/promptui.js';
+import { PromptView, describeText, promptStrs } from '../src/promptui.js';
 import { strings } from '../src/i18n.js';
 import { openStory } from '../src/story.js';
 import { PROCESSOR } from '../src/core.js';
@@ -156,6 +156,9 @@ test('an anime card\'s buttons say what they do: Enemy Controller shows its arro
   g.duel.end();
   g.opponent.free();
   assert.deepEqual(labels, ['↑', '←', '↓', '→', 'A', 'B', 'C', 'Start']);
+  // the words of the buttons come with the card in every language of the game
+  const card = library.info.get(ENEMY_CONTROLLER);
+  for (const lang of ['az', 'ru', 'tr']) assert.notEqual(promptStrs(card, lang)[7], 'Start', lang);
 });
 
 test('readCommand names the move of a Main Phase or Battle Phase answer', () => {

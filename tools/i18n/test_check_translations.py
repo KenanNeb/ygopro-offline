@@ -2,7 +2,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from check_translations import problems  # noqa: E402
+from check_translations import problems, prompt_problems  # noqa: E402
 
 SRC = 'If this card is Normal Summoned: You can Special Summon 1 Level 4 or lower "Dark Magician" from your hand. ① Once per turn: gain 500 ATK.'
 
@@ -47,3 +47,20 @@ def test_quoted_rule_with_a_name_inside_is_translated():
     src = 'The "Malefic" monster effect, "There can only be 1 face-up "Malefic" monster on the field" changes.'
     az = '"Malefic" canavar effekti olan "Sahədə yalnız 1 üzüyuxarı "Malefic" canavarı ola bilər" ifadəsi dəyişir.'
     assert problems(src, az) == []
+
+
+def test_prompt_may_count_a_single_card():
+    assert prompt_problems("Set a card to the field", "Sahəyə 1 kartı üzüqoylu qoy") == []
+    assert prompt_problems("Draw 2 cards", "2 kart çək") == []
+
+
+def test_prompt_with_another_number_is_reported():
+    assert any("numbers" in p for p in prompt_problems("Draw 2 cards", "3 kart çək"))
+    assert any("numbers" in p for p in prompt_problems("Draw 1 card", "Kart çək"))
+    assert any("numbers" in p for p in prompt_problems("Draw cards", "1 kart çək"))
+
+
+def test_prompt_keeps_card_names():
+    src = 'Add 1 “Dark Magician” to your hand?'
+    assert prompt_problems(src, '1 "Dark Magician" əlinə əlavə edilsin?') == []
+    assert any("quoted names" in p for p in prompt_problems(src, '1 "Qaranlıq Sehrbaz" əlinə əlavə edilsin?'))
