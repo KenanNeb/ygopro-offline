@@ -1736,7 +1736,7 @@
 {"en": "Affected by \"Bujincident\"", "text": "Etkisinde: \"Bujincident\""}
 {"en": "Affected by \"Burning Draw\"", "text": "Etkisinde: \"Burning Draw\""}
 {"en": "Affected by \"Card of Demise\"", "text": "Etkisinde: \"Card of Demise\""}
-{"en": "Affected by \"Card of Sacrifice\": cannot Summon or change the battle positions of monsters", "text": "Etkisinde: \"Card of Sacrifice\": canavar çağıramaz veya canavarların savaş pozisyonularını değiştiremez"}
+{"en": "Affected by \"Card of Sacrifice\": cannot Summon or change the battle positions of monsters", "text": "Etkisinde: \"Card of Sacrifice\": canavar çağıramaz veya canavarların savaş pozisyonlarını değiştiremez"}
 {"en": "Affected by \"Card of Spell Containment\"", "text": "Etkisinde: \"Card of Spell Containment\""}
 {"en": "Affected by \"Cardcar D (Anime)\": Cannot Special Summon", "text": "Etkisinde: \"Cardcar D (Anime)\": Özel Çağıramazsın"}
 {"en": "Affected by \"Cards from the Sky\"", "text": "Etkisinde: \"Cards from the Sky\""}
@@ -2184,7 +2184,7 @@
 {"en": "Apply these effects for the rest of this Duel. You cannot activate monster effects in the hand. Draw 2 cards instead of 1 for your normal draw during your Draw Phase. You can conduct up to 2 Normal Summons/Sets each turn, not just 1.", "text": "Bu düellonun geri kalanında bu efektleri uygula. Eldeki canavar efektlerini aktifleştiremezsin. Çekme Aşamandaki normal kart çekmen için 1 yerine 2 kart çek. Her tur yalnızca 1 değil, en fazla 2 Normal Çağırma/Kapalı Koyma yapabilirsin."}
 {"en": "Apply these effects, in sequence, based on the materials used.", "text": "Kullanılan materyallere göre bu efektleri sırayla uygula."}
 {"en": "Apply this effect based on the difference between their current Pendulum Scales.", "text": "Şu anki Pendulum Ölçeklerinin farkına göre bu efekti uygula."}
-{"en": "Apply this effect? \n● Destroy as many monsters your opponent controls as possible, then you can inflict damage to your opponent, equal to that Special Summoned monster's original ATK.", "text": "Bu efekti uygula?\n● Rakibinin kontrol ettiği mümkün olduğunca çok canavarı yok et, sonra rakibine Özel Çağrılan o canavarın orijinal ATK'sı kadar hasar verebilirsin."}
+{"en": "Apply this effect? \n● Destroy as many monsters your opponent controls as possible, then you can inflict damage to your opponent, equal to that Special Summoned monster's original ATK.", "text": "Bu efekt uygulansın mı?\n● Rakibinin kontrol ettiği mümkün olduğunca çok canavarı yok et, sonra rakibine Özel Çağrılan o canavarın orijinal ATK'sı kadar hasar verebilirsin."}
 {"en": "At the end of the Damage Step, if this card battled an opponent's monster: Take control of that opponent's monster.", "text": "Hasar Adımının sonunda, bu kart rakibinin bir canavarıyla savaştıysa: Rakibinin o canavarının kontrolünü al."}
 {"en": "At the start of the Damage Step, if a monster battles another monster: Change the attacking monster to Defense Position, return the attack target to the hand, OR destroy both battling monsters.", "text": "Hasar Adımının başında, bir canavar başka bir canavarla savaşırsa: Saldıran canavarı Savunma Pozisyonuna geçir, saldırı hedefini ele geri döndür veya savaşan iki canavarı da yok et."}
 {"en": "At the start of the Damage Step, if this card battles a Defense Position monster: Destroy that monster", "text": "Hasar Adımının başında, bu kart Savunma Pozisyonundaki bir canavarla savaşırsa: O canavarı yok et"}
@@ -2578,7 +2578,7 @@
 {"en": "Banish and draw", "text": "Sürgün et ve çek"}
 {"en": "Banish and increase ATK", "text": "Sürgün et ve ATK'yı artır"}
 {"en": "Banish and inflict damage", "text": "Sürgün et ve hasar ver"}
-{"en": "Banish and summon ABC and XYZ", "text": "Sürgün et ve Alan BölgeC ile XYZ çağır"}
+{"en": "Banish and summon ABC and XYZ", "text": "Sürgün et ve ABC ve XYZ çağır"}
 {"en": "Banish another \"Ojama\" monster?", "text": "Bir başka \"Ojama\" canavarı sürgün edilsin mi?"}
 {"en": "Banish another monster?", "text": "Bir başka canavar sürgün edilsin mi?"}
 {"en": "Banish any monster destroyed by battle with this card.", "text": "Bu kartla savaşta yok edilen her canavarı sürgün et."}
@@ -3073,7 +3073,7 @@
 {"en": "Change Battle Position", "text": "Savaş pozisyonunu değiştir"}
 {"en": "Change Battle Position and inflict damage", "text": "Savaş pozisyonunu değiştir ve hasar ver"}
 {"en": "Change Battle Position of opponent's monster", "text": "Rakibin canavarının savaş pozisyonunu değiştir"}
-{"en": "Change Battle Positions", "text": "Savaş pozisyonularını değiştir"}
+{"en": "Change Battle Positions", "text": "Savaş pozisyonlarını değiştir"}
 {"en": "Change Battle position", "text": "Savaş pozisyonunu değiştir"}
 {"en": "Change Control", "text": "Kontrolü değiştir"}
 {"en": "Change Control and skip Battle Phase", "text": "Kontrolü değiştir ve Savaş Aşamasını atla"}
@@ -3145,7 +3145,7 @@
 {"en": "Change battle position and Special Summon 1 \"Magician Girl\" monster", "text": "Savaş pozisyonunu değiştir ve 1 \"Magician Girl\" canavarını Özel Çağır"}
 {"en": "Change battle position.\n", "text": "Savaş pozisyonunu değiştir."}
 {"en": "Change battle position?", "text": "Savaş pozisyonu değiştirilsin mi?"}
-{"en": "Change battle positions", "text": "Savaş pozisyonularını değiştir"}
+{"en": "Change battle positions", "text": "Savaş pozisyonlarını değiştir"}
 {"en": "Change battling monster?", "text": "Savaşan canavar değiştirilsin mi?"}
 {"en": "Change control", "text": "Kontrolü değiştir"}
 {"en": "Change control of monsters", "text": "Canavarların kontrolünü değiştir"}
@@ -3266,8 +3266,8 @@
 {"en": "Change the battle position of up to 2 monsters on your opponent's field", "text": "Rakibinin sahasındaki en fazla 2 canavarın savaş pozisyonunu değiştir"}
 {"en": "Change the battle position of up to 2 monsters on your opponent's field ?", "text": "Rakibinin sahasındaki en fazla 2 canavarın savaş pozisyonu değiştirilsin mi?"}
 {"en": "Change the battle position of your WATER monster ?", "text": "SU canavarının savaş pozisyonu değiştirilsin mi?"}
-{"en": "Change the battle positions of all face-up monsters the turn player controls", "text": "Tur oyuncusunun kontrol ettiği tüm açık canavarların savaş pozisyonularını değiştir"}
-{"en": "Change the battle positions of your monsters", "text": "Canavarlarının savaş pozisyonularını değiştir"}
+{"en": "Change the battle positions of all face-up monsters the turn player controls", "text": "Tur oyuncusunun kontrol ettiği tüm açık canavarların savaş pozisyonlarını değiştir"}
+{"en": "Change the battle positions of your monsters", "text": "Canavarlarının savaş pozisyonlarını değiştir"}
 {"en": "Change the equipped monster to face-down Defense Position.", "text": "Kuşandırılmış canavarı kapalı Savunma Pozisyonuna geçir."}
 {"en": "Change the equipped monster's battle position", "text": "Kuşandırılmış canavarın savaş pozisyonunu değiştir"}
 {"en": "Change the next battle damage", "text": "Sonraki savaş hasarını değiştir"}
@@ -4916,7 +4916,7 @@
 {"en": "Equip this card to it as an Equip Spell that gives it 1000 ATK?", "text": "Bu kart ona 1000 ATK veren bir Kuşanma Büyüsü olarak kuşandırılsın mı?"}
 {"en": "Equip this card to the Summoned monster with the following effect.\n● If the equipped monster would be destroyed by battle or card effect, you can send this card to the GY instead.", "text": "Bu kartı aşağıdaki efektle çağrılan canavara kuşandır\n● Kuşandırılmış canavar savaşta veya kart efektiyle yok edilecekse bunun yerine bu kartı Mezarlığa gönderebilirsin."}
 {"en": "Equip this card to the attacking monster.", "text": "Bu kartı saldıran canavara kuşandır."}
-{"en": "Equip this card to the summoned monster with the following effect?\n● The equipped monster gains 400 ATK/DEF, it cannot be destroyed by Spell or monster effects, also your opponent cannot target it with monster effects or Spell Cards or effects.", "text": "Bu kartı aşağıdaki efektle çağrılan canavara kuşandır?\n● Kuşandırılmış canavar 400 ATK/DEF kazanır, Büyü veya canavar efektleriyle yok edilemez, ayrıca rakibin onu canavar efektleriyle veya Büyü kartları ya da efektleriyle hedef alamaz."}
+{"en": "Equip this card to the summoned monster with the following effect?\n● The equipped monster gains 400 ATK/DEF, it cannot be destroyed by Spell or monster effects, also your opponent cannot target it with monster effects or Spell Cards or effects.", "text": "Bu kart aşağıdaki efektle çağrılan canavara kuşandırılsın mı?\n● Kuşandırılmış canavar 400 ATK/DEF kazanır, Büyü veya canavar efektleriyle yok edilemez, ayrıca rakibin onu canavar efektleriyle veya Büyü kartları ya da efektleriyle hedef alamaz."}
 {"en": "Equip this card you control to that opponent's monster as an Equip Spell with this effect: The equipped monster's effects are negated.", "text": "Kontrol ettiğin bu kartı rakibin o canavarına bu efekte sahip bir Kuşanma Büyüsü olarak kuşandır: Kuşandırılmış canavarın efektleri geçersiz kılınır."}
 {"en": "Equip this card?", "text": "Bu kart kuşandırılsın mı?"}
 {"en": "Equip to \"Burning Beast\"", "text": "\"Burning Beast\" kartına kuşandır"}
@@ -5796,7 +5796,7 @@
 {"en": "Make 1 WIND Zombie gain ATK", "text": "1 RÜZGAR Zombiye ATK kazandır"}
 {"en": "Make 1 card indestructible this turn ?", "text": "Bu tur 1 kartı yok edilemez yapılsın mı?"}
 {"en": "Make 1 card unable to be activated", "text": "1 kartı aktifleştirilemez yap"}
-{"en": "Make 1 card unable to be destroyed by card effects ?", "text": "1 kart kart efektleriyle yok edilemez yapılsın mı?"}
+{"en": "Make 1 card unable to be destroyed by card effects ?", "text": "1 kartın kart efektleriyle yok edilmesi engellensin mi?"}
 {"en": "Make 1 face-up Aqua Type monster on your field gain 1000 ATK until the end of this turn?", "text": "Sahandaki 1 açık Su canavarı bu turun sonuna kadar 1000 ATK kazansın mı?"}
 {"en": "Make 1 face-up EARTH Beast-Warrior on your field gain 600 ATK ?", "text": "Sahandaki 1 açık TOPRAK Hayvan-Savaşçı canavarı 600 ATK kazansın mı?"}
 {"en": "Make 1 face-up Wyrm Type monster on your field gain 500 ATK/DEF until the end of this turn?", "text": "Sahandaki 1 açık Wyrm canavarı bu turun sonuna kadar 500 ATK/DEF kazansın mı?"}
@@ -11181,7 +11181,7 @@
 {"en": "Target 1 Normal Trap in your GY; place it on the bottom of the Deck, then draw 1 card", "text": "Mezarlığındaki 1 Normal Tuzağı hedef al; onu Destenin altına koy, sonra 1 kart çek"}
 {"en": "Target 1 Pendulum Monster", "text": "1 Pendulum Canavarını hedef al"}
 {"en": "Target 1 Pendulum Monster in your Graveyard; add it to your hand", "text": "Mezarlığındaki 1 Pendulum Canavarını hedef al; onu eline ekle"}
-{"en": "Target 1 Pendulum Monster you control and 1 monster your opponent controls; change their battle positions.", "text": "Kontrol ettiğin 1 Pendulum Canavarını ve rakibinin kontrol ettiği 1 canavarı hedef al; savaş pozisyonularını değiştir."}
+{"en": "Target 1 Pendulum Monster you control and 1 monster your opponent controls; change their battle positions.", "text": "Kontrol ettiğin 1 Pendulum Canavarını ve rakibinin kontrol ettiği 1 canavarı hedef al; savaş pozisyonlarını değiştir."}
 {"en": "Target 1 Pendulum Monster you control or in your GY; Special Summon the card in your other Pendulum Zone.", "text": "Kontrol ettiğin veya Mezarlığındaki 1 Pendulum Canavarını hedef al; diğer Pendulum Bölgendeki kartı Özel Çağır."}
 {"en": "Target 1 Plant monster in your GY that has a Level.", "text": "Mezarlığındaki, Seviyesi olan 1 Bitki canavarını hedef al."}
 {"en": "Target 1 Plant monster in your GY; add it to your hand, then, if you added a Plant monster whose original Level is 7 or higher to your hand, you can send 1 Plant monster from your Deck to the GY.", "text": "Mezarlığındaki 1 Bitki canavarını hedef al; onu eline ekle, sonra eline orijinal Seviyesi 7 veya daha yüksek bir Bitki canavarı eklediysen Destenden 1 Bitki canavarını Mezarlığa gönderebilirsin."}
@@ -11845,7 +11845,7 @@
 {"en": "Target up to 2 cards in the Pendulum Zone; their Pendulum Scales become 0 until the end of this turn.", "text": "Pendulum Bölgesindeki en fazla 2 kartı hedef al; Pendulum Ölçekleri bu turun sonuna kadar 0 olur."}
 {"en": "Target up to 2 cards on the field; destroy them.", "text": "Sahadaki en fazla 2 kartı hedef al; onları yok et."}
 {"en": "Target up to 2 cards your opponent controls; give control of this card to them, and if you do, return the targeted cards to the hand.", "text": "Rakibinin kontrol ettiği en fazla 2 kartı hedef al; bu kartın kontrolünü ona ver, öyle yaparsan, hedef alınan kartları ele geri döndür."}
-{"en": "Target up to 2 face-up monsters on the field; change them to face-down Defense Position, and if you do, any opponent's monsters that were flipped by this effect cannot change their battle positions.", "text": "Sahadaki en fazla 2 açık canavarı hedef al; onları kapalı Savunma Pozisyonuna geçir, öyle yaparsan, rakibinin bu efektle çevrilen canavarları savaş pozisyonularını değiştiremez."}
+{"en": "Target up to 2 face-up monsters on the field; change them to face-down Defense Position, and if you do, any opponent's monsters that were flipped by this effect cannot change their battle positions.", "text": "Sahadaki en fazla 2 açık canavarı hedef al; onları kapalı Savunma Pozisyonuna geçir, öyle yaparsan, rakibinin bu efektle çevrilen canavarları savaş pozisyonlarını değiştiremez."}
 {"en": "Target up to 2 face-up monsters on the field; change them to face-down Defense Position.", "text": "Sahadaki en fazla 2 açık canavarı hedef al; onları kapalı Savunma Pozisyonuna geçir."}
 {"en": "Target up to 2 face-up monsters on the field; increase their Levels by 1", "text": "Sahadaki en fazla 2 açık canavarı hedef al; Seviyelerini 1 artır"}
 {"en": "Target up to 2 face-up monsters you control, including a Fiend monster; Special Summon this card from your hand, and if you do, destroy those monsters.", "text": "Bir İblis canavarı dahil kontrol ettiğin en fazla 2 açık canavarı hedef al; bu kartı elinden Özel Çağır, öyle yaparsan, o canavarları yok et."}
