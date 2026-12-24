@@ -16,8 +16,8 @@ jobs:
         side: [ main, branch ]
         n: [ 1, 2, 3, 4 ]
         include:
-        - { side: main, ref: d19f9e260f780c313f4a6ec2c437947777483814, run: 51616182737 }
-        - { side: branch, ref: 3390f9a45dd44b45b909fe7795c48c776d0d0506, run: 51616593311 }
+        - { side: main, ref: 51037c3e6fec701daab0255fdcf011ee0c152f13, run: 51623634715 }
+        - { side: branch, ref: e7bedbcc2f6a3aea3ac94d5e29cf14ba6075fd6f, run: 51639557849 }
     steps:
     - uses: actions/checkout@v6
       with: { ref: "${{ matrix.ref }}" }
@@ -32,7 +32,7 @@ jobs:
     - uses: gradle/actions/setup-gradle@v4
     - name: Build
       working-directory: xr/android
-      run: ./gradlew --no-daemon assembleVrDebug assembleVrDebugAndroidTest
+      run: ./gradlew --no-daemon assembleDebug assembleGameDebugAndroidTest assembleVrDebugAndroidTest assembleArDebugAndroidTest
     - name: KVM
       run: |
         echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -41,9 +41,10 @@ jobs:
     - name: Loop
       run: |
         cat > /tmp/loop.sh <<'S'
-        for i in 1 2 3 4 5; do
+        for i in 1 2 3 4; do
           adb logcat -c; adb logcat -G 16M
-          if ./gradlew --no-daemon connectedVrDebugAndroidTest > /tmp/out.txt 2>&1; then echo "REPEAT $SIDE $i ok"; else
+          if ./gradlew --no-daemon --continue connectedGameDebugAndroidTest connectedVrDebugAndroidTest connectedArDebugAndroidTest > /tmp/out.txt 2>&1; then echo "REPEAT $SIDE $i ok"; else
+            grep -oE 'Task :app:connected[A-Za-z]+ FAILED' /tmp/out.txt | sed "s/^/REPEAT $SIDE $i /"
             echo "REPEAT $SIDE $i FAILED: $(grep -A1 'FAILED .\[0m' /tmp/out.txt | tail -1) $(grep -m1 -i 'process crashed' /tmp/out.txt)"
             adb logcat -d -b all | grep -aiE 'chromium|cr_|lmkd|lowmem|died|killed|ANR |DEBUG  |YGOPro|gone|SIGSEGV|SIGABRT|Fatal' | grep -av 'dex2oat' | tail -n 150
           fi
