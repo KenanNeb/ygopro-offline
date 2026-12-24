@@ -35,7 +35,7 @@ end
 function s.acttg(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return Duel.GetLocationCount(1-tp,LOCATION_SZONE)>0
 		and Duel.IsExistingTarget(s.actfilter,tp,0,LOCATION_GRAVE,1,nil,tp) end
-	Duel.Hint(HINT_SELECTMSG,tp,aux.Stringid(22628574,1))
+	Duel.Hint(HINT_SELECTMSG,tp,aux.Stringid(id,1))
 	Duel.SelectTarget(tp,s.actfilter,tp,0,LOCATION_GRAVE,1,1,nil,tp)
 end
 function s.actop(e,tp,eg,ep,ev,re,r,rp)

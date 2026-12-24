@@ -10,7 +10,7 @@ function s.initial_effect(c)
 	c:RegisterEffect(e1)
 	--Re-arrange
 	local e2=Effect.CreateEffect(c)
-	e2:SetDescription(aux.Stringid(100243008,1))
+	e2:SetDescription(aux.Stringid(id,1))
 	e2:SetType(EFFECT_TYPE_IGNITION)
 	e2:SetRange(LOCATION_SZONE)
 	e2:EdoSetCountLimit(1)

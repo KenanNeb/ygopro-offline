@@ -9,7 +9,7 @@ function s.initial_effect(c)
 	c:RegisterEffect(e0)
 	--The turn player can send 1 Spell from their hand to the Graveyard
 	local e1=Effect.CreateEffect(c)
-	e1:SetDescription(aux.Stringid(512000006,0))
+	e1:SetDescription(aux.Stringid(id,0))
 	e1:SetCategory(CATEGORY_TOGRAVE)
 	e1:SetType(EFFECT_TYPE_IGNITION)
 	e1:SetProperty(EFFECT_FLAG_BOTH_SIDE)

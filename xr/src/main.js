@@ -34,7 +34,7 @@ import { nativeBridge } from './native.js';
 import { HeadTracker } from './phonevr.js';
 import { loadDuelists, movesFor } from './duelists.js';
 import { createArenaRoom, nextArena, readArena } from './arenas.js';
-import { CardLibrary } from './cards.js';
+import { CardLibrary, promptCode } from './cards.js';
 import { openStory } from './story.js';
 import { createMenu, readStand } from './menu.js';
 import { menuStrings } from './menutext.js';
@@ -199,6 +199,7 @@ function cardText(code) {
 // An effect or hint description in words (see describeText in promptui.js).
 function describe(desc, args = []) {
   return describeText(desc, {
+    cardCode: code => promptCode(cardInfo, code),
     system: d => systemStrings[lang]?.[d] ?? systemStrings.en?.[d],
     fallback: d => `#${d}`,
     cardName: code => cardText(code).name,
@@ -1552,6 +1553,8 @@ function setupOnline(decks) {
 function joinOnline(url, name, deck, password, back) {
   let conn = null;
   let ended = false;
+  // The words on this deck's buttons and questions; until they are here a card's name stands in.
+  library.prepareDuel([{ main: deck.main, extra: deck.extra ?? [] }]).catch(() => {});
   game = new RemoteGame(cardInfo, { name, deck: { main: deck.main, extra: deck.extra ?? [] }, password, send: b => conn?.send(b) });
   rules = true;
   game.listen(events => {

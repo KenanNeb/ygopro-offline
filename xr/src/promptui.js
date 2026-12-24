@@ -8,13 +8,14 @@ import { picksReady, tableSpot, placeSpot, sumValues } from './prompt.js';
 const RACE_IDS = 1020, ATTRIBUTE_IDS = 1010;
 
 // Effect and hint descriptions: below 10000 a line of strings.conf, above it a card's own
-// effect text (code * 16 + index).
-export function describeText(desc, { system, fallback, cardName, cardStrs }, args = []) {
+// effect text (code * 16 + index). cardCode gives back the code of a card whose number did not fit
+// (promptCode in cards.js).
+export function describeText(desc, { system, fallback, cardName, cardStrs, cardCode = c => c }, args = []) {
   if (!desc) return '';
   let text;
   if (desc < 10000) text = system(desc) ?? fallback(desc);
   else {
-    const code = Math.floor(desc / 16), index = desc % 16;
+    const code = cardCode(Math.floor(desc / 16)), index = desc % 16;
     text = cardStrs(code)?.[index] || `${cardName(code)} (${index + 1})`;
   }
   let i = 0;

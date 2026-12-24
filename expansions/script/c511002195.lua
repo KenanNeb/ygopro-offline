@@ -15,7 +15,7 @@ function s.initial_effect(c)
 	c:RegisterEffect(e1)
 	--During your Main Phase: You can destroy 1 monster your opponent controls, then inflict damage to your opponent equal to its ATK.
 	local e2=Effect.CreateEffect(c)
-	e2:SetDescription(aux.Stringid(95100157,0))
+	e2:SetDescription(aux.Stringid(id,0))
 	e2:SetCategory(CATEGORY_DESTROY+CATEGORY_DAMAGE)
 	e2:SetType(EFFECT_TYPE_IGNITION)
 	e2:SetRange(LOCATION_MZONE)

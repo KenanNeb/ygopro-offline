@@ -338,15 +338,24 @@ const wchar_t* DataManager::GetDesc(uint32_t strCode) const {
 		auto wide = _wide_codes.find(code);
 		if(wide != _wide_codes.end()) {
 			auto wit = _strings.find(wide->second);
-			if(wit != _strings.end() && !wit->second.desc[offset].empty())
-				return wit->second.desc[offset].c_str();
+			if(wit != _strings.end() && (csit == _strings.end() || !wit->second.desc[offset].empty()))
+				csit = wit;
 		}
 	}
 	if(csit == _strings.end())
 		return unknown_string;
 	if(!csit->second.desc[offset].empty())
 		return csit->second.desc[offset].c_str();
-	return unknown_string;
+	if(csit->second.name.empty())
+		return unknown_string;
+	// The card has no words for this effect or question: its name and the line's number, as the web
+	// version shows it (xr/src/promptui.js). The GUI and the network thread both ask, hence the lock;
+	// the strings stay where they are, so the pointer stays valid.
+	std::lock_guard<std::mutex> lock(_unnamed_mutex);
+	auto& text = _unnamed_descs[strCode];
+	if(text.empty())
+		text = csit->second.name + L" (" + std::to_wstring(offset + 1) + L")";
+	return text.c_str();
 }
 const wchar_t* DataManager::GetMapString(const wstring_map& table, uint32_t code) const {
 	auto csit = table.find(code);
