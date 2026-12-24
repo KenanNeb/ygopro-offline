@@ -34,6 +34,7 @@ int main(int argc, char** argv) {
 			for(int r = 0; r < rounds; ++r) {
 				auto a = play(d, d, level, level, 300000 + i * 10 + r);
 				++n; locked += a.locked; done += a.winner >= 0;
+				if(a.winner < 0 && !a.locked) std::printf("NOEND %s level %d seed %d turns %d\n", line.c_str(), level, 300000 + i * 10 + r, a.turns);
 				if(a.locked) std::printf("LOCKED %s level %d seed %d repeats %d retries %d\n", line.c_str(), level, 300000 + i * 10 + r, a.repeats, a.retries);
 			}
 	}

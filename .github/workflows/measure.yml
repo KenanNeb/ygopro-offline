@@ -30,20 +30,8 @@ jobs:
         cp measure/duel_ai_new.cpp gframe/duel_ai.cpp; cp measure/duel_ai_new.h gframe/duel_ai.h
         b measure_new measure.cpp
         b test_new duel_ai_test.cpp
-    - name: Kaiba before and after
-      if: always()
+    - name: Long turns and refused answers, before and after
       run: |
-        ./measure_old kaiba 100 > ko.txt & ./measure_new kaiba 100 > kn.txt & wait
-        echo BEFORE; grep REPEAT20 ko.txt | awk '{print $3,$5,$7,$9,$10}' | sort | uniq -c; grep KAIBA ko.txt
-        echo AFTER; grep REPEAT20 kn.txt | awk '{print $3,$5,$7,$9,$10}' | sort | uniq -c; grep KAIBA kn.txt
-    - name: Regression test before and after
-      if: always()
-      run: |
-        timeout 900 ./test_old 8 > to.txt & timeout 900 ./test_new 8 > tn.txt & wait
-        echo BEFORE; cat to.txt; echo AFTER; cat tn.txt
-    - name: Every deck, after
-      if: always()
-      run: |
-        find deck -name '*.ydk' | sort > list.txt
-        for s in 0 1 2 3; do timeout 700 ./measure_new all 1 list.txt $s 4 > a$s.txt & done; wait
-        cat a?.txt | grep -E "ALL|LOCKED"; cat a?.txt | grep -E "REPEAT20|MANY" | sort | uniq -c | sort -rn | head -80
+        find deck -name '*.ydk' | grep -E 'Kaiju-Stormforth|RUKT|Brain Kaijus|Zigfried von Schroeder - Anime|Nekroz-Kaiju|Yang-Zing .via Seabottom|Yuya Sakaki - Friendship Cup|Waking the Dragons Deck|Arcana Force Deck' | sort > list.txt; cat list.txt
+        timeout 600 ./measure_old all 10 list.txt 0 1 > ao.txt & timeout 600 ./measure_new all 10 list.txt 0 1 > an.txt & wait
+        echo BEFORE; cat ao.txt; echo AFTER; cat an.txt
