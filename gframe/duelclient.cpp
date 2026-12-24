@@ -1664,7 +1664,7 @@ bool DuelClient::ClientAnalyze(unsigned char* msg, size_t len) {
 			myswprintf(textBuffer, L"%ls", dataManager.GetDesc(desc));
 		}
 		mainGame->gMutex.lock();
-		mainGame->SetStaticText(mainGame->stQMessage, 310, mainGame->guiFont, textBuffer);
+		mainGame->SetPromptText(mainGame->wQuery, mainGame->stQMessage, textBuffer);
 		mainGame->PopupElement(mainGame->wQuery);
 		mainGame->gMutex.unlock();
 		return false;
@@ -1674,7 +1674,7 @@ bool DuelClient::ClientAnalyze(unsigned char* msg, size_t len) {
 		int desc = BufferIO::Read<int32_t>(pbuf);
 		mainGame->dField.highlighting_card = 0;
 		mainGame->gMutex.lock();
-		mainGame->SetStaticText(mainGame->stQMessage, 310, mainGame->guiFont, dataManager.GetDesc(desc));
+		mainGame->SetPromptText(mainGame->wQuery, mainGame->stQMessage, dataManager.GetDesc(desc));
 		mainGame->PopupElement(mainGame->wQuery);
 		mainGame->gMutex.unlock();
 		return false;
@@ -1946,7 +1946,7 @@ bool DuelClient::ClientAnalyze(unsigned char* msg, size_t len) {
 					myswprintf(textBuffer, L"%ls\n%ls\n%ls", event_string, dataManager.GetSysString(222), dataManager.GetSysString(223));
 				else
 					myswprintf(textBuffer, L"%ls\n%ls", event_string, dataManager.GetSysString(203));
-				mainGame->SetStaticText(mainGame->stQMessage, 310, mainGame->guiFont, textBuffer);
+				mainGame->SetPromptText(mainGame->wQuery, mainGame->stQMessage, textBuffer);
 				mainGame->PopupElement(mainGame->wQuery);
 			}
 		}

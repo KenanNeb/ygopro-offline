@@ -21,6 +21,7 @@ import { RulesGame } from './rules.js';
 import { RemoteGame } from './remote.js';
 import { Connection, serverUrl, parseYdk } from './net.js';
 import { defaultPicks } from './prompt.js';
+import { layoutPanel } from './panel.js';
 import { PromptView, describeText, promptStrs } from './promptui.js';
 import { allZones, zonePosition, handPositions, matSize, CARD_W, CARD_H, CARD_T, PILE_ZONES } from './layout.js';
 import { drawFace, drawBack } from './cardface.js';
@@ -785,8 +786,6 @@ function drawPanel() {
     const c = cardText(game.card(selected).code);
     line2 = isMonster(c) ? `${c.name} — ATK ${c.atk} / DEF ${c.def}` : c.name;
   }
-  ctx.fillStyle = messageEl.hidden ? '#ffd34d' : '#ff8080';
-  ctx.fillText(fitText(ctx, line2, W - 56), 28, 66);
   panelButtons = [];
   let list = buttons();
   // Long lists (cards to choose from, card names) go page by page.
@@ -799,31 +798,26 @@ function drawPanel() {
     if (panelPage < pages - 1) pageList.push({ id: 'more', label: `${T.prompt.more} (${panelPage + 1}/${pages})`, run: () => { panelPage++; } });
     list = pageList;
   }
-  const cols = 3, bw = (W - 28 * 2 - 16 * (cols - 1)) / cols, bh = 70;
+  const font = size => `bold ${size}px sans-serif`;
+  const measure = (text, size) => { ctx.font = font(size); return ctx.measureText(text).width; };
+  const at = layoutPanel({ title: line2, labels: list.map(b => b.label), width: W, height: H, measure });
+  ctx.fillStyle = messageEl.hidden ? '#ffd34d' : '#ff8080';
+  ctx.font = `${at.title.size}px sans-serif`;
+  at.title.lines.forEach((l, n) => ctx.fillText(l, at.title.x, at.title.y + n * at.title.size * 1.2));
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
   list.forEach((b, i) => {
-    const x = 28 + (i % cols) * (bw + 16), y = 116 + Math.floor(i / cols) * (bh + 14);
+    const { x, y, w, h, size, lines } = at.buttons[i];
     ctx.fillStyle = b.disabled ? '#1c1f28' : b.on ? '#c98a1b' : b.action ? '#2d5fb8' : '#2c3140';
-    ctx.beginPath(); ctx.roundRect(x, y, bw, bh, 14); ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 28px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = `bold ${b.label.length > 18 ? 20 : 28}px sans-serif`;
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, 14); ctx.fill();
+    ctx.font = font(size);
     ctx.fillStyle = b.disabled ? '#777' : '#fff';
-    ctx.fillText(fitText(ctx, b.label, bw - 16), x + bw / 2, y + bh / 2);
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
-    panelButtons.push({ ...b, x: x / W, y: y / H, w: bw / W, h: bh / H });
+    lines.forEach((l, n) => ctx.fillText(l, x + w / 2, y + h / 2 + (n - (lines.length - 1) / 2) * size * 1.2));
+    panelButtons.push({ ...b, x: x / W, y: y / H, w: w / W, h: h / H });
   });
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
   panelTex.needsUpdate = true;
-}
-
-// Shortens a line with an ellipsis until it fits the width.
-function fitText(ctx, text, width) {
-  if (ctx.measureText(text).width <= width) return text;
-  let t = text;
-  while (t.length > 1 && ctx.measureText(t + '…').width > width) t = t.slice(0, -1);
-  return t + '…';
 }
 
 function pressPanel(uv) {

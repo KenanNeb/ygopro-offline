@@ -200,6 +200,8 @@ public:
 	irr::core::dimension2d<irr::u32> GetGUIFontDimension(const wchar_t* text) const;
 	void InitStaticText(irr::gui::IGUIStaticText* pControl, irr::u32 cWidth, irr::u32 cHeight, irr::gui::CGUITTFont* font, const wchar_t* text);
 	std::wstring SetStaticText(irr::gui::IGUIStaticText* pControl, irr::u32 cWidth, irr::gui::CGUITTFont* font, const wchar_t* text, irr::u32 pos = 0);
+	void SetPromptText(irr::gui::IGUIWindow* window, irr::gui::IGUIStaticText* control, const wchar_t* text);
+	void FitPromptWindow(irr::gui::IGUIWindow* window, irr::gui::IGUIStaticText* control);
 	void LoadExpansions();
 	void RefreshCategoryDeck(irr::gui::IGUIComboBox* cbCategory, irr::gui::IGUIComboBox* cbDeck, bool selectlastused = true);
 	void RefreshDeck(irr::gui::IGUIComboBox* cbCategory, irr::gui::IGUIComboBox* cbDeck);
