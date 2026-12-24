@@ -12,11 +12,14 @@
 //     and be asked again, for ever), and a Kaiju Summoned under Remove Brainwashing does not hang the engine
 //   - the computer answers "name a card" and "at least this total" questions instead of giving the duel up,
 //     and anime cards that ask for a name offer cards to name
+//   - a Synchro Summon of an anime Synchro Monster uses the player's own monsters (the opponent's only with a card
+//     that allows it), every fitting set can be picked, and the search ends at once on a full field
 // Build and run from the repository root (after building ocgcore):
 //   g++ -O2 -std=c++14 -o tools/tests/duel_ai_test tools/tests/duel_ai_test.cpp gframe/duel_ai.cpp \
 //       bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3 && tools/tests/duel_ai_test
 #include "duel_harness.h"
 #include "../../ocgcore/effect.h"
+#include <chrono>
 #include <csignal>
 #include <unistd.h>
 
@@ -194,15 +197,111 @@ static int kaiju_under_remove_brainwashing(bool negate) {
 	end_duel(pduel);
 	return controller;
 }
+// Player 0 has these monsters face-up and one Synchro Monster in the Extra Deck, player 1 has the other monsters.
+// With `any_monster`, player 0 first activates the anime Trap Synchro Material (this turn every monster on the field can be
+// used). Then player 0 Synchro Summons, picking the materials in `pick` in this order.
+struct SynchroTry {
+	bool can = false;                          // the Synchro Summon is offered
+	std::vector<std::pair<int, uint32_t>> offered; // controller and code of every card offered as a material
+	bool summoned = false;
+	double seconds = 0;                        // the longest the engine took between two questions
+};
+static SynchroTry try_synchro(uint32_t synchro, const std::vector<uint32_t>& mine, const std::vector<uint32_t>& theirs,
+	bool any_monster = false, std::vector<std::pair<int, uint32_t>> pick = {}) {
+	const uint32_t SYNCHRO_MATERIAL_ANIME = 511002750, SUMMONED_SKULL = 70781052;
+	SynchroTry res;
+	intptr_t pduel = create_duel(1);
+	field* f = ((duel*)pduel)->game_field;
+	for(int p = 0; p < 2; ++p) {
+		set_player_info(pduel, p, 8000, 0, 0);
+		for(int i = 0; i < 10; ++i)
+			new_card(pduel, SUMMONED_SKULL, p, p, LOCATION_DECK, 0, POS_FACEDOWN_DEFENSE);
+		auto& monsters = p == 0 ? mine : theirs;
+		for(size_t i = 0; i < monsters.size(); ++i)
+			new_card(pduel, monsters[i], p, p, LOCATION_MZONE, (uint8_t)i, POS_FACEUP_ATTACK);
+	}
+	new_card(pduel, synchro, 0, 0, LOCATION_EXTRA, 0, POS_FACEDOWN_DEFENSE);
+	if(any_monster)
+		new_card(pduel, SYNCHRO_MATERIAL_ANIME, 0, 0, LOCATION_SZONE, 2, POS_FACEDOWN_DEFENSE);
+	start_duel(pduel, 5u << 16);
+	ygo::DuelAI other(ygo::AI_LEVEL_MEDIUM, 1); // answers everything else
+	static uint8_t msg[0x20000];
+	std::vector<uint8_t> question;
+	int retry = 0;
+	size_t picked = 0;
+	auto last = std::chrono::steady_clock::now();
+	for(int step = 0; step < 20000; ++step) {
+		uint32_t r = process(pduel);
+		int32_t len = get_message(pduel, msg);
+		if(r & PROCESSOR_END)
+			break;
+		if(!(r & PROCESSOR_WAITING) || len <= 0)
+			continue;
+		auto now = std::chrono::steady_clock::now();
+		res.seconds = std::max(res.seconds, std::chrono::duration<double>(now - last).count());
+		if(msg[0] == MSG_RETRY)
+			++retry;
+		else if(ygo::DuelAI::IsSelectMessage(msg[0])) {
+			question.assign(msg, msg + len);
+			retry = 0;
+		} else
+			continue;
+		if(retry > 5)
+			break;
+		std::vector<uint8_t> answer;
+		if(question[0] == MSG_SELECT_IDLECMD) {
+			if(any_monster && !f->core.select_chains.empty()) {
+				answer = { 5, 0, 0, 0 };
+			} else {
+				auto& can = f->core.spsummonable_cards;
+				if(can.empty() || res.can)
+					break;
+				res.can = true;
+				answer = { 1, 0, 0, 0 };
+			}
+		} else if(question[0] == MSG_SELECT_UNSELECT_CARD) {
+			auto& cards = f->core.select_cards;
+			for(auto* pcard : cards)
+				res.offered.emplace_back(pcard->current.controler, pcard->data.code);
+			if(picked == pick.size()) {
+				if(!question[2]) // the materials picked so far are not enough
+					break;
+				answer = { 0xff, 0xff, 0xff, 0xff };
+			} else {
+				size_t i = 0;
+				while(i < cards.size() && !(cards[i]->current.controler == pick[picked].first && cards[i]->data.code == pick[picked].second))
+					++i;
+				if(i == cards.size())
+					break;
+				++picked;
+				answer = { 1, (uint8_t)i };
+			}
+		} else
+			answer = other.Respond(pduel, question.data(), question.size(), retry);
+		uint8_t buf[SIZE_RETURN_VALUE] = {};
+		std::memcpy(buf, answer.data(), std::min<size_t>(answer.size(), sizeof buf));
+		set_responseb(pduel, buf);
+		last = std::chrono::steady_clock::now();
+	}
+	for(auto* pcard : f->player[0].list_mzone)
+		if(pcard && pcard->data.code == synchro)
+			res.summoned = true;
+	std::sort(res.offered.begin(), res.offered.end());
+	res.offered.erase(std::unique(res.offered.begin(), res.offered.end()), res.offered.end());
+	end_duel(pduel);
+	return res;
+}
+
+static const char* g_hang = "";
 static void engine_hangs(int) {
-	static const char text[] = "FAIL the engine does not hang on a Kaiju Summoned under Remove Brainwashing\n";
-	if(write(1, text, sizeof text - 1)) {}
+	if(write(1, g_hang, std::strlen(g_hang))) {}
 	_exit(1);
 }
 
 int main(int argc, char** argv) {
 	int rounds = argc > 1 ? std::atoi(argv[1]) : 6;
 	g_verbose = argc > 2;
+	std::setvbuf(stdout, nullptr, _IOLBF, 1 << 16); // engine_hangs() leaves without flushing
 	init_engine();
 	const char* paths[] = {
 		"deck/Anime - Duel Monsters/Yugi Muto - Battle City Deck.ydk",
@@ -362,6 +461,7 @@ int main(int argc, char** argv) {
 		check(endless == 0, "every turn ends when a monster must attack");
 	}
 	std::signal(SIGALRM, engine_hangs);
+	g_hang = "FAIL the engine does not hang on a Kaiju Summoned under Remove Brainwashing\n";
 	alarm(60);
 	const int kept = kaiju_under_remove_brainwashing(false), negated = kaiju_under_remove_brainwashing(true);
 	alarm(0);
@@ -399,6 +499,30 @@ int main(int argc, char** argv) {
 		check(false, "Yang-Zing Deck loads");
 	std::printf("Named cards and totals: %d duels, refused answers %d, gave up %d\n", duels, refused, gave_up);
 	check(gave_up == 0 && refused == 0, "the computer answers these questions and never gives up");
+
+	// 7) Synchro Summons of anime Synchro Monsters. Power Tool Dragon is Level 7: 1 Tuner + 1 or more non-Tuners.
+	const uint32_t POWER_TOOL_DRAGON = 511600116, TUNER = 74093656; // Tune Warrior, Level 3
+	const uint32_t LV1 = 1929294, LV2 = 756652, LV3 = 32864, LV4 = 549481; // Normal Monsters
+	g_hang = "FAIL the search for Synchro materials ends (10 monsters, no fitting Levels)\n";
+	std::signal(SIGALRM, engine_hangs);
+	alarm(60);
+	typedef std::vector<std::pair<int, uint32_t>> Cards;
+	auto own = try_synchro(POWER_TOOL_DRAGON, { TUNER, LV4 }, { LV4, LV4 }, false, { { 0, TUNER }, { 0, LV4 } });
+	check(own.can && own.summoned && own.offered == Cards({ { 0, LV4 }, { 0, TUNER } }), "a Synchro Summon offers the player's own monsters only");
+	check(!try_synchro(POWER_TOOL_DRAGON, { TUNER }, { LV4 }).can, "the opponent's monster cannot be used as a Synchro material");
+	auto any = try_synchro(POWER_TOOL_DRAGON, { TUNER }, { LV4 }, true, { { 0, TUNER }, { 1, LV4 } });
+	check(any.can && any.summoned, "the anime Synchro Material lets the player use the opponent's monster");
+	for(auto& materials : { Cards({ { 0, TUNER }, { 0, LV4 } }), Cards({ { 0, TUNER }, { 0, LV2 }, { 0, LV1 }, { 0, LV1 } }), Cards({ { 0, TUNER }, { 0, LV1 }, { 0, LV2 }, { 0, LV1 } }) })
+		check(try_synchro(POWER_TOOL_DRAGON, { TUNER, LV1, LV1, LV2, LV4 }, {}, false, materials).summoned, "every fitting set of materials can be picked, in any order");
+	auto wrong = try_synchro(POWER_TOOL_DRAGON, { TUNER, LV1, LV1, LV2, LV4 }, {}, false, { { 0, TUNER }, { 0, LV1 }, { 0, LV4 } });
+	check(wrong.can && !wrong.summoned, "a set whose Levels do not add up cannot be picked");
+	// nothing fits (3 + 3 = 6, 3 + 3 + 3 = 9): the search has to try everything
+	for(bool all : { false, true }) {
+		auto full = try_synchro(POWER_TOOL_DRAGON, { TUNER, LV3, LV3, LV3, LV3 }, { LV3, LV3, LV3, LV3, LV3 }, all);
+		std::printf("Synchro search over a full field%s: %.2f seconds\n", all ? ", every monster usable" : "", full.seconds);
+		check(!full.can && full.seconds < 2, "the search for Synchro materials ends quickly");
+	}
+	alarm(0);
 	std::printf("script errors reported by the engine: %d\n", g_script_errors);
 	std::printf(g_fail ? "FAILED %d\n" : "PASSED\n", g_fail);
 	return g_fail ? 1 : 0;

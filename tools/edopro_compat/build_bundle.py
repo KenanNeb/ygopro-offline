@@ -44,8 +44,25 @@ MORE_SCRIPT_DIRS = ["pre-errata", "official"]
 EMPTY_CARD_SCRIPT = "local s,id=GetID()\nfunction s.initial_effect(c)\nend\n"
 
 
+# Library lines that count on an engine rule ours does not have: (file, line, our line, how many times).
+LIBRARY_FIXES = [
+    # EDOPro's engine says an opponent's monster cannot be a Synchro material unless an effect allows it;
+    # ours never asks who controls the monster, so every face-up monster of the opponent was offered.
+    ("proc_synchro.lua", "(mc:IsControler(tp) or mc:IsCanBeSynchroMaterial(c))",
+     "(mc:IsControler(tp) or (mc:IsHasEffect(EFFECT_SYNCHRO_MATERIAL) and mc:IsCanBeSynchroMaterial(c)))", 6),
+]
+
+
+def fix_library(name, text):
+    for file, old, new, times in LIBRARY_FIXES:
+        if file == name:
+            assert text.count(old) == times, "%s: expected %d times: %s" % (name, times, old)
+            text = text.replace(old, new)
+    return text
+
+
 def wrap(name, text):
-    text = text.replace("\r\n", "\n")
+    text = fix_library(name, text.replace("\r\n", "\n"))
     if text.startswith("﻿"):
         text = text[1:]
     # a library's top-level "return" must stay the last statement of the function
