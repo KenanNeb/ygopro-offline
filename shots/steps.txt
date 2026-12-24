@@ -1,9 +1,10 @@
 option wait 7
 option click 654 553 1.5
-option shot 2-menu
-option click 684 502 2.5
+option click 684 502 2
+option click 660 471 3
 option shot 3-buttons
 yesno wait 7
 yesno click 654 553 1.5
-yesno click 684 502 2.5
+yesno click 684 502 2
+yesno click 660 471 3
 yesno shot 3-question
