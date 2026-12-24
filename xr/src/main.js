@@ -13,6 +13,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
 import { StereoEffect } from 'three/addons/effects/StereoEffect.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { Sandbox, PHASES } from './sandbox.js';
 import { loadCore } from './core.js';
 import { RulesGame } from './rules.js';
@@ -30,6 +32,7 @@ import { snapshot, changes, soundsFor, dropIntent, dropAnswer } from './fx.js';
 import { createSound } from './sound.js';
 import { nativeBridge } from './native.js';
 import { HeadTracker } from './phonevr.js';
+import { loadDuelists, movesFor, arenaBackdrop } from './duelists.js';
 import { CardLibrary } from './cards.js';
 import { openStory } from './story.js';
 import { createMenu, readStand } from './menu.js';
@@ -384,6 +387,39 @@ async function addFigures(opponentSeed = 77) {
   }
 }
 
+// The 3D duelists (duelists.js) take the flat figures' places in VR, when their files are there.
+// They are loaded the first time VR starts, so the game and AR apps never load them.
+let duelists = null, duelistsLoading = false;
+function ensureDuelists() {
+  if (duelistsLoading) return;
+  duelistsLoading = true;
+  loadDuelists({ THREE, GLTFLoader, SkeletonUtils }).then(placeDuelists).catch(() => {});
+}
+function placeDuelists(d) {
+  if (!d) return;
+  duelists = d;
+  d.people.forEach((h, p) => {
+    const side = p === 0 ? 1 : -1;
+    h.position.set(-side * (mat.width / 2 + 0.07), 0, side * mat.depth * 0.25);
+    h.rotation.y = Math.atan2(-h.position.x, -h.position.z); // facing the middle of the mat
+  });
+  d.group.visible = false;
+  tableRoot.add(d.group);
+  if (game) d.setTurn(turnPlayerOf(game));
+}
+function turnPlayerOf(g) { return g?.turnPlayer ?? g?.state?.turnPlayer ?? null; }
+function showDuelists() {
+  const on = !!duelists && mode === 'vr';
+  if (duelists) duelists.group.visible = on;
+  for (const f of figureParts) f.visible = !on;
+  for (const f of figures) f.visible = !on;
+}
+
+// The arena around the room (a picture made with Higgsfield), when its file is there.
+new THREE.TextureLoader().loadAsync('duelists/arena.jpg')
+  .then(tex => room.add(arenaBackdrop(THREE, tex)))
+  .catch(() => {});
+
 const camWorld = new THREE.Vector3();
 const figWorld = new THREE.Vector3();
 function faceFiguresToCamera() {
@@ -426,6 +462,10 @@ function playCues(cues) {
     if (c.kind === 'damage' || c.kind === 'gain') floatNumber(c.player, c.kind === 'damage' ? `−${c.amount}` : `+${c.amount}`, c.kind === 'damage' ? '#ff5a4d' : '#5dff8f');
   }
   for (const name of soundsFor(cues)) sound.play(name);
+  if (duelists) {
+    for (const m of movesFor(cues)) duelists.play(m.player, m.clip);
+    duelists.setTurn(turnPlayerOf(game));
+  }
   if (game.ended && !endSounded) {
     endSounded = true;
     const w = game.winner();
@@ -1114,6 +1154,7 @@ async function enterVR() {
   renderer.xr.setReferenceSpaceType('local-floor');
   await renderer.xr.setSession(session);
   mode = 'vr';
+  ensureDuelists();
   startSession(session);
   showPanel(new THREE.Vector3(0, TABLE_HEIGHT + 0.32, TABLE_Z - mat.depth / 2 - 0.08));
   panel.lookAt(0, 1.3, 0);
@@ -1241,6 +1282,7 @@ async function enterPhoneVR() {
   stereo.setSize(innerWidth, innerHeight);
   phoneVR = { tracker, stereo };
   mode = 'vr';
+  ensureDuelists();
   selected = null;
   document.getElementById('start').hidden = true;
   document.getElementById('offline').style.visibility = 'hidden';
@@ -1316,6 +1358,8 @@ renderer.setAnimationLoop((time, frame) => {
   }
   if (phoneVR) camera.quaternion.copy(phoneVR.tracker.quaternion);
   faceFiguresToCamera();
+  showDuelists();
+  duelists?.update(dt);
   if (phoneVR) phoneVR.stereo.render(scene, camera);
   else renderer.render(scene, camera);
 });
