@@ -317,6 +317,20 @@ function D.HintSelection(obj)
 	if G.aux.GetValueType(obj)=="Card" then obj=G.Group.FromCards(obj) end
 	return G.Duel.HintSelection(obj)
 end
+-- EDOPro's Duel.AnnounceCard also takes the filter as one table; ours only reads separate numbers, so it saw
+-- the table as "0" and let nobody name any card: the player could not answer, and the computer gave up.
+-- OPCODE_ALLOW_ALIASES and OPCODE_ALLOW_TOKENS do not exist in our engine (it never lists alternative
+-- artworks or Tokens) and count as a wrong number there, so they are left out.
+local ALLOW={[0x4000001400000000]=true,[0x4000001500000000]=true}
+function D.AnnounceCard(p,...)
+	local opcodes={}
+	for _,arg in G.ipairs({...}) do
+		for _,op in G.ipairs(G.type(arg)=="table" and arg or {arg}) do
+			if not ALLOW[op] then opcodes[#opcodes+1]=op end
+		end
+	end
+	return G.Duel.AnnounceCard(p,G.table.unpack(opcodes))
+end
 -- EDOPro's c:CanAttack(): the monster could declare an attack now, by the same checks our engine
 -- uses when it lists the monsters that can attack in the Battle Phase. Used by the anime Egyptian Gods.
 -- Plus/Minus monsters (proc_unofficial.lua) ask it in the condition of their "must attack this monster"

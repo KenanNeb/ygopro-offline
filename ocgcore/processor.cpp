@@ -4933,7 +4933,9 @@ int32_t field::adjust_step(uint16_t step) {
 				auto res = pcard->refresh_control_status();
 				uint8_t ref = std::get<uint8_t>(res);
 				effect* peffect = std::get<effect*>(res);
-				if(cur != ref && pcard->is_capable_change_control()) {
+				// a monster that is still being Summoned (the players may yet negate it) is not moved by get_control:
+				// asking for it here again and again would never end. It is adjusted once it is on the field.
+				if(cur != ref && !pcard->is_status(STATUS_SUMMONING) && pcard->is_capable_change_control()) {
 					core.control_adjust_set[p].insert(pcard);
 					if(peffect && (!(peffect->type & EFFECT_TYPE_SINGLE) || peffect->condition))
 						reason_cards.insert(peffect->get_handler());
@@ -4973,7 +4975,7 @@ int32_t field::adjust_step(uint16_t step) {
 								if(!peffect->condition)
 									peffect->handler->remove_effect(peffect);
 							}
-							if(p != pcard->owner && pcard->is_capable_change_control())
+							if(p != pcard->owner && !pcard->is_status(STATUS_SUMMONING) && pcard->is_capable_change_control())
 								core.control_adjust_set[p].insert(pcard);
 						}
 					}
