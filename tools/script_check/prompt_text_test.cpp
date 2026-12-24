@@ -13,6 +13,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <map>
 #include <set>
 #include <string>
 #include <vector>
@@ -134,24 +135,33 @@ static void check(bool ok, const char* what, const std::string& got, const std::
 }
 
 static int sweep(const char* name, const std::vector<uint32_t>& codes, bool rush) {
+	static constexpr size_t BATCH = 200; // cards per duel: starting a duel (it reads the libraries) is the slow part
 	int effects[3] = {}, cards[3] = {}, shown = 0;
-	for(uint32_t code : codes) {
-		intptr_t pduel = create_duel(code);
+	for(size_t from = 0; from < codes.size(); from += BATCH) {
+		intptr_t pduel = create_duel((uint32_t)from + 1);
 		set_player_info(pduel, 0, 8000, 5, 1);
 		set_player_info(pduel, 1, 8000, 5, 1);
 		if(rush) preset_duel_options(pduel, DUEL_RUSH);
-		new_card(pduel, code, 0, 0, LOCATION_HAND, 0, POS_FACEDOWN_DEFENSE);
-		std::set<uint32_t> descs;
-		for(effect* e : ((duel*)pduel)->effects)
-			if(e->description && e->handler && e->handler->data.code == code) descs.insert(e->description);
-		bool seen[3] = {};
-		for(uint32_t d : descs) {
-			Found f = look_up(d);
-			++effects[f];
-			seen[f] = true;
-			if(f == NOTHING && shown++ < 20) std::printf("  %u %s: text %u is nowhere\n", code, g_texts[code].name.c_str(), d);
+		std::set<uint32_t> batch;
+		for(size_t i = from; i < codes.size() && i < from + BATCH; ++i) {
+			new_card(pduel, codes[i], 0, 0, LOCATION_DECK, 0, POS_FACEDOWN_DEFENSE);
+			batch.insert(codes[i]);
 		}
-		for(int i = 0; i < 3; ++i) cards[i] += seen[i];
+		std::map<uint32_t, std::set<uint32_t>> descs; // card -> the numbers of its effects' texts
+		for(effect* e : ((duel*)pduel)->effects)
+			if(e->description && e->handler && batch.count(e->handler->data.code))
+				descs[e->handler->data.code].insert(e->description);
+		for(auto& entry : descs) {
+			bool seen[3] = {};
+			for(uint32_t d : entry.second) {
+				Found f = look_up(d);
+				++effects[f];
+				seen[f] = true;
+				if(f == NOTHING && shown++ < 20)
+					std::printf("  %u %s: text %u is nowhere\n", entry.first, g_texts[entry.first].name.c_str(), d);
+			}
+			for(int i = 0; i < 3; ++i) cards[i] += seen[i];
+		}
 		end_duel(pduel);
 	}
 	std::printf("%s: %zu cards. Effect texts with words: %d (%d cards), card name only: %d (%d cards), \"\?\?\?\": %d (%d cards)\n",
