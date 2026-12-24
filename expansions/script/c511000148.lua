@@ -29,6 +29,10 @@ function s.cost(e,tp,eg,ep,ev,re,r,rp,chk)
 	local rg=Duel.SelectReleaseGroupCost(tp,s.costfilter,1,1,false,nil,nil,ft,tp)
 	Duel.Release(rg,REASON_COST)
 end
+-- only the five named monsters: trying every 5 cards of the hand, Deck and GY froze the duel for minutes
+function s.spfilter(c,e,tp)
+	return c:IsCode(table.unpack(s.listed_names)) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+end
 function s.spcheck(sg,e,tp)
 	return #sg==5 and sg:IsExists(Card.IsCode,1,nil,CARD_KURIBOH) and sg:IsExists(Card.IsCode,1,nil,44632120) 
 		and sg:IsExists(Card.IsCode,1,nil,71036835) and sg:IsExists(Card.IsCode,1,nil,34419588)
@@ -36,7 +40,7 @@ function s.spcheck(sg,e,tp)
 end
 function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then
-		local g=Duel.GetMatchingGroup(Card.IsCanBeSpecialSummoned,tp,LOCATION_HDG,0,nil,e,0,tp,false,false)
+		local g=Duel.GetMatchingGroup(s.spfilter,tp,LOCATION_HDG,0,nil,e,tp)
 		if e:GetLabel()==0 and Duel.GetLocationCount(tp,LOCATION_MZONE)<5 then return false end
 		e:SetLabel(0)
 		return not Duel.IsPlayerAffectedByEffect(tp,CARD_BLUEEYES_SPIRIT) and aux.SelectUnselectGroup(g,e,tp,5,5,s.spcheck,0)
@@ -46,7 +50,7 @@ end
 function s.activate(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	if Duel.GetLocationCount(tp,LOCATION_MZONE)<5 or Duel.IsPlayerAffectedByEffect(tp,CARD_BLUEEYES_SPIRIT) then return end
-	local g=Duel.GetMatchingGroup(aux.NecroValleyFilter(Card.IsCanBeSpecialSummoned),tp,LOCATION_HDG,0,nil,e,0,tp,false,false)
+	local g=Duel.GetMatchingGroup(aux.NecroValleyFilter(s.spfilter),tp,LOCATION_HDG,0,nil,e,tp)
 	local sg=aux.SelectUnselectGroup(g,e,tp,5,5,s.spcheck,1,tp,HINTMSG_SPSUMMON)
 	if #sg==5 then
 		for tc in sg:Iter() do

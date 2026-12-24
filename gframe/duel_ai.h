@@ -79,6 +79,7 @@ private:
 	std::set<const card*> declined_attackers;
 	std::set<int> refused_idle; // idle answers refused by the engine for the current question
 	int last_idle_answer{ -1 };
+	bool forced_attack{ false };    // the last attack was the only way on: it may not be taken back
 	int command_step{ 0 };          // buttons of Enemy Controller's command already entered
 	bool command_tribute{ false };  // which of its two commands
 
