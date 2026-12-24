@@ -3,6 +3,7 @@
 // They are the desktop client's features (gframe/story_mode.cpp, deck editor, avatar editor) on
 // the same files and rules; the duel itself starts in main.js through onDuel.
 import { CATEGORIES, clampAvatar, randomAvatar, drawAvatar, parseAvatar } from './avatar.js';
+import { ARENAS, KEY_ARENA, RANDOM_ARENA, arenaPreview, readArena } from './arenas.js';
 import { TYPE, isExtraCard } from './cards.js';
 import { DeckStore, deckProblems, addCard, sortDeck } from './decks.js';
 import { frameColour, levelOf } from './cardtypes.js';
@@ -57,7 +58,7 @@ export function readStand(storage, story) {
 
 // env: { root, M (menutext.js), sys(id) (strings.conf text), lang, library (cards.js),
 //   storage, story (story.js openStory), parts (avatar parts.conf), avatarBase, onDuel(setup),
-//   onLook() after the character is saved }
+//   onLook() after the character is saved, onArena() after an arena is picked (none: no arenas) }
 export function createMenu(env) {
   const { root, M, sys, library, storage, story } = env;
   const store = new DeckStore(storage);
@@ -149,6 +150,7 @@ export function createMenu(env) {
       story ? button(sys(S.MENU), () => go('story'), 'big', 'story') : null,
       button(M.deckEditor, () => openEditor(), 'big', 'editor'),
       button(M.character, () => go('avatar'), 'big', 'character'),
+      env.onArena ? button(M.arena.title, () => go('arena'), 'big', 'arena') : null,
     );
   }
 
@@ -269,6 +271,30 @@ export function createMenu(env) {
     return page(M.leaveTitle,
       el('p', { text: M.leaveText }),
       el('div', { class: 'row' }, button(M.stay, onStay), button(M.leave, onLeave, 'big')),
+    );
+  }
+
+  // ---------- the arena ----------
+  function arenaScreen() {
+    const list = el('div', { class: 'arenas' });
+    const fill = () => {
+      const chosen = readArena(storage);
+      list.replaceChildren(...[RANDOM_ARENA, ...ARENAS.map(a => a.id)].map(id => {
+        const b = button(M.arena.names[id], () => {
+          storage.setItem(KEY_ARENA, id);
+          fill();
+          env.onArena?.();
+        }, id === chosen ? 'on' : '', `arena-${id}`);
+        b.setAttribute('aria-pressed', String(id === chosen));
+        if (id !== RANDOM_ARENA) b.prepend(el('img', { src: arenaPreview(id), alt: '' }));
+        return b;
+      }));
+    };
+    fill();
+    return page(M.arena.title,
+      el('div', { class: 'note', text: M.arena.note }),
+      list,
+      el('div', { class: 'row' }, button(M.back, () => go('main'), 'big', 'back')),
     );
   }
 
@@ -583,6 +609,7 @@ export function createMenu(env) {
       case 'story': node = storyScreen(); break;
       case 'chapter': node = chapterScreen(a); break;
       case 'avatar': node = avatarScreen(); break;
+      case 'arena': node = arenaScreen(); break;
       case 'editor': node = editor ? editorScreen() : (openEditor(), null); break;
       default: node = mainScreen();
     }

@@ -56,7 +56,9 @@ public class GamePageTest {
             scenario.onActivity(activity::set);
             GameActivity a = activity.get();
             assertTrue("the menu opens; page errors: " + a.errors, waitFor(scenario, "document.body.dataset.menu === 'ready'", 300));
-            assertEquals("four ways to play", "4", js(scenario, "document.querySelectorAll('#menu .menu-main button').length"));
+            // Vs, story, deck editor and character; the VR app also has the arenas.
+            boolean vr = BuildConfig.APP.equals("vr");
+            assertEquals("the menu's buttons", vr ? "5" : "4", js(scenario, "document.querySelectorAll('#menu .menu-main button').length"));
 
             // Story mode: six chapters, the first one open.
             press(scenario, "story");
@@ -73,6 +75,14 @@ public class GamePageTest {
             press(scenario, "character");
             assertEquals("true", js(scenario, "document.querySelector('#menu .avatar-preview') !== null"));
             press(scenario, "back");
+            if (vr) {
+                // The arenas: every picture is in the app, and the one picked is kept.
+                press(scenario, "arena");
+                assertTrue("the arenas' pictures", waitFor(scenario, "(i => i.length === 5 && i.every(x => x.complete && x.naturalWidth > 0))([...document.querySelectorAll('#menu .arenas img')])", 30));
+                press(scenario, "arena-volcano");
+                assertEquals("true", js(scenario, "localStorage.getItem('ygo-arena') === 'volcano'"));
+                press(scenario, "back");
+            }
             // A duel against the computer.
             press(scenario, "vs");
             press(scenario, "start");
@@ -89,7 +99,7 @@ public class GamePageTest {
                 assertEquals("no camera button", "true", js(scenario, "document.getElementById('enter-ar').hidden"));
             }
 
-            if (BuildConfig.APP.equals("vr")) {
+            if (vr) {
                 js(scenario, "document.getElementById('enter-vr').click()");
                 Thread.sleep(1500);
                 assertEquals("the screen is split for the headset", "true", js(scenario, "document.body.classList.contains('phone-vr')"));

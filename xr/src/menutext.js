@@ -31,6 +31,10 @@ const MENU = {
       problemNote: 'Kompüterə qarşı duel bu destə ilə də başlayır, amma onlayn server onu qəbul etməyə bilər.',
     },
     avatar: { stand: 'Postament', locked: 'bağlı', saved: 'Personaj yadda saxlandı' },
+    arena: {
+      title: 'Arena', note: 'VR-da duelin keçəcəyi yeri seç. Təsadüfi seçimdə hər duel başqa arenada keçir.',
+      names: { random: 'Təsadüfi', colosseum: 'Kolizey', volcano: 'Vulkan', ice: 'Buz məbədi', islands: 'Səma adaları', neon: 'Neon şəhər' },
+    },
   },
   en: {
     title: 'YGOPro',
@@ -62,6 +66,10 @@ const MENU = {
       problemNote: 'A duel against the computer starts with this deck anyway, but an online server may refuse it.',
     },
     avatar: { stand: 'Stand', locked: 'locked', saved: 'Character saved' },
+    arena: {
+      title: 'Arena', note: 'Pick the place for your duels in VR. With random, every duel is in another arena.',
+      names: { random: 'Random', colosseum: 'Colosseum', volcano: 'Volcano', ice: 'Ice temple', islands: 'Sky islands', neon: 'Neon city' },
+    },
   },
   ru: {
     title: 'YGOPro',
@@ -93,6 +101,10 @@ const MENU = {
       problemNote: 'Дуэль с компьютером начнётся и с этой колодой, но онлайн-сервер может её не принять.',
     },
     avatar: { stand: 'Подставка', locked: 'закрыто', saved: 'Персонаж сохранён' },
+    arena: {
+      title: 'Арена', note: 'Выберите место для дуэлей в VR. При случайном выборе каждая дуэль проходит на другой арене.',
+      names: { random: 'Случайная', colosseum: 'Колизей', volcano: 'Вулкан', ice: 'Ледяной храм', islands: 'Небесные острова', neon: 'Неоновый город' },
+    },
   },
   tr: {
     title: 'YGOPro',
@@ -124,6 +136,10 @@ const MENU = {
       problemNote: 'Bilgisayara karşı düello bu desteyle de başlar, ama çevrim içi sunucu onu kabul etmeyebilir.',
     },
     avatar: { stand: 'Kaide', locked: 'kilitli', saved: 'Karakter kaydedildi' },
+    arena: {
+      title: 'Arena', note: 'VR\'da düelloların geçeceği yeri seç. Rastgele seçimde her düello başka bir arenada geçer.',
+      names: { random: 'Rastgele', colosseum: 'Kolezyum', volcano: 'Yanardağ', ice: 'Buz tapınağı', islands: 'Gökyüzü adaları', neon: 'Neon şehir' },
+    },
   },
 };
 
