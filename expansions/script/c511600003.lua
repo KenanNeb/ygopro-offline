@@ -70,7 +70,7 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.GetMatchingGroup(s.filter,tp,LOCATION_MZONE|LOCATION_GRAVE,LOCATION_MZONE|LOCATION_GRAVE,nil)
 	if Duel.Remove(g,POS_FACEUP,REASON_EFFECT)>0 then
 		local og=Duel.GetOperatedGroup():Filter(s.spfilter,nil,e,tp)
-		if #og>0 and Duel.SelectYesNo(tp,aux.Stringid(511500003,0)) then
+		if #og>0 and Duel.SelectYesNo(tp,aux.Stringid(id,0)) then
 			Duel.BreakEffect()
 			local sg=og:GetMaxGroup(Card.GetLevel)
 			if #sg>1 then

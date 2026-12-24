@@ -31,7 +31,7 @@ function s.initial_effect(c)
 	c:RegisterEffect(e3)
 	--Half stats
 	local e5=Effect.CreateEffect(c)
-	e5:SetDescription(aux.Stringid(95100034,4))
+	e5:SetDescription(aux.Stringid(id,4))
 	e5:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_QUICK_O)
 	e5:SetCode(EVENT_CHAINING)
 	e5:SetRange(LOCATION_MZONE)

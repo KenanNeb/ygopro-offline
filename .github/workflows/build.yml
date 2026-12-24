@@ -361,6 +361,11 @@ jobs:
         g++ -O2 -std=c++17 -o tools/script_check/script_check tools/script_check/script_check.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
         tools/script_check/script_check --data cards.cdb expansions/anime.cdb expansions/script script
 
+    - name: The words on the anime and Rush cards' buttons
+      run: |
+        g++ -O2 -std=c++17 -o tools/script_check/prompt_text_test tools/script_check/prompt_text_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
+        tools/script_check/prompt_text_test
+
     - name: Anime cards whose scripts did not load, in duels
       run: |
         g++ -O2 -std=c++14 -o tools/tests/anime_fixed_cards_test tools/tests/anime_fixed_cards_test.cpp gframe/duel_ai.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3

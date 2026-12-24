@@ -4,7 +4,7 @@ local s,id=GetID()
 function s.initial_effect(c)
 	--When a monster you control inflicts damage to your opponent by a direct attack: You can target 1 Spell/Trap on the field; destroy it.
 	local e1=Effect.CreateEffect(c)
-	e1:SetDescription(aux.Stringid(95100039,0))
+	e1:SetDescription(aux.Stringid(id,0))
 	e1:SetCategory(CATEGORY_DESTROY)
 	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_O)
 	e1:SetProperty(EFFECT_FLAG_CARD_TARGET)

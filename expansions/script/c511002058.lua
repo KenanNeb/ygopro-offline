@@ -14,7 +14,7 @@ function s.initial_effect(c)
 	c:RegisterEffect(e1)
 	--You can detach 1 Xyz Material from this card; you can make this card lose DEF in multiples of 100, and if you do, this card gains ATK equal to the same amount
 	local e2=Effect.CreateEffect(c)
-	e2:SetDescription(aux.Stringid(95100120,0))
+	e2:SetDescription(aux.Stringid(id,0))
 	e2:SetCategory(CATEGORY_ATKCHANGE+CATEGORY_DEFCHANGE)
 	e2:SetType(EFFECT_TYPE_IGNITION)
 	e2:SetRange(LOCATION_MZONE)

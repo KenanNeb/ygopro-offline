@@ -71,7 +71,7 @@ function s.recop(e,tp,eg,ep,ev,re,r,rp)
 end
 function s.mtop(e,tp,eg,ep,ev,re,r,rp)
 	if Duel.GetTurnPlayer()~=tp then return end
-	if Duel.GetLP(tp)>=2000 and Duel.SelectYesNo(tp,aux.Stringid(21454943,7)) then
+	if Duel.GetLP(tp)>=2000 and Duel.SelectYesNo(tp,aux.Stringid(id,0)) then
 		Duel.PayLPCost(tp,2000)
 	else
 		Duel.Destroy(e:GetHandler(),REASON_RULE)

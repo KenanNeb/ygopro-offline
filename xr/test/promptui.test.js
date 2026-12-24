@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { LOCATION, POS } from '../src/core.js';
 import { PromptView, describeText } from '../src/promptui.js';
 import { strings } from '../src/i18n.js';
+import { promptCode } from '../src/cards.js';
 
 const T = strings('az');
 const names = { 1001: 'Qara Sehrbaz', 1002: 'Ağ Əjdaha' };
@@ -22,6 +23,22 @@ test('descriptions read system lines and card effect texts', () => {
   assert.equal(describeText(1001 * 16 + 1, opts), 'B');
   assert.equal(describeText(1002 * 16 + 3, opts), 'Ağ Əjdaha (4)');
   assert.equal(describeText(7, opts), '#7');
+});
+
+test('the texts of a card with a long code are found', () => {
+  // Enemy Controller (Anime), 511000604: 511000604 * 16 does not fit in 32 bits
+  const info = new Map([[46986414, {}], [511000604, { name: 'Enemy Controller (Anime)', strs: ['↑', '←'] }]]);
+  const opts = {
+    system: () => undefined, fallback: id => `#${id}`, cardCode: c => promptCode(info, c),
+    cardName: c => info.get(c)?.name ?? '?', cardStrs: c => info.get(c)?.strs,
+  };
+  const desc = i => (511000604 * 16 + i) % 0x100000000;
+  assert.equal(describeText(desc(0), opts), '↑');
+  assert.equal(describeText(desc(1), opts), '←');
+  assert.equal(describeText(desc(2), opts), 'Enemy Controller (Anime) (3)');
+  assert.equal(promptCode(info, 46986414), 46986414);
+  info.set(650000001, { name: 'later' });
+  assert.equal(promptCode(info, 650000001 % 0x10000000), 650000001, 'cards added later are found too');
 });
 
 test('a one-card target choice answers with the first tap', () => {

@@ -12,6 +12,8 @@ function EDO_BOOT()
 	for k,v in G.pairs(env) do
 		if G.type(v)=="number" and G.rawget(G,k)~=nil then env[k]=nil end
 	end
+	-- EDOPro's 575 is "Select the card(s) to negate"; ours is another line, "negate" is HINTMSG_DISABLE
+	env.HINTMSG_NEGATE=G.HINTMSG_DISABLE
 	env.Duel.LoadScript("utility.lua")
 	env.Duel.LoadScript("deprecated_functions.lua")
 	EDO_PATCH_LOAD(env)

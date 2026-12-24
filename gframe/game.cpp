@@ -2042,9 +2042,9 @@ void Game::ShowCardInfo(int code, bool resize) {
 		if (cd.rule_code && _datas.count(cd.rule_code)) {
 			target = _datas.find(cd.rule_code);
 		}
-		if (target->second.setcode[0]) {
+		const auto& setname = dataManager.FormatSetName(target->second.setcode);
+		if (!setname.empty()) {
 			offset = 23;// *yScale;
-			const auto& setname = dataManager.FormatSetName(target->second.setcode);
 			myswprintf(formatBuffer, L"%ls%ls", dataManager.GetSysString(1329), setname.c_str());
 			stSetName->setText(formatBuffer);
 		}

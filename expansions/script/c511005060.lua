@@ -71,7 +71,7 @@ function s.op(e,tp,eg,ep,ev,re,r,rp)
 	if Duel.GetLocationCount(tp,LOCATION_SZONE)>0 then
 		og:Merge(Duel.GetMatchingGroup(s.hnd_fil,tp,LOCATION_HAND,0,e:GetHandler(),e,tp,eg,ep,ev,re,r,rp))
 	end
-	Duel.Hint(HINT_SELECTMSG,tp,aux.Stringid(511005057,1))
+	Duel.Hint(HINT_SELECTMSG,tp,aux.Stringid(id,0))
 	local tc=og:Select(tp,1,1,nil):GetFirst()
 	if not tc then return end
 	local te=tc:GetActivateEffect()

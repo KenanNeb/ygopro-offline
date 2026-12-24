@@ -13,6 +13,10 @@
   `tools/script_check/script_check --data cards.cdb expansions/anime.cdb expansions/script script`
 - 18 "(Pre-Errata)" cards have an ID within 20 of the card they are a version of, so the game treats them
   as alternative artworks: they play with the current card's script, not with their own.
+- The words on the cards' buttons and questions are lines `str1`..`str16` of the `texts` table. EDOPro counts
+  them another way than our engine, so `build_bundle.py` changes `aux.Stringid` in the libraries, and
+  `tools/edopro_compat/prompt_texts.py` repairs the ones Project Ignis left empty or pointing at old card
+  codes (`prompt_texts.json`). An effect that still has no words shows the card's name and a number.
 
 Rebuild:
 ```
