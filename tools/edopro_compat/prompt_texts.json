@@ -26,7 +26,7 @@
     "511001103": {"0": "Select 1 Set card; it cannot be activated this turn"},
     "511001952": {"0": "Do not destroy this card, and destroy all monsters your opponent controls instead?"},
     "511002274": {"1": "Banish 5 Yokai monsters in your Graveyard to Special Summon 1 \"Red Ogre\"?"},
-    "511002293": {"0": "Tribute Summon by Tributing 3 monsters"},
+    "511002293": {"0": "Tribute Summon by Tributing 3 monsters", "1": "Equip 1 monster your opponent controls to this card"},
     "511002354": {"0": "Lose DEF"},
     "511002452": {"0": "Select 1 \"Reaper Scythe - Dreadscythe\" to equip"},
     "511002467": {"0": "Tribute Summon by Tributing 1 \"Ninja\" monster"},
@@ -50,6 +50,7 @@
   "references": {
     "200000000": {"110000000,6": "id,0"},
     "511001029": {"21454943,7": "id,0"},
+    "511002293": {"95100269,0": "id,1"},
     "511002452": {"18175965,3": "id,0"},
     "511005060": {"511005057,1": "id,0"},
     "511005598": {"61965407,1": "id,0"},
