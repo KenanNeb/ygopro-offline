@@ -485,12 +485,12 @@ std::wstring DataManager::FormatSetName(const uint16_t setcode[]) const {
 		if (!setcode[i])
 			break;
 		const wchar_t* setname = GetSetName(setcode[i]);
+		if (setname == unknown_string) // a series only the scripts know, with no name of its own
+			continue;
 		if (!buffer.empty())
 			buffer.push_back(L'|');
 		buffer.append(setname);
 	}
-	if (buffer.empty())
-		buffer = unknown_string;
 	return buffer;
 }
 std::wstring DataManager::FormatLinkMarker(unsigned int link_marker) const {
