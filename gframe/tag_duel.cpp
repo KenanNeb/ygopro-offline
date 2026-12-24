@@ -416,7 +416,6 @@ void TagDuel::TPResult(DuelPlayer* dp, unsigned char tp) {
 	cur_player[0] = players[0];
 	cur_player[1] = players[3];
 	dp->state = CTOS_RESPONSE;
-	thread_local std::random_device rd;
 	ExtendedReplayHeader rh;
 	rh.base.id = REPLAY_ID_YRP2;
 	rh.base.version = PRO_VERSION;
@@ -424,7 +423,7 @@ void TagDuel::TPResult(DuelPlayer* dp, unsigned char tp) {
 	rh.base.start_time = (uint32_t)std::time(nullptr);
 	rh.base.props[7] = host_info.no_shuffle_deck ? static_cast<uint8_t>(ShuffleVersion::None) : static_cast<uint8_t>(ShuffleVersion::MTRandomWithSalt);
 	for (auto& x : rh.seed_sequence)
-		x = rd();
+		x = NetServer::RandomSeed();
 	uint32_t shuffle_seed[SEED_COUNT + 1]{};
 	std::memcpy(shuffle_seed, rh.seed_sequence, sizeof rh.seed_sequence);
 	shuffle_seed[SEED_COUNT] = 1;

@@ -8,6 +8,7 @@
 #include "websocket.h"
 #include <thread>
 #include <atomic>
+#include <random>
 #include <set>
 #include <unordered_map>
 #include <unordered_set>
@@ -57,6 +58,12 @@ namespace{
 	} ai_config;
 	AIPlayer* ai_player{};
 
+	// see SetDuelSeed
+	struct DuelSeed {
+		bool fixed{ false };
+		std::mt19937 rng;
+	} duel_seed;
+
 	// seats the computer opponent once the room has its first human player
 	void AddAIPlayer() {
 		if(!ai_config.enabled || ai_player || !duel_mode || duel_mode->host_info.mode == MODE_TAG)
@@ -102,6 +109,16 @@ void NetServer::SetAIOpponent(int level, const std::vector<uint32_t>& deck, uint
 }
 void NetServer::ClearAIOpponent() {
 	ai_config = AIConfig();
+}
+void NetServer::SetDuelSeed(uint32_t seed) {
+	duel_seed.fixed = true;
+	duel_seed.rng.seed(seed);
+}
+uint32_t NetServer::RandomSeed() {
+	if(duel_seed.fixed)
+		return (uint32_t)duel_seed.rng();
+	thread_local std::random_device rd;
+	return rd();
 }
 int NetServer::WriteBufferEvent(bufferevent* bufev, const void* data, size_t size) {
 	auto it = ws_conns.find(bufev);

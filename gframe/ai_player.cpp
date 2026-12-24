@@ -2,7 +2,6 @@
 #include "netserver.h"
 #include "../ocgcore/common.h"
 #include <cstring>
-#include <random>
 #include <event2/event.h>
 
 namespace ygo {
@@ -16,15 +15,10 @@ void AITimer(EventSocket, short, void* arg) {
 	static_cast<AIPlayer*>(arg)->Tick();
 }
 
-uint32_t NewSeed() {
-	std::random_device rd;
-	return rd();
-}
-
 }
 
 AIPlayer::AIPlayer(event_base* base, int level, const std::vector<uint32_t>& deck_codes, uint32_t main_count, const wchar_t* name)
-	: ai(level, NewSeed()), deck(deck_codes), mainc(main_count) {
+	: ai(level, NetServer::RandomSeed()), deck(deck_codes), mainc(main_count) {
 	if(mainc > deck.size())
 		mainc = (uint32_t)deck.size();
 	BufferIO::CopyCharArray(name, dp.name);

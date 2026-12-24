@@ -21,6 +21,7 @@ constexpr uint64_t CAT_REMOVE = 0x4;
 constexpr uint64_t CAT_TOHAND = 0x8;
 constexpr uint64_t CAT_TODECK = 0x10;
 constexpr uint64_t CAT_TOGRAVE = 0x20;
+constexpr uint64_t CAT_DECKDES = 0x40;
 constexpr uint64_t CAT_SPECIAL_SUMMON = 0x200;
 constexpr uint64_t CAT_TOKEN = 0x400;
 constexpr uint64_t CAT_POSITION = 0x1000;
@@ -360,13 +361,49 @@ int DuelAI::SelectScore(const Ctx& c, card* pcard, Intent intent) const {
 	}
 }
 
+// How many cards of our own Deck activating this effect takes away (drawn, sent or banished), at most.
+// The engine cannot tell before the effect resolves: a category says what happens to cards, not whose
+// they are or how many. "Sends cards to the GY" on the anime Final Attack Orders means both whole Decks,
+// but looked to the computer like removal of the opponent's cards. So cards that take a big part of the
+// Deck are listed here.
+int DuelAI::OwnDeckLoss(const Ctx& c, card* handler, effect* peffect) const {
+	const auto& deck = c.f->player[c.me].list_main;
+	const int size = (int)deck.size();
+	if(peffect->type & EFFECT_TYPE_ACTIVATE) {
+		switch(handler->data.alias ? handler->data.alias : handler->data.code) {
+		case 513000111: // Final Attack Orders (Anime): both Decks down to 3 cards
+			return std::max(0, size - 3);
+		case 511000381: // Wonder Cloud: banishes the Deck
+		case 511000784: // Card of Desperation: sends the Deck to the GY
+			return size;
+		case 513000118: // Underworld Circle (Anime): banishes every monster in both Decks
+			return (int)std::count_if(deck.begin(), deck.end(), [](card* pcard) { return (pcard->data.type & TYPE_MONSTER) != 0; });
+		case 11110587: // That Grass Looks Greener: down to the size of the opponent's Deck
+			return std::max(0, size - (int)c.f->player[c.op].list_main.size());
+		case 35261759: // Pot of Desires: banishes 10, draws 2
+		case 511001142: // Roll of Fate: draws and banishes up to 6 each
+			return 12;
+		case 110000114: // Full Armor Gravitation: the top 10
+			return 10;
+		default:
+			break;
+		}
+	}
+	// usually 1 to 3 cards
+	return (peffect->category & (CAT_DRAW | CAT_DECKDES)) ? 3 : 0;
+}
+// A player who cannot draw loses the duel, so no effect is worth more than half of what is left of our Deck.
+bool DuelAI::ThrowsDeckAway(const Ctx& c, card* handler, effect* peffect) const {
+	return OwnDeckLoss(c, handler, peffect) * 2 > (int)c.f->player[c.me].list_main.size();
+}
+
 int DuelAI::EffectScoreIdle(const Ctx& c, card* handler, effect* peffect) const {
 	uint64_t cat = peffect->category;
 	uint32_t type = handler->data.type;
 	bool set_card = (handler->current.location & LOCATION_SZONE) && handler->is_position(POS_FACEDOWN);
 	bool reactive = (type & TYPE_TRAP) || (set_card && (type & TYPE_QUICKPLAY));
 	int u = Used(KIND_ACT, peffect);
-	if(u >= 2)
+	if(u >= 2 || ThrowsDeckAway(c, handler, peffect))
 		return 0;
 	if(level == AI_LEVEL_EASY)
 		return 10;
@@ -690,7 +727,9 @@ std::vector<uint8_t> DuelAI::Chain(const Ctx& c, const uint8_t*, int retry) {
 	for(int i = 0; i < (int)sel.size(); ++i) {
 		effect* pe = sel[i].triggering_effect;
 		int score;
-		if(level == AI_LEVEL_EASY) {
+		if(ThrowsDeckAway(c, pe->get_handler(), pe))
+			score = 0;
+		else if(level == AI_LEVEL_EASY) {
 			bool trigger = (pe->type & (EFFECT_TYPE_TRIGGER_O | EFFECT_TYPE_TRIGGER_F)) != 0;
 			score = (Used(KIND_CHAIN, pe) < 2 && Chance(trigger ? 60 : 20)) ? 50 : 0;
 		} else
