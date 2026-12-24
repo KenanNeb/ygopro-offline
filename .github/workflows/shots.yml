@@ -1,0 +1,65 @@
+name: Scratch screenshots
+on:
+  push:
+    branches: [ "claude/prompt-text-shots" ]
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/checkout@v6
+      with: { ref: main, path: before }
+    - name: Packages
+      run: |
+        sudo apt-get update -q
+        sudo apt-get install -y -q libevent-dev liblzma-dev libsqlite3-dev libfreetype-dev libjpeg-dev libpng-dev libgl-dev libx11-dev libxxf86vm-dev libgl1-mesa-dri xvfb xdotool imagemagick
+    - uses: actions/cache@v5
+      id: bin
+      with:
+        path: |
+          bin/release
+          before/bin/release
+        key: shots-${{ hashFiles('gframe/**', 'ocgcore/**') }}
+    - uses: actions/checkout@v6
+      if: steps.bin.outputs.cache-hit != 'true'
+      with: { repository: mercury233/irrlicht, path: irr }
+    - name: Download lua
+      if: steps.bin.outputs.cache-hit != 'true'
+      id: lua
+      uses: mercury233/action-cache-download-file@42a33307a0e00b163efaf26f29149a62d7bbd37d
+      with:
+        url: https://www.lua.org/ftp/lua-5.4.8.tar.gz
+        sha256: 4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae
+    - name: Download premake
+      if: steps.bin.outputs.cache-hit != 'true'
+      id: premake
+      uses: mercury233/action-cache-download-file@42a33307a0e00b163efaf26f29149a62d7bbd37d
+      with:
+        url: https://github.com/premake/premake-core/releases/download/v5.0.0/premake-5.0.0-linux.tar.gz
+        filename: premake5.tar.gz
+    - name: Build both versions
+      if: steps.bin.outputs.cache-hit != 'true'
+      run: |
+        for d in . before; do
+          tar xf ${{ steps.lua.outputs.filepath }} -C $d && mv $d/lua-5.4.8 $d/lua
+          cp -r irr $d/irrlicht
+          tar xf ${{ steps.premake.outputs.filepath }} -C $d
+          (cd $d; chmod +x premake5; cp -pr premake/* .; ./premake5 gmake --no-audio; make -C build config=release -j4 > make.log 2>&1 || { grep -E "error|undefined" -A3 make.log | head -40; exit 1; }; find bin -maxdepth 3)
+        done
+    - name: Prompt text test, before and after
+      if: steps.bin.outputs.cache-hit != 'true'
+      run: |
+        g++ -O2 -std=c++17 -o ptt tools/script_check/prompt_text_test.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
+        echo AFTER; ./ptt | tail -30
+        echo BEFORE; (cd before; ../ptt | tail -45) || true
+    - name: Screenshots
+      run: |
+        export LIBGL_ALWAYS_SOFTWARE=1
+        for t in "before before az" ". after az"; do set -- $t
+          xvfb-run -a -s "-screen 0 1100x720x24" bash shots/run.sh "$GITHUB_WORKSPACE/$1" $2 $3
+        done
+        ls -l out
+        for f in out/*.jpg; do echo "@@BEGIN $(basename $f)"; base64 -w 4000 $f; echo "@@END"; done
