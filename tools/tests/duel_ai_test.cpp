@@ -14,6 +14,8 @@
 //     and anime cards that ask for a name offer cards to name
 //   - a Synchro Summon of an anime Synchro Monster uses the player's own monsters (the opponent's only with a card
 //     that allows it), every fitting set can be picked, and the search ends at once on a full field
+//   - a Fusion Summon with many materials offers the cards that still fit and only those, and the search ends at
+//     once however many are picked (it used to try every order of them)
 // Build and run from the repository root (after building ocgcore):
 //   g++ -O2 -std=c++14 -o tools/tests/duel_ai_test tools/tests/duel_ai_test.cpp gframe/duel_ai.cpp \
 //       bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3 && tools/tests/duel_ai_test
@@ -292,6 +294,100 @@ static SynchroTry try_synchro(uint32_t synchro, const std::vector<uint32_t>& min
 	return res;
 }
 
+
+// Player 0 has these monsters face-up, the hand and Polymerization, and one Fusion Monster in the Extra Deck. Player 0
+// Fusion Summons it, picking the materials in `pick` in this order.
+struct FusionTry {
+	bool can = false;             // Polymerization can be activated
+	std::vector<uint32_t> offered; // the cards offered after the last pick
+	bool summoned = false;
+	size_t used = 0;              // cards that left the field and the hand as materials
+	double seconds = 0;           // the longest the engine took between two questions
+};
+static FusionTry try_fusion(uint32_t fusion, const std::vector<uint32_t>& mine, const std::vector<uint32_t>& hand, const std::vector<uint32_t>& pick) {
+	const uint32_t POLYMERIZATION = 24094653, SUMMONED_SKULL = 70781052;
+	FusionTry res;
+	intptr_t pduel = create_duel(1);
+	field* f = ((duel*)pduel)->game_field;
+	for(int p = 0; p < 2; ++p) {
+		set_player_info(pduel, p, 8000, 0, 0);
+		for(int i = 0; i < 10; ++i)
+			new_card(pduel, SUMMONED_SKULL, p, p, LOCATION_DECK, 0, POS_FACEDOWN_DEFENSE);
+	}
+	for(size_t i = 0; i < mine.size(); ++i)
+		new_card(pduel, mine[i], 0, 0, LOCATION_MZONE, (uint8_t)i, POS_FACEUP_ATTACK);
+	for(auto code : hand)
+		new_card(pduel, code, 0, 0, LOCATION_HAND, 0, POS_FACEDOWN);
+	new_card(pduel, POLYMERIZATION, 0, 0, LOCATION_HAND, 0, POS_FACEDOWN);
+	new_card(pduel, fusion, 0, 0, LOCATION_EXTRA, 0, POS_FACEDOWN_DEFENSE);
+	start_duel(pduel, 5u << 16);
+	ygo::DuelAI other(ygo::AI_LEVEL_MEDIUM, 1); // answers everything else
+	static uint8_t msg[0x20000];
+	std::vector<uint8_t> question;
+	int retry = 0;
+	size_t picked = 0;
+	auto last = std::chrono::steady_clock::now();
+	for(int step = 0; step < 20000 && !res.summoned; ++step) {
+		uint32_t r = process(pduel);
+		int32_t len = get_message(pduel, msg);
+		for(auto* pcard : f->player[0].list_mzone)
+			if(pcard && pcard->data.code == fusion) {
+				res.summoned = true;
+				res.used = pcard->material_cards.size();
+			}
+		if(r & PROCESSOR_END)
+			break;
+		if(!(r & PROCESSOR_WAITING) || len <= 0)
+			continue;
+		auto now = std::chrono::steady_clock::now();
+		res.seconds = std::max(res.seconds, std::chrono::duration<double>(now - last).count());
+		if(msg[0] == MSG_RETRY)
+			++retry;
+		else if(ygo::DuelAI::IsSelectMessage(msg[0])) {
+			question.assign(msg, msg + len);
+			retry = 0;
+		} else
+			continue;
+		if(retry > 5)
+			break;
+		std::vector<uint8_t> answer;
+		if(question[0] == MSG_SELECT_IDLECMD) {
+			auto& chains = f->core.select_chains;
+			size_t i = 0;
+			while(i < chains.size() && chains[i].triggering_effect->get_handler()->data.code != POLYMERIZATION)
+				++i;
+			if(i == chains.size() || res.can)
+				break;
+			res.can = true;
+			answer = { 5, 0, (uint8_t)i, 0 };
+		} else if(question[0] == MSG_SELECT_UNSELECT_CARD) {
+			auto& cards = f->core.select_cards;
+			res.offered.clear();
+			for(auto* pcard : cards)
+				res.offered.push_back(pcard->data.code);
+			if(picked == pick.size()) {
+				if(!question[2]) // the materials picked so far are not enough
+					break;
+				answer = { 0xff, 0xff, 0xff, 0xff };
+			} else {
+				size_t i = std::find(res.offered.begin(), res.offered.end(), pick[picked]) - res.offered.begin();
+				if(i == cards.size())
+					break;
+				++picked;
+				answer = { 1, (uint8_t)i };
+			}
+		} else
+			answer = other.Respond(pduel, question.data(), question.size(), retry);
+		uint8_t buf[SIZE_RETURN_VALUE] = {};
+		std::memcpy(buf, answer.data(), std::min<size_t>(answer.size(), sizeof buf));
+		set_responseb(pduel, buf);
+		last = std::chrono::steady_clock::now();
+	}
+	std::sort(res.offered.begin(), res.offered.end());
+	end_duel(pduel);
+	return res;
+}
+
 static const char* g_hang = "";
 static void engine_hangs(int) {
 	if(write(1, g_hang, std::strlen(g_hang))) {}
@@ -521,6 +617,36 @@ int main(int argc, char** argv) {
 		auto full = try_synchro(POWER_TOOL_DRAGON, { TUNER, LV3, LV3, LV3, LV3 }, { LV3, LV3, LV3, LV3, LV3 }, all);
 		std::printf("Synchro search over a full field%s: %.2f seconds\n", all ? ", every monster usable" : "", full.seconds);
 		check(!full.can && full.seconds < 2, "the search for Synchro materials ends quickly");
+	}
+	alarm(0);
+	// 8) Fusion Summons with a material that repeats. Frightfur Sabre-Tooth: 1 "Frightfur" Fusion Monster + 1 or more
+	// "Fluffal" or "Edge Imp" monsters, from our own library and from the anime cards' one. With one Frightfur monster
+	// picked, the other two do not fit any more.
+	const uint32_t CHIMERA = 83866861, DAREDEVIL = 91034681;
+	const uint32_t DOG = 39246582, OWL = 65331686, RABBIT = 38124994, SABRES = 30068120, CHAIN = 61173621;
+	const std::vector<uint32_t> field = { CHIMERA, DAREDEVIL, CHIMERA };
+	const std::vector<uint32_t> hand = { DOG, DOG, DOG, OWL, OWL, OWL, RABBIT, RABBIT, RABBIT, SABRES, SABRES, SABRES, CHAIN, CHAIN };
+	g_hang = "FAIL the search for Fusion materials ends (14 cards picked)\n";
+	alarm(60);
+	for(uint32_t sabre_tooth : { 80889750, 511002228 }) {
+		const char* name = sabre_tooth == 80889750 ? "Frightfur Sabre-Tooth" : "Frightfur Sabre-Tooth (Anime)";
+		std::printf("%s:\n", name);
+		check(try_fusion(sabre_tooth, field, { DOG }, { DAREDEVIL, DOG }).used == 2, "a Fusion Summon with the fewest materials");
+		check(!try_fusion(sabre_tooth, field, {}, {}).can && !try_fusion(sabre_tooth, {}, hand, {}).can, "no Fusion Summon without one of the materials");
+		auto first = try_fusion(sabre_tooth, field, { DOG, OWL }, {});
+		check(first.offered == std::vector<uint32_t>({ DOG, OWL, CHIMERA, CHIMERA, DAREDEVIL }), "every material is offered first");
+		// 13 of the 14 are picked after the Fusion Monster: the last one still fits, the other Fusion Monsters do not
+		std::vector<uint32_t> pick = { CHIMERA };
+		pick.insert(pick.end(), hand.begin(), hand.end() - 1);
+		auto many = try_fusion(sabre_tooth, field, hand, pick);
+		check(many.offered == std::vector<uint32_t>({ CHAIN }), "after many picks only the cards that still fit are offered");
+		check(many.summoned && many.used == 14, "a Fusion Summon with 14 materials");
+		// the Fusion Monster picked last
+		std::rotate(pick.begin(), pick.begin() + 1, pick.end());
+		auto last = try_fusion(sabre_tooth, field, hand, pick);
+		check(last.summoned && last.used == 14, "the materials can be picked in another order");
+		std::printf("Fusion search with 13 cards picked: %.2f seconds\n", std::max(many.seconds, last.seconds));
+		check(std::max(many.seconds, last.seconds) < 2, "the search for Fusion materials ends quickly");
 	}
 	alarm(0);
 	std::printf("script errors reported by the engine: %d\n", g_script_errors);

@@ -130,6 +130,10 @@ LIBRARY_FIXES = [
     # ours never asks who controls the monster, so every face-up monster of the opponent was offered.
     ("proc_synchro.lua", "(mc:IsControler(tp) or mc:IsCanBeSynchroMaterial(c))",
      "(mc:IsControler(tp) or (mc:IsHasEffect(EFFECT_SYNCHRO_MATERIAL) and mc:IsCanBeSynchroMaterial(c)))", 6),
+    # tried every order of the picked materials; Fusion.FindMixRep is in shims.lua
+    ("proc_fusion.lua",
+     "res=sg:IsExists(Fusion.CheckMixRepSelected,1,nil,tp,mg2,sg,mustg,g,fc,sub,sub2,contact,sumtype,chkf,fun1,minc,maxc,...)",
+     "res=Fusion.FindMixRep(tp,mg2,sg,mustg,fc,sub,sub2,contact,sumtype,ForcedUseZone,chkf,fun1,minc,maxc,...)", 1),
 ]
 
 
