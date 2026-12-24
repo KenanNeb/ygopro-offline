@@ -2807,6 +2807,80 @@ function EDO_PATCH_PROCS(env)
 			return delayed(g,...)
 		end
 	end
+	EDO_PATCH_SYNCHRO_SEARCH(env)
+end
+-- EDOPro's search for Synchro materials (Synchro.CheckP41 picks the Tuners, Synchro.CheckP42 the others) tries
+-- every order of the monsters. With 10 of them and no fitting Levels that is millions of tries for each Synchro
+-- Monster in the Extra Deck, and the duel stood still. The answer depends on which monsters are picked and not on
+-- the order, so each set is tried once, and a set whose Levels already are too high is not added to.
+-- Cards that limit what can be used together (EFFECT_SYNCHRO_MAT_RESTRICTION) or that are used from the hand
+-- change the search as it goes along, so with those every order is still tried, only up to the wanted Level.
+-- Synchro.CheckP31/32, the search for cards that change the materials' Levels or types (EFFECT_SYNCHRO_CHECK),
+-- stays as it was.
+function EDO_PATCH_SYNCHRO_SEARCH(env)
+	local S=env.Synchro
+	if not S or not S.CheckP41 or not S.CheckP42 then return end
+	local tuners,others=S.CheckP41,S.CheckP42
+	local FROM_HAND=env.EFFECT_HAND_SYNCHRO+env.EFFECT_SYNCHRO_CHECK
+	local search=nil -- what the running search knows; a search never waits for a player, so it ends in one go
+	local function each(g,f) for c in G.aux.Next(g) do f(c) end end
+	-- the lowest Level a monster counts as (some count as either of two)
+	local function lowest_level(c,sc)
+		local lv=c:GetSynchroLevel(sc)
+		local a,b=lv&0xffff,(lv>>16)&0x7fff
+		if b>0 and b<a then return b end
+		return a
+	end
+	local function start(sc,...)
+		local s={bit={},level={},count=0,done={},by_level=true}
+		for _,g in G.ipairs({...}) do
+			each(g,function(c)
+				if s.bit[c] then return end
+				if s.count>=62 or c:IsHasEffect(env.EFFECT_SYNCHRO_MAT_RESTRICTION) or c:IsHasEffect(FROM_HAND) then
+					s.by_order=true
+				end
+				-- such a card can decide by itself whether the Levels fit
+				if c:IsHasEffect(env.EFFECT_SYNCHRO_MATERIAL_CUSTOM) then s.by_level=false end
+				s.bit[c]=1<<s.count
+				s.level[c]=lowest_level(c,sc)
+				s.count=s.count+1
+			end)
+		end
+		return s
+	end
+	-- old: the EDOPro check; c: the monster it adds to the picked Tuners tsg and others ntsg
+	local function check(old,kind,c,tsg,ntsg,lv,...)
+		local s=search
+		if not s.bit[c] then return old(c,...) end
+		local tmask,nmask,level=0,0,s.level[c]
+		each(tsg,function(tc) tmask=tmask|s.bit[tc] level=level+s.level[tc] end)
+		each(ntsg,function(tc) nmask=nmask|s.bit[tc] level=level+s.level[tc] end)
+		if s.by_level and level>lv then return false end
+		if s.by_order then return old(c,...) end
+		if kind==1 then tmask=tmask|s.bit[c] else nmask=nmask|s.bit[c] end
+		local key=kind..":"..tmask..":"..nmask
+		local res=s.done[key]
+		if res==nil then
+			res=old(c,...) and true or false
+			s.done[key]=res
+		end
+		return res
+	end
+	local function outermost(s,...)
+		search=s
+		local ok,res=G.pcall(check,...)
+		search=nil
+		if not ok then G.error(res,0) end
+		return res
+	end
+	function S.CheckP41(c,tg,ntg,tsg,ntsg,sg,min1,max1,min2,max2,req1,req2,reqm,lv,sc,...)
+		if search then return check(tuners,1,c,tsg,ntsg,lv,tg,ntg,tsg,ntsg,sg,min1,max1,min2,max2,req1,req2,reqm,lv,sc,...) end
+		return outermost(start(sc,tg,ntg,sg),tuners,1,c,tsg,ntsg,lv,tg,ntg,tsg,ntsg,sg,min1,max1,min2,max2,req1,req2,reqm,lv,sc,...)
+	end
+	function S.CheckP42(c,ntg,tsg,ntsg,sg,min2,max2,req2,reqm,lv,sc,...)
+		if search then return check(others,2,c,tsg,ntsg,lv,ntg,tsg,ntsg,sg,min2,max2,req2,reqm,lv,sc,...) end
+		return outermost(start(sc,ntg,sg),others,2,c,tsg,ntsg,lv,ntg,tsg,ntsg,sg,min2,max2,req2,reqm,lv,sc,...)
+	end
 end
 end
 
@@ -11308,7 +11382,7 @@ function Synchro.Condition(f1,min1,max1,f2,min2,max2,sub1,sub2,req1,req2,reqm)
 						local handmatvalue=nil
 						if handmatfilter then handmatvalue=handmatfilter:GetValue() end
 						return (mc:IsLocation(LOCATION_MZONE) and mc:IsFaceup()
-							and (mc:IsControler(tp) or mc:IsCanBeSynchroMaterial(c)))
+							and (mc:IsControler(tp) or (mc:IsHasEffect(EFFECT_SYNCHRO_MATERIAL) and mc:IsCanBeSynchroMaterial(c))))
 							or (handmatfilter and handmatfilter:CheckCountLimit(tp) and handmatvalue(handmatfilter,mc,c))
 					end
 					dg=Duel.GetMatchingGroup(synchmatfilter,tp,LOCATION_MZONE|LOCATION_HAND,LOCATION_MZONE,c)
@@ -11691,7 +11765,7 @@ function Synchro.Target(f1,min1,max1,f2,min2,max2,sub1,sub2,req1,req2,reqm)
 						local handmatvalue=nil
 						if handmatfilter then handmatvalue=handmatfilter:GetValue() end
 						return (mc:IsLocation(LOCATION_MZONE) and mc:IsFaceup()
-							and (mc:IsControler(tp) or mc:IsCanBeSynchroMaterial(c)))
+							and (mc:IsControler(tp) or (mc:IsHasEffect(EFFECT_SYNCHRO_MATERIAL) and mc:IsCanBeSynchroMaterial(c))))
 							or (handmatfilter and handmatfilter:CheckCountLimit(tp) and handmatvalue(handmatfilter,mc,c))
 					end
 					dg=Duel.GetMatchingGroup(synchmatfilter,tp,LOCATION_MZONE|LOCATION_HAND,LOCATION_MZONE,c)
@@ -12099,7 +12173,7 @@ function Synchro.MajesticCondition(f1,cbt1,f2,cbt2,f3,cbt3,...)
 					g=mg:Filter(Card.IsCanBeSynchroMaterial,c,c)
 				else
 					mgchk=false
-					dg=Duel.GetMatchingGroup(function(mc) return mc:IsFaceup() and (mc:IsControler(tp) or mc:IsCanBeSynchroMaterial(c)) end,tp,LOCATION_MZONE,LOCATION_MZONE,c)
+					dg=Duel.GetMatchingGroup(function(mc) return mc:IsFaceup() and (mc:IsControler(tp) or (mc:IsHasEffect(EFFECT_SYNCHRO_MATERIAL) and mc:IsCanBeSynchroMaterial(c))) end,tp,LOCATION_MZONE,LOCATION_MZONE,c)
 					g=dg:Filter(Card.IsCanBeSynchroMaterial,nil,c)
 				end
 				g:Remove(function(c,sc)return c:GetSynchroLevel(sc) < 1 end,nil,c)
@@ -12145,7 +12219,7 @@ function Synchro.MajesticTarget(f1,cbt1,f2,cbt2,f3,cbt3,...)
 					g=mg:Filter(Card.IsCanBeSynchroMaterial,c,c)
 				else
 					mgchk=false
-					dg=Duel.GetMatchingGroup(function(mc) return mc:IsFaceup() and (mc:IsControler(tp) or mc:IsCanBeSynchroMaterial(c)) end,tp,LOCATION_MZONE,LOCATION_MZONE,c)
+					dg=Duel.GetMatchingGroup(function(mc) return mc:IsFaceup() and (mc:IsControler(tp) or (mc:IsHasEffect(EFFECT_SYNCHRO_MATERIAL) and mc:IsCanBeSynchroMaterial(c))) end,tp,LOCATION_MZONE,LOCATION_MZONE,c)
 					g=dg:Filter(Card.IsCanBeSynchroMaterial,nil,c)
 				end
 				g:Remove(function(c,sc)return c:GetSynchroLevel(sc) < 1 end,nil,c)
@@ -12384,7 +12458,7 @@ function Synchro.DarkCondition(f1,f2,plv,nlv,...)
 					g=mg:Filter(Card.IsCanBeSynchroMaterial,c,c)
 				else
 					mgchk=false
-					dg=Duel.GetMatchingGroup(function(mc) return mc:IsFaceup() and (mc:IsControler(tp) or mc:IsCanBeSynchroMaterial(c)) end,tp,LOCATION_MZONE,LOCATION_MZONE,c)
+					dg=Duel.GetMatchingGroup(function(mc) return mc:IsFaceup() and (mc:IsControler(tp) or (mc:IsHasEffect(EFFECT_SYNCHRO_MATERIAL) and mc:IsCanBeSynchroMaterial(c))) end,tp,LOCATION_MZONE,LOCATION_MZONE,c)
 					g=dg:Filter(Card.IsCanBeSynchroMaterial,nil,c)
 				end
 				local pg=Auxiliary.GetMustBeMaterialGroup(tp,dg,tp,c,g,REASON_SYNCHRO)
@@ -12436,7 +12510,7 @@ function Synchro.DarkTarget(f1,f2,plv,nlv,...)
 					g=mg:Filter(Card.IsCanBeSynchroMaterial,c,c)
 				else
 					mgchk=false
-					dg=Duel.GetMatchingGroup(function(mc) return mc:IsFaceup() and (mc:IsControler(tp) or mc:IsCanBeSynchroMaterial(c)) end,tp,LOCATION_MZONE,LOCATION_MZONE,c)
+					dg=Duel.GetMatchingGroup(function(mc) return mc:IsFaceup() and (mc:IsControler(tp) or (mc:IsHasEffect(EFFECT_SYNCHRO_MATERIAL) and mc:IsCanBeSynchroMaterial(c))) end,tp,LOCATION_MZONE,LOCATION_MZONE,c)
 					g=dg:Filter(Card.IsCanBeSynchroMaterial,nil,c)
 				end
 				local pg=Auxiliary.GetMustBeMaterialGroup(tp,dg,tp,c,g,REASON_SYNCHRO)

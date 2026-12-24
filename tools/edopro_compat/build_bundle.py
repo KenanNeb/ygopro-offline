@@ -124,6 +124,23 @@ def convert_card(text):
     return "local _ENV=EDO_BOOT();" + text
 
 
+# Library lines that count on an engine rule ours does not have: (file, line, our line, how many times).
+LIBRARY_FIXES = [
+    # EDOPro's engine says an opponent's monster cannot be a Synchro material unless an effect allows it;
+    # ours never asks who controls the monster, so every face-up monster of the opponent was offered.
+    ("proc_synchro.lua", "(mc:IsControler(tp) or mc:IsCanBeSynchroMaterial(c))",
+     "(mc:IsControler(tp) or (mc:IsHasEffect(EFFECT_SYNCHRO_MATERIAL) and mc:IsCanBeSynchroMaterial(c)))", 6),
+]
+
+
+def fix_library(name, text):
+    for file, old, new, times in LIBRARY_FIXES:
+        if file == name:
+            assert text.count(old) == times, "%s: expected %d times: %s" % (name, times, old)
+            text = text.replace(old, new)
+    return text
+
+
 REMAP_BASE = 650000000
 
 
@@ -163,7 +180,8 @@ def main():
     parts = [BEGIN, open(os.path.join(HERE, "prelude.lua"), encoding="utf-8").read(),
              open(os.path.join(HERE, "shims.lua"), encoding="utf-8").read()]
     for name in libs:
-        parts.append(wrap(name, open(os.path.join(src, name), encoding="utf-8", errors="replace").read()))
+        text = open(os.path.join(src, name), encoding="utf-8", errors="replace").read()
+        parts.append(wrap(name, fix_library(name, text)))
     for name in LIBS_FROM_UNOFFICIAL:
         parts.append(wrap(name, open(os.path.join(src, "unofficial", name), encoding="utf-8", errors="replace").read()))
     for name in EXTRA_FROM_UNOFFICIAL:
