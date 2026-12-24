@@ -161,6 +161,8 @@ struct Result {
 	bool locked = false; // the engine kept refusing answers or the duel stopped moving
 	int turns = 0;
 	int retries = 0;
+	int reason = 0;      // of the win, as in MSG_WIN: 1 LP reached 0, 2 a player could not draw
+	int deck_cut[2] = {}; // the most cards each player's Deck lost at once (to one chain, or between two)
 };
 
 static Result play(const Deck& d0, const Deck& d1, int level0, int level1, uint32_t seed) {
@@ -184,14 +186,23 @@ static Result play(const Deck& d0, const Deck& d1, int level0, int level1, uint3
 	std::vector<uint8_t> question;
 	int retry = 0;
 	int asker = 0;
+	size_t deck_size[2] = { d0.main.size(), d1.main.size() };
 	const int turn_limit = 80;
 	for(long step = 0; step < 400000; ++step) {
 		uint32_t r = process(pduel);
 		int32_t len = get_message(pduel, msg);
 		// the engine reports the end of the duel with MSG_WIN, in a buffer of its own,
 		// and the server stops asking it
-		if(len > 0 && msg[0] == MSG_WIN)
+		if(len > 0 && msg[0] == MSG_WIN) {
 			res.winner = msg[1];
+			res.reason = msg[2];
+		}
+		if((r & PROCESSOR_WAITING) && f->core.current_chain.empty())
+			for(int p = 0; p < 2; ++p) {
+				size_t now = f->player[p].list_main.size();
+				res.deck_cut[p] = std::max(res.deck_cut[p], (int)deck_size[p] - (int)now);
+				deck_size[p] = now;
+			}
 		if(res.winner >= 0 || (r & PROCESSOR_END))
 			break;
 		if(len >= 7 && msg[0] == MSG_HINT && msg[1] == HINT_SELECTMSG) {

@@ -55,6 +55,13 @@ MSG_ATTACK = 110
 
 AI_DECK = os.path.join("deck", "Anime - Duel Monsters", "Seto Kaiba - Battle City - Deck.ydk")
 
+# The duels are dealt from fixed seeds, so a failure can be played again with the same --seed.
+WHOLE_DUELS = [("easy", 5), ("medium", 17), ("hard", 5)]
+# Here the computer draws the anime Final Attack Orders. It used to play it, which left 3 cards in its Deck,
+# and lost because it could not draw any more.
+FINAL_ATTACK_ORDERS_DUELS = [("easy", 20), ("medium", 19)]
+MATCH_SEED = 1
+
 
 def start_server(*extra):
     port = free_port()
@@ -177,11 +184,11 @@ def play(human, time_limit=150):
                 f"attacks {events['attacks']})")
 
 
-@pytest.mark.parametrize("level", ["easy", "medium", "hard"])
-def test_computer_plays_a_whole_duel(level):
+@pytest.mark.parametrize("level,seed", WHOLE_DUELS + FINAL_ATTACK_ORDERS_DUELS)
+def test_computer_plays_a_whole_duel(level, seed):
     if not os.path.isfile(os.path.join(ROOT, AI_DECK)):
         pytest.skip("AI deck not found")
-    proc, port = start_server("--ai", level, "--ai-deck", AI_DECK, "--time", "0")
+    proc, port = start_server("--ai", level, "--ai-deck", AI_DECK, "--time", "0", "--seed", str(seed))
     try:
         human = join_ai_room(port, valid_deck())
         try:
@@ -215,7 +222,8 @@ def test_match_with_time_limit():
     duels and plays its turn; the human gives up each duel on its first own turn."""
     if not os.path.isfile(os.path.join(ROOT, AI_DECK)):
         pytest.skip("AI deck not found")
-    proc, port = start_server("--ai", "hard", "--ai-deck", AI_DECK, "--mode", "match", "--time", "180")
+    proc, port = start_server("--ai", "hard", "--ai-deck", AI_DECK, "--mode", "match", "--time", "180",
+                              "--seed", str(MATCH_SEED))
     wins = []
     summons = []
     deck = valid_deck()

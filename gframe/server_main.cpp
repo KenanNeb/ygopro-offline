@@ -5,7 +5,7 @@
 //   ygopro_server [--port 7911] [--mode single|match|tag] [--cards all|ocg|tcg|both|custom|noexcl|rush]
 //                 [--duel-rule 1-5] [--lflist N] [--lp 8000] [--hand 5 (rush: 4)] [--draw 1] [--time 180]
 //                 [--name "Room"] [--password ""] [--no-check-deck] [--no-shuffle-deck] [--once]
-//                 [--ai easy|medium|hard --ai-deck deck.ydk]
+//                 [--ai easy|medium|hard --ai-deck deck.ydk] [--seed N]
 //
 // With --ai the first player who joins duels the built-in computer opponent (single or match mode).
 //
@@ -51,7 +51,7 @@ void PrintUsage() {
 		"                     [--cards all|ocg|tcg|both|custom|noexcl|rush] [--duel-rule 1-5]\n"
 		"                     [--lflist N] [--lp 8000] [--hand 5] [--draw 1] [--time 180]\n"
 		"                     [--name Room] [--password PASS] [--no-check-deck] [--no-shuffle-deck] [--once]\n"
-		"                     [--ai easy|medium|hard --ai-deck deck.ydk]\n");
+		"                     [--ai easy|medium|hard --ai-deck deck.ydk] [--seed N (tests: same duels every time)]\n");
 }
 
 bool ParseInt(const char* s, long lo, long hi, long* out) {
@@ -90,6 +90,7 @@ int main(int argc, char* argv[]) {
 	wchar_t room_name[20] = L"Game";
 	wchar_t password[20] = L"";
 	int ai_level = -1;
+	long seed = -1;
 	std::string ai_deck_file;
 
 	for (int i = 1; i < argc; ++i) {
@@ -142,6 +143,7 @@ int main(int argc, char* argv[]) {
 			else { std::fprintf(stderr, "unknown AI level: %s\n", l.c_str()); return 1; }
 		}
 		else if (a == "--ai-deck") ai_deck_file = next_str();
+		else if (a == "--seed") next(0, 0x7fffffff, &seed);
 		else if (a == "-h" || a == "--help") { PrintUsage(); return 0; }
 		else { std::fprintf(stderr, "unknown option: %s\n", a.c_str()); PrintUsage(); return 1; }
 	}
@@ -204,6 +206,9 @@ int main(int argc, char* argv[]) {
 		ygo::NetServer::SetAIOpponent(ai_level, codes, mainc, L"Computer");
 	}
 
+	if (seed >= 0)
+		ygo::NetServer::SetDuelSeed((uint32_t)seed);
+
 	ygo::HostInfo info;
 	info.lflist = ygo::deckManager._lfList[lflist_index].hash;
 	info.rule = (uint8_t)cards;
@@ -235,6 +240,8 @@ int main(int argc, char* argv[]) {
 			const char* level_names[] = { "easy", "medium", "hard" };
 			std::printf("Computer opponent: %s, deck %s\n", level_names[ai_level], ai_deck_file.c_str());
 		}
+		if (seed >= 0)
+			std::printf("Fixed seed %ld: the duels are not random\n", seed);
 		std::fflush(stdout);
 		while (!g_stop && ygo::NetServer::IsRunning())
 			std::this_thread::sleep_for(std::chrono::milliseconds(200));

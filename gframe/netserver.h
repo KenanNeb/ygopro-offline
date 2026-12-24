@@ -32,6 +32,11 @@ public:
 	// deck = main and extra deck codes (mainc of them), then the side deck. Call before starting the server.
 	static void SetAIOpponent(int level, const std::vector<uint32_t>& deck, uint32_t mainc, const wchar_t* name);
 	static void ClearAIOpponent();
+	// Every duel from now on is dealt from this number, so that a test can play the same duel again.
+	// Without it each duel is random. Anyone who knows the number can work out the cards: for tests only.
+	static void SetDuelSeed(uint32_t seed);
+	// The next number to shuffle Decks, toss coins and start the computer opponent with.
+	static uint32_t RandomSeed();
 	static bool StartBroadcast();
 	static void StopServer();
 	static void StopBroadcast();

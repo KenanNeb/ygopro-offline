@@ -99,6 +99,8 @@ private:
 	int CheapestTributeValue(const Ctx& c, int count) const;
 	Intent IntentOfHint(uint32_t hint) const;
 	int SelectScore(const Ctx& c, card* pcard, Intent intent) const;
+	int OwnDeckLoss(const Ctx& c, card* handler, effect* peffect) const;
+	bool ThrowsDeckAway(const Ctx& c, card* handler, effect* peffect) const;
 	int EffectScoreIdle(const Ctx& c, card* handler, effect* peffect) const;
 	int EffectScoreChain(const Ctx& c, card* handler, effect* peffect, uint32_t flag) const;
 
