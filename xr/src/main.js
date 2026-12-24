@@ -394,7 +394,12 @@ function ensureDuelists() {
   if (duelistsLoading) return;
   duelistsLoading = true;
   loadDuelists({ THREE, GLTFLoader, SkeletonUtils }).then(placeDuelists).catch(() => {});
+  // The arena around the room in VR (a picture made with Higgsfield), when its file is there.
+  new THREE.TextureLoader().loadAsync('duelists/arena.jpg')
+    .then(tex => { arena = arenaBackdrop(THREE, tex); arena.visible = mode === 'vr'; room.add(arena); })
+    .catch(() => {});
 }
+let arena = null;
 function placeDuelists(d) {
   if (!d) return;
   duelists = d;
@@ -411,14 +416,11 @@ function turnPlayerOf(g) { return g?.turnPlayer ?? g?.state?.turnPlayer ?? null;
 function showDuelists() {
   const on = !!duelists && mode === 'vr';
   if (duelists) duelists.group.visible = on;
+  if (arena) arena.visible = mode === 'vr';
   for (const f of figureParts) f.visible = !on;
   for (const f of figures) f.visible = !on;
 }
 
-// The arena around the room (a picture made with Higgsfield), when its file is there.
-new THREE.TextureLoader().loadAsync('duelists/arena.jpg')
-  .then(tex => room.add(arenaBackdrop(THREE, tex)))
-  .catch(() => {});
 
 const camWorld = new THREE.Vector3();
 const figWorld = new THREE.Vector3();

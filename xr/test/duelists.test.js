@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { movesFor, parseManifest, pickAnimation, keepTrack, moveSpeed } from '../src/duelists.js';
+import * as THREE from 'three';
+import { movesFor, parseManifest, pickAnimation, keepTrack, moveSpeed, arenaBackdrop } from '../src/duelists.js';
 
 test('a draw plays the draw move, a summon, set or activation the place move', () => {
   assert.deepEqual(movesFor([{ kind: 'draw', uid: 1, player: 0 }]), [{ player: 0, clip: 'draw' }]);
@@ -52,4 +53,13 @@ test('a long move is sped up to last at most 2.5 seconds, a short one plays as m
   assert.equal(moveSpeed(6), 2.4);
   assert.equal(moveSpeed(2.7).toFixed(2), '1.08');
   assert.equal(moveSpeed(1.5), 1);
+});
+
+test('the arena picture keeps its shape and has its horizon at eye level', () => {
+  for (const [width, height] of [[4096, 1024], [2048, 1024]]) {
+    const mesh = arenaBackdrop(THREE, new THREE.Texture({ width, height }), { horizon: 0.4, eyeLevel: 1.5 });
+    const wall = mesh.geometry.parameters;
+    assert.ok(Math.abs(2 * Math.PI * wall.radiusTop / wall.height - width / height) < 1e-9);
+    assert.ok(Math.abs(mesh.position.y - wall.height / 2 + 0.4 * wall.height - 1.5) < 1e-9);
+  }
 });

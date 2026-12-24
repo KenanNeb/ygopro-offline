@@ -174,12 +174,16 @@ export async function loadDuelists({ THREE, GLTFLoader, SkeletonUtils, base = 'd
 }
 
 // The arena picture (a 4:1 strip that wraps all the way round) on the inside of a cylinder
-// around the room, with the sky colour above and the floor below.
-export function arenaBackdrop(THREE, texture, { radius = 6, height = 6 } = {}) {
+// around the room, with the sky colour above and the floor below. The wall is as high as the
+// picture's own shape asks for, so nothing is stretched, and the picture's horizon (its share of
+// the height, from the bottom) sits at eye level.
+export function arenaBackdrop(THREE, texture, { radius = 6, horizon = 0.42, eyeLevel = 1.3 } = {}) {
   texture.colorSpace = THREE.SRGBColorSpace;
+  const { width, height: pixels } = texture.image;
+  const height = 2 * Math.PI * radius * pixels / width;
   const geo = new THREE.CylinderGeometry(radius, radius, height, 64, 1, true);
   const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: texture, side: THREE.BackSide, depthWrite: false, fog: false }));
-  mesh.position.y = height / 2 - 0.6;
+  mesh.position.y = eyeLevel + height * (0.5 - horizon);
   mesh.renderOrder = -1;
   return mesh;
 }
