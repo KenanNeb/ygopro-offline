@@ -6,6 +6,8 @@
 //     than medium, over many duels with the same decks on both sides
 //   - the computer does not throw its own Deck away (anime Final Attack Orders and cards like it), still
 //     plays cards that only cost a part of it, and Final Attack Orders itself does what its text says
+//   - the computer enters the button command of the anime Enemy Controller instead of pressing the first
+//     button forever, and a person can still enter either command, also after wrong buttons
 // Build and run from the repository root (after building ocgcore):
 //   g++ -O2 -std=c++14 -o tools/tests/duel_ai_test tools/tests/duel_ai_test.cpp gframe/duel_ai.cpp \
 //       bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3 && tools/tests/duel_ai_test
@@ -35,9 +37,22 @@ static Deck deck_with(uint32_t code) {
 	return d;
 }
 
-// Player 0 plays the card as soon as it can, like a person would (a Trap is set first). Returns whether it resolved, and how
-// many cards each Deck had right after that.
-static bool activate_by_hand(uint32_t code, uint32_t seed, size_t left[2]) {
+struct ByHand {
+	bool resolved = false;
+	size_t deck[2] = {};      // cards in each Deck right after the card resolved
+	int paid = 0;             // LP the player had to pay
+	int destroyed = 0;        // monsters the opponent lost
+	int must_tribute = 0;     // opponent's monsters the player can Tribute
+	size_t presses = 0;       // options the player picked
+};
+// Player 0 plays the card as soon as it can, like a person would (a Trap is set first), and picks these options
+// when it asks.
+static ByHand activate_by_hand(uint32_t code, uint32_t seed, const std::vector<int>& options = {}) {
+	ByHand res;
+	int lp = 0, monsters = 0;
+	auto opponent_monsters = [](field* f) {
+		return (int)std::count_if(f->player[1].list_mzone.begin(), f->player[1].list_mzone.end(), [](card* pcard) { return pcard != nullptr; });
+	};
 	intptr_t pduel = create_duel(seed);
 	field* f = ((duel*)pduel)->game_field;
 	Deck d = deck_with(code);
@@ -52,8 +67,8 @@ static bool activate_by_hand(uint32_t code, uint32_t seed, size_t left[2]) {
 	static uint8_t msg[0x20000];
 	std::vector<uint8_t> question;
 	int retry = 0;
-	bool activated = false, chained = false, resolved = false;
-	for(int step = 0; step < 20000 && !resolved; ++step) {
+	bool activated = false, chained = false;
+	for(int step = 0; step < 20000 && !res.resolved; ++step) {
 		uint32_t r = process(pduel);
 		int32_t len = get_message(pduel, msg);
 		if((r & PROCESSOR_END) || f->infos.turn_id > 5)
@@ -63,7 +78,7 @@ static bool activate_by_hand(uint32_t code, uint32_t seed, size_t left[2]) {
 		if(!f->core.current_chain.empty())
 			chained = activated;
 		else if(chained) {
-			resolved = true;
+			res.resolved = true;
 			break;
 		}
 		if(msg[0] == MSG_RETRY)
@@ -84,8 +99,12 @@ static bool activate_by_hand(uint32_t code, uint32_t seed, size_t left[2]) {
 					else
 						answer = { (uint8_t)i, 0, 0, 0 };
 					activated = true;
+					lp = f->player[0].lp;
+					monsters = opponent_monsters(f);
 				}
 		}
+		if(activated && question[0] == MSG_SELECT_OPTION && question[1] == 0 && res.presses < options.size())
+			answer = { (uint8_t)options[res.presses++], 0, 0, 0 };
 		if(answer.empty())
 			answer = other.Respond(pduel, question.data(), question.size(), retry);
 		uint8_t buf[SIZE_RETURN_VALUE] = {};
@@ -93,9 +112,14 @@ static bool activate_by_hand(uint32_t code, uint32_t seed, size_t left[2]) {
 		set_responseb(pduel, buf);
 	}
 	for(int p = 0; p < 2; ++p)
-		left[p] = f->player[p].list_main.size();
+		res.deck[p] = f->player[p].list_main.size();
+	res.paid = lp - f->player[0].lp;
+	res.destroyed = monsters - opponent_monsters(f);
+	for(auto* pcard : f->player[1].list_mzone)
+		if(pcard && pcard->is_affected_by_effect(EFFECT_EXTRA_RELEASE))
+			++res.must_tribute;
 	end_duel(pduel);
-	return resolved;
+	return res;
 }
 
 int main(int argc, char** argv) {
@@ -192,10 +216,46 @@ int main(int argc, char** argv) {
 			++paid;
 	std::printf("Pot of Desires: played in %d of %d duels\n", paid, rounds * 2);
 	check(paid > 0, "the computer still plays a card that costs only a part of its Deck");
-	size_t left[2] = {};
-	bool resolved = activate_by_hand(FINAL_ATTACK_ORDERS, 90000, left);
-	std::printf("Final Attack Orders played by a person: Decks left %d and %d\n", (int)left[0], (int)left[1]);
-	check(resolved && left[0] == 3 && left[1] == 3, "Final Attack Orders still leaves 3 cards in each Deck");
+	auto orders = activate_by_hand(FINAL_ATTACK_ORDERS, 90000);
+	std::printf("Final Attack Orders played by a person: Decks left %d and %d\n", (int)orders.deck[0], (int)orders.deck[1]);
+	check(orders.resolved && orders.deck[0] == 3 && orders.deck[1] == 3, "Final Attack Orders still leaves 3 cards in each Deck");
+
+	// 4) Enemy Controller (Anime) asks for a command on 8 buttons until it gets one it knows
+	const uint32_t ENEMY_CONTROLLER = 511000604;
+	const char* kaiba[] = {
+		"deck/Anime - Duel Monsters/Seto Kaiba - Battle City - Deck.ydk",
+		"deck/Anime - Duel Monsters/[Manga] Seto Kaiba - Battle City - Deck.ydk",
+		"deck/Anime - Duel Monsters/[Movie] Seto Kaiba - Pyramid of Light - Deck.ydk",
+	};
+	for(int level = 0; level < 3; ++level) {
+		int duels = 0, frozen = 0, longest = 0;
+		auto count = [&](const Result& res) {
+			++duels;
+			frozen += res.locked;
+			longest = std::max(longest, res.repeats);
+		};
+		for(int r = 0; r < rounds; ++r) {
+			for(auto* path : kaiba) {
+				Deck d;
+				if(load_ydk(path, d))
+					count(play(d, d, level, level, 100000 + r));
+				else
+					check(false, path);
+			}
+			// Joey's Deck does not hold the card
+			count(play(deck_with(ENEMY_CONTROLLER), decks[2], level, 1, 110000 + r));
+		}
+		std::printf("Enemy Controller, %s: %d duels, frozen %d, longest run of one question %d\n", names[level], duels, frozen, longest);
+		check(frozen == 0, "no duel freezes on Enemy Controller");
+		// 5 buttons destroy the target
+		check(longest >= 5 || level == ygo::AI_LEVEL_EASY, "the computer plays Enemy Controller and enters its command");
+	}
+	auto up = activate_by_hand(ENEMY_CONTROLLER, 120000, { 7, 6, 0, 0, 1, 2, 3, 4 });
+	std::printf("Enemy Controller, Up Left Down Right A: %d buttons, paid %d LP, destroyed %d\n", (int)up.presses, up.paid, up.destroyed);
+	check(up.resolved && up.presses == 8 && up.paid == 1000 && up.destroyed == 1 && up.must_tribute == 0, "a person's first command destroys the target");
+	auto left = activate_by_hand(ENEMY_CONTROLLER, 120000, { 5, 2, 1, 3, 4, 5 });
+	std::printf("Enemy Controller, Left Right A B: %d buttons, paid %d LP, destroyed %d, can Tribute %d\n", (int)left.presses, left.paid, left.destroyed, left.must_tribute);
+	check(left.resolved && left.presses == 6 && left.paid == 1000 && left.destroyed == 0 && left.must_tribute == 1, "a person's second command lets them Tribute the target");
 	std::printf("script errors reported by the engine: %d\n", g_script_errors);
 	std::printf(g_fail ? "FAILED %d\n" : "PASSED\n", g_fail);
 	return g_fail ? 1 : 0;

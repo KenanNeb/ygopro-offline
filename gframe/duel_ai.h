@@ -79,6 +79,8 @@ private:
 	std::set<const card*> declined_attackers;
 	std::set<int> refused_idle; // idle answers refused by the engine for the current question
 	int last_idle_answer{ -1 };
+	int command_step{ 0 };          // buttons of Enemy Controller's command already entered
+	bool command_tribute{ false };  // which of its two commands
 
 	bool Chance(int percent);
 	int Rand(int n);
@@ -109,6 +111,7 @@ private:
 	std::vector<uint8_t> Battle(const Ctx& c, int retry);
 	std::vector<uint8_t> Chain(const Ctx& c, const uint8_t* msg, int retry);
 	std::vector<uint8_t> YesNo(const Ctx& c, uint32_t desc, bool effect_yn, int retry);
+	std::vector<uint8_t> Command(const uint8_t* msg, int retry);
 	std::vector<uint8_t> Option(const uint8_t* msg, size_t len, int retry);
 	std::vector<uint8_t> SelectCard(const Ctx& c, const uint8_t* msg, int retry);
 	std::vector<uint8_t> SelectUnselect(const Ctx& c, const uint8_t* msg, int retry);
