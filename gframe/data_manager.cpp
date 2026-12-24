@@ -26,6 +26,26 @@ static constexpr int CARD_ARTWORK_VERSIONS_OFFSET = 20;
 static inline bool is_alternative(uint32_t code, uint32_t alias) {
 	return alias && (alias < code + CARD_ARTWORK_VERSIONS_OFFSET) && (code < alias + CARD_ARTWORK_VERSIONS_OFFSET);
 }
+// A Pre-Errata card (the card as it was first printed, from the anime database) has an alias
+// within the artwork range, but it is not an artwork: it plays with its own script and text,
+// and counts as the card it names for the rules, like any other card whose alias is its duel name.
+static bool is_pre_errata(const char* name) {
+	static const char tag[] = "(pre-errata)";
+	const size_t tag_len = sizeof(tag) - 1;
+	if (!name)
+		return false;
+	const size_t len = std::strlen(name);
+	if (len < tag_len)
+		return false;
+	for (size_t i = 0; i < tag_len; ++i) {
+		char ch = name[len - tag_len + i];
+		if (ch >= 'A' && ch <= 'Z')
+			ch = static_cast<char>(ch - 'A' + 'a');
+		if (ch != tag[i])
+			return false;
+	}
+	return true;
+}
 
 DataManager::DataManager() : _datas(32768), _strings(32768) {
 	extra_setcode = { 
@@ -79,7 +99,8 @@ bool DataManager::ReadDB(sqlite3* pDB) {
 			cd.rule_code = cd.alias;
 			cd.alias = 0;
 		}
-		else if (cd.alias && !(cd.type & TYPE_TOKEN) && !is_alternative(cd.code, cd.alias)) {
+		else if (cd.alias && !(cd.type & TYPE_TOKEN) && (!is_alternative(cd.code, cd.alias)
+		         || is_pre_errata((const char*)sqlite3_column_text(pStmt, texts_offset + 0)))) {
 			cd.rule_code = cd.alias;
 			cd.alias = 0;
 		}

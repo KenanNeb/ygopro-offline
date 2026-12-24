@@ -116,6 +116,10 @@ ARTWORK_OFFSET = 20
 SHARED_SCRIPTS = ["constant.lua", "utility.lua", "procedure.lua"]
 
 
+def is_pre_errata(name):
+    return bool(name) and name.lower().endswith("(pre-errata)")
+
+
 def core_rows(db, codes):
     """The engine's card_data for each code, as the desktop client's DataManager builds it."""
     if not codes or not os.path.exists(db):
@@ -127,9 +131,9 @@ def core_rows(db, codes):
             return {}
         marks = ",".join("?" * len(codes))
         out = {}
-        for code, alias, setcode, type_, atk, def_, level, race, attr in con.execute(
-                f"select id, alias, setcode, type, atk, def, level, race, attribute "
-                f"from datas where id in ({marks})", list(codes)):
+        for code, alias, setcode, type_, atk, def_, level, race, attr, name in con.execute(
+                f"select d.id, d.alias, d.setcode, d.type, d.atk, d.def, d.level, d.race, d.attribute, t.name "
+                f"from datas d left join texts t on t.id = d.id where d.id in ({marks})", list(codes)):
             sets = []
             if isinstance(setcode, bytes):
                 sets = [setcode[2 * i] | (setcode[2 * i + 1] << 8) for i in range(len(setcode) // 2)]
@@ -148,6 +152,10 @@ def core_rows(db, codes):
             alias = int(alias or 0)
             rule = 0
             alternative = alias and alias < code + ARTWORK_OFFSET and code < alias + ARTWORK_OFFSET
+            # A Pre-Errata card (the card as first printed) is not an artwork: it keeps its own
+            # script and counts as the card it names (gframe/data_manager.cpp is_pre_errata).
+            if alternative and is_pre_errata(name):
+                alternative = False
             if code == 5405695 or (alias and not type_ & TYPE_TOKEN and not alternative):
                 rule, alias = alias, 0
             out[code] = [code, alias] + sets + [

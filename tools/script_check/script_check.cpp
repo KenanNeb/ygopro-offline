@@ -5,6 +5,7 @@
 //         whose cards are not checked; e.g. an anime card that is an alternative artwork of a
 //         card in cards.cdb runs that card's script
 #include <cstdio>
+#include <cctype>
 #include <cstring>
 #include <string>
 #include <vector>
@@ -15,6 +16,21 @@
 #include "../../ocgcore/common.h"
 
 static constexpr uint32_t CARD_ARTWORK_VERSIONS_OFFSET = 20; // same as gframe/data_manager.cpp
+// A Pre-Errata card (the card as first printed) has an alias within the artwork range but is not an
+// artwork: it keeps its own script, and its alias is its duel name (gframe/data_manager.cpp is_pre_errata).
+static bool is_pre_errata(const unsigned char* name) {
+	static const char tag[] = "(pre-errata)";
+	const size_t tag_len = sizeof(tag) - 1;
+	if(!name)
+		return false;
+	const size_t len = std::strlen((const char*)name);
+	if(len < tag_len)
+		return false;
+	for(size_t i = 0; i < tag_len; ++i)
+		if(std::tolower(name[len - tag_len + i]) != tag[i])
+			return false;
+	return true;
+}
 static std::unordered_map<uint32_t, card_data> g_cards;
 static std::vector<std::string> g_script_dirs;
 static std::vector<uint8_t> g_buf;
@@ -90,7 +106,7 @@ static bool read_db(const char* path, std::vector<uint32_t>* codes) {
 	sqlite3* db;
 	if (sqlite3_open_v2(path, &db, SQLITE_OPEN_READONLY, nullptr) != SQLITE_OK) return false;
 	sqlite3_stmt* st;
-	sqlite3_prepare_v2(db, "SELECT id,alias,setcode,type,atk,def,level,race,attribute FROM datas", -1, &st, nullptr);
+	sqlite3_prepare_v2(db, "SELECT d.id,d.alias,d.setcode,d.type,d.atk,d.def,d.level,d.race,d.attribute,t.name FROM datas d LEFT JOIN texts t ON t.id = d.id", -1, &st, nullptr);
 	while (sqlite3_step(st) == SQLITE_ROW) {
 		card_data cd;
 		cd.code = sqlite3_column_int(st, 0);
@@ -113,7 +129,8 @@ static bool read_db(const char* path, std::vector<uint32_t>* codes) {
 		// same rule as the client (DataManager): an alias that is not an alternative artwork
 		// is the card's duel name, and the card keeps its own script
 		if (cd.alias && !(cd.type & TYPE_TOKEN) &&
-		    !(cd.alias < cd.code + CARD_ARTWORK_VERSIONS_OFFSET && cd.code < cd.alias + CARD_ARTWORK_VERSIONS_OFFSET)) {
+		    (!(cd.alias < cd.code + CARD_ARTWORK_VERSIONS_OFFSET && cd.code < cd.alias + CARD_ARTWORK_VERSIONS_OFFSET)
+		     || is_pre_errata(sqlite3_column_text(st, 9)))) {
 			cd.rule_code = cd.alias;
 			cd.alias = 0;
 		}

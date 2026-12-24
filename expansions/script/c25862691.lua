@@ -57,11 +57,16 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp)
 		Duel.SpecialSummon(g,0,tp,tp,false,false,POS_FACEUP)
 	end
 end
+--first print (CT06-EN002): destroy 1 Field Spell Card, gain 1000 LP, then you can add 1 Field Spell from the Deck
+--every card in a Field Zone is a Field Spell Card, face-up or Set
+function s.desfilter(c)
+	return true
+end
 function s.destg(e,tp,eg,ep,ev,re,r,rp,chk)
-	local g=Duel.GetFieldGroup(0,LOCATION_FZONE,LOCATION_FZONE)
+	local g=Duel.GetMatchingGroup(s.desfilter,tp,LOCATION_FZONE,LOCATION_FZONE,nil)
 	if chk==0 then return #g>0 end
 	Duel.Hint(HINT_OPSELECTED,1-tp,e:GetDescription())
-	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,#g,0,0)
+	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,1,0,0)
 	Duel.SetOperationInfo(0,CATEGORY_RECOVER,nil,0,tp,1000)
 	Duel.SetPossibleOperationInfo(0,CATEGORY_TOHAND,nil,1,tp,LOCATION_DECK)
 end
@@ -69,8 +74,11 @@ function s.thfilter(c)
 	return c:IsFieldSpell() and c:IsAbleToHand()
 end
 function s.desop(e,tp,eg,ep,ev,re,r,rp)
-	local dg=Duel.GetFieldGroup(0,LOCATION_FZONE,LOCATION_FZONE)
-	if not (#dg>0 and Duel.Destroy(dg,REASON_EFFECT)>0 and Duel.Recover(tp,1000,REASON_EFFECT)>0) then return end
+	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESTROY)
+	local dg=Duel.SelectMatchingCard(tp,s.desfilter,tp,LOCATION_FZONE,LOCATION_FZONE,1,1,nil)
+	if #dg==0 then return end
+	Duel.HintSelection(dg)
+	if not (Duel.Destroy(dg,REASON_EFFECT)>0 and Duel.Recover(tp,1000,REASON_EFFECT)>0) then return end
 	local hg=Duel.GetMatchingGroup(s.thfilter,tp,LOCATION_DECK,0,nil)
 	if #hg>0 and Duel.SelectYesNo(tp,aux.Stringid(id,3)) then
 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
