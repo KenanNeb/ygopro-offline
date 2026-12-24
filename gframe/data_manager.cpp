@@ -150,18 +150,32 @@ int DataManager::LoadTextOverlay(const char* file) {
 		sqlite3_close(db);
 		return -1;
 	}
+	// a translation may also hold the words of the cards' buttons and questions (str1..str16)
 	sqlite3_stmt* stmt = nullptr;
-	if (sqlite3_prepare_v2(db, "SELECT id, desc FROM texts", -1, &stmt, nullptr) != SQLITE_OK) {
+	if (sqlite3_prepare_v2(db, "SELECT id, desc, str1, str2, str3, str4, str5, str6, str7, str8, str9, str10, "
+	                           "str11, str12, str13, str14, str15, str16 FROM texts", -1, &stmt, nullptr) != SQLITE_OK
+		&& sqlite3_prepare_v2(db, "SELECT id, desc FROM texts", -1, &stmt, nullptr) != SQLITE_OK) {
 		sqlite3_close(db);
 		return -1;
 	}
+	const int lines = sqlite3_column_count(stmt) - 2;
 	int count = 0;
 	wchar_t strBuffer[4096];
 	while (sqlite3_step(stmt) == SQLITE_ROW) {
 		uint32_t code = static_cast<uint32_t>(sqlite3_column_int64(stmt, 0));
-		const char* text = (const char*)sqlite3_column_text(stmt, 1);
 		auto it = _strings.find(code);
-		if (it == _strings.end() || !text || !*text)
+		if (it == _strings.end())
+			continue;
+		// what is not translated stays English
+		for (int i = 0; i < lines && i < DESC_COUNT; ++i) {
+			const char* line = (const char*)sqlite3_column_text(stmt, 2 + i);
+			if (line && *line) {
+				BufferIO::DecodeUTF8(line, strBuffer);
+				it->second.desc[i] = strBuffer;
+			}
+		}
+		const char* text = (const char*)sqlite3_column_text(stmt, 1);
+		if (!text || !*text)
 			continue;
 		BufferIO::DecodeUTF8(text, strBuffer);
 		it->second.text = strBuffer;

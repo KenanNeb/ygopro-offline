@@ -108,3 +108,34 @@ def test_repairs_a_script():
     fixed = prompt_texts.fix_references(script, {2407147}, {})
     assert fixed == "e1:SetDescription(aux.Stringid(id,0)) x(aux.Stringid(id,1),aux.Stringid(2407147,0))"
     assert prompt_texts.fix_references("aux.Stringid(998999,0)", set(), {"998999,0": "id,1"}) == "aux.Stringid(id,1)"
+
+
+def test_words_are_translated():
+    """Every button and question reads in Azerbaijani, Russian and Turkish too (tools/i18n/prompts)."""
+    english = texts()
+    for lang in ("az", "ru", "tr"):
+        con = sqlite3.connect(os.path.join(ROOT, "locales", lang, "cards.cdb"))
+        columns = ", ".join(f"str{i}" for i in range(1, 17))
+        local = {r[0]: r[1:] for r in con.execute(f"select id, {columns} from texts")}
+        con.close()
+        missing = [(code, i) for code, strs in english.items() for i, s in enumerate(strs)
+                   if s.strip() and not (code in local and local[code][i])]
+        extra = [(code, i) for code, strs in local.items() for i, s in enumerate(strs)
+                 if s and not english[code][i].strip()]
+        assert (lang, missing, extra) == (lang, [], [])
+
+
+def test_translated_words_match_the_source_files():
+    sys.path.insert(0, os.path.join(ROOT, "tools", "i18n"))
+    import build_locale
+    english = build_locale.english_prompts()
+    for lang in ("az", "ru", "tr"):
+        prompts = build_locale.load_prompts(lang)
+        assert build_locale.check_prompts(prompts, english) == []
+        con = sqlite3.connect(os.path.join(ROOT, "locales", lang, "cards.cdb"))
+        columns = ", ".join(build_locale.STRS)
+        local = {r[0]: r[1:] for r in con.execute(f"select id, {columns} from texts")}
+        con.close()
+        stale = [code for code, (_, strs) in english.items()
+                 if [prompts.get(s) for s in strs] != list(local[code])]
+        assert (lang, stale) == (lang, []), "run tools/i18n/build_locale.py again"

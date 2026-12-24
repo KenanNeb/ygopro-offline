@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { LOCATION, POS } from '../src/core.js';
-import { PromptView, describeText } from '../src/promptui.js';
+import { PromptView, describeText, promptStrs } from '../src/promptui.js';
 import { strings } from '../src/i18n.js';
 import { promptCode } from '../src/cards.js';
 
@@ -39,6 +39,15 @@ test('the texts of a card with a long code are found', () => {
   assert.equal(promptCode(info, 46986414), 46986414);
   info.set(650000001, { name: 'later' });
   assert.equal(promptCode(info, 650000001 % 0x10000000), 650000001, 'cards added later are found too');
+});
+
+test('a line that is not translated shows the English text', () => {
+  const card = { name: 'X', strs: ['Draw 1 card', 'Destroy it'], texts: { az: { strs: ['1 kart çək'] }, tr: { name: 'X' } } };
+  const say = (lang, i) => describeText(1001 * 16 + i, { cardName: c => names[c], cardStrs: () => promptStrs(card, lang) });
+  assert.deepEqual([say('az', 0), say('az', 1)], ['1 kart çək', 'Destroy it']);
+  assert.deepEqual([say('tr', 0), say('en', 1)], ['Draw 1 card', 'Destroy it']);
+  assert.equal(say('az', 4), 'Qara Sehrbaz (5)');
+  assert.deepEqual(promptStrs(undefined, 'az'), []);
 });
 
 test('a one-card target choice answers with the first tap', () => {

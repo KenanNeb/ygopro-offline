@@ -21,7 +21,7 @@ import { RulesGame } from './rules.js';
 import { RemoteGame } from './remote.js';
 import { Connection, serverUrl, parseYdk } from './net.js';
 import { defaultPicks } from './prompt.js';
-import { PromptView, describeText } from './promptui.js';
+import { PromptView, describeText, promptStrs } from './promptui.js';
 import { allZones, zonePosition, handPositions, matSize, CARD_W, CARD_H, CARD_T, PILE_ZONES } from './layout.js';
 import { drawFace, drawBack } from './cardface.js';
 import { parseParts, parseAvatar, clampAvatar, randomAvatar, drawAvatar } from './avatar.js';
@@ -203,7 +203,7 @@ function describe(desc, args = []) {
     system: d => systemStrings[lang]?.[d] ?? systemStrings.en?.[d],
     fallback: d => `#${d}`,
     cardName: code => cardText(code).name,
-    cardStrs: code => cardInfo.get(code)?.texts?.[lang]?.strs ?? cardInfo.get(code)?.strs,
+    cardStrs: code => promptStrs(cardInfo.get(code), lang),
   }, args);
 }
 

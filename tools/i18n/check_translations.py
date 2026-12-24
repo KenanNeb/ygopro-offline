@@ -46,6 +46,22 @@ def problems(src, dst):
     return out
 
 
+def prompt_problems(src, dst):
+    """The rules above for a button or a question (str1..str16 of a card).
+
+    These may say "1 card" where the English says "a card", and drop a phrase the English repeats."""
+    src = re.sub("[“”]", '"', src)
+    src = re.sub(r"\b(\w.{8,}?\w) \1\b", r"\1", src)
+    out = [p for p in problems(src, dst) if not p.startswith("numbers differ")]
+    if out and out[0].startswith(("empty", "untranslated")):
+        return out
+    a, b = collections.Counter(NUM.findall(src)), collections.Counter(NUM.findall(dst))
+    articles = len(re.findall(r"\b(?:an?|one)\b", src, re.I))
+    if not a["1"] <= b.pop("1", 0) <= a.pop("1", 0) + articles or +a != +b:
+        out.append(f"numbers differ: {sorted(NUM.findall(src))} vs {sorted(NUM.findall(dst))}")
+    return out
+
+
 def main():
     src = {r["id"]: r["desc"] for r in map(json.loads, open(sys.argv[1], encoding="utf-8"))}
     dst = {r["id"]: r["desc"] for r in map(json.loads, open(sys.argv[2], encoding="utf-8"))}

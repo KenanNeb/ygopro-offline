@@ -22,6 +22,12 @@ export function describeText(desc, { system, fallback, cardName, cardStrs, cardC
   return text.replace(/%ls|%d/g, m => (m === '%d' ? String(args[i++] ?? '') : String(args[i++] ?? '')));
 }
 
+// The effect texts of a card in the player's language; a line that is not translated stays English.
+export function promptStrs(card, lang) {
+  const en = card?.strs ?? [], local = card?.texts?.[lang]?.strs ?? [];
+  return Array.from({ length: Math.max(en.length, local.length) }, (_, i) => local[i] || en[i] || '');
+}
+
 export class PromptView {
   // prompt: from prompt.js; ctx: { T, viewer, cardName(code), describe(desc, args), uidOf(id) }
   constructor(prompt, ctx) {
