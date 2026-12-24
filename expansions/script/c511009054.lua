@@ -59,7 +59,7 @@ function s.xyzspop(e,tp,eg,ep,ev,re,r,rp)
 		Duel.Overlay(sc,tc)
 		Duel.SpecialSummon(sc,SUMMON_TYPE_XYZ,tp,tp,false,false,POS_FACEUP)
 		--If this effect was activated by targeting a "The Phantom Knights" Xyz Monster or "Dark Rebellion Xyz Dragon" you control: You can attach it to the Summoned monster as an Xyz Material.
-		if (tc:IsSetCard(SET_THE_PHANTOM_KNIGHTS) or tc:IsCode(16195942)) and Duel.SelectYesNo(tp,aux.Stringid(95100814,0)) then
+		if (tc:IsSetCard(SET_THE_PHANTOM_KNIGHTS) or tc:IsCode(16195942)) and Duel.SelectYesNo(tp,aux.Stringid(id,0)) then
 			Duel.BreakEffect()
 			c:CancelToGrave()
 			Duel.Overlay(sc,c)

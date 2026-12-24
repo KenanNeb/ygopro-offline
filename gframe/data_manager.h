@@ -4,6 +4,7 @@
 #include <unordered_map>
 #include <vector>
 #include <string>
+#include <mutex>
 #include "../ocgcore/card_data.h"
 
 namespace irr {
@@ -18,7 +19,9 @@ struct sqlite3_stmt;
 
 namespace ygo {
 
-constexpr int MAX_STRING_ID = 0x7ff;
+// text numbers up to here are lines of strings.conf, above it a card's own (code * 16 + n); the anime
+// cards' hints ("Cannot attack", ...) are lines 3000-3313, and no card has a code below 256 but token 1
+constexpr int MAX_STRING_ID = 0xfff;
 constexpr uint32_t MIN_CARD_ID = (uint32_t)(MAX_STRING_ID + 1) >> 4;
 constexpr uint32_t MAX_CARD_ID = 0x0fffffffU;
 constexpr int TEXT_LINE_SIZE = 256;
@@ -166,6 +169,9 @@ private:
 	// a string reference is code * 16 + n in 32 bits, so for a code above 0x0fffffff (many anime
 	// cards: 511000000+) only the low 28 bits arrive; this maps them back to the card
 	std::unordered_map<uint32_t, uint32_t> _wide_codes;
+	// what GetDesc shows for a card's effect or question that has no text
+	mutable std::unordered_map<uint32_t, std::wstring> _unnamed_descs;
+	mutable std::mutex _unnamed_mutex;
 	std::unordered_map<uint32_t, std::vector<uint16_t>> extra_setcode;
 };
 

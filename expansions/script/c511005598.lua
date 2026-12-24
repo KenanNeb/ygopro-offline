@@ -25,7 +25,7 @@ function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
 	local a=Duel.GetAttacker()
 	if Duel.CheckEvent(EVENT_ATTACK_ANNOUNCE) and s.atkcon(e,tp,Group.FromCards(a),ep,ev,re,r,rp) 
 		and s.atktg(e,tp,Group.FromCards(a),ep,ev,re,r,rp,0) 
-		and Duel.SelectYesNo(tp,aux.Stringid(61965407,1)) then
+		and Duel.SelectYesNo(tp,aux.Stringid(id,0)) then
 		e:SetOperation(s.atkop)
 		s.atktg(e,tp,Group.FromCards(a),ep,ev,re,r,rp,1)
 	else

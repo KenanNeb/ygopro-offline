@@ -16,6 +16,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import prompt_texts  # noqa: E402
 from build_bundle import card_constants, convert_card, resolve_alias  # noqa: E402
 
 
@@ -47,7 +48,8 @@ def main():
         with open(os.path.join(out_dir, os.path.basename(path)), "w", encoding="utf-8") as f:
             f.write(convert_card(resolve_alias(text, rush_src, consts)))
         scripts += 1
-    print(f"rush_cards={cards} rush_scripts={scripts}")
+    prompts = prompt_texts.apply(repo)
+    print(f"rush_cards={cards} rush_scripts={scripts} prompt_references={prompts[0]} prompt_texts={prompts[1]}")
 
 
 if __name__ == "__main__":

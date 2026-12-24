@@ -7,9 +7,11 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadCore } from '../src/core.js';
-import { CardLibrary } from '../src/cards.js';
+import { CardLibrary, promptCode } from '../src/cards.js';
 import { RulesGame, readCommand } from '../src/rules.js';
 import { defaultPicks } from '../src/prompt.js';
+import { PromptView, describeText } from '../src/promptui.js';
+import { strings } from '../src/i18n.js';
 import { openStory } from '../src/story.js';
 import { PROCESSOR } from '../src/core.js';
 
@@ -127,6 +129,33 @@ test('a duel against the computer in the game: its moves are told by name, and i
     g.duel.end();
     g.opponent.free();
   }
+});
+
+test('an anime card\'s buttons say what they do: Enemy Controller shows its arrows and letters', { skip }, async () => {
+  const { library, core } = await open();
+  const ENEMY_CONTROLLER = 511000604, MONSTER = 14898066; // the anime card; Vorse Raider, a Level 4 monster
+  const decks = [ENEMY_CONTROLLER, MONSTER].map(code => ({ main: Array(40).fill(code), extra: [] }));
+  await library.prepareDuel(decks);
+  const g = new RulesGame(core, decks, library.info, { seed: 5, bot: true, opponent: core.newOpponent(1, 1) });
+  const T = strings('en');
+  const describe = d => describeText(d, {
+    system: () => undefined, fallback: n => `#${n}`, cardCode: c => promptCode(library.info, c),
+    cardName: c => library.text(c, 'en').name, cardStrs: c => library.info.get(c)?.strs,
+  });
+  let labels = null;
+  for (let i = 0; i < 400 && !g.ended && !labels; ++i) {
+    if (g.prompt?.kind === 'option') {
+      labels = new PromptView(g.prompt, { T, viewer: 0, cardName: c => library.text(c, 'en').name, describe }).buttons().map(b => b.label);
+    } else if (g.prompt) g.answer(defaultPicks(g.prompt));
+    else if (g.waitingFor >= 0) {
+      const play = [...g.activeCards()].flatMap(id => g.cardActions(id)).find(a => a.key === 'activate');
+      const phase = g.phaseActions();
+      g.perform((play ?? phase[phase.length - 1]).response);
+    } else break;
+  }
+  g.duel.end();
+  g.opponent.free();
+  assert.deepEqual(labels, ['↑', '←', '↓', '→', 'A', 'B', 'C', 'Start']);
 });
 
 test('readCommand names the move of a Main Phase or Battle Phase answer', () => {

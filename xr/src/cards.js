@@ -22,6 +22,21 @@ export function codesIn(text) {
   return out;
 }
 
+// A prompt text's number is card code * 16 + line in 32 bits, so of a code above 0x0fffffff (many
+// anime cards: 511000000+) only the low 28 bits arrive. This gives the card's code back (as
+// DataManager::GetDesc does in the desktop client). info: the cards by code.
+const wideCodes = new WeakMap();
+export function promptCode(info, code) {
+  if (info.has(code)) return code;
+  let known = wideCodes.get(info);
+  if (!known || known.size !== info.size) {
+    known = { size: info.size, codes: new Map() };
+    for (const c of info.keys()) if (c > 0x0fffffff) known.codes.set(c % 0x10000000, c);
+    wideCodes.set(info, known);
+  }
+  return known.codes.get(code) ?? code;
+}
+
 export class CardLibrary {
   // game: data/game.json; catalog: data/cards.json; core: data/core.json;
   // fetchJson(path) reads one more part (a path inside data/).
@@ -127,7 +142,7 @@ export class CardLibrary {
     for (const text of Object.values(scripts)) for (const code of codesIn(text)) if (engine[code] && !first.has(code)) named.add(code);
     Object.assign(scripts, await this._scripts(withAliases(named)));
     Object.assign(this.core.scripts, scripts);
-    await this.loadTexts([...deckCodes, ...named]);
+    await this.loadTexts([...first, ...named]);
     return { codes: deckCodes.size + named.size, scripts: Object.keys(scripts).length };
   }
 
