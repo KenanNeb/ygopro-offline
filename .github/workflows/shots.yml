@@ -15,7 +15,7 @@ jobs:
     - name: Packages
       run: |
         sudo apt-get update -q
-        sudo apt-get install -y -q libevent-dev liblzma-dev libsqlite3-dev libfreetype-dev libjpeg-dev libpng-dev libgl-dev libx11-dev libxxf86vm-dev libgl1-mesa-dri xvfb xdotool imagemagick
+        sudo apt-get install -y -q libevent-dev liblzma-dev libsqlite3-dev libfreetype-dev libjpeg-dev libpng-dev libgl-dev libx11-dev libxxf86vm-dev libgl1-mesa-dri python3-pil xvfb xdotool imagemagick
     - uses: actions/cache/restore@v5
       id: bin
       with:

@@ -2,6 +2,7 @@
 # run.sh <tree> <label> <language>
 cd "$1"; label=$2; lang=$3; out=$GITHUB_WORKSPACE/out; mkdir -p $out
 cp $GITHUB_WORKSPACE/single/shot_*.lua single/
+/usr/bin/python3 $GITHUB_WORKSPACE/shots/pics.py . 
 sed -e "s/use_d3d = 1/use_d3d = 0/;s/enable_sound = 1/enable_sound = 0/;s/enable_music = 1/enable_music = 0/;s/antialias = 2/antialias = 0/" dist-files/system.conf > system.conf
 echo "language = $lang" >> system.conf
 bin=$(find bin/release -maxdepth 2 -iname ygopro -type f | head -1)

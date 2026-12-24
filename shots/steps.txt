@@ -1,4 +1,9 @@
-option wait 8
-option shot 1-start
-yesno wait 8
-yesno shot 1-start
+option wait 7
+option click 654 553 1.5
+option shot 2-menu
+option click 684 502 2.5
+option shot 3-buttons
+yesno wait 7
+yesno click 654 553 1.5
+yesno click 684 502 2.5
+yesno shot 3-question
