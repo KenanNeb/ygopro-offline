@@ -406,6 +406,42 @@ function EDO_PATCH_PROCS(env)
 		end
 	end
 	EDO_PATCH_SYNCHRO_SEARCH(env)
+	EDO_PATCH_FUSION_SEARCH(env)
+end
+-- EDOPro's search for Fusion materials with one kind that repeats ("Cyber Dragon" + 1 or more Machine monsters) has
+-- the same fault as our own library had: once the player has picked some, it tries every order of them. This one uses
+-- the search of our library (Auxiliary.FMixRepComplete).
+function EDO_PATCH_FUSION_SEARCH(env)
+	local F=env.Fusion
+	if not F or not F.CheckMixRepSelected then return end
+	-- proc_fusion.lua calls this in Fusion.SelectMixRep (LIBRARY_FIXES in build_bundle.py)
+	function F.FindMixRep(tp,mg,sg,mustg,fc,sub,sub2,contact,sumtype,zones,chkf,fun1,minc,maxc,...)
+		local A,funs=G.Auxiliary,{...}
+		local function beside_others(c,g)
+			return A.FMixRepPlaces(function(f,subm) return f(c,fc,subm,sub2,mg,g,tp,contact,sumtype) end,sub,fun1,funs)
+		end
+		local function alone(c)
+			return A.FMixRepPlaces(function(f,subm) return f(c,fc,subm,sub2,nil,nil,tp,contact,sumtype) end,sub,fun1,funs)
+		end
+		local function check(g)
+			if F.CheckAdditional and not F.CheckAdditional(tp,g,fc,sumtype,tp) then return false end
+			return true,chkf==env.PLAYER_NONE or G.Duel.GetLocationCountFromEx(chkf,tp,g,fc,zones)>0
+		end
+		local function goal(g) return g:Includes(mustg) end
+		local must=nil
+		if not F.CheckAdditional then must=mustg end
+		local function complete(states)
+			return A.FMixRepComplete(tp,mg,sg,states,minc,maxc,#funs,beside_others,check,goal,must)
+		end
+		local states=A.FMixRepStates(sg,sub,maxc,#funs,beside_others)
+		if complete(states) then return true end
+		-- A material can depend on the ones before it ("with different names"), and then the order does count. If the
+		-- cards do not fit even without that, no order helps.
+		local others=A.FMixRepStates(sg,sub,maxc,#funs,alone)
+		for state in G.pairs(states) do others[state]=nil end
+		if not complete(others) then return false end
+		return sg:IsExists(F.CheckMixRepSelected,1,nil,tp,mg,sg,mustg,G.Group.CreateGroup(),fc,sub,sub2,contact,sumtype,chkf,fun1,minc,maxc,...)
+	end
 end
 -- EDOPro's search for Synchro materials (Synchro.CheckP41 picks the Tuners, Synchro.CheckP42 the others) tries
 -- every order of the monsters. With 10 of them and no fitting Levels that is millions of tries for each Synchro

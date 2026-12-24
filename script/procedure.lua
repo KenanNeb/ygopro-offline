@@ -1140,70 +1140,121 @@ function Auxiliary.FCheckMixRepGoal(tp,sg,fc,sub,chkfnf,fun1,minc,maxc,...)
 	local g=Group.CreateGroup()
 	return Auxiliary.FCheckMixRep(sg,g,fc,sub,chkf,fun1,minc,maxc,...)
 end
-function Auxiliary.FCheckMixRepTemplate(c,cond,tp,mg,sg,g,fc,sub,chkfnf,fun1,minc,maxc,...)
-	for i,f in ipairs({...}) do
-		if f(c,fc,sub) then
-			g:AddCard(c)
-			local subf=sub and f(c,fc,false)
-			local t={...}
-			table.remove(t,i)
-			local res=cond(tp,mg,sg,g,fc,subf,chkfnf,fun1,minc,maxc,table.unpack(t))
-			g:RemoveCard(c)
-			if res then return true end
-		end
-	end
-	if maxc>0 then
-		if fun1(c,fc,sub) then
-			g:AddCard(c)
-			local subf1=sub and fun1(c,fc,false)
-			local res=cond(tp,mg,sg,g,fc,subf1,chkfnf,fun1,minc-1,maxc-1,...)
-			g:RemoveCard(c)
-			if res then return true end
-		end
-	end
-	return false
-end
-function Auxiliary.FCheckMixRepSelectedCond(tp,mg,sg,g,...)
-	if g:GetCount()<sg:GetCount() then
-		return sg:IsExists(Auxiliary.FCheckMixRepSelected,1,g,tp,mg,sg,g,...)
-	else
-		return Auxiliary.FCheckSelectMixRep(tp,mg,sg,g,...)
-	end
-end
-function Auxiliary.FCheckMixRepSelected(c,...)
-	return Auxiliary.FCheckMixRepTemplate(c,Auxiliary.FCheckMixRepSelectedCond,...)
-end
-function Auxiliary.FCheckSelectMixRep(tp,mg,sg,g,fc,sub,chkfnf,fun1,minc,maxc,...)
+--Can the picked cards sg be completed to a full set of materials with the other cards of mg?
+--The order of the picked cards makes no difference, so each card is given a place once: with many cards picked and
+--one that does not fit, trying every order of them never ended.
+function Auxiliary.FCheckMixRepSelected(tp,mg,sg,fc,sub,chkfnf,fun1,minc,maxc,...)
+	local funs={...}
 	local chkf=chkfnf&0xff
-	if Auxiliary.FCheckAdditional and not Auxiliary.FCheckAdditional(tp,g,fc) then return false end
-	if chkf==PLAYER_NONE or Duel.GetLocationCountFromEx(tp,tp,g,fc)>0 then
-		if minc<=0 and #{...}==0 and Auxiliary.FCheckMixRepGoalCheck(tp,g,fc,chkfnf) then return true end
-		return mg:IsExists(Auxiliary.FCheckSelectMixRepAll,1,g,tp,mg,sg,g,fc,sub,chkfnf,fun1,minc,maxc,...)
-	else
-		return mg:IsExists(Auxiliary.FCheckSelectMixRepM,1,g,tp,mg,sg,g,fc,sub,chkfnf,fun1,minc,maxc,...)
+	local not_fusion=chkfnf&(0x100|0x200)>0
+	local known={}
+	local function places(c)
+		if not known[c] then known[c]={Auxiliary.FMixRepPlaces(function(f,subm) return f(c,fc,subm) end,sub,fun1,funs)} end
+		return table.unpack(known[c])
 	end
+	local function check(g)
+		if Auxiliary.FCheckAdditional and not Auxiliary.FCheckAdditional(tp,g,fc) then return false end
+		--cards that cannot be used together cannot be used together with more cards either
+		if not not_fusion and g:IsExists(Auxiliary.TuneMagicianCheckX,1,nil,g,EFFECT_TUNE_MAGICIAN_F) then return false end
+		return true,chkf==PLAYER_NONE or Duel.GetLocationCountFromEx(tp,tp,g,fc)>0
+	end
+	local function goal(g) return Auxiliary.FCheckMixRepGoalCheck(tp,g,fc,chkfnf) end
+	local must=nil
+	if not Auxiliary.FCheckAdditional and not Auxiliary.FGoalCheckAdditional then must=Duel.GetMustMaterial(tp,EFFECT_MUST_BE_FMATERIAL) end
+	local states=Auxiliary.FMixRepStates(sg,sub,maxc,#funs,places)
+	return Auxiliary.FMixRepComplete(tp,mg,sg,states,minc,maxc,#funs,places,check,goal,must)
 end
-function Auxiliary.FCheckSelectMixRepAll(c,tp,mg,sg,g,fc,sub,chkf,fun1,minc,maxc,fun2,...)
-	if fun2 then
-		if fun2(c,fc,sub) then
-			g:AddCard(c)
-			local subf2=sub and fun2(c,fc,false)
-			local res=Auxiliary.FCheckSelectMixRep(tp,mg,sg,g,fc,subf2,chkf,fun1,minc,maxc,...)
-			g:RemoveCard(c)
-			return res
+--Where a card fits: bits 0 to #funs-1 are the materials that are needed once, bit #funs is the one that repeats.
+--First value: the card as itself, second value: the card as itself or as a substitute.
+function Auxiliary.FMixRepPlaces(fits,sub,fun1,funs)
+	local as_itself,as_any=0,0
+	for i=0,#funs do
+		local f=funs[i+1] or fun1
+		if fits(f,false) then as_itself=as_itself|1<<i end
+		if sub and fits(f,true) then as_any=as_any|1<<i end
+	end
+	return as_itself,as_any
+end
+--A state says how a set of cards is placed: bits 0 to n-1 are the taken places, bit n is set while a substitute can
+--still be used. Calls next_state with each state that one more card in one of the places leads to.
+function Auxiliary.FMixRepPlace(state,as_itself,as_any,places,n,next_state)
+	local can=state&(1<<n)>0 and as_any or as_itself
+	for i=0,n do
+		local place=1<<i
+		if can&places&place>0 and (i==n or state&place==0) then
+			local new=as_itself&place>0 and state or state&~(1<<n)
+			if i<n then new=new|place end
+			if next_state(new,i==n) then return true end
 		end
-	elseif maxc>0 and fun1(c,fc,sub) then
-		g:AddCard(c)
-		local subf1=sub and fun1(c,fc,false)
-		local res=Auxiliary.FCheckSelectMixRep(tp,mg,sg,g,fc,subf1,chkf,fun1,minc-1,maxc-1)
-		g:RemoveCard(c)
-		return res
 	end
 	return false
 end
-function Auxiliary.FCheckSelectMixRepM(c,tp,...)
-	return c:IsControler(tp) and c:IsLocation(LOCATION_MZONE)
-		and Auxiliary.FCheckMixRepTemplate(c,Auxiliary.FCheckSelectMixRep,tp,...)
+--Every state the cards of sg can be placed in, with the number of cards in the repeated place
+function Auxiliary.FMixRepStates(sg,sub,maxc,n,places)
+	local states={[sub and 1<<n or 0]=0}
+	local used=Group.CreateGroup()
+	for c in Auxiliary.Next(sg:Clone()) do
+		used:AddCard(c)
+		local as_itself,as_any=places(c,used)
+		local new_states={}
+		for state,rep in pairs(states) do
+			Auxiliary.FMixRepPlace(state,as_itself,as_any,(2<<n)-1,n,function(new,repeated)
+				local count=repeated and rep+1 or rep
+				if count<=maxc then new_states[new]=count end
+			end)
+		end
+		states=new_states
+	end
+	return states
+end
+--Tries to complete sg from one of these states, each set of cards once.
+--check(g): whether cards may be added to g at all, and whether there is a zone for the Fusion Monster
+--goal(g): the last check of a full set. must: when set, only the cards missing from it can make goal succeed
+function Auxiliary.FMixRepComplete(tp,mg,sg,states,minc,maxc,n,places,check,goal,must)
+	local cards={}
+	for c in Auxiliary.Next(mg:Clone()) do
+		if not sg:IsContains(c) then cards[#cards+1]=c end
+	end
+	local g=sg:Clone()
+	local all=(1<<n)-1
+	local tried={}
+	local function complete(state,rep,used)
+		local key=state..":"..used
+		if tried[key] then return false end
+		tried[key]=true
+		local possible,zone=check(g)
+		if not possible then return false end
+		local missing=~state&all
+		local open=missing|(rep<maxc and 1<<n or 0)
+		local only=nil
+		if zone then
+			if missing>0 then
+				open=missing&-missing
+			elseif rep>=minc then
+				if goal(g) then return true end
+				only=must
+			end
+		end
+		if open==0 then return false end
+		for i,c in ipairs(cards) do
+			if used:byte(i)==48 and (not only or only:IsContains(c))
+				and (zone or c:IsControler(tp) and c:IsLocation(LOCATION_MZONE)) then
+				g:AddCard(c)
+				local as_itself,as_any=places(c,g)
+				local now_used=used:sub(1,i-1).."1"..used:sub(i+1)
+				local res=Auxiliary.FMixRepPlace(state,as_itself,as_any,open,n,function(new,repeated)
+					return complete(new,repeated and rep+1 or rep,now_used)
+				end)
+				g:RemoveCard(c)
+				if res then return true end
+			end
+		end
+		return false
+	end
+	for state,rep in pairs(states) do
+		if complete(state,rep,("0"):rep(#cards)) then return true end
+	end
+	return false
 end
 function Auxiliary.FSelectMixRep(c,tp,mg,sg,fc,sub,chkfnf,...)
 	sg:AddCard(c)
@@ -1213,8 +1264,7 @@ function Auxiliary.FSelectMixRep(c,tp,mg,sg,fc,sub,chkfnf,...)
 	elseif Auxiliary.FCheckMixRepGoal(tp,sg,fc,sub,chkfnf,...) then
 		res=true
 	else
-		local g=Group.CreateGroup()
-		res=sg:IsExists(Auxiliary.FCheckMixRepSelected,1,nil,tp,mg,sg,g,fc,sub,chkfnf,...)
+		res=Auxiliary.FCheckMixRepSelected(tp,mg,sg,fc,sub,chkfnf,...)
 	end
 	sg:RemoveCard(c)
 	return res
@@ -2808,6 +2858,42 @@ function EDO_PATCH_PROCS(env)
 		end
 	end
 	EDO_PATCH_SYNCHRO_SEARCH(env)
+	EDO_PATCH_FUSION_SEARCH(env)
+end
+-- EDOPro's search for Fusion materials with one kind that repeats ("Cyber Dragon" + 1 or more Machine monsters) has
+-- the same fault as our own library had: once the player has picked some, it tries every order of them. This one uses
+-- the search of our library (Auxiliary.FMixRepComplete).
+function EDO_PATCH_FUSION_SEARCH(env)
+	local F=env.Fusion
+	if not F or not F.CheckMixRepSelected then return end
+	-- proc_fusion.lua calls this in Fusion.SelectMixRep (LIBRARY_FIXES in build_bundle.py)
+	function F.FindMixRep(tp,mg,sg,mustg,fc,sub,sub2,contact,sumtype,zones,chkf,fun1,minc,maxc,...)
+		local A,funs=G.Auxiliary,{...}
+		local function beside_others(c,g)
+			return A.FMixRepPlaces(function(f,subm) return f(c,fc,subm,sub2,mg,g,tp,contact,sumtype) end,sub,fun1,funs)
+		end
+		local function alone(c)
+			return A.FMixRepPlaces(function(f,subm) return f(c,fc,subm,sub2,nil,nil,tp,contact,sumtype) end,sub,fun1,funs)
+		end
+		local function check(g)
+			if F.CheckAdditional and not F.CheckAdditional(tp,g,fc,sumtype,tp) then return false end
+			return true,chkf==env.PLAYER_NONE or G.Duel.GetLocationCountFromEx(chkf,tp,g,fc,zones)>0
+		end
+		local function goal(g) return g:Includes(mustg) end
+		local must=nil
+		if not F.CheckAdditional then must=mustg end
+		local function complete(states)
+			return A.FMixRepComplete(tp,mg,sg,states,minc,maxc,#funs,beside_others,check,goal,must)
+		end
+		local states=A.FMixRepStates(sg,sub,maxc,#funs,beside_others)
+		if complete(states) then return true end
+		-- A material can depend on the ones before it ("with different names"), and then the order does count. If the
+		-- cards do not fit even without that, no order helps.
+		local others=A.FMixRepStates(sg,sub,maxc,#funs,alone)
+		for state in G.pairs(states) do others[state]=nil end
+		if not complete(others) then return false end
+		return sg:IsExists(F.CheckMixRepSelected,1,nil,tp,mg,sg,mustg,G.Group.CreateGroup(),fc,sub,sub2,contact,sumtype,chkf,fun1,minc,maxc,...)
+	end
 end
 -- EDOPro's search for Synchro materials (Synchro.CheckP41 picks the Tuners, Synchro.CheckP42 the others) tries
 -- every order of the monsters. With 10 of them and no fitting Levels that is millions of tries for each Synchro
@@ -7615,7 +7701,7 @@ function Fusion.SelectMixRep(c,tp,mg,sg,mustg,fc,sub,sub2,contact,sumtype,chkf,f
 		res=true
 	else
 		local g=Group.CreateGroup()
-		res=sg:IsExists(Fusion.CheckMixRepSelected,1,nil,tp,mg2,sg,mustg,g,fc,sub,sub2,contact,sumtype,chkf,fun1,minc,maxc,...)
+		res=Fusion.FindMixRep(tp,mg2,sg,mustg,fc,sub,sub2,contact,sumtype,ForcedUseZone,chkf,fun1,minc,maxc,...)
 	end
 	sg:RemoveCard(c)
 	-- mg:Merge(rg)
