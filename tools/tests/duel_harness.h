@@ -162,8 +162,13 @@ struct Result {
 	int turns = 0;
 	int retries = 0;
 	int reason = 0;      // of the win, as in MSG_WIN: 1 LP reached 0, 2 a player could not draw
+	int repeats = 0;     // the most times in a row the same question was asked, each time with an accepted answer
 	int deck_cut[2] = {}; // the most cards each player's Deck lost at once (to one chain, or between two)
 };
+
+// In the game the computer answers 4 questions a second. A card that keeps asking the same thing for longer than
+// this many answers (25 seconds) looks frozen to the player, even if the engine gives up some time later.
+static constexpr int SAME_QUESTION_LIMIT = 100;
 
 static Result play(const Deck& d0, const Deck& d1, int level0, int level1, uint32_t seed) {
 	Result res;
@@ -186,6 +191,7 @@ static Result play(const Deck& d0, const Deck& d1, int level0, int level1, uint3
 	std::vector<uint8_t> question;
 	int retry = 0;
 	int asker = 0;
+	int repeats = 0;
 	size_t deck_size[2] = { d0.main.size(), d1.main.size() };
 	const int turn_limit = 80;
 	for(long step = 0; step < 400000; ++step) {
@@ -223,6 +229,12 @@ static Result play(const Deck& d0, const Deck& d1, int level0, int level1, uint3
 				break;
 			}
 		} else if(ygo::DuelAI::IsSelectMessage(msg[0])) {
+			repeats = (question.size() == (size_t)len && std::equal(question.begin(), question.end(), msg)) ? repeats + 1 : 1;
+			res.repeats = std::max(res.repeats, repeats);
+			if(repeats > SAME_QUESTION_LIMIT) {
+				res.locked = true;
+				break;
+			}
 			question.assign(msg, msg + len);
 			retry = 0;
 			asker = ((msg[0] == MSG_SELECT_SUM) ? msg[2] : msg[1]) & 1;

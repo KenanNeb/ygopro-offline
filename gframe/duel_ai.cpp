@@ -485,6 +485,8 @@ std::vector<uint8_t> DuelAI::Respond(intptr_t pduel, const uint8_t* msg, size_t 
 		last_hint = 0;
 	}
 	last_type = type;
+	if(type != MSG_SELECT_OPTION)
+		command_step = 0;
 	if(retry > 40)
 		stuck = true;
 	switch(type) {
@@ -761,10 +763,36 @@ std::vector<uint8_t> DuelAI::YesNo(const Ctx& c, uint32_t desc, bool effect_yn, 
 	return Int(yes ? 1 : 0);
 }
 
+// Enemy Controller (Anime) is played like a game pad: its script shows the 8 buttons and asks again and again
+// until the last ones pressed are one of the two commands in the card's text. Always taking the first option
+// never ends that, and random buttons take thousands of answers, so the computer enters a whole command.
+std::vector<uint8_t> DuelAI::Command(const uint8_t* msg, int retry) {
+	constexpr uint32_t ENEMY_CONTROLLER = 511000604;
+	constexpr int BUTTONS = 8;
+	// aux.Stringid(code, 0) as TDOANE scripts and EDOPro scripts write it, cut to the engine's 32 bits
+	const uint32_t first = Read32(msg + 3);
+	if(retry > 0 || msg[2] != BUTTONS || (first != ENEMY_CONTROLLER * 16u && first != ENEMY_CONTROLLER << 20))
+		return {};
+	for(int i = 1; i < BUTTONS; ++i)
+		if(Read32(msg + 3 + 4 * i) != first + i)
+			return {};
+	static const std::vector<int> DESTROY = { 0, 1, 2, 3, 4 }; // Up, Left, Down, Right, A
+	static const std::vector<int> TRIBUTE = { 1, 3, 4, 5 };    // Left, Right, A, B
+	if(command_step == 0)
+		command_tribute = level == AI_LEVEL_EASY && Chance(50);
+	const auto& command = command_tribute ? TRIBUTE : DESTROY;
+	const int button = command[command_step];
+	command_step = (command_step + 1) % (int)command.size();
+	return Int(button);
+}
+
 std::vector<uint8_t> DuelAI::Option(const uint8_t* msg, size_t, int retry) {
 	int count = msg[2];
 	if(count <= 0)
 		return Int(0);
+	auto command = Command(msg, retry);
+	if(!command.empty())
+		return command;
 	int pick = (level == AI_LEVEL_EASY) ? Rand(count) : 0;
 	return Int((pick + retry) % count);
 }
