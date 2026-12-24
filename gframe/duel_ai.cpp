@@ -86,20 +86,6 @@ bool SumCheckExact(const std::vector<uint32_t>& params, size_t index, int32_t ac
 		|| (o2 > 0 && acc > o2 && SumCheckExact(params, index + 1, acc - o2, std::min(o2, opmin)));
 }
 
-bool SumCheckAtLeast(const std::vector<uint32_t>& params, int32_t acc) {
-	int32_t sum = 0, mx = 0, mn = 0x7fffffff;
-	for(auto p : params) {
-		int32_t o1, o2;
-		field::get_sum_params(p, o1, o2);
-		int32_t ms = (o2 && o2 < o1) ? o2 : o1;
-		sum += ms;
-		mx += std::max(o1, o2);
-		if(ms < mn)
-			mn = ms;
-	}
-	return !params.empty() && mx >= acc && sum - mn < acc;
-}
-
 // the engine's test for "declare a card name" (playerop.cpp is_declarable)
 bool Declarable(const card_data& cd, const std::vector<uint32_t>& opcode) {
 	if(cd.alias || (cd.type & TYPE_TOKEN) || cd.rule_code)
@@ -655,6 +641,7 @@ std::vector<uint8_t> DuelAI::Idle(const Ctx& c, int retry) {
 std::vector<uint8_t> DuelAI::Battle(const Ctx& c, int retry) {
 	auto& core = c.f->core;
 	++battle_cmds_this_turn;
+	forced_attack = false;
 	if(retry > 0) {
 		// the engine refused the last answer: walk through every legal answer
 		std::vector<int> legal;
@@ -672,9 +659,27 @@ std::vector<uint8_t> DuelAI::Battle(const Ctx& c, int retry) {
 			return Int(2);
 		if(core.to_ep)
 			return Int(3);
-		// some effects force every monster to attack
-		if(!core.attackable_cards.empty())
-			return Int(1);
+		// An effect says that a monster must attack (Interrupted Kaiju Slumber, the anime Golden Castle of
+		// Stromberg, ...), so the engine offers no way out of the Battle Phase before it does. Attack where it
+		// costs the least, and keep to it: SelectCard may not take this attack back, or the engine asks the same
+		// question again, for ever.
+		if(!core.attackable_cards.empty()) {
+			int pick = -1, pick_gain = 0;
+			for(int i = 0; i < (int)core.attackable_cards.size(); ++i) {
+				card* a = core.attackable_cards[i];
+				if(!a->is_affected_by_effect(EFFECT_MUST_ATTACK))
+					continue;
+				int gain = BestTargetGain(c, a, nullptr);
+				if(a->direct_attackable)
+					gain = std::max(gain, AttackOf(a));
+				if(pick < 0 || gain > pick_gain) {
+					pick = i;
+					pick_gain = gain;
+				}
+			}
+			forced_attack = true;
+			return Int((std::max(pick, 0) << 16) | 1);
+		}
 		return Int(0);
 	};
 	if(battle_cmds_this_turn > 30)
@@ -819,9 +824,10 @@ std::vector<uint8_t> DuelAI::SelectCard(const Ctx& c, const uint8_t* msg, int re
 			r.push_back((uint8_t)((i + retry) % n));
 		return r;
 	}
-	// attack target
+	// attack target: always one card. A question for more cards during a battle belongs to an effect (materials of
+	// an Xyz Summon, for example), and one card is no answer to it.
 	card* attacker = core.attacker;
-	bool target_select = attacker && (question_hint == HM_ATTACKTARGET
+	bool target_select = attacker && mn <= 1 && (question_hint == HM_ATTACKTARGET
 		|| (c.f->infos.phase & (PHASE_BATTLE_START | PHASE_BATTLE_STEP)));
 	if(target_select) {
 		for(auto* pcard : sel)
@@ -842,7 +848,7 @@ std::vector<uint8_t> DuelAI::SelectCard(const Ctx& c, const uint8_t* msg, int re
 		}
 		if(level == AI_LEVEL_EASY)
 			best = Rand(n);
-		else if(mine && cancelable && bg < 0 && level == AI_LEVEL_HARD) {
+		else if(mine && cancelable && bg < 0 && level == AI_LEVEL_HARD && !forced_attack) {
 			declined_attackers.insert(attacker);
 			return Int(-1);
 		}
@@ -1079,10 +1085,8 @@ std::vector<uint8_t> DuelAI::SelectSum(const Ctx& c, const uint8_t* msg, int ret
 		if(++nodes > 200000)
 			return false;
 		int k = (int)chosen.size();
-		if(k >= smin && k <= smax && k + mcount > 0) {
-			if(exact ? SumCheckExact(params, 0, acc, 0xffff) : SumCheckAtLeast(params, acc))
-				return true;
-		}
+		if(k >= smin && k <= smax && k + mcount > 0 && SumCheckExact(params, 0, acc, 0xffff))
+			return true;
 		if(k >= smax)
 			return false;
 		for(int j = start; j < n; ++j) {
@@ -1095,10 +1099,37 @@ std::vector<uint8_t> DuelAI::SelectSum(const Ctx& c, const uint8_t* msg, int ret
 		}
 		return false;
 	};
-	if(!dfs(0)) {
-		chosen.clear();
-		for(int j = 0; j < smin && j < n; ++j)
+	if(exact) {
+		if(!dfs(0)) {
+			chosen.clear();
+			for(int j = 0; j < smin && j < n; ++j)
+				chosen.push_back(idx[j]);
+		}
+	} else {
+		// "At least this much" (Ferret Flames, Ritual Summons, ...): the engine sends no limit on the number of
+		// cards (min and max are both 0), but refuses a card the total does not need. Take the first ones until
+		// the total is reached, then put back what turned out not to be needed, the best card first.
+		auto total = [&]() {
+			int32_t sum = 0;
+			for(auto p : params) {
+				int32_t o1, o2;
+				field::get_sum_params(p, o1, o2);
+				sum += std::max(o1, o2);
+			}
+			return sum;
+		};
+		for(int j = 0; j < n && total() < acc; ++j) {
 			chosen.push_back(idx[j]);
+			params.push_back(sel[idx[j]]->sum_param);
+		}
+		for(int k = (int)chosen.size() - 1; k >= 0; --k) {
+			uint32_t param = params[mcount + k];
+			params.erase(params.begin() + mcount + k);
+			if(total() >= acc)
+				chosen.erase(chosen.begin() + k);
+			else
+				params.insert(params.begin() + mcount + k, param);
+		}
 	}
 	std::vector<uint8_t> r{ (uint8_t)(mcount + chosen.size()) };
 	for(int i = 0; i < mcount; ++i)
@@ -1157,9 +1188,28 @@ std::vector<uint8_t> DuelAI::AnnounceCard(const Ctx& c, const uint8_t* msg, int 
 			cand.push_back({ -it.second, it.first });
 	std::sort(cand.begin(), cand.end());
 	if(cand.empty()) {
-		// nothing in this duel fits: any code the engine knows
-		for(uint32_t code : { 89631139u, 46986414u, 55144522u, 83764718u, 5318639u, 44095762u, 70781052u, 12580477u })
-			cand.push_back({ 0, code });
+		// Nothing in this duel fits. The engine cannot list its cards, so try the names that the question itself
+		// allows, then cards of every kind that scripts ask for.
+		std::vector<uint32_t> codes;
+		for(size_t i = 1; i < ops.size(); ++i)
+			if(ops[i] == OPCODE_ISCODE)
+				codes.push_back(ops[i - 1]);
+		codes.insert(codes.end(), {
+			89631139, 46986414, 70781052, // Blue-Eyes White Dragon, Dark Magician, Summoned Skull
+			55144522, 83764718, 5318639, 12580477, 44095762, // Spells and a Trap: Pot of Greed, ..., Mirror Force
+			41172955, 86445415, // Green and Red Gadget: "a Gadget monster with another name"
+			16178681, 4836680, // Odd-Eyes Pendulum Dragon, Performapal Odd-Eyes Seer: the same for "Odd-Eyes"
+		});
+		for(uint32_t code : codes) {
+			card_data cd;
+			cd.clear();
+			read_card(code, &cd);
+			if(cd.code == code && Declarable(cd, ops))
+				cand.push_back({ 0, code });
+		}
+		if(cand.empty())
+			for(uint32_t code : codes)
+				cand.push_back({ 0, code });
 	}
 	int pick = level == AI_LEVEL_EASY ? Rand(std::min<int>(3, (int)cand.size())) : 0;
 	return Int((int32_t)cand[(pick + retry) % cand.size()].second);

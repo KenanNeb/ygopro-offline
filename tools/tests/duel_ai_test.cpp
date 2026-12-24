@@ -8,11 +8,17 @@
 //     plays cards that only cost a part of it, and Final Attack Orders itself does what its text says
 //   - the computer enters the button command of the anime Enemy Controller instead of pressing the first
 //     button forever, and a person can still enter either command, also after wrong buttons
+//   - a turn ends when an effect forces a monster of the computer to attack (it used to take the attack back
+//     and be asked again, for ever), and a Kaiju Summoned under Remove Brainwashing does not hang the engine
+//   - the computer answers "name a card" and "at least this total" questions instead of giving the duel up,
+//     and anime cards that ask for a name offer cards to name
 // Build and run from the repository root (after building ocgcore):
 //   g++ -O2 -std=c++14 -o tools/tests/duel_ai_test tools/tests/duel_ai_test.cpp gframe/duel_ai.cpp \
 //       bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3 && tools/tests/duel_ai_test
 #include "duel_harness.h"
 #include "../../ocgcore/effect.h"
+#include <csignal>
+#include <unistd.h>
 
 static int g_fail = 0;
 static void check(bool ok, const char* what) {
@@ -120,6 +126,78 @@ static ByHand activate_by_hand(uint32_t code, uint32_t seed, const std::vector<i
 			++res.must_tribute;
 	end_duel(pduel);
 	return res;
+}
+
+// Player 0 has Remove Brainwashing face-up and Special Summons a Kaiju from the hand to player 1's field, by
+// Tributing the monster there. Player 1 has Solemn Strike Set. Returns who controls the Kaiju afterwards, or -1
+// when it is not on the field.
+static int kaiju_under_remove_brainwashing(bool negate) {
+	const uint32_t KUMONGOUS = 29726552, REMOVE_BRAINWASHING = 94739788, SOLEMN_STRIKE = 40605147, SUMMONED_SKULL = 70781052;
+	intptr_t pduel = create_duel(1);
+	field* f = ((duel*)pduel)->game_field;
+	for(int p = 0; p < 2; ++p) {
+		set_player_info(pduel, p, 8000, 0, 0);
+		for(int i = 0; i < 10; ++i)
+			new_card(pduel, SUMMONED_SKULL, p, p, LOCATION_DECK, 0, POS_FACEDOWN_DEFENSE);
+	}
+	new_card(pduel, KUMONGOUS, 0, 0, LOCATION_HAND, 0, POS_FACEDOWN_DEFENSE);
+	new_card(pduel, REMOVE_BRAINWASHING, 0, 0, LOCATION_SZONE, 2, POS_FACEUP_ATTACK);
+	new_card(pduel, SUMMONED_SKULL, 1, 1, LOCATION_MZONE, 2, POS_FACEUP_ATTACK);
+	new_card(pduel, SOLEMN_STRIKE, 1, 1, LOCATION_SZONE, 2, POS_FACEDOWN_DEFENSE);
+	start_duel(pduel, 5u << 16);
+	ygo::DuelAI other(ygo::AI_LEVEL_MEDIUM, 1); // answers everything else
+	static uint8_t msg[0x20000];
+	std::vector<uint8_t> question;
+	int retry = 0;
+	bool summoned = false;
+	for(int step = 0; step < 20000; ++step) {
+		uint32_t r = process(pduel);
+		int32_t len = get_message(pduel, msg);
+		if(r & PROCESSOR_END)
+			break;
+		if(!(r & PROCESSOR_WAITING) || len <= 0)
+			continue;
+		if(msg[0] == MSG_RETRY)
+			++retry;
+		else if(ygo::DuelAI::IsSelectMessage(msg[0])) {
+			question.assign(msg, msg + len);
+			retry = 0;
+		} else
+			continue;
+		std::vector<uint8_t> answer;
+		if(question[0] == MSG_SELECT_IDLECMD) {
+			auto& can = f->core.spsummonable_cards;
+			size_t i = 0;
+			while(i < can.size() && can[i]->data.code != KUMONGOUS)
+				++i;
+			if(summoned || i == can.size() || retry)
+				break;
+			summoned = true;
+			answer = { 1, 0, (uint8_t)i, 0 };
+		} else if(question[0] == MSG_SELECT_CHAIN && !retry) {
+			answer = { 0xff, 0xff, 0xff, 0xff };
+			auto& can = f->core.select_chains;
+			for(size_t i = 0; i < can.size() && negate; ++i)
+				if(can[i].triggering_effect->get_handler()->data.code == SOLEMN_STRIKE)
+					answer = { (uint8_t)i, 0, 0, 0 };
+		} else
+			answer = other.Respond(pduel, question.data(), question.size(), retry);
+		uint8_t buf[SIZE_RETURN_VALUE] = {};
+		std::memcpy(buf, answer.data(), std::min<size_t>(answer.size(), sizeof buf));
+		set_responseb(pduel, buf);
+	}
+	int controller = summoned ? -1 : -2;
+	for(int p = 0; p < 2; ++p)
+		for(auto* pcard : f->player[p].list_mzone)
+			if(pcard && pcard->data.code == KUMONGOUS)
+				controller = p;
+	end_duel(pduel);
+	return controller;
+}
+static void engine_hangs(int) {
+	static const char text[] = "FAIL the engine does not hang on a Kaiju Summoned under Remove Brainwashing\n";
+	if(write(1, text, sizeof text - 1)) {}
+	_exit(1);
 }
 
 int main(int argc, char** argv) {
@@ -256,6 +334,71 @@ int main(int argc, char** argv) {
 	auto left = activate_by_hand(ENEMY_CONTROLLER, 120000, { 5, 2, 1, 3, 4, 5 });
 	std::printf("Enemy Controller, Left Right A B: %d buttons, paid %d LP, destroyed %d, can Tribute %d\n", (int)left.presses, left.paid, left.destroyed, left.must_tribute);
 	check(left.resolved && left.presses == 6 && left.paid == 1000 && left.destroyed == 0 && left.must_tribute == 1, "a person's second command lets them Tribute the target");
+
+	// 5) a turn ends when an effect forces the computer to attack. These Decks hold Interrupted Kaiju Slumber (the
+	// Kaijus must attack) or the anime Golden Castle of Stromberg. Hard is the level that takes losing attacks back.
+	const char* forced[] = {
+		"deck/Community - Non-Meta/Kaiju-Toons (via Kyle Riske) V0.1 (by YGOPRODeck Bot).ydk",
+		"deck/Community - Non-Meta/Nekroz-Kaiju (via _vinxek_) V0.1 (by YGOPRODeck Bot).ydk",
+		"deck/Community - Non-Meta/RUKT (via thomasihkim) V0.1 (by YGOPRODeck Bot).ydk",
+		"deck/Anime - Duel Monsters/Zigfried von Schroeder - Anime - Deck.ydk",
+	};
+	for(int other : { 2, 1 }) {
+		int duels = 0, endless = 0, longest = 0;
+		for(auto* path : forced) {
+			Deck d;
+			if(!load_ydk(path, d)) {
+				check(false, path);
+				continue;
+			}
+			for(int r = 0; r < rounds * 2; ++r) {
+				auto res = play(d, d, 2, other, 130000 + r);
+				++duels;
+				endless += res.locked;
+				longest = std::max(longest, res.longest_turn);
+			}
+		}
+		std::printf("Forced attacks, hard vs %s: %d duels, never ending turns %d, most questions in one turn %d\n", names[other], duels, endless, longest);
+		check(endless == 0, "every turn ends when a monster must attack");
+	}
+	std::signal(SIGALRM, engine_hangs);
+	alarm(60);
+	const int kept = kaiju_under_remove_brainwashing(false), negated = kaiju_under_remove_brainwashing(true);
+	alarm(0);
+	std::printf("Kaiju under Remove Brainwashing: controlled by player %d, after Solemn Strike %d\n", kept, negated);
+	check(kept == 0 && negated == -1, "Remove Brainwashing gives the Kaiju back once it is Summoned, and Solemn Strike destroys it");
+
+	// 6) questions the computer used to answer wrongly until it gave the duel up
+	const struct { uint32_t code; const char* name; } namers[] = {
+		{ 511000693, "Hand Control" },
+		{ 511002417, "Decisive Power of Absolute Destiny" },
+	};
+	for(auto& namer : namers) {
+		auto res = activate_by_hand(namer.code, 140000);
+		std::printf("%s played by a person: %s\n", namer.name, res.resolved ? "a card can be named" : "no card can be named");
+		check(res.resolved, "an anime card that asks for a name accepts one");
+	}
+	int duels = 0, gave_up = 0, refused = 0;
+	auto count = [&](const Result& res) {
+		++duels;
+		gave_up += res.locked;
+		refused += res.retries;
+	};
+	// name a card (18486927 Ancient Gear Gadget: a Gadget with another name, 650000006 Performapal Bot-Eyes Lizard)
+	for(uint32_t code : { 511000693u, 511000836u, 511002417u, 511005010u, 650000006u, 18486927u })
+		for(int level = 0; level < 3; ++level)
+			for(int r = 0; r < rounds; ++r)
+				count(play(deck_with(code), decks[2], level, 1, 150000 + r));
+	// choose monsters with at least this much ATK (Ferret Flames)
+	Deck yang_zing;
+	if(load_ydk("deck/Community - Non-Meta/Yang-Zing (via Seabottom) V0.1 (by YGOPRODeck Bot).ydk", yang_zing))
+		for(int level = 0; level < 3; ++level)
+			for(int r = 0; r < rounds * 2; ++r)
+				count(play(yang_zing, yang_zing, level, level, 160000 + r));
+	else
+		check(false, "Yang-Zing Deck loads");
+	std::printf("Named cards and totals: %d duels, refused answers %d, gave up %d\n", duels, refused, gave_up);
+	check(gave_up == 0 && refused == 0, "the computer answers these questions and never gives up");
 	std::printf("script errors reported by the engine: %d\n", g_script_errors);
 	std::printf(g_fail ? "FAILED %d\n" : "PASSED\n", g_fail);
 	return g_fail ? 1 : 0;
