@@ -79,6 +79,15 @@ def test_system_lines_exist():
     assert hints and hints - lines == set()
 
 
+def test_counters_have_names():
+    with open(os.path.join(ROOT, "strings.conf"), encoding="utf-8") as f:
+        names = {int(n, 16) for n in re.findall(r"^!counter (0x[0-9a-fA-F]+) ", f.read(), re.M)}
+    used = set()
+    for _, text in scripts(texts()):
+        used |= {int(n, 16) for n in re.findall(r"(?:AddCounter|EnableCounterPermit)\((0x[0-9a-fA-F]+)", text)}
+    assert used and used - names == set()
+
+
 def test_no_placeholders_and_nothing_left_to_repair(tmp_path):
     for name in ("anime.cdb", "rush.cdb"):
         con = sqlite3.connect(os.path.join(ROOT, "expansions", name))
