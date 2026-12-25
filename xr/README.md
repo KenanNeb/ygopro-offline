@@ -107,7 +107,14 @@ Lazım olanlar: Mac, Xcode və [XcodeGen](https://github.com/yonaskolb/XcodeGen)
    səthdə görünəndə toxunun. **Kameranı bağla** düyməsi adi 3D masaya qaytarır.
 
 Pulsuz Apple hesabı ilə tətbiq öz iPhone-unuza 7 günlük qoyulur, sonra yenidən Xcode-dan qoymaq lazımdır.
-TestFlight və App Store üçün Apple Developer Program (ildə 99 dollar) lazımdır. CI üç tətbiqi hər dəfə Mac
+TestFlight və App Store üçün Apple Developer Program (ildə 99 dollar) lazımdır.
+
+**Mac olmadan (Windows):** CI hər dəfə üç tətbiqi imzasız `.ipa` faylı kimi də yığır: `ygopro-ios-unsigned`
+artefaktında `ygopro-game.ipa`, `ygopro-vr.ipa`, `ygopro-ar.ipa` olur (14 gün qalır). [Sideloadly](https://sideloadly.io)
+faylı quraşdırarkən öz Apple hesabınızla imzalayır. Windows-da iTunes və iCloud-un Microsoft Store versiyası yox,
+saytdan yüklənən versiyası lazımdır. iPhone-da (iOS 16 və sonra) **Ayarlar > Məxfilik və təhlükəsizlik > Developer Mode**
+açılmalı, quraşdırandan sonra **Ayarlar > Ümumi > VPN və cihaz idarəetməsi** bölməsində Apple hesabınıza etibar
+edilməlidir. Pulsuz hesabla eyni vaxtda ən çox 3 tətbiq qoyulur və hər biri 7 gün işləyir. CI üç tətbiqi hər dəfə Mac
 maşınında yığır və iPhone simulyatorunda sınayır: duel səhifəsi hər üç tətbiq kimi WebKit-də açılır və
 qayda mühərrikinin kartları payladığı yoxlanır. Simulyatorda kamera olmadığından AR orada sınanmır.
 
