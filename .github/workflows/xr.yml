@@ -176,9 +176,34 @@ jobs:
         set -o pipefail
         for scheme in YGOProGame YGOProVR YGOProXR; do
           xcodebuild build -project YGOProXR.xcodeproj -scheme $scheme \
+            -configuration Release -derivedDataPath build \
             -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO | tail -n 30
         done
+
+    # Unsigned .ipa files for a real iPhone without a Mac: a tool such as Sideloadly (Windows or
+    # Mac) signs one with the user's own Apple ID while installing it.
+    - name: Pack the three apps as unsigned .ipa files
+      run: |
+        set -e
+        mkdir -p ipa
+        for pair in YGOProGame:game YGOProVR:vr YGOProXR:ar; do
+          scheme=${pair%%:*}; name=${pair##*:}
+          app=build/Build/Products/Release-iphoneos/$scheme.app
+          test -d "$app"
+          rm -rf Payload && mkdir Payload
+          cp -R "$app" Payload/
+          ditto -c -k --sequesterRsrc --keepParent Payload "ipa/ygopro-$name.ipa"
+        done
+        rm -rf Payload
+        ls -l ipa
+
+    - name: Upload the .ipa files
+      uses: actions/upload-artifact@v6
+      with:
+        name: ygopro-ios-unsigned
+        path: xr/ios/ipa/
+        retention-days: 14
 
   android:
     # The Android apps: the game, VR and AR apps from the same code (xr/android, three product
