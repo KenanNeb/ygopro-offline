@@ -7,6 +7,9 @@
 // So the stage keeps the attacks in a queue and plays them one by one, and a monster that is
 // already in the Graveyard stays until the fight it lost has been shown.
 //
+// Every monster leaves the field the same way, so no model needs a move for it: it dissolves into
+// light from its feet up (vanishing() below).
+//
 //   stage.attack({ uid, target, at })   from the duel's events, before the table is drawn
 //   stage.sync(list)                    what stands on the field now; starts the queue
 //   stage.update(dt, camera)            every frame; the camera turns the glows to the viewer
@@ -25,8 +28,8 @@ export const RACE = {
   DIVINE: 0x200000, CREATOR: 0x400000, WYRM: 0x800000, CYBERSE: 0x1000000, ILLUSION: 0x2000000,
 };
 
-// Every model file has the moves idle, attack, hit, death and defend; those that fight hand to
-// hand also run. height: in metres, for a level 4 monster. fight: 'melee' runs to the target,
+// Every model file has the moves idle, attack, hit and defend; those that fight hand to hand also
+// run. (The first eight files hold a death move too, which is not used.) height: in metres, for a level 4 monster. fight: 'melee' runs to the target,
 // 'breath' and 'bolt' shoot from where they stand (from the bone `mouth`). strike: the share of the
 // attack move when the blow lands or the shot leaves.
 export const MODELS = {
@@ -39,7 +42,8 @@ export const MODELS = {
   fairy: { file: 'fairy.glb', races: RACE.FAIRY, height: 0.108, fight: 'bolt', strike: 0.44, mouth: 'star', palette: 'fairy' },
   dragon: { file: 'dragon.glb', races: RACE.DRAGON | RACE.WYRM, height: 0.105, fight: 'breath', strike: 0.46, mouth: 'jaw', palette: 'dragon' },
 };
-export const MOVES = ['idle', 'attack', 'hit', 'death', 'defend'];
+export const MOVES = ['idle', 'attack', 'hit', 'defend'];
+export const VANISH = 1.1; // seconds
 
 // Attribute bits as on the cards; the colour of the ring under the monster and of its shots.
 export const ATTRIBUTE_COLOUR = { 0x01: 0xc08a4a, 0x02: 0x3f9bff, 0x04: 0xff5a2a, 0x08: 0x4fd77a, 0x10: 0xffe27a, 0x20: 0xa45cff, 0x40: 0xffc23d };
@@ -137,7 +141,40 @@ export function attackTimes(fight, distance, clipSeconds, waiting = 0) {
 const ease = t => t * t * (3 - 2 * t);
 const turnTo = (from, to, k) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from)) * k;
 
+// How far the light has eaten up a monster that is on its way out: 0 none, 1 all of it.
+export const vanished = t => { const k = Math.min(1, Math.max(0, t / VANISH)); return k * k * (3 - 2 * k) * 0.35 + k * 0.65; };
+
 // ---------- three.js part ----------
+// A model's material that can dissolve: gone (0 to 1) eats the monster up from its feet to its head
+// in grains, with a glowing edge. All of them are one shader program, compiled with the first
+// monster, so nothing stutters when one is beaten.
+export function vanishing(source, { gone = 0, colour = null, tall = 2 } = {}) {
+  const m = source.clone();
+  m.uniforms = { uGone: { value: gone }, uTall: { value: tall }, uLight: { value: colour ?? source.color.clone() } };
+  m.onBeforeCompile = shader => {
+    Object.assign(shader.uniforms, m.uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vBody;')
+      .replace('#include <skinning_vertex>', '#include <skinning_vertex>\nvBody = transformed;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>
+varying vec3 vBody;
+uniform float uGone, uTall;
+uniform vec3 uLight;
+float grain(vec3 p) { return fract(sin(dot(floor(p), vec3(12.9898, 78.233, 37.719))) * 43758.5453); }`)
+      .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+float edge = 1.0;
+if (uGone > 0.0) {
+  edge = vBody.y / uTall + 0.34 * (0.65 * grain(vBody * 24.0) + 0.35 * grain(vBody * 9.0) - 0.5) - (uGone * 1.4 - 0.2);
+  if (edge < 0.0) discard;
+}`)
+      .replace('#include <tonemapping_fragment>', `gl_FragColor.rgb = mix(gl_FragColor.rgb, uLight * 1.3 + 0.35, (1.0 - smoothstep(0.0, 0.16, edge)) * step(0.0001, uGone));
+#include <tonemapping_fragment>`);
+  };
+  m.customProgramCacheKey = () => 'vanishing';
+  return m;
+}
+
 export class MonsterStage {
   // load(key) resolves to a model file as GLTFLoader gives it; clone copies a skinned model
   // (SkeletonUtils.clone); onStrike(kind) is told when a blow lands ('hit') or a shot leaves ('shot').
@@ -176,8 +213,7 @@ export class MonsterStage {
   attack({ uid, target = null, at }) { this.queue.push({ uid, target, at }); }
 
   // list: [{ uid, card, owner, x, z, rot, defense }] for each face-up monster with a model.
-  // gone(uid) says where a monster that left went: 'grave' lets it fall, anything else fades.
-  sync(list, gone = () => 'grave') {
+  sync(list) {
     this.list = list;
     const now = new Set();
     for (const e of list) {
@@ -187,7 +223,7 @@ export class MonsterStage {
       const had = this.monsters.get(e.uid);
       if (had && had.key === key && had.code === e.card.code) {
         this._place(had, e);
-        if (had.leaving) { had.leaving = null; had.dying = 0; had.model.visible = true; this._rest(had, 0); }
+        if (had.leaving) this._stay(had);
         continue;
       }
       if (had) this._remove(had);
@@ -195,7 +231,7 @@ export class MonsterStage {
       if (file === undefined) this._fetch(key);
       else if (file && !file.then) this._add(e, key, file);
     }
-    for (const m of this.monsters.values()) if (!now.has(m.uid) && !m.leaving) m.leaving = gone(m.uid) === 'grave' ? 'death' : 'fade';
+    for (const m of this.monsters.values()) if (!now.has(m.uid) && !m.leaving) m.leaving = true;
     // An attack by a monster that is not on the stage (it came and went at once) can't be shown.
     this.queue = this.queue.filter(a => this.monsters.has(a.uid) || this._coming(a.uid));
   }
@@ -225,9 +261,8 @@ export class MonsterStage {
     const name = MODELS[key].palette;
     const id = name ? `${key}:${attribute}` : key;
     if (!this.materials.has(id)) {
-      let m = source;
+      const m = vanishing(source);
       if (name) {
-        m = source.clone();
         m.map = paletteTexture(this.THREE, paletteStripes(name, attribute));
       }
       this.materials.set(id, m);
@@ -279,7 +314,7 @@ export class MonsterStage {
     const mouth = spec.mouth ? model.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(spec.mouth)) : null;
     const m = {
       uid: e.uid, key, code: e.card.code, spec, colour, height, holder, body, model, shadow, ring, box, mixer, actions, mouth,
-      scale: body.scale.x, age: 0, home: { x: e.x, z: e.z }, yaw: 0, playing: null, leaving: null, dying: 0, defense: false, fighting: false, react: 0,
+      scale: body.scale.x, age: 0, home: { x: e.x, z: e.z }, yaw: 0, playing: null, leaving: false, gone: 0, fumes: 0, defense: false, fighting: false, react: 0,
     };
     this.monsters.set(e.uid, m);
     this._place(m, e);
@@ -300,7 +335,38 @@ export class MonsterStage {
     if (changed && !m.fighting && !m.react) this._rest(m, 0.2);
   }
 
+  // It starts to vanish: a last flinch, and its own materials, which dissolve.
+  _vanish(m) {
+    m.gone = 1e-6;
+    this._play(m, 'hit', 0.05);
+    m.model.traverse(o => {
+      if (!o.isMesh) return;
+      o.userData.whole = o.material;
+      o.material = vanishing(o.material, { colour: m.colour, tall: m.height / m.scale });
+    });
+  }
+
+  // Back on the field before it was gone: whole again.
+  _stay(m) {
+    m.leaving = false;
+    if (m.gone) this._mend(m);
+    m.gone = 0;
+    m.body.position.y = 0;
+    m.ring.scale.setScalar(1);
+    this._rest(m, 0);
+  }
+
+  _mend(m) {
+    m.model.traverse(o => {
+      if (!o.userData.whole) return;
+      o.material.dispose();
+      o.material = o.userData.whole;
+      delete o.userData.whole;
+    });
+  }
+
   _remove(m) {
+    if (m.gone) this._mend(m);
     m.mixer.stopAllAction();
     m.mixer.uncacheRoot(m.model);
     m.ring.material.dispose();
@@ -331,29 +397,30 @@ export class MonsterStage {
       m.age += dt;
       m.mixer.update(dt);
       if (m.react > 0) { m.react -= dt; if (m.react <= 0) { m.react = 0; if (!m.fighting && !m.leaving) this._rest(m); } }
-      if (!m.fighting) {
+      if (!m.fighting && !m.leaving) { // one that lost its fight goes where it stands
         const k = 1 - Math.exp(-dt * 12);
         m.holder.position.x += (m.home.x - m.holder.position.x) * k;
         m.holder.position.z += (m.home.z - m.holder.position.z) * k;
         m.holder.position.y += (0 - m.holder.position.y) * k;
         m.holder.rotation.y = turnTo(m.holder.rotation.y, m.yaw, k);
       }
+      // Grows out of the card, a little past its size and back.
+      const t = Math.min(1, m.age / 0.45);
+      const grow = t >= 1 ? 1 : Math.max(0.01, 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2);
+      m.body.scale.setScalar(m.scale * grow);
       if (m.leaving && !waited(m.uid)) {
-        if (!m.dying) {
-          m.dying = 1e-6;
-          m.lasts = m.leaving === 'death' ? this._play(m, 'death', 0.08) + 0.25 : 0;
-          m.ring.visible = false;
-        }
-        m.dying += dt;
-        const left = 1 - Math.max(0, m.dying - m.lasts) / 0.3;
-        if (left <= 0) { this._remove(m); continue; }
-        m.body.scale.setScalar(m.scale * Math.max(left, 0.01));
-        m.shadow.scale.setScalar(m.height * 0.95 * Math.max(left, 0.01));
+        if (!m.gone) this._vanish(m);
+        m.gone += dt;
+        if (m.gone >= VANISH) { this._remove(m); continue; }
+        const k = vanished(m.gone);
+        m.model.traverse(o => { if (o.isMesh) o.material.uniforms.uGone.value = k; });
+        m.body.position.y = m.height * 0.12 * k * k;
+        m.shadow.scale.setScalar(m.height * 0.95 * Math.max(1 - k, 0.01));
+        m.ring.scale.setScalar(1 + 0.5 * k);
+        m.ring.material.opacity = 0.8 * (1 - k);
+        // Specks of light come off where the light eats.
+        for (m.fumes += dt * 90; m.fumes >= 1; m.fumes--) this.sparks.fume(m.holder.position, m.body.position.y + m.height * Math.min(1, k * 1.1), m.height, m.colour);
       } else {
-        // Grows out of the card, a little past its size and back.
-        const t = Math.min(1, m.age / 0.45);
-        const grow = t >= 1 ? 1 : Math.max(0.01, 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2);
-        m.body.scale.setScalar(m.scale * grow);
         m.shadow.scale.setScalar(m.height * 0.95 * grow);
         m.ring.visible = true;
         m.ring.material.opacity = 0.55 + 0.25 * Math.sin(m.age * 3);
@@ -504,6 +571,15 @@ class Sparks {
       this._put({ pos: at.clone(), vel: v, life: 0.25 + Math.random() * 0.3, size: 0.005 + Math.random() * 0.005, colour, fall: 0.35, hot: 0.5 });
     }
     this._put({ pos: at.clone(), vel: new THREE.Vector3(), life: 0.18, size: 0.06, colour, hot: 0.4 });
+  }
+
+  // A speck that rises from a vanishing monster of this height, at the given height of it.
+  fume(at, y, height, colour) {
+    const { THREE } = this;
+    const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * height * 0.32;
+    const pos = new THREE.Vector3(at.x + Math.cos(a) * r, at.y + Math.max(0.004, y + (Math.random() - 0.6) * height * 0.2), at.z + Math.sin(a) * r);
+    const vel = new THREE.Vector3(Math.cos(a) * 0.015, 0.05 + Math.random() * 0.09, Math.sin(a) * 0.015);
+    this._put({ pos, vel, life: 0.45 + Math.random() * 0.45, size: 0.0022 + Math.random() * 0.0045, colour, hot: 0.6 });
   }
 
   flame(from, to, colour, time) {

@@ -463,7 +463,7 @@ function syncMonsters() {
     const owner = p.zone === 'emz' ? inst.owner : p.player;
     list.push({ uid: p.uid, card, owner, defense: !!inst.defense, ...zonePosition(owner, p.zone, p.index) });
   }
-  monsters.sync(list, uid => game.locate(uid)?.zone);
+  monsters.sync(list);
 }
 // An attack the duel tells of ({ uid, target, player }): the 3D monster goes for the target (or for
 // the other player's side), or the card leans forward when it has no monster.

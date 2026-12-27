@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import * as THREE from 'three';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import { KEY_MONSTERS, MODELS, MONSTER_CHOICES, MOVES, PALETTES, RACE, MonsterStage, attackTimes, heightFor, modelFor, monsterPreview, paletteStripes, paletteTexture, readMonsters } from '../src/monsters.js';
+import { KEY_MONSTERS, MODELS, MONSTER_CHOICES, MOVES, PALETTES, RACE, VANISH, MonsterStage, attackTimes, heightFor, modelFor, monsterPreview, paletteStripes, paletteTexture, readMonsters, vanished, vanishing } from '../src/monsters.js';
 import { readAttack } from '../src/core.js';
 import { MENU_LANGUAGES, menuStrings } from '../src/menutext.js';
 import { LANGUAGES, strings } from '../src/i18n.js';
@@ -144,10 +144,10 @@ function fakeGltf(seconds = 1) {
   const clip = name => new THREE.AnimationClip(name, seconds, [new THREE.VectorKeyframeTrack('jaw.position', [0, seconds], [0, 0, 0, 0, 0.1, 0])]);
   return { scene, animations: [...MOVES, 'run'].map(clip) };
 }
-async function stageWith(list, gone) {
+async function stageWith(list) {
   const heard = [];
   const stage = new MonsterStage({ THREE, load: async () => fakeGltf(), clone: SkeletonUtils.clone, onStrike: k => heard.push(k) });
-  stage.sync(list, gone);
+  stage.sync(list);
   await new Promise(r => setTimeout(r));
   return { stage, heard, run: (s, each) => { for (let t = 0; t < s; t += 1 / 60) { stage.update(1 / 60); each?.(t); } } };
 }
@@ -190,25 +190,25 @@ test('a dragon stays on its card and its fire lands later', async () => {
   assert.equal(stage.sparks.items.length, 0);
 });
 
-test('a monster that lost stays until its fight was shown, then falls and goes', async () => {
+test('a monster that lost stays until its fight was shown, then vanishes', async () => {
   const both = [on(1, RACE.WARRIOR, 0, 0.12), on(2, RACE.ZOMBIE, 0, -0.12)];
   const { stage, run } = await stageWith(both);
   run(1);
   stage.attack({ uid: 1, target: 2, at: { x: 0, z: -0.12 } });
-  stage.sync([both[0]], () => 'grave');
+  stage.sync([both[0]]);
   run(0.3);
-  assert.ok(stage.has(2) && !stage.monsters.get(2).dying);
+  assert.ok(stage.has(2) && !stage.monsters.get(2).gone);
   assert.deepEqual(stage.targets().map(t => t.userData.uid), [1]); // but it can't be tapped any more
   run(4);
   assert.ok(stage.has(1) && !stage.has(2));
 });
 
-test('an attacker that lost its fight still attacks, then falls', async () => {
+test('an attacker that lost its fight still attacks, then vanishes', async () => {
   const both = [on(1, RACE.WARRIOR, 0, 0.12), on(2, RACE.ZOMBIE, 0, -0.12)];
   const { stage, heard, run } = await stageWith(both);
   run(1);
   stage.attack({ uid: 1, target: 2, at: { x: 0, z: -0.12 } });
-  stage.sync([both[1]], () => 'grave');
+  stage.sync([both[1]]);
   run(5);
   assert.deepEqual(heard, ['hit']);
   assert.ok(!stage.has(1) && stage.has(2) && !stage.busy);
@@ -239,6 +239,46 @@ test('a monster back on the field before it was gone stands up again', async () 
   run(3);
   const m = stage.monsters.get(1);
   assert.ok(m && !m.leaving && Math.abs(m.body.scale.x - m.scale) < 1e-9);
+  assert.equal(m.body.position.y, 0);
+  m.model.traverse(o => { if (o.isMesh) assert.equal(o.material, stage.materials.get('knight')); });
+});
+
+test('every monster vanishes the same way: from the feet up, in the same time, with specks of its colour', async () => {
+  const every = Object.values(MODELS).map((m, i) => on(i + 1, m.races & -m.races, i * 0.09 - 0.4, 0.12));
+  const { stage, run } = await stageWith(every);
+  run(1);
+  stage.sync([]);
+  const seen = new Map();
+  let specks = 0, t = 0;
+  run(VANISH + 0.1, () => {
+    t += 1 / 60;
+    specks = Math.max(specks, stage.sparks.items.length);
+    const now = [...stage.monsters.values()].map(m => { let g; m.model.traverse(o => { if (o.isMesh) g = o.material.uniforms.uGone.value; }); return g; });
+    assert.ok(now.every(g => g === now[0]), 'all alike');
+    for (const m of stage.monsters.values()) { assert.equal(m.playing.getClip().name, 'hit'); seen.set(m.uid, t); }
+  });
+  assert.equal(stage.monsters.size, 0);
+  assert.equal(seen.size, Object.keys(MODELS).length);
+  assert.ok([...seen.values()].every(x => Math.abs(x - VANISH) < 0.05));
+  assert.ok(specks > 40);
+  // The materials that stay with the stage are whole, for the next monster of that kind.
+  for (const m of stage.materials.values()) assert.equal(m.uniforms.uGone.value, 0);
+});
+
+test('vanishing starts whole, ends with nothing and never goes back', () => {
+  assert.equal(vanished(0), 0);
+  assert.equal(vanished(VANISH), 1);
+  for (let t = 0; t < VANISH; t += 0.05) assert.ok(vanished(t + 0.05) > vanished(t));
+});
+
+test('the parts of three.js\'s shader that the vanishing hooks into are there', () => {
+  const lib = THREE.ShaderLib.standard;
+  const shader = { uniforms: {}, vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader };
+  const m = vanishing(new THREE.MeshStandardMaterial(), { gone: 0.5 });
+  m.onBeforeCompile(shader);
+  assert.equal(shader.uniforms.uGone.value, 0.5);
+  assert.match(shader.vertexShader, /vBody = transformed;/);
+  for (const part of [/float grain/, /discard;\n}/, /uLight \* 1\.3/]) assert.match(shader.fragmentShader, part);
 });
 
 test('defence position takes the defend move, attack position goes back', async () => {

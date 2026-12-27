@@ -167,6 +167,27 @@ try {
       await picture(page, `vr-${name}-hucum`);
       await letGo(page);
     }
+    // They all vanish alike: held at some moments, then gone, with the shader's program compiled before.
+    const programs = await page.evaluate(() => ygo.renderer.info.programs.length);
+    await page.evaluate(() => {
+      const { game, monsters } = ygo;
+      const update = monsters.update.bind(monsters);
+      window.hold = Infinity;
+      monsters.update = (dt, camera) => { if ([...monsters.monsters.values()].some(m => m.gone >= window.hold)) return; update(Math.min(dt, 1 / 40), camera); };
+      window.hold = 0.12;
+      for (const p of [0, 1]) for (const uid of game.side(p).mzone.filter(u => u !== null).slice(0, 5)) game.move(uid, { player: p, zone: 'grave' });
+      ygo.refresh();
+    });
+    const moments = process.env.PICTURES || process.env.PICTURE_DIR ? [0.12, 0.24, 0.36, 0.48, 0.6, 0.72, 0.84, 0.96, 1.06] : [0.12, 0.6, 1.06];
+    for (const [i, at] of moments.entries()) {
+      await page.waitForFunction(at => [...ygo.monsters.monsters.values()].every(m => m.gone >= at), { timeout: 60000 }, at);
+      await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+      await picture(page, `vr-yoxolma-${i + 1}`);
+      await page.evaluate(next => { window.hold = next; }, moments[i + 1] ?? 1e9);
+    }
+    await page.waitForFunction(() => ygo.monsters.monsters.size === 0, { timeout: 60000 });
+    assert.equal(await page.evaluate(() => ygo.renderer.info.programs.length), programs, 'nothing is compiled when monsters vanish');
+    await page.evaluate(() => { delete ygo.monsters.update; });
     assert.deepEqual(errors, []);
     await page.close();
   }
