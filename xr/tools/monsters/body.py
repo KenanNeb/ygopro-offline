@@ -155,6 +155,18 @@ def box(centre, size, turn=(0, 0, 0), bevel=0.0, taper=1.0):
     return out
 
 
+def inside(tree, p):
+    """Whether a point is inside a closed shape: a ray from it meets the shape an odd number of times."""
+    d, at, met = Vector((0.36, 0.48, 0.8)), Vector(p), 0
+    while met < 50:
+        hit = tree.ray_cast(at, d)[0]
+        if hit is None:
+            break
+        at = hit + d * 1e-5
+        met += 1
+    return met % 2 == 1
+
+
 class Monster:
     def __init__(self, name, slots):
         self.name = name
@@ -261,7 +273,8 @@ class Monster:
             best = 1e9
             for k, t in enumerate(trees):
                 hit, n, _, d = t.find_nearest(Vector(p))
-                if (Vector(p) - hit).dot(n) < 0:
+                # (the nearest point may be on an edge, where the normal alone does not tell)
+                if (Vector(p) - hit).dot(n) < 0 and inside(t, p):
                     d = -d
                 if d < best:
                     best, part[i] = d, k
@@ -376,6 +389,49 @@ class Monster:
         out = io.BytesIO()
         Image.fromarray(img.round().astype(np.uint8)).save(out, 'PNG', optimize=True)
         return out.getvalue()
+
+
+# ---------- parts that many monsters have ----------
+def eyes(m, at, size, turn=(0, 0, 0), bone='head', slot='eye', pupil=(0.3, 0.75), shine=True):
+    """A pair of eyes; at, size and turn are those of the left one."""
+    out = rot(*turn) @ np.array([0, 0, 1.0])
+    for s in (1, -1):
+        flip = np.array([s, 1, 1])
+        t = (turn[0], turn[1] * s, turn[2] * s)
+        m.add(ellipsoid(np.array(at) * flip, size, t, 14, 8), slot, bone, True)
+        front = (np.array(at) + out * size[2] * 0.72) * flip
+        m.add(ellipsoid(front, (size[0] * pupil[0], size[1] * pupil[1], size[2] * 0.45), t, 10, 6), 'dark', bone, True)
+        if shine:
+            m.add(ellipsoid(front + out * flip * size[2] * 0.36 + [0, size[1] * 0.38, 0], (size[0] * 0.17, size[1] * 0.17, size[2] * 0.14), t, 6, 4), 'white', bone, True)
+
+
+def cone(m, a, b, r, slot, bone, bend=(0, 0, 0), sides=6, n=4, flat=1.0, smooth=False):
+    """A tooth, claw, spike or horn from a to its point b."""
+    a, b = np.array(a, float), np.array(b, float)
+    m.add(tube([a, (a + b) / 2 + bend, b], [r, r * 0.72, 0], sides, n, flat), slot, bone, smooth)
+
+
+def claws(m, at, s, bone, spread=0.09, long=0.13, r=0.042, slot='horn', count=3):
+    """Toes' claws in front of a foot at `at` (x of the left foot), pointing forward and down."""
+    x, y, z = at
+    for i in range(count):
+        dx = (i - (count - 1) / 2) * spread
+        m.add(tube([(x * s + dx, y, z), (x * s + dx * 1.15, y - 0.01, z + long * 0.6), (x * s + dx * 1.2, max(0.01, y - 0.06), z + long)], [r, r * 0.76, 0], 5, 4), slot, bone)
+
+
+def stone(centre, radii, seed, turn=(0, 0, 0), seg=8, rings=5, rough=0.13):
+    """An uneven boulder with flat faces."""
+    rng = np.random.default_rng(seed)
+    v, f = ellipsoid((0, 0, 0), (1, 1, 1), (0, 0, 0), seg, rings)
+    # squarer than a ball, and every corner a little off
+    v = np.sign(v) * np.abs(v) ** 0.72 * (1 + rng.uniform(-rough, rough, (len(v), 1)))
+    return v * radii @ rot(*turn).T + centre, f
+
+
+def feather(m, a, b, wide, slot, bone, sag=0.0, flat=0.16, sides=6, n=5):
+    """A flat leaf from a to b, widest a little past its middle."""
+    a, b = np.array(a, float), np.array(b, float)
+    m.add(tube([a, a + (b - a) * 0.35 - [0, sag * 0.7, 0], a + (b - a) * 0.72 - [0, sag, 0], b], [wide * 0.45, wide * 0.9, wide, 0], sides, n, flat), slot, bone, True)
 
 
 def wave(t, phase=0.0):
