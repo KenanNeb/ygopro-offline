@@ -397,7 +397,7 @@ export class MonsterStage {
       m.age += dt;
       m.mixer.update(dt);
       if (m.react > 0) { m.react -= dt; if (m.react <= 0) { m.react = 0; if (!m.fighting && !m.leaving) this._rest(m); } }
-      if (!m.fighting) {
+      if (!m.fighting && !m.leaving) { // one that lost its fight goes where it stands
         const k = 1 - Math.exp(-dt * 12);
         m.holder.position.x += (m.home.x - m.holder.position.x) * k;
         m.holder.position.z += (m.home.z - m.holder.position.z) * k;

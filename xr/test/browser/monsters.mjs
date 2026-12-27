@@ -178,7 +178,7 @@ try {
       for (const p of [0, 1]) for (const uid of game.side(p).mzone.filter(u => u !== null).slice(0, 5)) game.move(uid, { player: p, zone: 'grave' });
       ygo.refresh();
     });
-    const moments = [0.12, 0.24, 0.36, 0.48, 0.6, 0.72, 0.84, 0.96, 1.06];
+    const moments = process.env.PICTURES || process.env.PICTURE_DIR ? [0.12, 0.24, 0.36, 0.48, 0.6, 0.72, 0.84, 0.96, 1.06] : [0.12, 0.6, 1.06];
     for (const [i, at] of moments.entries()) {
       await page.waitForFunction(at => [...ygo.monsters.monsters.values()].every(m => m.gone >= at), { timeout: 60000 }, at);
       await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
