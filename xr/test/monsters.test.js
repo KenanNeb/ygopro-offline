@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import * as THREE from 'three';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import { MODELS, MOVES, PALETTES, RACE, MonsterStage, attackTimes, heightFor, modelFor, paletteStripes, paletteTexture } from '../src/monsters.js';
+import { KEY_MONSTERS, MODELS, MONSTER_CHOICES, MOVES, PALETTES, RACE, MonsterStage, attackTimes, heightFor, modelFor, monsterPreview, paletteStripes, paletteTexture, readMonsters } from '../src/monsters.js';
 import { readAttack } from '../src/core.js';
+import { MENU_LANGUAGES, menuStrings } from '../src/menutext.js';
+import { LANGUAGES, strings } from '../src/i18n.js';
 
 const card = (race, more = {}) => ({ code: 1, type: 0x11, race, attribute: 0x04, level: 4, ...more });
 
@@ -17,7 +19,18 @@ test('a card\'s type picks the model, a type without one or a spell gets none', 
   assert.equal(modelFor(card(RACE.ZOMBIE)), 'skeleton');
   assert.equal(modelFor(card(0)), null);
   assert.equal(modelFor({ ...card(RACE.DRAGON), type: 0x2 }), null);
+  assert.equal(modelFor({ ...card(RACE.DRAGON), type: 0x4 }), null); // a trap, also when it stands as a monster
   assert.equal(modelFor(undefined), null);
+});
+
+test('the choice is 3D monsters unless cards only is saved, with a small picture and words for each', () => {
+  const saved = v => readMonsters({ getItem: k => (k === KEY_MONSTERS ? v : null) });
+  assert.deepEqual([null, 'junk', '3d', 'cards'].map(saved), ['3d', '3d', '3d', 'cards']);
+  for (const c of MONSTER_CHOICES) {
+    assert.ok(statSync(new URL(`../public/${monsterPreview(c)}`, import.meta.url)).size < 8e4, c);
+    for (const l of MENU_LANGUAGES) assert.ok(menuStrings(l).monsters.names[c], `${l} ${c}`);
+  }
+  for (const l of LANGUAGES) for (const k of ['monsters3d', 'monstersCards']) assert.ok(strings(l)[k], `${l} ${k}`);
 });
 
 test('no type is given to two models', () => {

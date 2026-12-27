@@ -1,5 +1,6 @@
 // Opens the built page (dist/) in Chrome as the VR app and as the AR app and checks the 3D monsters
-// there: they load, stand on their cards, attack, and a real duel sets them going.
+// there: they load, stand on their cards, attack, and a real duel sets them going. And the player's
+// other choice, cards only: from the menu and from the button during a duel, kept for the next start.
 //
 //   npm run build && npm run test:browser
 //
@@ -33,7 +34,8 @@ const browser = await puppeteer.launch({
 async function open(app, query) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 640 });
-  const errors = [];
+  const errors = [], models = []; // models: the monster files the page asked for
+  page.on('request', r => { if (r.url().endsWith('.glb') && r.url().includes('/monsters/')) models.push(r.url()); });
   page.on('pageerror', e => errors.push(String(e.stack ?? e)));
   page.on('console', m => { if (/monster/.test(m.text()) || (m.type() === 'error' && !/Failed to load resource/.test(m.text()))) errors.push(m.text()); });
   page.on('response', r => {
@@ -47,7 +49,7 @@ async function open(app, query) {
   }, app);
   await page.goto(`${base}?inspect&lang=az&${query}`);
   await page.waitForFunction(() => window.ygo && (window.ygo.game || document.body.dataset.menu === 'ready'), { timeout: 60000 });
-  return { page, errors };
+  return { page, errors, models };
 }
 
 async function picture(page, name) {
@@ -97,6 +99,33 @@ async function letGo(page) {
   await page.waitForFunction(() => !ygo.monsters.busy, { timeout: 60000 });
 }
 
+// Presses the button in the duel that changes between 3D monsters and cards only, by its label (in
+// phone VR it is on the panel, which draws the same buttons), and checks that the choice is saved.
+async function change(page, label, saved) {
+  await page.evaluate(label => {
+    const b = [...document.querySelectorAll('#buttons button')].find(b => b.textContent === label);
+    if (!b) throw new Error(`no button ${label}: ${[...document.querySelectorAll('#buttons button')].map(b => b.textContent)}`);
+    b.click();
+  }, label);
+  assert.equal(await page.evaluate(() => localStorage.getItem('ygo-monsters')), saved);
+}
+const TO_CARDS = 'Canavarlar: 3D', TO_3D = 'Canavarlar: kart'; // the labels tell what is on now
+
+// Cards only on a table where the monsters stood: none is left, and an attacking card leans forward.
+async function cardsOnly(page, name) {
+  await change(page, TO_CARDS, 'cards');
+  assert.deepEqual(await page.evaluate(() => [ygo.monsters.monsters.size, ygo.monsters.group.visible]), [0, false]);
+  await page.evaluate(() => new Promise(r => setTimeout(r, 400)));
+  await picture(page, name);
+  assert.deepEqual(await page.evaluate(() => {
+    const [uid, target] = [0, 1].map(p => ygo.game.side(p).mzone[2]);
+    ygo.showAttack({ uid, target, player: 0 });
+    return [ygo.monsters.busy, ygo.leans(uid)];
+  }), [false, true]);
+  await change(page, TO_3D, '3d');
+  await page.waitForFunction(() => ygo.monsters.group.visible && ygo.monsters.monsters.size === 10, { timeout: 60000 });
+}
+
 const look = (page, beta) => page.evaluate(beta => { dispatchEvent(new DeviceOrientationEvent('deviceorientation', { alpha: 0, beta, gamma: 0 })); }, beta);
 
 try {
@@ -125,6 +154,7 @@ try {
     await attackAndHold(page, 1, 3, 0.5);
     await picture(page, 'vr-sehrbaz-hucum');
     await letGo(page);
+    await cardsOnly(page, 'vr-yalniz-kartlar');
     assert.deepEqual(errors, []);
     await page.close();
   }
@@ -202,10 +232,65 @@ try {
     await attackAndHold(page, 2, 3, 0.66);
     await picture(page, 'ar-ejdaha-hucum');
     await letGo(page);
+    await cardsOnly(page, 'ar-yalniz-kartlar');
     assert.deepEqual(errors, []);
     await page.close();
   }
-  console.log('3D monsters: VR, a real duel and AR are fine');
+
+  // ---------- the choice in the menu, in the VR and the AR app; the game app has none ----------
+  for (const app of ['vr', 'ar', 'game']) {
+    const { page, errors, models } = await open(app, '');
+    if (!await page.evaluate(() => !!ygo.core)) { console.log('no rules engine: the menu part is left out'); await page.close(); break; }
+    await page.setViewport({ width: 420, height: 860 });
+    const press = action => page.click(`#menu [data-action="${action}"]`);
+    if (app === 'game') {
+      assert.equal(await page.$('#menu [data-action="monsters"]'), null);
+      assert.deepEqual(errors, []);
+      await page.close();
+      continue;
+    }
+    if (app === 'vr') await picture(page, 'menyu');
+    await page.evaluate(() => localStorage.removeItem('ygo-monsters')); // the pages of one run share it
+    await press('monsters');
+    await page.waitForFunction(() => (i => i.length === 2 && i.every(x => x.complete && x.naturalWidth > 0))([...document.querySelectorAll('#menu .arenas img')]), { timeout: 20000 });
+    const on = () => page.$eval('#menu .arenas button.on', b => b.dataset.action);
+    assert.equal(await on(), 'monsters-3d');
+    await press('monsters-cards');
+    assert.equal(await on(), 'monsters-cards');
+    if (app === 'vr') await picture(page, 'menyu-canavarlar');
+    // The next start of the app still has it, and a duel then shows cards and loads no monster.
+    await page.reload();
+    await page.waitForFunction(() => window.ygo && document.body.dataset.menu === 'ready', { timeout: 60000 });
+    await press('monsters');
+    assert.equal(await on(), 'monsters-cards');
+    await page.evaluate(() => ygo.startDuel({ decks: [{ main: Array(40).fill(11091375) }, { main: Array(40).fill(32864) }], level: 1, story: null }));
+    await page.evaluate(() => { document.getElementById('menu').hidden = true; });
+    await page.evaluate(app => document.getElementById(`enter-${app}`).click(), app);
+    await page.waitForFunction(() => ygo.monsters !== null);
+    const summoned = await page.evaluate(async () => {
+      const mine = () => ygo.game.placements().some(p => p.zone === 'mzone' && ygo.game.card(p.uid).faceUp);
+      for (let i = 0; i < 200 && !mine() && !ygo.game.ended; i++) {
+        const g = ygo.game;
+        if (g.prompt) ygo.answer(ygo.defaultPicks(g.prompt));
+        else {
+          const acts = [...g.activeCards()].flatMap(uid => g.cardActions(uid));
+          const next = acts.find(a => a.key === 'summon') ?? g.phaseActions().find(a => a.key === 'endTurn') ?? g.phaseActions()[0];
+          if (!next) break;
+          ygo.act(next.response);
+        }
+        ygo.refresh();
+        await new Promise(r => setTimeout(r, 30));
+      }
+      return mine();
+    });
+    assert.ok(summoned, `${app}: a monster was summoned`);
+    assert.equal(await page.evaluate(() => ygo.monsters.monsters.size), 0, `${app}: cards only`);
+    assert.deepEqual(models, [], `${app}: no model is loaded for cards only`);
+    await page.evaluate(() => localStorage.removeItem('ygo-monsters'));
+    assert.deepEqual(errors, []);
+    await page.close();
+  }
+  console.log('3D monsters: VR, a real duel, AR and the choice of cards only are fine');
 } finally {
   await browser.close();
   server.close();

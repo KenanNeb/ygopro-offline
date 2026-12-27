@@ -11,6 +11,13 @@
 //   stage.sync(list)                    what stands on the field now; starts the queue
 //   stage.update(dt, camera)            every frame; the camera turns the glows to the viewer
 
+// The player's choice, made in the menu or during a duel and kept: our 3D monsters come out of the
+// cards, or the cards lie there alone. Until one is picked the monsters come.
+export const KEY_MONSTERS = 'ygo-monsters';
+export const MONSTER_CHOICES = ['3d', 'cards'];
+export const monsterPreview = choice => `monsters/choice-${choice}.jpg`;
+export const readMonsters = storage => (storage.getItem(KEY_MONSTERS) === 'cards' ? 'cards' : '3d');
+
 export const RACE = {
   WARRIOR: 0x1, SPELLCASTER: 0x2, FAIRY: 0x4, FIEND: 0x8, ZOMBIE: 0x10, MACHINE: 0x20, AQUA: 0x40, PYRO: 0x80,
   ROCK: 0x100, WINGED_BEAST: 0x200, PLANT: 0x400, INSECT: 0x800, THUNDER: 0x1000, DRAGON: 0x2000, BEAST: 0x4000,

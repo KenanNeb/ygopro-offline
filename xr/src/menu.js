@@ -4,6 +4,7 @@
 // the same files and rules; the duel itself starts in main.js through onDuel.
 import { CATEGORIES, clampAvatar, randomAvatar, drawAvatar, parseAvatar } from './avatar.js';
 import { ARENAS, KEY_ARENA, RANDOM_ARENA, arenaPreview, readArena } from './arenas.js';
+import { KEY_MONSTERS, MONSTER_CHOICES, monsterPreview, readMonsters } from './monsters.js';
 import { TYPE, isExtraCard } from './cards.js';
 import { DeckStore, deckProblems, addCard, sortDeck } from './decks.js';
 import { frameColour, levelOf } from './cardtypes.js';
@@ -58,7 +59,8 @@ export function readStand(storage, story) {
 
 // env: { root, M (menutext.js), sys(id) (strings.conf text), lang, library (cards.js),
 //   storage, story (story.js openStory), parts (avatar parts.conf), avatarBase, onDuel(setup),
-//   onLook() after the character is saved, onArena() after an arena is picked (none: no arenas) }
+//   onLook() after the character is saved, onArena() after an arena is picked (none: no arenas),
+//   onMonsters() after 3D monsters or cards only is picked (none: an app without them) }
 export function createMenu(env) {
   const { root, M, sys, library, storage, story } = env;
   const store = new DeckStore(storage);
@@ -151,6 +153,7 @@ export function createMenu(env) {
       button(M.deckEditor, () => openEditor(), 'big', 'editor'),
       button(M.character, () => go('avatar'), 'big', 'character'),
       env.onArena ? button(M.arena.title, () => go('arena'), 'big', 'arena') : null,
+      env.onMonsters ? button(M.monsters.title, () => go('monsters'), 'big', 'monsters') : null,
     );
   }
 
@@ -274,29 +277,39 @@ export function createMenu(env) {
     );
   }
 
-  // ---------- the arena ----------
-  function arenaScreen() {
+  // ---------- one of a few, each with a picture: the arena, 3D monsters or cards only ----------
+  // words: { title, note, names }; read() gives the saved one, picked() is told of a new one.
+  function choiceScreen({ words, name, key, ids, read, picture, picked }) {
     const list = el('div', { class: 'arenas' });
     const fill = () => {
-      const chosen = readArena(storage);
-      list.replaceChildren(...[RANDOM_ARENA, ...ARENAS.map(a => a.id)].map(id => {
-        const b = button(M.arena.names[id], () => {
-          storage.setItem(KEY_ARENA, id);
+      const chosen = read(storage);
+      list.replaceChildren(...ids.map(id => {
+        const b = button(words.names[id], () => {
+          storage.setItem(key, id);
           fill();
-          env.onArena?.();
-        }, id === chosen ? 'on' : '', `arena-${id}`);
+          picked?.();
+        }, id === chosen ? 'on' : '', `${name}-${id}`);
         b.setAttribute('aria-pressed', String(id === chosen));
-        if (id !== RANDOM_ARENA) b.prepend(el('img', { src: arenaPreview(id), alt: '' }));
+        const src = picture(id);
+        if (src) b.prepend(el('img', { src, alt: '' }));
         return b;
       }));
     };
     fill();
-    return page(M.arena.title,
-      el('div', { class: 'note', text: M.arena.note }),
+    return page(words.title,
+      el('div', { class: 'note', text: words.note }),
       list,
       el('div', { class: 'row' }, button(M.back, () => go('main'), 'big', 'back')),
     );
   }
+  const arenaScreen = () => choiceScreen({
+    words: M.arena, name: 'arena', key: KEY_ARENA, ids: [RANDOM_ARENA, ...ARENAS.map(a => a.id)], read: readArena,
+    picture: id => (id === RANDOM_ARENA ? null : arenaPreview(id)), picked: env.onArena,
+  });
+  const monstersScreen = () => choiceScreen({
+    words: M.monsters, name: 'monsters', key: KEY_MONSTERS, ids: MONSTER_CHOICES, read: readMonsters,
+    picture: monsterPreview, picked: env.onMonsters,
+  });
 
   // ---------- character editor ----------
   function avatarScreen() {
@@ -610,6 +623,7 @@ export function createMenu(env) {
       case 'chapter': node = chapterScreen(a); break;
       case 'avatar': node = avatarScreen(); break;
       case 'arena': node = arenaScreen(); break;
+      case 'monsters': node = monstersScreen(); break;
       case 'editor': node = editor ? editorScreen() : (openEditor(), null); break;
       default: node = mainScreen();
     }

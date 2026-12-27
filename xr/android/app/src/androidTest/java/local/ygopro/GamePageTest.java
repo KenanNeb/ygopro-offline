@@ -56,9 +56,11 @@ public class GamePageTest {
             scenario.onActivity(activity::set);
             GameActivity a = activity.get();
             assertTrue("the menu opens; page errors: " + a.errors, waitFor(scenario, "document.body.dataset.menu === 'ready'", 300));
-            // Vs, story, deck editor and character; the VR app also has the arenas.
+            // Vs, story, deck editor and character; the VR app also has the arenas,
+            // and the VR and AR apps the choice between 3D monsters and cards only.
             boolean vr = BuildConfig.APP.equals("vr");
-            assertEquals("the menu's buttons", vr ? "5" : "4", js(scenario, "document.querySelectorAll('#menu .menu-main button').length"));
+            boolean ar = BuildConfig.APP.equals("ar");
+            assertEquals("the menu's buttons", vr ? "6" : ar ? "5" : "4", js(scenario, "document.querySelectorAll('#menu .menu-main button').length"));
 
             // Story mode: six chapters, the first one open.
             press(scenario, "story");
@@ -81,6 +83,15 @@ public class GamePageTest {
                 assertTrue("the arenas' pictures", waitFor(scenario, "(i => i.length === 5 && i.every(x => x.complete && x.naturalWidth > 0))([...document.querySelectorAll('#menu .arenas img')])", 30));
                 press(scenario, "arena-volcano");
                 assertEquals("true", js(scenario, "localStorage.getItem('ygo-arena') === 'volcano'"));
+                press(scenario, "back");
+            }
+            if (vr || ar) {
+                press(scenario, "monsters");
+                assertTrue("the monster choice's pictures", waitFor(scenario, "(i => i.length === 2 && i.every(x => x.complete && x.naturalWidth > 0))([...document.querySelectorAll('#menu .arenas img')])", 30));
+                press(scenario, "monsters-cards");
+                assertEquals("true", js(scenario, "localStorage.getItem('ygo-monsters') === 'cards'"));
+                press(scenario, "monsters-3d");
+                assertEquals("true", js(scenario, "localStorage.getItem('ygo-monsters') === '3d'"));
                 press(scenario, "back");
             }
             // A duel against the computer.

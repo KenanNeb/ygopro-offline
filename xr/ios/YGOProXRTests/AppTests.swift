@@ -119,8 +119,9 @@ final class GamePageTests: XCTestCase, WKScriptMessageHandler {
         // The app opens on the menu; story mode, the deck editor and the character editor draw,
         // and a duel against the computer starts from it.
         XCTAssertTrue(waitFor(web, "document.body.dataset.menu === 'ready'", seconds: 180), "\(app): the menu opens; page errors: \(errors)")
-        // Vs, story, deck editor and character; the VR app also has the arenas.
-        XCTAssertEqual(evaluate(web, "document.querySelectorAll('#menu .menu-main button').length") as? Int, app == .vr ? 5 : 4, "\(app): the menu's buttons")
+        // Vs, story, deck editor and character; the VR app also has the arenas,
+        // and the VR and AR apps the choice between 3D monsters and cards only.
+        XCTAssertEqual(evaluate(web, "document.querySelectorAll('#menu .menu-main button').length") as? Int, app == .vr ? 6 : app == .ar ? 5 : 4, "\(app): the menu's buttons")
         press(web, "story")
         XCTAssertEqual(evaluate(web, "document.querySelectorAll('#menu .chapters button').length") as? Int, 6, "\(app): six chapters")
         press(web, "back")
@@ -136,6 +137,15 @@ final class GamePageTests: XCTestCase, WKScriptMessageHandler {
             XCTAssertTrue(waitFor(web, "(i => i.length === 5 && i.every(x => x.complete && x.naturalWidth > 0))([...document.querySelectorAll('#menu .arenas img')])", seconds: 30), "\(app): the arenas' pictures")
             press(web, "arena-volcano")
             XCTAssertEqual(evaluate(web, "localStorage.getItem('ygo-arena')") as? String, "volcano")
+            press(web, "back")
+        }
+        if app != .game {
+            press(web, "monsters")
+            XCTAssertTrue(waitFor(web, "(i => i.length === 2 && i.every(x => x.complete && x.naturalWidth > 0))([...document.querySelectorAll('#menu .arenas img')])", seconds: 30), "\(app): the monster choice's pictures")
+            press(web, "monsters-cards")
+            XCTAssertEqual(evaluate(web, "localStorage.getItem('ygo-monsters')") as? String, "cards")
+            press(web, "monsters-3d")
+            XCTAssertEqual(evaluate(web, "localStorage.getItem('ygo-monsters')") as? String, "3d")
             press(web, "back")
         }
         XCTAssertEqual(evaluate(web, "(() => { localStorage.setItem('ygo-test', '1'); return localStorage.getItem('ygo-test'); })()") as? String, "1", "\(app): the page keeps its saves")

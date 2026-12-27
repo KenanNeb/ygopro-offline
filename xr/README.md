@@ -70,6 +70,8 @@ Tətbiq (və veb versiya) menyu ilə açılır (`src/menu.js`). Hamısı masaüs
   postamentin üstündə dayanır.
 - **Arena:** duelin keçdiyi yer: Kolizey, Vulkan, Buz məbədi, Səma adaları, Neon şəhər. **Təsadüfi** (ilkin seçim)
   hər duelə başqa arena verir. Arena VR-da görünür; oyun və AR tətbiqlərində bu düymə yoxdur və şəkillər yüklənmir.
+- **Canavarlar** (VR və AR): çağırılan canavarlar 3D görünsün (ilkin seçim), ya da yalnız kartlar. Dueldə
+  **Canavarlar: 3D / kart** düyməsi də bunu dərhal dəyişir. Seçim yadda qalır, oyun tətbiqində bu düymə yoxdur.
 
 Destələr, hekayədə irəliləyiş və personaj telefonda (səhifənin `localStorage`-ında) saxlanır. Duel zamanı
 **Menyu** düyməsi duelin bitəcəyini soruşub menyuya qaytarır, duel bitəndə nəticə menyuda göstərilir.
@@ -209,6 +211,8 @@ uyğundur, kartdakı canavarın surəti deyil:
 | Heyvan-Döyüşçü | barbar | qaçıb balta ilə vurur |
 | Sehrbaz | sehrbaz | sehr topu atır |
 | Zombi | skelet döyüşçü | tullanıb vurur |
+
+"Yalnız kartlar" seçiləndə masada adi kartlar qalır, hücum edən kart irəli əyilir və modellər heç yüklənmir.
 
 Qalan növlərdə hələlik yalnız kart görünür. Canavar çağırılanda kartdan böyüyür, müdafiə mövqeyində qorunur,
 zərbə alanda silkələnir, məhv olanda yıxılır. Kompüterin ardıcıl hücumları bir-bir göstərilir. Səviyyə artdıqca

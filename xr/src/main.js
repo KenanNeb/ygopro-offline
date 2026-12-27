@@ -35,7 +35,7 @@ import { nativeBridge } from './native.js';
 import { HeadTracker } from './phonevr.js';
 import { loadDuelists, movesFor } from './duelists.js';
 import { createArenaRoom, nextArena, readArena } from './arenas.js';
-import { MonsterStage, modelFor } from './monsters.js';
+import { KEY_MONSTERS, MonsterStage, modelFor, readMonsters } from './monsters.js';
 import { CardLibrary, promptCode } from './cards.js';
 import { openStory } from './story.js';
 import { createMenu, readStand } from './menu.js';
@@ -433,8 +433,14 @@ function pickArena() {
 }
 
 // The 3D monsters on the monster cards in VR and AR (monsters.js). Their files are loaded when a
-// card first needs them, so the game app never loads any.
+// card first needs them, so the game app never loads any, and neither does "cards only", the
+// player's other choice (in the menu, and on a button during a duel).
 let monsters = null;
+let monsterChoice = readMonsters(localStorage);
+function chooseMonsters(choice) {
+  localStorage.setItem(KEY_MONSTERS, choice);
+  monsterChoice = choice;
+}
 function ensureMonsters() {
   if (monsters) return;
   const loader = new GLTFLoader();
@@ -444,7 +450,7 @@ function ensureMonsters() {
   });
   tableRoot.add(monsters.group);
 }
-const monstersOn = () => monsters !== null && mode !== 'desktop';
+const monstersOn = () => monsters !== null && mode !== 'desktop' && monsterChoice === '3d';
 function syncMonsters() {
   if (!monsters) return;
   monsters.group.visible = monstersOn();
@@ -723,6 +729,10 @@ function buttons() {
   if (rules && !online && !game.ended && currentSetup && selected === null && !promptView()) out.push({ id: 'menu', label: M.menu, run: leaveDuel });
   if (phoneVR && selected === null && !promptView()) out.push({ id: 'recenter', label: T.recenter, run: () => phoneVR.tracker.recenter() });
   if (selected === null && !promptView()) out.push({ id: 'sound', label: sound.muted ? T.soundOff : T.soundOn, on: !sound.muted, run: () => sound.setMuted(!sound.muted) });
+  if (mode !== 'desktop' && selected === null && !promptView()) {
+    const on = monsterChoice === '3d';
+    out.push({ id: 'monsters', label: on ? T.monsters3d : T.monstersCards, on, run: () => chooseMonsters(on ? 'cards' : '3d') });
+  }
   if (mode === 'ar' && native?.active) out.push({ id: 'exit-ar', label: T.exitAR, run: leaveNativeAR });
   if (phoneVR) out.push({ id: 'exit-vr', label: T.exitVR, run: leavePhoneVR });
   if (mode === 'ar') {
@@ -1528,6 +1538,7 @@ async function main() {
       root: menuEl, M, lang, library, storage: localStorage, story, parts: await loadParts, avatarBase: 'avatar/',
       sys: id => systemStrings[lang]?.[id] ?? systemStrings.en?.[id] ?? `#${id}`,
       onDuel: startDuel, onLook: () => addFigures(), onArena: arenas ? pickArena : null, say,
+      onMonsters: native?.app === 'game' ? null : () => { monsterChoice = readMonsters(localStorage); refresh(); },
     });
     menu.show('main');
     document.body.dataset.menu = 'ready';
@@ -1554,6 +1565,7 @@ async function main() {
 if (params.has('inspect')) {
   window.ygo = {
     get game() { return game; }, get monsters() { return monsters; }, get core() { return core; }, get cards() { return cardInfo; },
+    leans: uid => !!cardMeshes.get(uid)?.userData.lunge,
     camera, tableRoot, renderer, act, answer, defaultPicks, refresh, startDuel, showAttack,
     table(decks) { endCurrentDuel(); menu?.hide(); game = new Sandbox(decks, cardInfo, 1); refresh(); return game; },
   };
