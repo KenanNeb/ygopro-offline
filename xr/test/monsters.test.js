@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import * as THREE from 'three';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import { KEY_MONSTERS, MODELS, MONSTER_CHOICES, MOVES, PALETTES, RACE, VANISH, MonsterStage, attackTimes, heightFor, modelFor, monsterPreview, paletteStripes, paletteTexture, readMonsters, vanished, vanishing } from '../src/monsters.js';
+import { GEAR_FILE, KEY_MONSTERS, MODELS, MONSTER_CHOICES, MOVES, PALETTES, RACE, VANISH, MonsterStage, attackTimes, heightFor, modelFor, monsterPreview, paletteStripes, paletteTexture, readMonsters, vanished, vanishing } from '../src/monsters.js';
 import { readAttack } from '../src/core.js';
+import { CARRY, PLACE, gearFor, gearForName, placesFor } from '../src/gear.js';
 import { MENU_LANGUAGES, menuStrings } from '../src/menutext.js';
 import { LANGUAGES, strings } from '../src/i18n.js';
 
@@ -90,7 +91,7 @@ for (const [key, m] of Object.entries(MODELS)) {
 test('every model file is listed with its maker and licence', () => {
   const readme = readFileSync(new URL('README.md', dir), 'utf8');
   const files = readdirSync(dir).filter(f => f.endsWith('.glb')).sort();
-  assert.deepEqual(files, Object.values(MODELS).map(m => m.file).sort());
+  assert.deepEqual(files, [GEAR_FILE, ...Object.values(MODELS).map(m => m.file)].sort());
   for (const f of files) assert.match(readme, new RegExp(`\`${f}\` \\|.*\\| CC0 1\\.0 \\|`));
   assert.ok(files.reduce((n, f) => n + statSync(new URL(f, dir)).size, 0) < 12 * 1024 * 1024);
 });
@@ -313,4 +314,126 @@ test('a file that does not load leaves the plain card, and clear() empties the s
   full.stage.clear();
   assert.equal(full.stage.monsters.size, 0);
   assert.equal(full.stage.targets().length, 0);
+});
+
+// ---------- equipment ----------
+test('an equip card\'s name tells what it gives; a power or a bond gives nothing', () => {
+  const kinds = {
+    'Legendary Sword': 'sword', 'Lightning Blade': 'sword', 'Noble Arms - Caliburn': 'sword', 'Axe of Despair': 'axe', 'Burning Spear': 'spear', 'Dragunity Divine Lance': 'spear', 'Phalanx Pike': 'spear',
+    'Reaper Scythe - Dreadscythe': 'scythe', 'Butterfly Dagger - Elma': 'dagger', 'Silver Bow and Arrow': 'bow', 'Hydro Pressure Cannon': 'gun', 'Laser Cannon Armor': 'armour', 'Raregold Armor': 'armour',
+    'Metalmorph': 'armour', 'Magnum Shield': 'shield', 'Spikeshield with Chain': 'shield', 'Wonder Wand': 'staff', 'Electro-Whip': 'whip', 'Raptor\'s Ultimate Mace': 'mace', 'Fuhma Shuriken': 'star',
+    'Dragon Nails': 'claws', 'Mask of Brutality': 'mask', 'Horn of the Unicorn': 'horn', 'Black Pendant': 'necklace', 'Silver Wing': 'wings', 'Book of Secret Arts': 'book', 'Violet Crystal': 'orb',
+    'Megamorph': null, 'United We Stand': null, 'Mage Power': null, 'Premature Burial': null, 'Snatch Steal': null, 'Sword of Dark Rites': null,
+  };
+  for (const [name, kind] of Object.entries(kinds)) assert.equal(gearForName(name), kind, name);
+  assert.equal(gearFor({ code: 7, type: 0x40002, name: 'Legendary Sword' }), 'sword');
+  assert.equal(gearFor({ code: 8, type: 0x11, name: 'Sword Hunter' }), null); // a monster is no equipment
+  assert.equal(gearFor(undefined), null);
+});
+
+test('every model has a place on a bone of its own for every piece, and the file has every piece', () => {
+  const { size, j } = openGlb(GEAR_FILE);
+  assert.ok(size < 450 * 1024, `${size} bytes`);
+  assert.deepEqual(j.nodes.map(n => n.name).sort(), Object.keys(PLACE).sort());
+  for (const m of j.meshes) assert.ok(j.accessors[m.primitives[0].indices].count / 3 < 2600, m.name);
+  assert.deepEqual(Object.keys(CARRY).sort(), Object.keys(MODELS).sort());
+  for (const [key, m] of Object.entries(MODELS)) {
+    const bones = new Set(openGlb(m.file).j.nodes.map(n => n.name));
+    for (const piece of Object.keys(PLACE)) {
+      const places = placesFor(key, piece);
+      assert.equal(places.length, piece === 'claws' ? 2 : 1, `${key} ${piece}`);
+      for (const p of [...places, ...placesFor(key, piece, 1)]) {
+        assert.ok(bones.has(p.bone), `${key} ${piece}: ${p.bone}`);
+        assert.ok([...p.at, ...p.up, ...p.front, ...p.size].every(Number.isFinite) && p.size.every(s => s > 0.1 && s < 1.5), `${key} ${piece}`);
+      }
+    }
+  }
+  assert.equal(placesFor('knight', 'sword', 1)[0].bone, 'handslot.l'); // a second sword: the other hand
+  assert.deepEqual(placesFor('knight', 'sword', 2), []);
+  assert.deepEqual(placesFor('beast', 'sword', 1), []); // it holds the first in its mouth
+  assert.deepEqual(placesFor('knight', 'armour', 1), []);
+});
+
+// A figure with the bones of a KayKit one, and the pieces as plain boxes.
+async function armed(gear) {
+  const figure = () => {
+    const names = ['root', 'chest', 'head', 'hand.r', 'handslot.r', 'hand.l', 'handslot.l'].map(n => n.replace('.', ''));
+    const bones = names.map(n => Object.assign(new THREE.Bone(), { name: n }));
+    for (const b of bones.slice(1)) bones[0].add(b);
+    bones[3].add(bones[4]);
+    bones[5].add(bones[6]);
+    bones[3].position.set(-0.9, 1, 0);
+    bones[5].position.set(0.9, 1, 0);
+    const geo = new THREE.BoxGeometry(1, 2, 1).translate(0, 1, 0);
+    const n = geo.attributes.position.count;
+    geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(new Uint16Array(n * 4), 4));
+    geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(Array.from({ length: n * 4 }, (_, i) => (i % 4 ? 0 : 1)), 4));
+    const mesh = new THREE.SkinnedMesh(geo, new THREE.MeshStandardMaterial());
+    mesh.add(bones[0]);
+    mesh.updateMatrixWorld(true);
+    mesh.bind(new THREE.Skeleton(bones));
+    const scene = new THREE.Group();
+    scene.add(mesh);
+    return { scene, animations: [...MOVES, 'run'].map(name => new THREE.AnimationClip(name, 1, [new THREE.VectorKeyframeTrack('handslotr.position', [0, 1], [0, 0, 0, 0, 0.1, 0])])) };
+  };
+  const pieces = new THREE.Group();
+  for (const name of Object.keys(PLACE)) pieces.add(Object.assign(new THREE.Mesh(new THREE.BoxGeometry(0.1, 1, 0.1), new THREE.MeshStandardMaterial()), { name }));
+  const asked = [];
+  const stage = new MonsterStage({ THREE, load: async f => { asked.push(f); return f === GEAR_FILE ? { scene: pieces, animations: [] } : figure(); }, clone: SkeletonUtils.clone });
+  const sync = list => stage.sync([on(1, RACE.WARRIOR, 0, 0.12, { gear: list })]);
+  sync(gear);
+  await new Promise(r => setTimeout(r));
+  await new Promise(r => setTimeout(r));
+  const m = () => stage.monsters.get(1);
+  const seen = () => { const out = []; m().model.traverse(o => { if (o.isMesh && !o.isSkinnedMesh) out.push(o); }); return out; };
+  return { stage, asked, sync, m, seen, run: s => { for (let t = 0; t < s; t += 1 / 60) stage.update(1 / 60); } };
+}
+
+test('a sword card puts a sword in the hand in place of the figure\'s own weapon; it goes with the card', async () => {
+  const { asked, sync, m, seen, run } = await armed([{ uid: 50, piece: 'sword' }, { uid: 51, piece: 'armour' }]);
+  run(1);
+  assert.deepEqual(asked, ['knight.glb', GEAR_FILE]);
+  assert.equal(seen().length, 2);
+  const slot = m().model.getObjectByName('handslotr');
+  assert.ok(slot.scale.x < 0.01);
+  const [sword] = m().gear.get(50).meshes;
+  assert.equal(sword.parent.parent.parent, slot.parent);
+  assert.ok(sword.parent.parent.position.distanceTo(slot.position) < 1e-9); // it moves as the weapon did
+  assert.ok(Math.abs(sword.scale.x - 1) < 1e-9);
+  // The place as gear.js has it, in the model's own space.
+  m().mixer.stopAllAction();
+  m().model.updateMatrixWorld(true);
+  const at = m().model.worldToLocal(sword.getWorldPosition(new THREE.Vector3()));
+  assert.ok(at.distanceTo(new THREE.Vector3(-0.88, 1.05, 0)) < 0.11, at.toArray().join());
+  sync([{ uid: 51, piece: 'armour' }]);
+  run(0.3);
+  assert.ok(sword.material.uniforms.uGone.value > 0.3);
+  run(0.5);
+  assert.equal(seen().length, 1);
+  assert.equal(slot.scale.x, 1);
+  assert.equal(m().grips.size, 0);
+});
+
+test('a card that comes back before its piece was gone keeps it; two swords take both hands', async () => {
+  const { sync, m, seen, run } = await armed([{ uid: 50, piece: 'sword' }]);
+  run(1);
+  sync([]);
+  run(0.2);
+  sync([{ uid: 50, piece: 'sword' }, { uid: 52, piece: 'axe' }, { uid: 53, piece: 'spear' }]);
+  run(1);
+  assert.equal(m().gear.get(50).meshes[0].material.uniforms.uGone.value, 0);
+  assert.equal(seen().length, 2); // the third weapon has no hand left
+  assert.equal(m().grips.size, 2);
+});
+
+test('a monster vanishes with all it carries', async () => {
+  const { stage, seen, run } = await armed([{ uid: 50, piece: 'sword' }, { uid: 51, piece: 'claws' }]);
+  run(1);
+  const parts = seen();
+  assert.equal(parts.length, 3);
+  stage.sync([]);
+  run(VANISH / 2);
+  assert.ok(parts.every(o => o.material.uniforms.uGone.value > 0.2));
+  run(VANISH);
+  assert.equal(stage.monsters.size, 0);
 });

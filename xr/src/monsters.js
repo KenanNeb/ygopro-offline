@@ -9,9 +9,14 @@
 // Every monster leaves the field the same way, so no model needs a move for it: it dissolves into
 // light from its feet up (vanishing() below).
 //
+// A monster also carries what its equip cards give it (gear.js): a sword in its hand, armour on its
+// chest. It appears with the card and dissolves when the card leaves the field.
+//
 //   stage.attack({ uid, target, at })   from the duel's events, before the table is drawn
 //   stage.sync(list)                    what stands on the field now; starts the queue
 //   stage.update(dt, camera)            every frame; the camera turns the glows to the viewer
+
+import { placesFor, PLACE } from './gear.js';
 
 // The player's choice, made in the menu or during a duel and kept: our 3D monsters come out of the
 // cards, or the cards lie there alone. Until one is picked the monsters come.
@@ -60,6 +65,8 @@ export const MODELS = {
 };
 export const MOVES = ['idle', 'attack', 'hit', 'defend'];
 export const VANISH = 1.1; // seconds
+export const GEAR_FILE = 'gear.glb';
+const GEAR_OUT = 0.6; // seconds a piece of equipment takes to dissolve
 
 // Attribute bits as on the cards; the colour of the ring under the monster and of its shots.
 export const ATTRIBUTE_COLOUR = { 0x01: 0xc08a4a, 0x02: 0x3f9bff, 0x04: 0xff5a2a, 0x08: 0x4fd77a, 0x10: 0xffe27a, 0x20: 0xa45cff, 0x40: 0xffc23d };
@@ -381,7 +388,8 @@ export class MonsterStage {
   // An attack from the duel: at is where the target is on the table ({ x, z }).
   attack({ uid, target = null, at }) { this.queue.push({ uid, target, at }); }
 
-  // list: [{ uid, card, owner, x, z, rot, defense }] for each face-up monster with a model.
+  // list: [{ uid, card, owner, x, z, rot, defense, gear }] for each face-up monster with a model;
+  // gear: [{ uid, piece }], the equip cards on it that give it something.
   sync(list) {
     this.list = list;
     const now = new Set();
@@ -484,6 +492,7 @@ export class MonsterStage {
     const m = {
       uid: e.uid, key, code: e.card.code, spec, colour, height, holder, body, model, shadow, ring, box, mixer, actions, mouth,
       scale: body.scale.x, age: 0, home: { x: e.x, z: e.z }, yaw: 0, playing: null, leaving: false, gone: 0, fumes: 0, defense: false, fighting: false, react: 0,
+      gear: new Map(), grips: new Map(), // equip card -> its pieces; own weapon's bone -> what takes its place
     };
     this.monsters.set(e.uid, m);
     this._place(m, e);
@@ -499,9 +508,107 @@ export class MonsterStage {
     m.home.x = e.x;
     m.home.z = e.z;
     m.yaw = e.rot + Math.PI; // the models face +z, a player's cards point away from them
+    if (e.gear?.length || m.gear.size) this._equip(m, e.gear ?? []);
     const changed = m.defense !== !!e.defense;
     m.defense = !!e.defense;
     if (changed && !m.fighting && !m.react) this._rest(m, 0.2);
+  }
+
+  // ---------- equipment ----------
+  _equip(m, list) {
+    if (m.leaving) return; // it goes with all it carries
+    const worn = new Set(list.map(g => g.uid));
+    for (const [uid, g] of m.gear) if (!worn.has(uid)) g.out = Math.max(g.out, 1e-6);
+    if (!list.length) return;
+    const file = this.files.get(GEAR_FILE);
+    if (file === undefined) {
+      this.files.set(GEAR_FILE, this.load(GEAR_FILE).then(gltf => {
+        this.files.set(GEAR_FILE, gltf);
+        for (const e of this.list) if (e.gear?.length && this.monsters.has(e.uid)) this._equip(this.monsters.get(e.uid), e.gear);
+      }, err => { this.files.set(GEAR_FILE, null); this.warn(err); }));
+      return;
+    }
+    if (!file || file.then) return;
+    const taken = {};
+    for (const { uid, piece } of list) {
+      const place = PLACE[piece], nth = taken[place] = (taken[place] ?? -1) + 1;
+      const had = m.gear.get(uid);
+      if (had?.piece === piece && had.nth === nth) { if (had.out) { had.out = 0; for (const o of had.meshes) o.material.uniforms.uGone.value = 0; } continue; }
+      if (had) this._drop(m, uid);
+      this._give(m, uid, piece, nth, file);
+    }
+  }
+
+  _give(m, uid, piece, nth, file) {
+    const { THREE } = this;
+    const source = file.scene.getObjectByName(piece);
+    let skeleton = null;
+    m.model.traverse(o => { if (o.isSkinnedMesh) skeleton ??= o.skeleton; });
+    const g = { piece, nth, age: 0, out: 0, meshes: [], holders: [], bones: [] };
+    m.gear.set(uid, g);
+    if (!source || !skeleton) return;
+    const X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3();
+    for (const p of placesFor(m.key, piece, nth)) {
+      const name = THREE.PropertyBinding.sanitizeNodeName(p.bone);
+      const i = skeleton.bones.findIndex(b => b.name === name);
+      if (i < 0) continue;
+      Y.fromArray(p.up).normalize();
+      Z.fromArray(p.front);
+      Z.addScaledVector(Y, -Z.dot(Y)).normalize();
+      X.crossVectors(Y, Z);
+      const holder = new THREE.Group(); // where the piece is on the bone, as the model stands in its file
+      new THREE.Matrix4().makeBasis(X, Y, Z).setPosition(...p.at).premultiply(skeleton.boneInverses[i]).decompose(holder.position, holder.quaternion, holder.scale);
+      holder.scale.multiply(X.fromArray(p.size));
+      const mesh = new THREE.Mesh(source.geometry, vanishing(source.material, { colour: m.colour, tall: 1.4 }));
+      mesh.raycast = () => {};
+      mesh.scale.setScalar(0.01);
+      holder.add(mesh);
+      this._grip(m, skeleton.bones[i]).add(holder);
+      g.meshes.push(mesh);
+      g.holders.push(holder);
+      g.bones.push(skeleton.bones[i]);
+    }
+  }
+
+  // What a piece hangs on: the bone itself, or, for a figure that has its own weapon there (its file
+  // has it on the bone handslot), a stand-in that moves like the bone, while the weapon is put away.
+  _grip(m, bone) {
+    if (!bone.name.startsWith('handslot')) return bone;
+    let grip = m.grips.get(bone);
+    if (!grip) {
+      grip = new this.THREE.Group();
+      grip.position.copy(bone.position);
+      grip.quaternion.copy(bone.quaternion);
+      bone.parent.add(grip);
+      m.grips.set(bone, grip);
+      bone.scale.setScalar(1e-3);
+    }
+    return grip;
+  }
+
+  _drop(m, uid) {
+    const g = m.gear.get(uid);
+    m.gear.delete(uid);
+    for (const o of g.meshes) { o.material.dispose(); o.userData.whole?.dispose(); }
+    for (const h of g.holders) h.removeFromParent();
+    for (const bone of g.bones) {
+      const grip = m.grips.get(bone);
+      if (grip && !grip.children.length) { grip.removeFromParent(); m.grips.delete(bone); bone.scale.setScalar(1); }
+    }
+  }
+
+  _stepGear(m, dt) {
+    for (const [bone, grip] of m.grips) { grip.position.copy(bone.position); grip.quaternion.copy(bone.quaternion); }
+    if (m.gone) return; // the monster dissolves, and what it carries with it
+    for (const [uid, g] of m.gear) {
+      g.age += dt;
+      const t = Math.min(1, g.age / 0.35);
+      for (const o of g.meshes) o.scale.setScalar(t >= 1 ? 1 : Math.max(0.01, 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2));
+      if (!g.out) continue;
+      g.out += dt;
+      if (g.out >= GEAR_OUT) { this._drop(m, uid); continue; }
+      for (const o of g.meshes) o.material.uniforms.uGone.value = g.out / GEAR_OUT;
+    }
   }
 
   // It starts to vanish: a last flinch, and its own materials, which dissolve.
@@ -536,6 +643,7 @@ export class MonsterStage {
 
   _remove(m) {
     if (m.gone) this._mend(m);
+    for (const uid of [...m.gear.keys()]) this._drop(m, uid);
     m.mixer.stopAllAction();
     m.mixer.uncacheRoot(m.model);
     m.ring.material.dispose();
@@ -565,6 +673,7 @@ export class MonsterStage {
     for (const m of [...this.monsters.values()]) {
       m.age += dt;
       m.mixer.update(dt);
+      if (m.gear.size) this._stepGear(m, dt);
       if (m.react > 0) { m.react -= dt; if (m.react <= 0) { m.react = 0; if (!m.fighting && !m.leaving) this._rest(m); } }
       if (!m.fighting && !m.leaving) { // one that lost its fight goes where it stands
         const k = 1 - Math.exp(-dt * 12);

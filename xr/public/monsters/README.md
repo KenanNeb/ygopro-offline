@@ -29,6 +29,10 @@ None of them copies a monster shown on a card.
 | `serpent.glb` | made for this game | CC0 1.0 | `tools/monsters/serpent.py` |
 | `phantom.glb` | made for this game | CC0 1.0 | `tools/monsters/phantom.py` |
 | `titan.glb` | made for this game | CC0 1.0 | `tools/monsters/titan.py` |
+| `gear.glb` | made for this game | CC0 1.0 | `tools/monsters/gear.py` |
+
+`gear.glb` holds the weapons, armour and other things that equip cards give a monster (`src/gear.js`): one shared piece for
+each kind, not a copy of a card's picture.
 
 CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ (the licence is stated in each pack's `LICENSE.txt`).
 
