@@ -20,6 +20,10 @@ test('a card\'s type picks the model, a type without one or a spell gets none', 
   assert.equal(modelFor(card(RACE.MACHINE)), 'robot');
   assert.equal(modelFor(card(RACE.FIEND)), 'fiend');
   assert.equal(modelFor(card(RACE.FAIRY)), 'fairy');
+  const rest = { BEAST: 'beast', WINGED_BEAST: 'bird', CYBERSE: 'cyber', AQUA: 'toad', INSECT: 'beetle', ROCK: 'golem', PLANT: 'plant', REPTILE: 'lizard', PSYCHIC: 'psychic', PYRO: 'flame',
+    DINOSAUR: 'dino', FISH: 'fish', THUNDER: 'thunder', SEA_SERPENT: 'serpent', ILLUSION: 'phantom', DIVINE: 'titan', CREATOR: 'titan' };
+  for (const [race, model] of Object.entries(rest)) assert.equal(modelFor(card(RACE[race])), model);
+  for (const race of Object.values(RACE)) assert.ok(modelFor(card(race)), 'every type has a model');
   assert.equal(modelFor(card(0)), null);
   assert.equal(modelFor({ ...card(RACE.DRAGON), type: 0x2 }), null);
   assert.equal(modelFor({ ...card(RACE.DRAGON), type: 0x4 }), null); // a trap, also when it stands as a monster
@@ -97,6 +101,11 @@ test('palettes give every slot a colour for every attribute', () => {
     assert.equal(stripes.length, PALETTES[name].slots.length);
     for (const s of stripes) for (const c of [...s.dark, ...s.light]) assert.ok(c >= 0 && c <= 255);
   }
+  // The attributes' common colours: on the slots a palette names, and not for its own attribute.
+  const fur = a => paletteStripes('beast', a)[0].light;
+  assert.deepEqual(fur(1), [0xe2, 0xa0, 0x4c]);
+  assert.deepEqual(fur(2), [0x4a, 0x9a, 0xe0]);
+  for (const p of Object.values(PALETTES)) for (const s of [...p.tint ?? [], ...p.accent ?? []]) assert.ok(p.slots.includes(s), s);
   const t = paletteTexture(THREE, paletteStripes('dragon', 2));
   assert.deepEqual([...t.image.data.slice(0, 3)], [0x3f, 0x8f, 0xe0]); // the light end is on top
 });
@@ -154,7 +163,7 @@ async function stageWith(list) {
 const on = (uid, race, x, z, more = {}) => ({ uid, card: card(race, { code: uid }), owner: z > 0 ? 0 : 1, x, z, rot: z > 0 ? 0 : Math.PI, defense: false, ...more });
 
 test('a monster appears when its file has come, grows and faces the other side', async () => {
-  const { stage, run } = await stageWith([on(1, RACE.WARRIOR, 0.1, 0.12), on(2, RACE.WARRIOR, 0.1, -0.12), on(3, RACE.FISH, 0, 0.12)]);
+  const { stage, run } = await stageWith([on(1, RACE.WARRIOR, 0.1, 0.12), on(2, RACE.WARRIOR, 0.1, -0.12), on(3, 0, 0, 0.12)]);
   assert.ok(stage.has(1) && stage.has(2) && !stage.has(3));
   run(1);
   const [a, b] = [stage.monsters.get(1), stage.monsters.get(2)];

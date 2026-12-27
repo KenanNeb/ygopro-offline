@@ -1,6 +1,5 @@
 // The 3D monsters that stand on face-up monster cards in VR and AR. A card's type picks the model
-// (a dragon card gets our dragon, a warrior card the knight ...); a type that has no model yet
-// keeps its plain card. They are our own or open (CC0) models for a type, not copies of the
+// (a dragon card gets our dragon, a warrior card the knight ...); every type has one. They are our own or open (CC0) models for a type, not copies of the
 // monsters on the cards; public/monsters/README.md says where each one is from.
 //
 // The duel moves faster than the monsters: the computer's whole turn reaches the table at once.
@@ -29,7 +28,8 @@ export const RACE = {
 };
 
 // Every model file has the moves idle, attack, hit and defend; those that fight hand to hand also
-// run. (The first eight files hold a death move too, which is not used.) height: in metres, for a level 4 monster. fight: 'melee' runs to the target,
+// run. (The first eight files hold a death move too, which is not used.)
+// height: in metres, for a level 4 monster. fight: 'melee' runs to the target,
 // 'breath' and 'bolt' shoot from where they stand (from the bone `mouth`). strike: the share of the
 // attack move when the blow lands or the shot leaves.
 export const MODELS = {
@@ -41,6 +41,22 @@ export const MODELS = {
   fiend: { file: 'fiend.glb', races: RACE.FIEND, height: 0.095, fight: 'melee', strike: 0.42, palette: 'fiend' },
   fairy: { file: 'fairy.glb', races: RACE.FAIRY, height: 0.108, fight: 'bolt', strike: 0.44, mouth: 'star', palette: 'fairy' },
   dragon: { file: 'dragon.glb', races: RACE.DRAGON | RACE.WYRM, height: 0.105, fight: 'breath', strike: 0.46, mouth: 'jaw', palette: 'dragon' },
+  beast: { file: 'beast.glb', races: RACE.BEAST, height: 0.093, fight: 'melee', strike: 0.46, palette: 'beast' },
+  bird: { file: 'bird.glb', races: RACE.WINGED_BEAST, height: 0.106, fight: 'melee', strike: 0.44, palette: 'bird' },
+  cyber: { file: 'cyber.glb', races: RACE.CYBERSE, height: 0.108, fight: 'bolt', strike: 0.44, mouth: 'palm', palette: 'cyber' },
+  toad: { file: 'toad.glb', races: RACE.AQUA, height: 0.088, fight: 'bolt', strike: 0.46, mouth: 'jaw', palette: 'toad' },
+  beetle: { file: 'beetle.glb', races: RACE.INSECT, height: 0.098, fight: 'melee', strike: 0.44, palette: 'beetle' },
+  golem: { file: 'golem.glb', races: RACE.ROCK, height: 0.108, fight: 'melee', strike: 0.47, palette: 'golem' },
+  plant: { file: 'plant.glb', races: RACE.PLANT, height: 0.095, fight: 'bolt', strike: 0.45, mouth: 'jaw', palette: 'plant' },
+  lizard: { file: 'lizard.glb', races: RACE.REPTILE, height: 0.1, fight: 'melee', strike: 0.44, palette: 'lizard' },
+  psychic: { file: 'psychic.glb', races: RACE.PSYCHIC, height: 0.106, fight: 'bolt', strike: 0.46, mouth: 'brain', palette: 'psychic' },
+  flame: { file: 'flame.glb', races: RACE.PYRO, height: 0.105, fight: 'breath', strike: 0.47, mouth: 'jaw', palette: 'flame' },
+  dino: { file: 'dino.glb', races: RACE.DINOSAUR, height: 0.104, fight: 'melee', strike: 0.45, palette: 'dino' },
+  fish: { file: 'fish.glb', races: RACE.FISH, height: 0.095, fight: 'melee', strike: 0.46, palette: 'fish' },
+  thunder: { file: 'thunder.glb', races: RACE.THUNDER, height: 0.102, fight: 'bolt', strike: 0.46, mouth: 'spark', palette: 'thunder' },
+  serpent: { file: 'serpent.glb', races: RACE.SEA_SERPENT, height: 0.115, fight: 'breath', strike: 0.47, mouth: 'jaw', palette: 'serpent' },
+  phantom: { file: 'phantom.glb', races: RACE.ILLUSION, height: 0.112, fight: 'bolt', strike: 0.45, mouth: 'finger', palette: 'phantom' },
+  titan: { file: 'titan.glb', races: RACE.DIVINE | RACE.CREATOR, height: 0.13, fight: 'bolt', strike: 0.48, mouth: 'palm', palette: 'titan' },
 };
 export const MOVES = ['idle', 'attack', 'hit', 'defend'];
 export const VANISH = 1.1; // seconds
@@ -49,7 +65,19 @@ export const VANISH = 1.1; // seconds
 export const ATTRIBUTE_COLOUR = { 0x01: 0xc08a4a, 0x02: 0x3f9bff, 0x04: 0xff5a2a, 0x08: 0x4fd77a, 0x10: 0xffe27a, 0x20: 0xa45cff, 0x40: 0xffc23d };
 
 // Our own models take their colours from a small picture of stripes, one for each part, dark at
-// the bottom and light at the top. These replace the ones in the file, which are `base`.
+// the bottom and light at the top. These replace the ones in the file, which are `base`. For the
+// other attributes a palette either lists its colours, or it names the slots that take the
+// attribute's common colours below (tint and accent), except for the attributes in `own`, which
+// keep the file's.
+const TINTS = {
+  0x01: { tint: ['#4a3018', '#bd8a4c'], accent: ['#5a4a16', '#d8b44a'] },
+  0x02: { tint: ['#123a66', '#4a9ae0'], accent: ['#146a78', '#7af0ec'] },
+  0x04: { tint: ['#6a1612', '#e2502e'], accent: ['#8a4a0e', '#ffb638'] },
+  0x08: { tint: ['#1c4e2a', '#66bc58'], accent: ['#5a7a1a', '#d4f07a'] },
+  0x10: { tint: ['#8a8070', '#fbf2de'], accent: ['#8a6418', '#ffe184'] },
+  0x20: { tint: ['#241a3e', '#7460a8'], accent: ['#6a1a5a', '#e070c0'] },
+  0x40: { tint: ['#8a5610', '#ffc648'], accent: ['#7a1c1c', '#ff7a4a'] },
+};
 export const PALETTES = {
   dragon: {
     slots: ['skin', 'belly', 'wing', 'horn', 'eye', 'dark', 'mouth', 'white'],
@@ -101,6 +129,146 @@ export const PALETTES = {
     0x20: { robe: ['#352a56', '#8f80bc'], wing: ['#2f2648', '#7d6cac'], tip: ['#7a1f5a', '#e06ab0'], hair: ['#5a5472', '#d6d0ec'] },
     0x40: { robe: ['#a8863a', '#fff3c8'], tip: ['#a02a1c', '#ff8a5a'] },
   },
+  beast: {
+    slots: ['fur', 'belly', 'mane', 'horn', 'eye', 'dark', 'mouth', 'white'],
+    base: {
+      fur: ['#6a3d18', '#e2a04c'], belly: ['#a8814e', '#fff0cc'], mane: ['#3c1712', '#b04a26'], horn: ['#6b5b48', '#f6ead0'],
+      eye: ['#2f9a4a', '#c8ff8a'], dark: ['#140c0a', '#3a2620'], mouth: ['#5c0f1d', '#c4485a'], white: ['#cfc8bd', '#ffffff'],
+    },
+    own: 0x01, tint: ['fur'], accent: ['mane'],
+  },
+  bird: {
+    slots: ['body', 'belly', 'wing', 'tip', 'beak', 'horn', 'eye', 'dark', 'mouth', 'white'],
+    base: {
+      body: ['#2c4a6e', '#7fb4e0'], belly: ['#a8a08c', '#fffaf0'], wing: ['#1d3454', '#5a92c8'], tip: ['#8a5a14', '#ffd05e'],
+      beak: ['#a8641a', '#ffc24a'], horn: ['#3a332c', '#a89a86'], eye: ['#e0641a', '#ffe07a'], dark: ['#10141c', '#333c4c'],
+      mouth: ['#5c0f1d', '#c4485a'], white: ['#cfc8bd', '#ffffff'],
+    },
+    own: 0x08, tint: ['wing', 'body'], accent: ['tip'],
+  },
+  cyber: {
+    slots: ['armour', 'white', 'dark', 'glow', 'line'],
+    base: {
+      armour: ['#2b3a6e', '#8fa8f0'], white: ['#8f98b4', '#ffffff'], dark: ['#0c1020', '#2e3854'], glow: ['#12c8b8', '#b8fff2'],
+      line: ['#d02a9a', '#ffa8e6'],
+    },
+    own: 0x20, tint: ['armour'], accent: ['glow'],
+  },
+  toad: {
+    slots: ['skin', 'belly', 'spot', 'coral', 'water', 'eye', 'dark', 'mouth', 'white'],
+    base: {
+      skin: ['#145a72', '#4cc4cc'], belly: ['#8aa06a', '#f6f8c8'], spot: ['#0f3a5a', '#2f8ab8'], coral: ['#b8402e', '#ff9a7a'],
+      water: ['#3fa0e8', '#e0faff'], eye: ['#e8a21a', '#fff08a'], dark: ['#0e1418', '#2c3c44'], mouth: ['#6a1a3a', '#e0708a'],
+      white: ['#cfc8bd', '#ffffff'],
+    },
+    own: 0x02, tint: ['skin', 'spot'], accent: ['coral'],
+  },
+  beetle: {
+    slots: ['shell', 'body', 'belly', 'horn', 'blade', 'wing', 'eye', 'dark', 'white'],
+    base: {
+      shell: ['#164a2a', '#58c46a'], body: ['#1c2430', '#59687e'], belly: ['#6e6a34', '#e6dfa0'], horn: ['#5a3a14', '#f0b84a'],
+      blade: ['#7a8a94', '#f2fbff'], wing: ['#5fa8b8', '#d8fbff'], eye: ['#b81f2e', '#ff8a6a'], dark: ['#120c10', '#33262e'],
+      white: ['#cfc8bd', '#ffffff'],
+    },
+    own: 0x01 | 0x08, tint: ['shell'], accent: ['horn'],
+  },
+  golem: {
+    slots: ['stone', 'pale', 'moss', 'crystal', 'glow', 'dark'],
+    base: {
+      stone: ['#3f3c3a', '#a8a29a'], pale: ['#5e564c', '#d2c6b2'], moss: ['#2c4a1c', '#8fbf4a'], crystal: ['#1f7fb0', '#a8f2ff'],
+      glow: ['#ff8a1a', '#ffe98a'], dark: ['#14110f', '#38302a'],
+    },
+    own: 0x01, tint: ['pale'], accent: ['crystal'],
+  },
+  plant: {
+    slots: ['stem', 'leaf', 'petal', 'heart', 'root', 'mouth', 'eye', 'dark', 'white'],
+    base: {
+      stem: ['#255a22', '#7ecb4a'], leaf: ['#1a4a28', '#58b04c'], petal: ['#a81f5a', '#ff8ac0'], heart: ['#b8781a', '#ffe27a'],
+      root: ['#4a3018', '#b0834a'], mouth: ['#4a0a24', '#b83058'], eye: ['#ffb02a', '#fff6a8'], dark: ['#1a0c12', '#40252e'],
+      white: ['#cfc8bd', '#ffffff'],
+    },
+    own: 0x01 | 0x08, tint: ['petal'], accent: ['heart'],
+  },
+  lizard: {
+    slots: ['skin', 'belly', 'hood', 'gold', 'spot', 'horn', 'eye', 'dark', 'mouth', 'white'],
+    base: {
+      skin: ['#2c5a1e', '#8cc84a'], belly: ['#a08a3a', '#fbeea0'], hood: ['#6a1f1a', '#e0683a'], gold: ['#7a4a16', '#f2b85a'],
+      spot: ['#1a3a16', '#4a8a34'], horn: ['#5a4a38', '#f0e0c0'], eye: ['#e8c01a', '#fff6a0'], dark: ['#120c08', '#362a20'],
+      mouth: ['#5c0f1d', '#d0506a'], white: ['#cfc8bd', '#ffffff'],
+    },
+    own: 0x01 | 0x08, tint: ['skin', 'spot'], accent: ['hood'],
+  },
+  psychic: {
+    slots: ['skin', 'suit', 'trim', 'brain', 'glass', 'gold', 'crystal', 'eye', 'dark', 'white'],
+    base: {
+      skin: ['#4a5a8a', '#b8c8f0'], suit: ['#2a1a4a', '#7a5ac0'], trim: ['#8a2a7a', '#ff8ae0'], brain: ['#c83a8a', '#ffb0dc'],
+      glass: ['#5aa8c8', '#d8fbff'], gold: ['#7a5216', '#ffd566'], crystal: ['#1fa8a0', '#b0fff0'], eye: ['#3ae0c8', '#e0fff8'],
+      dark: ['#100a1c', '#332a4a'], white: ['#cfc8bd', '#ffffff'],
+    },
+    own: 0x01 | 0x20, tint: ['suit'], accent: ['crystal', 'eye'],
+  },
+  flame: {
+    slots: ['fire', 'core', 'tip', 'coal', 'glow', 'iron', 'gold', 'eye', 'dark'],
+    base: {
+      fire: ['#d8341a', '#ffb02e'], core: ['#ff9a1a', '#fff6a8'], tip: ['#a81a1a', '#ff6a2a'], coal: ['#1c1614', '#5c4c46'],
+      glow: ['#ff7a1a', '#ffe07a'], iron: ['#33302e', '#8a827c'], gold: ['#7a5216', '#ffd566'], eye: ['#fff0a0', '#ffffff'],
+      dark: ['#140c0a', '#3a2620'],
+    },
+    own: 0x04, tint: ['coal'], accent: ['fire', 'tip'],
+  },
+  dino: {
+    slots: ['skin', 'belly', 'stripe', 'plate', 'horn', 'eye', 'dark', 'mouth', 'white'],
+    base: {
+      skin: ['#4a4a1c', '#a8b04e'], belly: ['#8a7a4a', '#f2e6b4'], stripe: ['#2e3414', '#6a7a34'], plate: ['#8a3a1a', '#f0884a'],
+      horn: ['#5a4a38', '#f0e0c0'], eye: ['#e8641a', '#ffe06a'], dark: ['#14100a', '#3c3222'], mouth: ['#5c0f1d', '#c4485a'],
+      white: ['#cfc8bd', '#ffffff'],
+    },
+    own: 0x01, tint: ['skin', 'stripe'], accent: ['plate'],
+  },
+  fish: {
+    slots: ['skin', 'belly', 'fin', 'stripe', 'glow', 'eye', 'dark', 'mouth', 'white'],
+    base: {
+      skin: ['#1a3a6a', '#4f94d8'], belly: ['#7a94a0', '#eef8f4'], fin: ['#a83a1a', '#ff9a4a'], stripe: ['#0f2448', '#2f5ea0'],
+      glow: ['#f0d23a', '#fffde0'], eye: ['#d8c81a', '#fffbb0'], dark: ['#0a1018', '#283444'], mouth: ['#4a0f24', '#b83a5a'],
+      white: ['#cfc8bd', '#ffffff'],
+    },
+    own: 0x02, tint: ['skin', 'stripe'], accent: ['fin'],
+  },
+  thunder: {
+    slots: ['cloud', 'pale', 'skin', 'bolt', 'gold', 'drum', 'eye', 'dark', 'white'],
+    base: {
+      cloud: ['#3a4064', '#b8c2e4'], pale: ['#6a7296', '#f2f5ff'], skin: ['#2a4a8a', '#6fa8f0'], bolt: ['#e8a81a', '#fffbc0'],
+      gold: ['#7a5216', '#ffd566'], drum: ['#7a1f1f', '#e06a4a'], eye: ['#fff0a0', '#ffffff'], dark: ['#0e1020', '#2c3250'],
+      white: ['#cfc8bd', '#ffffff'],
+    },
+    own: 0x10, tint: ['skin'], accent: ['drum'],
+  },
+  serpent: {
+    slots: ['skin', 'belly', 'fin', 'horn', 'spot', 'eye', 'dark', 'mouth', 'white'],
+    base: {
+      skin: ['#0f4a5a', '#3fb8b0'], belly: ['#8a9a6a', '#f4f6c8'], fin: ['#2a3a9a', '#8aa8ff'], horn: ['#6a6250', '#f6efd8'],
+      spot: ['#0a3040', '#1f7a88'], eye: ['#e8b01a', '#fff6a0'], dark: ['#08121a', '#24363e'], mouth: ['#5a1030', '#d0587a'],
+      white: ['#cfc8bd', '#ffffff'],
+    },
+    own: 0x02, tint: ['skin', 'spot'], accent: ['fin'],
+  },
+  phantom: {
+    slots: ['cloak', 'lining', 'mask', 'gold', 'dark', 'glow', 'glove', 'red', 'blue'],
+    base: {
+      cloak: ['#1c1236', '#6a4aa8'], lining: ['#7a1440', '#f0507a'], mask: ['#a89e98', '#ffffff'], gold: ['#7a5216', '#ffd566'],
+      dark: ['#08050e', '#241c38'], glow: ['#a83af0', '#f4c8ff'], glove: ['#a8a4b8', '#ffffff'], red: ['#8a1424', '#ff5a5a'],
+      blue: ['#1a4a9a', '#7ac0ff'],
+    },
+    own: 0x20, tint: ['cloak'], accent: ['lining'],
+  },
+  titan: {
+    slots: ['stone', 'gold', 'light', 'blue', 'dark', 'ray'],
+    base: {
+      stone: ['#7a7468', '#fbf4e4'], gold: ['#8a5a12', '#ffdc6a'], light: ['#ffc23a', '#fffce0'], blue: ['#1a3a8a', '#6aa8ff'],
+      dark: ['#2a2018', '#6a5640'], ray: ['#f0a01a', '#fff3b0'],
+    },
+    own: 0x40 | 0x10, tint: ['blue'], accent: ['gold'],
+  },
 };
 
 const TYPE_MONSTER = 0x1;
@@ -123,7 +291,8 @@ export function heightFor(card, model) {
 // The stripes of a palette for an attribute: [{ dark: [r, g, b], light: [r, g, b] }].
 export function paletteStripes(name, attribute) {
   const p = PALETTES[name];
-  const own = p[attribute] ?? {};
+  const own = { ...p[attribute] };
+  if (p.tint && TINTS[attribute] && !(p.own & attribute)) for (const kind of ['tint', 'accent']) for (const slot of p[kind]) own[slot] = TINTS[attribute][kind];
   const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
   return p.slots.map(s => { const [dark, light] = own[s] ?? p.base[s]; return { dark: rgb(dark), light: rgb(light) }; });
 }

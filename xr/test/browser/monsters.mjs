@@ -65,6 +65,11 @@ const THEIRS = [95788410, 87564352, 39111158, 56649609, 23923758];
 // Robots, fiends and fairies of different attributes.
 const MINE_2 = [32541773, 44203504, 7459013, 2971090, 50176820];
 const THEIRS_2 = [4035199, 40196604, 16972957, 2311603, 46533533];
+// One card of each other type, twice for some, in different attributes.
+const MINE_3 = [1371589, 1287123, 1861629, 612115, 1799464];
+const THEIRS_3 = [176392, 4192696, 652362, 1697104, 373085];
+const MINE_4 = [2671330, 613013, 402568, 706925, 1528054];
+const THEIRS_4 = [10000000, 2992467, 2009101, 218704, 4472318];
 async function layTable(page, mine = MINE, theirs = THEIRS) {
   await page.evaluate((mine, theirs) => {
     const fill = codes => ({ main: [...codes, ...Array(20).fill(codes[0])] });
@@ -166,6 +171,20 @@ try {
       await attackAndHold(page, from, to, share);
       await picture(page, `vr-${name}-hucum`);
       await letGo(page);
+    }
+    // The other types: laid out, and one attack by each on my side.
+    for (const [mine, theirs, name, keys, fights] of [
+      [MINE_3, THEIRS_3, 'vr-novler-1', ['beast', 'beetle', 'bird', 'cyber', 'flame', 'golem', 'lizard', 'plant', 'psychic', 'toad'], [0.47, 0.44, 0.52, 0.52, 0.45]],
+      [MINE_4, THEIRS_4, 'vr-novler-2', ['beast', 'bird', 'dino', 'fish', 'phantom', 'serpent', 'thunder', 'titan'], [0.5, 0.46, 0.52, 0.62, 0.52]],
+    ]) {
+      await layTable(page, mine, theirs);
+      await picture(page, name);
+      assert.deepEqual(await page.evaluate(() => [...new Set([...ygo.monsters.monsters.values()].map(m => m.key))].sort()), keys);
+      for (const [i, share] of fights.entries()) {
+        await attackAndHold(page, i, i, share);
+        await picture(page, `${name}-hucum-${i + 1}`);
+        await letGo(page);
+      }
     }
     // They all vanish alike: held at some moments, then gone, with the shader's program compiled before.
     const programs = await page.evaluate(() => ygo.renderer.info.programs.length);
