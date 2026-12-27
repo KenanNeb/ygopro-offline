@@ -264,11 +264,13 @@ jobs:
         disable-animations: true
         working-directory: xr/android
         # On a failure, print what the app wrote before it stopped (crash stack, page errors) and what
-        # the system says of its end: Android kills the app without a stack when its web view dies or
-        # memory runs out.
+        # the system says of its end.
+        # Google Play services is switched off: in a new emulator it restarts itself in the first minutes,
+        # and Android then kills every app whose web view had asked it for a font.
         script: |
+          adb shell pm disable-user --user 0 com.google.android.gms
           adb logcat -c
-          ./gradlew --no-daemon connectedGameDebugAndroidTest connectedVrDebugAndroidTest connectedArDebugAndroidTest || { adb logcat -d -b crash | tail -n 120; adb logcat -d -s YGOPro "YGOPro AR" AndroidRuntime chromium | tail -n 200; echo "--------- why the app stopped"; adb logcat -d -b all | grep -aE "has died|Killing|Force stopping|lmkd|lowmemory|Fatal signal|DEBUG  *:|crashpad|crash_dump|[Rr]ender( |er )?[Pp]rocess|sandboxed_process|Zygote.*(exited|signal)|WindowManager.*local.ygopro|Force finishing" | tail -n 250; exit 1; }
+          ./gradlew --no-daemon connectedGameDebugAndroidTest connectedVrDebugAndroidTest connectedArDebugAndroidTest || { adb logcat -d -b crash | tail -n 120; adb logcat -d -s YGOPro "YGOPro AR" AndroidRuntime chromium | tail -n 200; echo "--------- why the app stopped"; adb logcat -d -b all | grep -aE "has died|Killing|Force stopping|lmkd|lowmemory|Fatal signal|DEBUG  *:|crashpad|crash_dump|[Rr]ender( |er )?[Pp]rocess|sandboxed_process|Zygote.*(exited|signal)|WIN DEATH" | tail -n 250; exit 1; }
 
     - name: Name the APKs
       if: always()
