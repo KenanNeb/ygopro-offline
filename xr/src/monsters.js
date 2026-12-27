@@ -9,7 +9,7 @@
 //
 //   stage.attack({ uid, target, at })   from the duel's events, before the table is drawn
 //   stage.sync(list)                    what stands on the field now; starts the queue
-//   stage.update(dt)                    every frame
+//   stage.update(dt, camera)            every frame; the camera turns the glows to the viewer
 
 export const RACE = {
   WARRIOR: 0x1, SPELLCASTER: 0x2, FAIRY: 0x4, FIEND: 0x8, ZOMBIE: 0x10, MACHINE: 0x20, AQUA: 0x40, PYRO: 0x80,
@@ -276,7 +276,7 @@ export class MonsterStage {
 
   _rest(m, fade = 0.2) { this._play(m, m.defense && m.actions.defend ? 'defend' : 'idle', fade); }
 
-  update(dt) {
+  update(dt, camera = null) {
     if (!this.current && this.queue.length) this._startAttack();
     if (this.current) this._stepAttack(dt);
     const waited = uid => this.current?.m.uid === uid || this.current?.target?.uid === uid || this.queue.some(a => a.uid === uid || a.target === uid);
@@ -312,7 +312,7 @@ export class MonsterStage {
         m.ring.material.opacity = 0.55 + 0.25 * Math.sin(m.age * 3);
       }
     }
-    this.sparks.update(dt);
+    this.sparks.update(dt, camera);
   }
 
   // ---------- one attack ----------
@@ -406,7 +406,7 @@ export class MonsterStage {
   // A stream of small flames from the mouth to the target.
   _breathe(a, dt) {
     const V = this.THREE.Vector3;
-    a.shot += dt * 70;
+    a.shot += dt * 260;
     const from = this._mouth(a.m, new V()), to = this._aim(a, new V());
     const time = Math.max(0.12, from.distanceTo(to) / 1.1);
     for (; a.shot >= 1; a.shot--) this.sparks.flame(from, to, a.m.colour, time);
@@ -422,13 +422,14 @@ export class MonsterStage {
   }
 }
 
-// Glowing specks for blows, bolts and flames: one instanced mesh, so one draw call for all.
+// Soft glows for blows, bolts and flames, turned to the viewer: one instanced mesh, so one draw
+// call for all.
 class Sparks {
-  constructor(THREE, group, count = 160) {
+  constructor(THREE, group, count = 260) {
     this.THREE = THREE;
     this.count = count;
-    const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false });
-    this.mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), mat, count);
+    const mat = new THREE.MeshBasicMaterial({ map: glowTexture(THREE), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+    this.mesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(2, 2), mat, count);
     this.mesh.frustumCulled = false;
     this.mesh.raycast = () => {};
     this.mesh.count = 0;
@@ -436,6 +437,10 @@ class Sparks {
     this.items = [];
     this.timers = [];
     this.dummy = new THREE.Object3D();
+    this.turn = new THREE.Quaternion();
+    this.white = new THREE.Color(1, 1, 1);
+    this.tint = new THREE.Color();
+    this.group = group;
     group.add(this.mesh);
   }
 
@@ -449,25 +454,25 @@ class Sparks {
     const { THREE } = this;
     for (let i = 0; i < n; i++) {
       const v = new THREE.Vector3(Math.random() - 0.5, Math.random() * 0.8, Math.random() - 0.5).normalize().multiplyScalar(0.08 + Math.random() * 0.14);
-      this._put({ pos: at.clone(), vel: v, life: 0.25 + Math.random() * 0.3, size: 0.0025 + Math.random() * 0.003, colour, fall: 0.35 });
+      this._put({ pos: at.clone(), vel: v, life: 0.25 + Math.random() * 0.3, size: 0.005 + Math.random() * 0.005, colour, fall: 0.35, hot: 0.5 });
     }
-    this._put({ pos: at.clone(), vel: new THREE.Vector3(), life: 0.16, size: 0.022, colour });
+    this._put({ pos: at.clone(), vel: new THREE.Vector3(), life: 0.18, size: 0.06, colour, hot: 0.4 });
   }
 
   flame(from, to, colour, time) {
     const { THREE } = this;
     const spread = 0.028;
     const vel = to.clone().add(new THREE.Vector3((Math.random() - 0.5) * spread, (Math.random() - 0.5) * spread, (Math.random() - 0.5) * spread)).sub(from).divideScalar(time);
-    this._put({ pos: from.clone(), vel, life: time * (0.9 + Math.random() * 0.25), size: 0.004 + Math.random() * 0.006, grow: 1.6, colour });
+    this._put({ pos: from.clone(), vel, life: time * (0.9 + Math.random() * 0.25), size: 0.011 + Math.random() * 0.012, grow: 1.9, colour, hot: 0.75 });
   }
 
   bolt(from, to, colour, time, land) {
     const vel = to.clone().sub(from).divideScalar(time);
-    this._put({ pos: from.clone(), vel, life: time, size: 0.011, colour, trail: 0, steady: true });
+    this._put({ pos: from.clone(), vel, life: time, size: 0.028, colour, trail: 0, steady: true, hot: 0.6 });
     this.later(time, land);
   }
 
-  update(dt) {
+  update(dt, camera) {
     for (let i = this.timers.length - 1; i >= 0; i--) {
       const x = this.timers[i];
       x.time -= dt;
@@ -480,22 +485,41 @@ class Sparks {
       s.vel.y -= s.fall * dt;
       s.pos.addScaledVector(s.vel, dt);
       if (s.trail !== undefined) {
-        for (s.trail += dt * 90; s.trail >= 1; s.trail--) this._put({ pos: s.pos.clone(), vel: s.vel.clone().multiplyScalar(0.1), life: 0.22, size: 0.006, colour: s.colour });
+        for (s.trail += dt * 90; s.trail >= 1; s.trail--) this._put({ pos: s.pos.clone(), vel: s.vel.clone().multiplyScalar(0.1), life: 0.22, size: 0.014, colour: s.colour });
       }
     }
     const n = this.mesh.count = this.items.length;
     if (!n) return;
+    if (camera) {
+      this.group.getWorldQuaternion(this.turn).invert();
+      this.dummy.quaternion.copy(this.turn).multiply(camera.getWorldQuaternion(this.turn.clone()));
+    }
     this.items.forEach((s, i) => {
       const k = s.t / s.life;
       this.dummy.position.copy(s.pos);
       this.dummy.scale.setScalar(Math.max(1e-4, s.size * (s.steady ? 1 : s.grow ? (0.5 + s.grow * k) * (1 - k * k) : 1 - k)));
       this.dummy.updateMatrix();
       this.mesh.setMatrixAt(i, this.dummy.matrix);
-      this.mesh.setColorAt(i, s.colour);
+      // White-hot when it starts, then the monster's own colour, dark at the end.
+      this.tint.copy(s.colour).lerp(this.white, (s.hot ?? 0) * Math.max(0, 1 - k * 2.5)).multiplyScalar(s.steady ? 1 : 1 - k * k);
+      this.mesh.setColorAt(i, this.tint);
     });
     this.mesh.instanceMatrix.needsUpdate = true;
     this.mesh.instanceColor.needsUpdate = true;
   }
+}
+
+function glowTexture(THREE, size = 32) {
+  const data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const v = Math.round(255 * Math.max(0, 1 - Math.hypot(x - size / 2 + 0.5, y - size / 2 + 0.5) / (size / 2)) ** 1.6);
+    data.fill(v, (y * size + x) * 4, (y * size + x) * 4 + 3);
+    data[(y * size + x) * 4 + 3] = 255;
+  }
+  const t = new THREE.DataTexture(data, size, size);
+  t.magFilter = t.minFilter = THREE.LinearFilter;
+  t.needsUpdate = true;
+  return t;
 }
 
 function shadowTexture(THREE, size = 32) {

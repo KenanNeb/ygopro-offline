@@ -35,7 +35,12 @@ async function open(app, query) {
   await page.setViewport({ width: 1280, height: 640 });
   const errors = [];
   page.on('pageerror', e => errors.push(String(e.stack ?? e)));
-  page.on('console', m => { if (m.type() === 'error' || /monster/.test(m.text())) errors.push(m.text()); });
+  page.on('console', m => { if (/monster/.test(m.text()) || (m.type() === 'error' && !/Failed to load resource/.test(m.text()))) errors.push(m.text()); });
+  page.on('response', r => {
+    if (r.status() < 400) return;
+    console.log(`${app}: ${r.status()} ${new URL(r.url()).pathname}`);
+    if (/monsters\//.test(r.url())) errors.push(`${r.status()} ${r.url()}`);
+  });
   // What the Android app would give the page (src/native.js).
   await page.evaluateOnNewDocument(app => {
     window.ygoAndroid = { postMessage() {}, info: () => JSON.stringify({ app, ar: app === 'ar' }) };
@@ -77,10 +82,10 @@ async function attackAndHold(page, from, to, share) {
     const update = monsters.update.bind(monsters);
     await new Promise((done, fail) => {
       const giveUp = setTimeout(() => fail(new Error('the attack did not get there')), 60000);
-      monsters.update = dt => {
+      monsters.update = (dt, camera) => {
         const a = monsters.current;
         if (a?.phase === 'move' && a.t / a.times.move >= share) { clearTimeout(giveUp); monsters.update = () => {}; done(); return; }
-        update(Math.min(dt, 1 / 40));
+        update(Math.min(dt, 1 / 40), camera);
       };
     });
     window.release = () => { delete monsters.update; };

@@ -1409,7 +1409,7 @@ renderer.setAnimationLoop((time, frame) => {
   faceFiguresToCamera();
   showDuelists();
   duelists?.update(dt);
-  if (monstersOn() && tableRoot.visible) monsters.update(dt);
+  if (monstersOn() && tableRoot.visible) monsters.update(dt, renderer.xr.isPresenting ? renderer.xr.getCamera() : camera);
   if (phoneVR) phoneVR.stereo.render(scene, camera);
   else renderer.render(scene, camera);
 });
