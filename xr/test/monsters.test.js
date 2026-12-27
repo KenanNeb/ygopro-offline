@@ -17,6 +17,9 @@ test('a card\'s type picks the model, a type without one or a spell gets none', 
   assert.equal(modelFor(card(RACE.BEAST_WARRIOR)), 'barbarian');
   assert.equal(modelFor(card(RACE.SPELLCASTER)), 'mage');
   assert.equal(modelFor(card(RACE.ZOMBIE)), 'skeleton');
+  assert.equal(modelFor(card(RACE.MACHINE)), 'robot');
+  assert.equal(modelFor(card(RACE.FIEND)), 'fiend');
+  assert.equal(modelFor(card(RACE.FAIRY)), 'fairy');
   assert.equal(modelFor(card(0)), null);
   assert.equal(modelFor({ ...card(RACE.DRAGON), type: 0x2 }), null);
   assert.equal(modelFor({ ...card(RACE.DRAGON), type: 0x4 }), null); // a trap, also when it stands as a monster
@@ -98,9 +101,17 @@ test('palettes give every slot a colour for every attribute', () => {
   assert.deepEqual([...t.image.data.slice(0, 3)], [0x3f, 0x8f, 0xe0]); // the light end is on top
 });
 
-test('the dragon file\'s own colours are the base palette', () => {
-  const { j } = openGlb('dragon.glb');
-  assert.equal(j.samplers[0].minFilter, 9729);
+test('our own files have the stripes of their palette, so a card\'s attribute can change them', () => {
+  for (const m of Object.values(MODELS).filter(m => m.palette)) {
+    const { j, bin } = openGlb(m.file);
+    assert.equal(j.samplers[0].minFilter, 9729);
+    const png = bin.subarray(j.bufferViews[j.images[0].bufferView].byteOffset ?? 0);
+    assert.equal(png.readUInt32BE(16), PALETTES[m.palette].slots.length * 4, `${m.file}: the width of its colour picture`);
+    // The model's script has the same colours in the same order.
+    const script = readFileSync(new URL(`../tools/monsters/${m.palette}.py`, import.meta.url), 'utf8');
+    const named = [...script.matchAll(/'(\w+)': \('(#[0-9a-f]{6})', '(#[0-9a-f]{6})'\)/g)].map(x => [x[1], [x[2], x[3]]]);
+    assert.deepEqual(named, PALETTES[m.palette].slots.map(s => [s, PALETTES[m.palette].base[s]]));
+  }
 });
 
 test('the engine\'s attack message: who attacks whom, or nobody', () => {

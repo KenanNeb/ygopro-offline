@@ -10,6 +10,9 @@ None of them copies a monster shown on a card.
 | `mage.glb` | Kay Lousberg (KayKit) | CC0 1.0 | "Mage" in the same pack |
 | `skeleton.glb` | Kay Lousberg (KayKit) | CC0 1.0 | "Skeleton_Warrior", "Skeleton_Blade" and "Skeleton_Shield_Small_A" in https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0 |
 | `dragon.glb` | made for this game | CC0 1.0 | `tools/monsters/dragon.py` |
+| `robot.glb` | made for this game | CC0 1.0 | `tools/monsters/robot.py` |
+| `fiend.glb` | made for this game | CC0 1.0 | `tools/monsters/fiend.py` |
+| `fairy.glb` | made for this game | CC0 1.0 | `tools/monsters/fairy.py` |
 
 CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ (the licence is stated in each pack's `LICENSE.txt`).
 

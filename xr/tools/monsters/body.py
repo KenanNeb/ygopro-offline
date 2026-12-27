@@ -104,6 +104,42 @@ def tube(points, radii, seg=10, n=None, flat=1.0):
     return np.array(v), f
 
 
+def lathe(profile, centre=(0, 0, 0), turn=(0, 0, 0), seg=20, loop=False, wave=(0, 0)):
+    """A shape turned on the y axis from (radius, height) points; closed when it starts and ends at
+    radius 0, or with loop=True, which joins the last point to the first (a ring). wave: (how many,
+    how deep) folds of its outer edge, strongest at the first point."""
+    v, f, rows = [], [], []
+    for i, (r, y) in enumerate(profile):
+        if r < 1e-6:
+            rows.append([len(v)] * seg)
+            v.append((0, y, 0))
+            continue
+        rows.append(list(range(len(v), len(v) + seg)))
+        for k in range(seg):
+            a = 2 * math.pi * k / seg
+            rr = r * (1 + wave[1] * math.cos(wave[0] * a) * (1 - i / len(profile)) ** 2)
+            v.append((rr * math.cos(a), y, rr * math.sin(a)))
+    for a, b in zip(rows, rows[1:] + ([rows[0]] if loop else [])):
+        for k in range(seg):
+            n = (k + 1) % seg
+            face = [a[k], b[k], b[n], a[n]]
+            face = [x for i, x in enumerate(face) if x != face[i - 1]]
+            if len(face) > 2:
+                f.append(tuple(face))
+    return np.array(v, float) @ rot(*turn).T + centre, f
+
+
+def ring(radius, thick, centre=(0, 0, 0), turn=(0, 0, 0), seg=20, sides=6):
+    """A ring round the y axis."""
+    at = [2 * math.pi * i / sides for i in range(sides)]
+    return lathe([(radius + thick * math.cos(a), thick * math.sin(a)) for a in at], centre, turn, seg, loop=True)
+
+
+def both(name, x, y, z):
+    """The same turn for a left and a right bone, mirrored."""
+    return {f'{name}.l': (x, y, z), f'{name}.r': (x, -y, -z)}
+
+
 def box(centre, size, turn=(0, 0, 0), bevel=0.0, taper=1.0):
     """A box with cut edges; taper scales its top."""
     bm = bmesh.new()

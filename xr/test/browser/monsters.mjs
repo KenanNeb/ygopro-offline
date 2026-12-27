@@ -62,7 +62,10 @@ async function picture(page, name) {
 // One card of each type that has a model, and dragons of every attribute, face up on both sides.
 const MINE = [98234196, 69140098, 11091375, 14575467, 14898066];
 const THEIRS = [95788410, 87564352, 39111158, 56649609, 23923758];
-async function layTable(page) {
+// Robots, fiends and fairies of different attributes.
+const MINE_2 = [32541773, 44203504, 7459013, 2971090, 50176820];
+const THEIRS_2 = [4035199, 40196604, 16972957, 2311603, 46533533];
+async function layTable(page, mine = MINE, theirs = THEIRS) {
   await page.evaluate((mine, theirs) => {
     const fill = codes => ({ main: [...codes, ...Array(20).fill(codes[0])] });
     const game = ygo.table([fill(mine), fill(theirs)]);
@@ -72,7 +75,7 @@ async function layTable(page) {
       if (!r.ok) throw new Error(`${code}: ${r.error}`);
     }));
     ygo.refresh();
-  }, MINE, THEIRS);
+  }, mine, theirs);
   await page.waitForFunction(() => ygo.monsters.monsters.size === 10 && [...ygo.monsters.monsters.values()].every(m => m.age > 0.6), { timeout: 120000 });
 }
 
@@ -155,6 +158,15 @@ try {
     await picture(page, 'vr-sehrbaz-hucum');
     await letGo(page);
     await cardsOnly(page, 'vr-yalniz-kartlar');
+    // The second set: machines, fiends and fairies.
+    await layTable(page, MINE_2, THEIRS_2);
+    await picture(page, 'vr-yeni-uclu');
+    assert.deepEqual(await page.evaluate(() => [...new Set([...ygo.monsters.monsters.values()].map(m => m.key))].sort()), ['fairy', 'fiend', 'robot']);
+    for (const [from, to, share, name] of [[1, 1, 0.5, 'robot'], [2, 2, 0.45, 'iblis'], [3, 3, 0.52, 'peri']]) {
+      await attackAndHold(page, from, to, share);
+      await picture(page, `vr-${name}-hucum`);
+      await letGo(page);
+    }
     assert.deepEqual(errors, []);
     await page.close();
   }
