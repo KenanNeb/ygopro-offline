@@ -263,10 +263,12 @@ jobs:
         emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
         disable-animations: true
         working-directory: xr/android
-        # On a failure, print what the app wrote before it stopped (crash stack, page errors).
+        # On a failure, print what the app wrote before it stopped (crash stack, page errors) and what
+        # the system says of its end: Android kills the app without a stack when its web view dies or
+        # memory runs out.
         script: |
           adb logcat -c
-          ./gradlew --no-daemon connectedGameDebugAndroidTest connectedVrDebugAndroidTest connectedArDebugAndroidTest || { adb logcat -d -b crash | tail -n 120; adb logcat -d -s YGOPro "YGOPro AR" AndroidRuntime chromium | tail -n 200; exit 1; }
+          ./gradlew --no-daemon connectedGameDebugAndroidTest connectedVrDebugAndroidTest connectedArDebugAndroidTest || { adb logcat -d -b crash | tail -n 120; adb logcat -d -s YGOPro "YGOPro AR" AndroidRuntime chromium | tail -n 200; echo "--------- why the app stopped"; adb logcat -d -b all | grep -aE "has died|Killing|Force stopping|lmkd|lowmemory|Fatal signal|DEBUG  *:|crashpad|crash_dump|[Rr]ender( |er )?[Pp]rocess|sandboxed_process|Zygote.*(exited|signal)|WindowManager.*local.ygopro|Force finishing" | tail -n 250; exit 1; }
 
     - name: Name the APKs
       if: always()
