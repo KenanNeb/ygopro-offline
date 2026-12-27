@@ -218,7 +218,8 @@ uyğundur, kartdakı canavarın surəti deyil:
 "Yalnız kartlar" seçiləndə masada adi kartlar qalır, hücum edən kart irəli əyilir və modellər heç yüklənmir.
 
 Əjdahanın, robotun, iblisin və pərinin rəngi kartın atributuna görə dəyişir. Qalan növlərdə hələlik yalnız kart görünür. Canavar çağırılanda kartdan böyüyür, müdafiə mövqeyində qorunur,
-zərbə alanda silkələnir, məhv olanda yıxılır. Kompüterin ardıcıl hücumları bir-bir göstərilir. Səviyyə artdıqca
+zərbə alanda silkələnir. Masadan gedən hər canavar eyni şəkildə yox olur: ayaqdan başa işığa çevrilib dağılır
+(`vanishing()`, `src/monsters.js`), ona görə yeni modelə ayrıca yoxolma animasiyası lazım deyil. Kompüterin ardıcıl hücumları bir-bir göstərilir. Səviyyə artdıqca
 canavar böyük olur. Fayllar yalnız VR və ya AR-da, kart masaya gələndə yüklənir (hər biri 0,35 MB-dan az).
 Müəlliflər və lisenziyalar: `public/monsters/README.md`. Yeni canavar üçün: `tools/monsters/`.
 
