@@ -34,6 +34,9 @@ export const MODELS = {
   barbarian: { file: 'barbarian.glb', races: RACE.BEAST_WARRIOR, height: 0.1, fight: 'melee', strike: 0.45 },
   mage: { file: 'mage.glb', races: RACE.SPELLCASTER, height: 0.105, fight: 'bolt', strike: 0.45, mouth: 'handslot.r' },
   skeleton: { file: 'skeleton.glb', races: RACE.ZOMBIE, height: 0.095, fight: 'melee', strike: 0.55 },
+  robot: { file: 'robot.glb', races: RACE.MACHINE, height: 0.1, fight: 'bolt', strike: 0.45, mouth: 'muzzle', palette: 'robot' },
+  fiend: { file: 'fiend.glb', races: RACE.FIEND, height: 0.095, fight: 'melee', strike: 0.42, palette: 'fiend' },
+  fairy: { file: 'fairy.glb', races: RACE.FAIRY, height: 0.108, fight: 'bolt', strike: 0.44, mouth: 'star', palette: 'fairy' },
   dragon: { file: 'dragon.glb', races: RACE.DRAGON | RACE.WYRM, height: 0.105, fight: 'breath', strike: 0.46, mouth: 'jaw', palette: 'dragon' },
 };
 export const MOVES = ['idle', 'attack', 'hit', 'death', 'defend'];
@@ -42,7 +45,7 @@ export const MOVES = ['idle', 'attack', 'hit', 'death', 'defend'];
 export const ATTRIBUTE_COLOUR = { 0x01: 0xc08a4a, 0x02: 0x3f9bff, 0x04: 0xff5a2a, 0x08: 0x4fd77a, 0x10: 0xffe27a, 0x20: 0xa45cff, 0x40: 0xffc23d };
 
 // Our own models take their colours from a small picture of stripes, one for each part, dark at
-// the bottom and light at the top. These replace the ones in the file (which are the fire ones).
+// the bottom and light at the top. These replace the ones in the file, which are `base`.
 export const PALETTES = {
   dragon: {
     slots: ['skin', 'belly', 'wing', 'horn', 'eye', 'dark', 'mouth', 'white'],
@@ -56,6 +59,43 @@ export const PALETTES = {
     0x10: { skin: ['#9a6a1a', '#ffd45e'], belly: ['#b9a98c', '#fffaf0'], wing: ['#a8782a', '#fff0b0'], eye: ['#2f7fd0', '#9fe0ff'] },
     0x20: { skin: ['#1c1230', '#5f438f'], belly: ['#4d4460', '#b9a9d0'], wing: ['#4a1048', '#c24ab0'], eye: ['#d02030', '#ff8a7a'] },
     0x40: { skin: ['#8a4a10', '#ffb52e'], belly: ['#b98a4a', '#fff0c4'], wing: ['#8a1c1c', '#ff6a3a'] },
+  },
+  robot: {
+    slots: ['paint', 'metal', 'dark', 'glow', 'trim'],
+    base: { paint: ['#7a3a12', '#f0913a'], metal: ['#4a5058', '#d5dbe2'], dark: ['#14171c', '#3b424c'], glow: ['#1fb5d8', '#c9fbff'], trim: ['#6b5a2a', '#ffe08a'] },
+    0x01: { paint: ['#46371c', '#b0904e'], glow: ['#e08a1a', '#ffe9a8'] },
+    0x02: { paint: ['#123a6a', '#4a97e0'] },
+    0x04: { paint: ['#6e1a14', '#e0523a'], glow: ['#ffa21f', '#fff0b0'] },
+    0x08: { paint: ['#1c5a34', '#5fc27a'], glow: ['#8ae03a', '#f0ffc8'] },
+    0x10: { paint: ['#958a74', '#fff6e2'], glow: ['#2f9fe8', '#d0f4ff'] },
+    0x20: { paint: ['#2a2140', '#6f5b9e'], glow: ['#e0306a', '#ffb4d0'] },
+    0x40: { paint: ['#8a5a10', '#ffcb4e'], trim: ['#7a1c1c', '#ff7a5a'] },
+  },
+  fiend: {
+    slots: ['skin', 'belly', 'wing', 'horn', 'eye', 'dark', 'mouth', 'white', 'gold'],
+    base: {
+      skin: ['#3a1450', '#a04fc8'], belly: ['#5a3466', '#e0a8dc'], wing: ['#2a0f3a', '#6e3a94'], horn: ['#5a4636', '#f0dcb8'], eye: ['#ff9a1a', '#fff08a'],
+      dark: ['#120714', '#33203c'], mouth: ['#4a0a1c', '#a82440'], white: ['#cfc8bd', '#ffffff'], gold: ['#7a5216', '#ffd566'],
+    },
+    0x01: { skin: ['#3e2814', '#a8743e'], belly: ['#7a5a36', '#ecd0a0'], wing: ['#2c1c0e', '#7a5228'] },
+    0x02: { skin: ['#103a52', '#3fa3bd'], belly: ['#4a7c80', '#c8f2ea'], wing: ['#0c2a40', '#2f7396'] },
+    0x04: { skin: ['#5c1212', '#d8452e'], belly: ['#8a4a26', '#ffc486'], wing: ['#3e0c10', '#96282c'] },
+    0x08: { skin: ['#1c4a24', '#66b04a'], belly: ['#6a7a34', '#e2eea0'], wing: ['#12341c', '#3f7a3a'] },
+    0x10: { skin: ['#7a7468', '#efe6d2'], belly: ['#9a8a6a', '#fff8e4'], wing: ['#8a7a52', '#e8d6a0'], eye: ['#2f7fd0', '#a8e6ff'] },
+    0x40: { skin: ['#7a4a10', '#f2b23a'], belly: ['#a8763a', '#ffeab8'], wing: ['#6a1a1a', '#d84a34'] },
+  },
+  fairy: {
+    slots: ['robe', 'trim', 'wing', 'tip', 'skin', 'hair', 'dark', 'glow'],
+    base: {
+      robe: ['#8a8fb8', '#ffffff'], trim: ['#8a5f16', '#ffdb70'], wing: ['#a9b8dc', '#ffffff'], tip: ['#3f7fd0', '#a8e4ff'], skin: ['#c98f78', '#ffe3cf'],
+      hair: ['#a86a2a', '#ffd48a'], dark: ['#2a2340', '#54487a'], glow: ['#ffd23f', '#fffbe0'],
+    },
+    0x01: { tip: ['#7a4c22', '#e2b070'], hair: ['#4a2c18', '#a8703e'] },
+    0x02: { tip: ['#1a55a8', '#6cc4ff'], hair: ['#2a5a8a', '#8fd4f0'] },
+    0x04: { tip: ['#b8341a', '#ffa262'], hair: ['#8a2a14', '#f07a3c'] },
+    0x08: { tip: ['#2a8a4a', '#a4eca0'], hair: ['#3f7a3a', '#bce48c'] },
+    0x20: { robe: ['#352a56', '#8f80bc'], wing: ['#2f2648', '#7d6cac'], tip: ['#7a1f5a', '#e06ab0'], hair: ['#5a5472', '#d6d0ec'] },
+    0x40: { robe: ['#a8863a', '#fff3c8'], tip: ['#a02a1c', '#ff8a5a'] },
   },
 };
 

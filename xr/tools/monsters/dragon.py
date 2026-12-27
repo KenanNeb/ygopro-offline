@@ -7,7 +7,7 @@ import sys
 
 import numpy as np
 
-from body import Monster, box, ellipsoid, keys, tube, wave
+from body import Monster, both, ellipsoid, keys, tube, wave
 
 m = Monster('dragon', {
     'skin': ('#6e1420', '#e2543b'), 'belly': ('#a8622c', '#ffd98a'), 'wing': ('#7a2416', '#f7a14a'), 'horn': ('#7d6a55', '#fff3d6'),
@@ -122,10 +122,6 @@ wing(-1, 'r')
 
 
 # ---------- moves ----------
-def both(name, x, y, z):
-    return {f'{name}.l': (x, y, z), f'{name}.r': (x, -y, -z)}
-
-
 def idle(t):
     b = wave(t)
     late = wave(t, -0.12)
