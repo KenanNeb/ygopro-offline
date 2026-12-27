@@ -35,6 +35,7 @@ import { nativeBridge } from './native.js';
 import { HeadTracker } from './phonevr.js';
 import { loadDuelists, movesFor } from './duelists.js';
 import { createArenaRoom, nextArena, readArena } from './arenas.js';
+import { MonsterStage, modelFor } from './monsters.js';
 import { CardLibrary, promptCode } from './cards.js';
 import { openStory } from './story.js';
 import { createMenu, readStand } from './menu.js';
@@ -295,6 +296,7 @@ function layoutCards() {
   } else highlight.visible = false;
   showLegalZones();
   playCues(cues);
+  syncMonsters();
 }
 
 function showLegalZones() {
@@ -430,6 +432,43 @@ function pickArena() {
   if (mode === 'vr') arenas?.show(arenaId);
 }
 
+// The 3D monsters on the monster cards in VR and AR (monsters.js). Their files are loaded when a
+// card first needs them, so the game app never loads any.
+let monsters = null;
+function ensureMonsters() {
+  if (monsters) return;
+  const loader = new GLTFLoader();
+  monsters = new MonsterStage({
+    THREE, clone: SkeletonUtils.clone, load: file => loader.loadAsync(`monsters/${file}`),
+    onStrike: kind => { if (kind === 'hit') sound.play('attack'); }, warn: err => console.warn('monster', err),
+  });
+  tableRoot.add(monsters.group);
+}
+const monstersOn = () => monsters !== null && mode !== 'desktop';
+function syncMonsters() {
+  if (!monsters) return;
+  monsters.group.visible = monstersOn();
+  if (!monstersOn()) { monsters.clear(); return; }
+  const list = [];
+  for (const p of game.placements()) {
+    if (p.zone !== 'mzone' && p.zone !== 'emz') continue;
+    const inst = game.card(p.uid), card = cardInfo.get(inst.code);
+    if (!inst.faceUp || !modelFor(card)) continue;
+    const owner = p.zone === 'emz' ? inst.owner : p.player;
+    list.push({ uid: p.uid, card, owner, defense: !!inst.defense, ...zonePosition(owner, p.zone, p.index) });
+  }
+  monsters.sync(list, uid => game.locate(uid)?.zone);
+}
+// An attack the duel tells of ({ uid, target, player }): the 3D monster goes for the target (or for
+// the other player's side), or the card leans forward when it has no monster.
+function showAttack({ uid, target, player }) {
+  const code = game.card(uid)?.code;
+  if (!monstersOn() || !modelFor(cardInfo.get(code))) { lunge(uid); return; }
+  const card = target !== null ? cardMeshes.get(target)?.userData.base : null;
+  const at = card ? { x: card.x, z: card.z } : { x: 0, z: (player === 0 ? -1 : 1) * mat.depth * 0.46 };
+  monsters.attack({ uid, target, at });
+}
+
 const camWorld = new THREE.Vector3();
 const figWorld = new THREE.Vector3();
 function faceFiguresToCamera() {
@@ -518,20 +557,15 @@ function floatNumber(player, text, color) {
     () => { tableRoot.remove(sprite); tex.dispose(); sprite.material.dispose(); });
 }
 
-// An attacking monster leans toward the other side and back.
+// An attacking card leans toward the other side and back.
 function lunge(uid) {
   const m = cardMeshes.get(uid);
-  if (!m) return;
-  const owner = game.locate(uid)?.player ?? game.card(uid).owner;
+  const at = game.locate(uid);
+  if (!m || (at?.zone !== 'mzone' && at?.zone !== 'emz')) return;
+  const owner = at.zone === 'emz' ? game.card(uid).owner : at.player;
   const dir = owner === 0 ? -1 : 1; // player 0 sits at +z
   m.userData.lunge = { t: 0, dir };
   sound.play('attack');
-}
-// The computer's or the other person's attack names only the card: find it on their field.
-function lungeByCode(code) {
-  for (const p of game.placements()) {
-    if ((p.zone === 'mzone' || p.zone === 'emz') && game.card(p.uid).code === code && (p.zone === 'emz' ? game.card(p.uid).owner : p.player) !== viewSide) { lunge(p.uid); return; }
-  }
 }
 
 function stepEffects(dt, k) {
@@ -617,9 +651,7 @@ function rulesButtons() {
   return out;
 }
 
-function act(response, uid = selected) {
-  const action = uid !== null ? game.cardActions(uid).find(a => a.response === response) : null;
-  if (action?.key === 'attack') lunge(uid);
+function act(response) {
   selected = null;
   after(game.perform(response));
 }
@@ -630,7 +662,7 @@ function answer(picks) {
 }
 
 function after(events) {
-  for (const e of events) if (e.type === 'bot' && e.kind === 'attack') lungeByCode(e.code);
+  for (const e of events) if (e.type === 'attack') showAttack(e);
   announce(events);
   dropFollowUp();
   if (game.rejected && game.prompt) say(T.prompt.notAccepted);
@@ -828,8 +860,16 @@ function pressPanel(uv) {
 
 // ---------- picking ----------
 const raycaster = new THREE.Raycaster();
+// A tap on a 3D monster is a tap on its card, unless a choice is open that the card is no answer
+// to: then the monster lets the tap through to what is behind it.
+function monsterTargets() {
+  if (!monstersOn()) return [];
+  const v = promptView();
+  const can = v ? v.marks().can : null;
+  return monsters.targets().filter(b => !can || can.has(b.userData.uid));
+}
 function pick() {
-  const targets = [...cardMeshes.values(), ...zoneTargets];
+  const targets = [...cardMeshes.values(), ...zoneTargets, ...monsterTargets()];
   if (panel.visible) targets.push(panel);
   const hits = raycaster.intersectObjects(targets, false);
   return hits.find(h => h.object !== highlight);
@@ -938,7 +978,9 @@ function followRay(drag) {
 }
 
 function pickBelow(drag) {
-  const targets = [...cardMeshes.values(), ...zoneTargets].filter(o => o !== drag.mesh);
+  // The other side's monsters can be attacked by dropping a card on them; your own don't get in the way.
+  const theirs = monsterTargets().filter(b => { const at = game.locate(b.userData.uid); return (at?.zone === 'emz' ? game.card(b.userData.uid).owner : at?.player) !== viewSide; });
+  const targets = [...cardMeshes.values(), ...zoneTargets, ...theirs].filter(o => o !== drag.mesh);
   return raycaster.intersectObjects(targets, false).find(h => h.object !== highlight);
 }
 
@@ -964,7 +1006,7 @@ function dropOn(uid, hit) {
   if (!intent) { say(T.dropNo); return; }
   setMode = false;
   pendingDrop = intent;
-  act(intent.action.response, uid);
+  act(intent.action.response);
 }
 
 // Answers the engine's next question from the drop, once, if it is the one the drop meant.
@@ -1158,6 +1200,7 @@ async function enterVR() {
   await renderer.xr.setSession(session);
   mode = 'vr';
   ensureDuelists();
+  ensureMonsters();
   startSession(session);
   showPanel(new THREE.Vector3(0, TABLE_HEIGHT + 0.32, TABLE_Z - mat.depth / 2 - 0.08));
   panel.lookAt(0, 1.3, 0);
@@ -1173,6 +1216,7 @@ async function enterAR() {
   renderer.xr.setReferenceSpaceType('local');
   await renderer.xr.setSession(session);
   mode = 'ar';
+  ensureMonsters();
   arPlaced = false;
   startSession(session);
   scene.background = null;
@@ -1229,6 +1273,7 @@ function backToDesktop() {
 async function enterNativeAR() {
   native.start();
   mode = 'ar';
+  ensureMonsters();
   arPlaced = false;
   document.getElementById('start').hidden = true;
   document.getElementById('offline').style.visibility = 'hidden';
@@ -1286,6 +1331,7 @@ async function enterPhoneVR() {
   phoneVR = { tracker, stereo };
   mode = 'vr';
   ensureDuelists();
+  ensureMonsters();
   selected = null;
   document.getElementById('start').hidden = true;
   document.getElementById('offline').style.visibility = 'hidden';
@@ -1363,6 +1409,7 @@ renderer.setAnimationLoop((time, frame) => {
   faceFiguresToCamera();
   showDuelists();
   duelists?.update(dt);
+  if (monstersOn() && tableRoot.visible) monsters.update(dt);
   if (phoneVR) phoneVR.stereo.render(scene, camera);
   else renderer.render(scene, camera);
 });
@@ -1388,6 +1435,7 @@ function exitImmersive() {
 function clearTable() {
   for (const m of cardMeshes.values()) tableRoot.remove(m);
   cardMeshes.clear();
+  monsters?.clear();
   selected = null;
   setMode = false;
   view = null;
@@ -1558,7 +1606,7 @@ function joinOnline(url, name, deck, password, back) {
     for (const e of events) {
       if (e.type === 'hands') lines.push(`${O.hands}: ${T.prompt.hands[e.mine - 1] ?? '?'} / ${T.prompt.hands[e.theirs - 1] ?? '?'}`);
       if (e.type === 'bot') lines.push(`${T.opponent}: ${T.actions[e.kind] ?? e.kind} — ${cardText(e.code).name}`);
-      if (e.type === 'bot' && e.kind === 'attack') lungeByCode(e.code);
+      if (e.type === 'attack' && game) showAttack(e);
     }
     dropFollowUp();
     if (!game) return;

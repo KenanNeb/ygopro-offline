@@ -1,0 +1,528 @@
+// The 3D monsters that stand on face-up monster cards in VR and AR. A card's type picks the model
+// (a dragon card gets our dragon, a warrior card the knight ...); a type that has no model yet
+// keeps its plain card. They are our own or open (CC0) models for a type, not copies of the
+// monsters on the cards; public/monsters/README.md says where each one is from.
+//
+// The duel moves faster than the monsters: the computer's whole turn reaches the table at once.
+// So the stage keeps the attacks in a queue and plays them one by one, and a monster that is
+// already in the Graveyard stays until the fight it lost has been shown.
+//
+//   stage.attack({ uid, target, at })   from the duel's events, before the table is drawn
+//   stage.sync(list)                    what stands on the field now; starts the queue
+//   stage.update(dt)                    every frame
+
+export const RACE = {
+  WARRIOR: 0x1, SPELLCASTER: 0x2, FAIRY: 0x4, FIEND: 0x8, ZOMBIE: 0x10, MACHINE: 0x20, AQUA: 0x40, PYRO: 0x80,
+  ROCK: 0x100, WINGED_BEAST: 0x200, PLANT: 0x400, INSECT: 0x800, THUNDER: 0x1000, DRAGON: 0x2000, BEAST: 0x4000,
+  BEAST_WARRIOR: 0x8000, DINOSAUR: 0x10000, FISH: 0x20000, SEA_SERPENT: 0x40000, REPTILE: 0x80000, PSYCHIC: 0x100000,
+  DIVINE: 0x200000, CREATOR: 0x400000, WYRM: 0x800000, CYBERSE: 0x1000000, ILLUSION: 0x2000000,
+};
+
+// Every model file has the moves idle, attack, hit, death and defend; those that fight hand to
+// hand also run. height: in metres, for a level 4 monster. fight: 'melee' runs to the target,
+// 'breath' and 'bolt' shoot from where they stand (from the bone `mouth`). strike: the share of the
+// attack move when the blow lands or the shot leaves.
+export const MODELS = {
+  knight: { file: 'knight.glb', races: RACE.WARRIOR, height: 0.095, fight: 'melee', strike: 0.42 },
+  barbarian: { file: 'barbarian.glb', races: RACE.BEAST_WARRIOR, height: 0.1, fight: 'melee', strike: 0.45 },
+  mage: { file: 'mage.glb', races: RACE.SPELLCASTER, height: 0.105, fight: 'bolt', strike: 0.45, mouth: 'handslot.r' },
+  skeleton: { file: 'skeleton.glb', races: RACE.ZOMBIE, height: 0.095, fight: 'melee', strike: 0.55 },
+  dragon: { file: 'dragon.glb', races: RACE.DRAGON | RACE.WYRM, height: 0.105, fight: 'breath', strike: 0.46, mouth: 'jaw', palette: 'dragon' },
+};
+export const MOVES = ['idle', 'attack', 'hit', 'death', 'defend'];
+
+// Attribute bits as on the cards; the colour of the ring under the monster and of its shots.
+export const ATTRIBUTE_COLOUR = { 0x01: 0xc08a4a, 0x02: 0x3f9bff, 0x04: 0xff5a2a, 0x08: 0x4fd77a, 0x10: 0xffe27a, 0x20: 0xa45cff, 0x40: 0xffc23d };
+
+// Our own models take their colours from a small picture of stripes, one for each part, dark at
+// the bottom and light at the top. These replace the ones in the file (which are the fire ones).
+export const PALETTES = {
+  dragon: {
+    slots: ['skin', 'belly', 'wing', 'horn', 'eye', 'dark', 'mouth', 'white'],
+    base: {
+      skin: ['#6e1420', '#e2543b'], belly: ['#a8622c', '#ffd98a'], wing: ['#7a2416', '#f7a14a'], horn: ['#7d6a55', '#fff3d6'],
+      eye: ['#f2b200', '#fff27a'], dark: ['#17090c', '#3a1a1f'], mouth: ['#5c0f1d', '#c4384a'], white: ['#cfc8bd', '#ffffff'],
+    },
+    0x01: { skin: ['#3d2a1a', '#b0804a'], belly: ['#8a7350', '#f0dfb4'], wing: ['#4a3a1c', '#c9a54a'] },
+    0x02: { skin: ['#12305e', '#3f8fe0'], belly: ['#6f9fb5', '#e3fbff'], wing: ['#135a72', '#5fe0e6'] },
+    0x08: { skin: ['#154a2c', '#4cbf62'], belly: ['#8c9a3e', '#f3f7b0'], wing: ['#1f5f3a', '#b5e86a'] },
+    0x10: { skin: ['#9a6a1a', '#ffd45e'], belly: ['#b9a98c', '#fffaf0'], wing: ['#a8782a', '#fff0b0'], eye: ['#2f7fd0', '#9fe0ff'] },
+    0x20: { skin: ['#1c1230', '#5f438f'], belly: ['#4d4460', '#b9a9d0'], wing: ['#4a1048', '#c24ab0'], eye: ['#d02030', '#ff8a7a'] },
+    0x40: { skin: ['#8a4a10', '#ffb52e'], belly: ['#b98a4a', '#fff0c4'], wing: ['#8a1c1c', '#ff6a3a'] },
+  },
+};
+
+const TYPE_MONSTER = 0x1;
+
+// The model for a card, or null when its type has none.
+export function modelFor(card) {
+  if (!card || !(card.type & TYPE_MONSTER)) return null;
+  for (const [key, m] of Object.entries(MODELS)) if (m.races & card.race) return key;
+  return null;
+}
+
+// How tall the card's monster stands: a level 1 a little smaller, a level 12 a good deal bigger.
+// Link monsters have a rating of 1 to 6 there, which counts double.
+export function heightFor(card, model) {
+  const TYPE_LINK = 0x4000000;
+  const stars = (card.level & 0xff) * (card.type & TYPE_LINK ? 2 : 1);
+  return model.height * (0.88 + 0.03 * Math.min(12, Math.max(1, stars)));
+}
+
+// The stripes of a palette for an attribute: [{ dark: [r, g, b], light: [r, g, b] }].
+export function paletteStripes(name, attribute) {
+  const p = PALETTES[name];
+  const own = p[attribute] ?? {};
+  const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  return p.slots.map(s => { const [dark, light] = own[s] ?? p.base[s]; return { dark: rgb(dark), light: rgb(light) }; });
+}
+
+// The times (seconds) of one attack: how long the run there, the move, and the way back take.
+// More attacks waiting makes it all quicker.
+export function attackTimes(fight, distance, clipSeconds, waiting = 0) {
+  const hurry = 1 + Math.min(waiting, 4) * 0.25;
+  const run = fight === 'melee' ? Math.min(0.55, Math.max(0.2, distance / 0.6)) / hurry : 0.15 / hurry;
+  const move = Math.min(clipSeconds, 1.7) / hurry;
+  const back = fight === 'melee' ? 0.32 / hurry : 0.12;
+  return { run, move, back, speed: clipSeconds / move };
+}
+
+const ease = t => t * t * (3 - 2 * t);
+const turnTo = (from, to, k) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from)) * k;
+
+// ---------- three.js part ----------
+export class MonsterStage {
+  // load(key) resolves to a model file as GLTFLoader gives it; clone copies a skinned model
+  // (SkeletonUtils.clone); onStrike(kind) is told when a blow lands ('hit') or a shot leaves ('shot').
+  constructor({ THREE, load, clone, onStrike = () => {}, warn = () => {} }) {
+    this.THREE = THREE;
+    this.load = load;
+    this.clone = clone;
+    this.onStrike = onStrike;
+    this.warn = warn;
+    this.group = new THREE.Group();
+    this.monsters = new Map();
+    this.files = new Map(); // key -> gltf once loaded, a promise before, null when it failed
+    this.materials = new Map();
+    this.heights = new Map();
+    this.queue = [];
+    this.current = null;
+    this.list = [];
+    this.sparks = new Sparks(THREE, this.group);
+    this.shadowMat = new THREE.MeshBasicMaterial({ map: shadowTexture(THREE), transparent: true, depthWrite: false });
+    this.shadowGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+    this.ringGeo = new THREE.RingGeometry(0.0275, 0.03, 40).rotateX(-Math.PI / 2);
+    this.boxGeo = new THREE.BoxGeometry(1, 1, 1);
+  }
+
+  has(uid) { return this.monsters.has(uid); }
+  get busy() { return this.current !== null || this.queue.length > 0; }
+
+  // The invisible boxes round the monsters, so a tap on a monster counts as a tap on its card.
+  targets() {
+    const out = [];
+    for (const m of this.monsters.values()) if (!m.leaving) out.push(m.box);
+    return out;
+  }
+
+  // An attack from the duel: at is where the target is on the table ({ x, z }).
+  attack({ uid, target = null, at }) { this.queue.push({ uid, target, at }); }
+
+  // list: [{ uid, card, owner, x, z, rot, defense }] for each face-up monster with a model.
+  // gone(uid) says where a monster that left went: 'grave' lets it fall, anything else fades.
+  sync(list, gone = () => 'grave') {
+    this.list = list;
+    const now = new Set();
+    for (const e of list) {
+      const key = modelFor(e.card);
+      if (!key) continue;
+      now.add(e.uid);
+      const had = this.monsters.get(e.uid);
+      if (had && had.key === key && had.code === e.card.code) {
+        this._place(had, e);
+        if (had.leaving) { had.leaving = null; had.dying = 0; had.model.visible = true; this._rest(had, 0); }
+        continue;
+      }
+      if (had) this._remove(had);
+      const file = this.files.get(key);
+      if (file === undefined) this._fetch(key);
+      else if (file && !file.then) this._add(e, key, file);
+    }
+    for (const m of this.monsters.values()) if (!now.has(m.uid) && !m.leaving) m.leaving = gone(m.uid) === 'grave' ? 'death' : 'fade';
+    // An attack by a monster that is not on the stage (it came and went at once) can't be shown.
+    this.queue = this.queue.filter(a => this.monsters.has(a.uid) || this._coming(a.uid));
+  }
+
+  clear() {
+    for (const m of [...this.monsters.values()]) this._remove(m);
+    this.queue.length = 0;
+    this.current = null;
+    this.list = [];
+    this.sparks.clear();
+  }
+
+  _coming(uid) {
+    const e = this.list.find(x => x.uid === uid);
+    return !!e && !!this.files.get(modelFor(e.card))?.then;
+  }
+
+  _fetch(key) {
+    const p = this.load(MODELS[key].file).then(gltf => {
+      this.files.set(key, gltf);
+      for (const e of this.list) if (modelFor(e.card) === key && !this.monsters.has(e.uid)) this._add(e, key, gltf);
+    }, err => { this.files.set(key, null); this.warn(err); });
+    this.files.set(key, p);
+  }
+
+  _material(key, source, attribute) {
+    const name = MODELS[key].palette;
+    const id = name ? `${key}:${attribute}` : key;
+    if (!this.materials.has(id)) {
+      let m = source;
+      if (name) {
+        m = source.clone();
+        m.map = paletteTexture(this.THREE, paletteStripes(name, attribute));
+      }
+      this.materials.set(id, m);
+    }
+    return this.materials.get(id);
+  }
+
+  _add(e, key, gltf) {
+    const { THREE } = this;
+    const spec = MODELS[key];
+    const model = this.clone(gltf.scene);
+    const colour = new THREE.Color(ATTRIBUTE_COLOUR[e.card.attribute] ?? 0xffffff);
+    // The file's height without its pose: the points as they are stored.
+    if (!this.heights.has(key)) {
+      const box = new THREE.Box3();
+      gltf.scene.traverse(o => { if (o.isMesh) { o.geometry.computeBoundingBox(); box.union(o.geometry.boundingBox); } });
+      this.heights.set(key, Math.max(box.max.y, 1e-3));
+    }
+    const height = heightFor(e.card, spec);
+    const holder = new THREE.Group(); // stands on the card, turns and runs
+    const body = new THREE.Group();   // grows when summoned
+    body.scale.setScalar(height / this.heights.get(key));
+    body.add(model);
+    model.traverse(o => {
+      if (!o.isMesh) return;
+      o.frustumCulled = false; // the bones move it out of its own box
+      o.material = this._material(key, o.material, e.card.attribute);
+      o.raycast = () => {};    // the box below is what taps meet
+    });
+    const shadow = new THREE.Mesh(this.shadowGeo, this.shadowMat);
+    shadow.scale.setScalar(height * 0.95);
+    shadow.position.y = 0.0016;
+    const ring = new THREE.Mesh(this.ringGeo, new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.8, depthWrite: false }));
+    ring.position.y = 0.0014;
+    const box = new THREE.Mesh(this.boxGeo, this.shadowMat);
+    box.scale.set(height * 0.55, height * 0.85, height * 0.55);
+    box.position.y = height * 0.46;
+    box.visible = false;
+    box.userData.uid = e.uid;
+    holder.add(body, shadow, ring, box);
+    this.group.add(holder);
+
+    const mixer = new THREE.AnimationMixer(model);
+    const actions = {};
+    for (const clip of gltf.animations) {
+      const a = actions[clip.name] = mixer.clipAction(clip);
+      if (!['idle', 'defend', 'run'].includes(clip.name)) { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; }
+    }
+    const mouth = spec.mouth ? model.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(spec.mouth)) : null;
+    const m = {
+      uid: e.uid, key, code: e.card.code, spec, colour, height, holder, body, model, shadow, ring, box, mixer, actions, mouth,
+      scale: body.scale.x, age: 0, home: { x: e.x, z: e.z }, yaw: 0, playing: null, leaving: null, dying: 0, defense: false, fighting: false, react: 0,
+    };
+    this.monsters.set(e.uid, m);
+    this._place(m, e);
+    holder.position.set(e.x, 0, e.z);
+    holder.rotation.y = m.yaw;
+    body.scale.setScalar(m.scale * 0.01);
+    this._rest(m, 0);
+    // Not all in step: each starts its idle at another point.
+    if (m.playing) m.playing.time = ((e.uid * 0.37) % 1) * m.playing.getClip().duration;
+  }
+
+  _place(m, e) {
+    m.home.x = e.x;
+    m.home.z = e.z;
+    m.yaw = e.rot + Math.PI; // the models face +z, a player's cards point away from them
+    const changed = m.defense !== !!e.defense;
+    m.defense = !!e.defense;
+    if (changed && !m.fighting && !m.react) this._rest(m, 0.2);
+  }
+
+  _remove(m) {
+    m.mixer.stopAllAction();
+    m.mixer.uncacheRoot(m.model);
+    m.ring.material.dispose();
+    m.model.traverse(o => { if (o.isSkinnedMesh) o.skeleton.dispose(); });
+    this.group.remove(m.holder);
+    this.monsters.delete(m.uid);
+  }
+
+  _play(m, name, fade = 0.12, speed = 1) {
+    const a = m.actions[name];
+    if (!a) return 0;
+    if (m.playing !== a || a.loop === this.THREE.LoopOnce) {
+      a.reset().setEffectiveWeight(1).play();
+      if (m.playing && m.playing !== a) { if (fade) { a.fadeIn(fade); m.playing.fadeOut(fade); } else m.playing.stop(); }
+      m.playing = a;
+    }
+    a.timeScale = speed;
+    return a.getClip().duration / speed;
+  }
+
+  _rest(m, fade = 0.2) { this._play(m, m.defense && m.actions.defend ? 'defend' : 'idle', fade); }
+
+  update(dt) {
+    if (!this.current && this.queue.length) this._startAttack();
+    if (this.current) this._stepAttack(dt);
+    const waited = uid => this.current?.m.uid === uid || this.current?.target?.uid === uid || this.queue.some(a => a.uid === uid || a.target === uid);
+    for (const m of [...this.monsters.values()]) {
+      m.age += dt;
+      m.mixer.update(dt);
+      if (m.react > 0) { m.react -= dt; if (m.react <= 0) { m.react = 0; if (!m.fighting && !m.leaving) this._rest(m); } }
+      if (!m.fighting) {
+        const k = 1 - Math.exp(-dt * 12);
+        m.holder.position.x += (m.home.x - m.holder.position.x) * k;
+        m.holder.position.z += (m.home.z - m.holder.position.z) * k;
+        m.holder.position.y += (0 - m.holder.position.y) * k;
+        m.holder.rotation.y = turnTo(m.holder.rotation.y, m.yaw, k);
+      }
+      if (m.leaving && !waited(m.uid)) {
+        if (!m.dying) {
+          m.dying = 1e-6;
+          m.lasts = m.leaving === 'death' ? this._play(m, 'death', 0.08) + 0.25 : 0;
+          m.ring.visible = false;
+        }
+        m.dying += dt;
+        const left = 1 - Math.max(0, m.dying - m.lasts) / 0.3;
+        if (left <= 0) { this._remove(m); continue; }
+        m.body.scale.setScalar(m.scale * Math.max(left, 0.01));
+        m.shadow.scale.setScalar(m.height * 0.95 * Math.max(left, 0.01));
+      } else {
+        // Grows out of the card, a little past its size and back.
+        const t = Math.min(1, m.age / 0.45);
+        const grow = t >= 1 ? 1 : Math.max(0.01, 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2);
+        m.body.scale.setScalar(m.scale * grow);
+        m.shadow.scale.setScalar(m.height * 0.95 * grow);
+        m.ring.visible = true;
+        m.ring.material.opacity = 0.55 + 0.25 * Math.sin(m.age * 3);
+      }
+    }
+    this.sparks.update(dt);
+  }
+
+  // ---------- one attack ----------
+  _startAttack() {
+    const next = this.queue[0];
+    const m = this.monsters.get(next.uid);
+    if (!m) {
+      if (this._coming(next.uid)) return; // its file is still on the way
+      this.queue.shift();
+      return;
+    }
+    if (m.age < 0.45) return; // let it finish growing out of its card
+    this.queue.shift();
+    const target = next.target !== null ? this.monsters.get(next.target) ?? null : null;
+    const to = target ? { x: target.holder.position.x, z: target.holder.position.z } : next.at ?? { x: m.home.x, z: 0 };
+    const from = { x: m.holder.position.x, z: m.holder.position.z };
+    const dx = to.x - from.x, dz = to.z - from.z, d = Math.hypot(dx, dz) || 1e-6;
+    const { spec } = m;
+    const reach = spec.fight === 'melee' ? Math.max(0, d - (target ? 0.055 : 0.03)) : 0;
+    const clip = m.actions.attack?.getClip().duration ?? 0.8;
+    m.fighting = true;
+    m.react = 0;
+    this.current = {
+      m, target, t: 0, from, to, yaw: Math.atan2(dx, dz), startYaw: m.holder.rotation.y,
+      stop: { x: from.x + dx / d * reach, z: from.z + dz / d * reach },
+      times: attackTimes(spec.fight, reach, clip, this.queue.length), phase: 'run', struck: false, shot: 0,
+    };
+    if (spec.fight === 'melee' && m.actions.run) this._play(m, 'run', 0.08, 1.4);
+  }
+
+  _stepAttack(dt) {
+    const a = this.current, { m, times } = a, p = m.holder.position;
+    if (!this.monsters.has(m.uid)) { this.current = null; return; }
+    a.t += dt;
+    if (a.phase === 'run') {
+      const k = Math.min(1, a.t / times.run);
+      p.x = a.from.x + (a.stop.x - a.from.x) * ease(k);
+      p.z = a.from.z + (a.stop.z - a.from.z) * ease(k);
+      m.holder.rotation.y = turnTo(a.startYaw, a.yaw, Math.min(1, k * 2));
+      if (k >= 1) { a.phase = 'move'; a.t = 0; this._play(m, 'attack', 0.08, times.speed); }
+    } else if (a.phase === 'move') {
+      const share = a.t / times.move;
+      if (!a.struck && share >= m.spec.strike) this._strike(a);
+      if (m.spec.fight === 'breath' && a.struck && share < m.spec.strike + 0.32) this._breathe(a, dt);
+      if (share >= 1 && !a.flying) {
+        a.phase = 'back';
+        a.t = 0;
+        a.stop = { x: p.x, z: p.z };
+        if (!m.leaving) this._rest(m, 0.15);
+      }
+    } else {
+      const k = m.leaving ? 1 : Math.min(1, a.t / times.back); // a monster that lost falls where it is
+      if (!m.leaving) {
+        p.x = a.stop.x + (m.home.x - a.stop.x) * ease(k);
+        p.z = a.stop.z + (m.home.z - a.stop.z) * ease(k);
+        if (m.spec.fight === 'melee') p.y = Math.sin(Math.PI * k) * 0.02;
+        m.holder.rotation.y = turnTo(a.yaw, m.yaw, ease(k));
+      }
+      if (k >= 1) { m.fighting = false; this.current = null; }
+    }
+  }
+
+  // Where the shots of a monster leave from, on the table.
+  _mouth(m, out) {
+    this.group.updateWorldMatrix(true, false);
+    if (m.mouth) {
+      m.mouth.updateWorldMatrix(true, false);
+      this.group.worldToLocal(m.mouth.getWorldPosition(out));
+      const ahead = m.spec.fight === 'breath' ? m.height * 0.17 : 0;
+      out.x += Math.sin(m.holder.rotation.y) * ahead;
+      out.z += Math.cos(m.holder.rotation.y) * ahead;
+    } else out.set(m.holder.position.x, m.height * 0.6, m.holder.position.z);
+    return out;
+  }
+
+  _aim(a, out) { return out.set(a.to.x, a.target ? a.target.height * 0.45 : 0.03, a.to.z); }
+
+  _strike(a) {
+    a.struck = true;
+    const { m } = a, V = this.THREE.Vector3;
+    if (m.spec.fight === 'melee') { this._land(a, 14); return; }
+    this.onStrike('shot');
+    a.flying = true;
+    const from = this._mouth(m, new V()), to = this._aim(a, new V());
+    const time = Math.max(0.12, from.distanceTo(to) / 1.1);
+    const land = () => { a.flying = false; this._land(a, m.spec.fight === 'breath' ? 10 : 22); };
+    if (m.spec.fight === 'bolt') this.sparks.bolt(from, to, m.colour, time, land);
+    else this.sparks.later(time, land);
+  }
+
+  // A stream of small flames from the mouth to the target.
+  _breathe(a, dt) {
+    const V = this.THREE.Vector3;
+    a.shot += dt * 70;
+    const from = this._mouth(a.m, new V()), to = this._aim(a, new V());
+    const time = Math.max(0.12, from.distanceTo(to) / 1.1);
+    for (; a.shot >= 1; a.shot--) this.sparks.flame(from, to, a.m.colour, time);
+  }
+
+  _land(a, count) {
+    const at = this._aim(a, new this.THREE.Vector3());
+    this.onStrike('hit');
+    this.sparks.burst(at, a.m.colour, count);
+    const t = a.target;
+    if (!t || !this.monsters.has(t.uid) || t.leaving) return; // one that lost falls when its fights are over
+    t.react = this._play(t, 'hit', 0.05, 1.2);
+  }
+}
+
+// Glowing specks for blows, bolts and flames: one instanced mesh, so one draw call for all.
+class Sparks {
+  constructor(THREE, group, count = 160) {
+    this.THREE = THREE;
+    this.count = count;
+    const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false });
+    this.mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), mat, count);
+    this.mesh.frustumCulled = false;
+    this.mesh.raycast = () => {};
+    this.mesh.count = 0;
+    this.mesh.setColorAt(0, new THREE.Color(1, 1, 1)); // makes room for the colours
+    this.items = [];
+    this.timers = [];
+    this.dummy = new THREE.Object3D();
+    group.add(this.mesh);
+  }
+
+  clear() { this.items.length = 0; this.timers.length = 0; this.mesh.count = 0; }
+
+  _put(item) { if (this.items.length < this.count) this.items.push({ t: 0, fall: 0, ...item }); }
+
+  later(time, run) { this.timers.push({ time, run }); }
+
+  burst(at, colour, n) {
+    const { THREE } = this;
+    for (let i = 0; i < n; i++) {
+      const v = new THREE.Vector3(Math.random() - 0.5, Math.random() * 0.8, Math.random() - 0.5).normalize().multiplyScalar(0.08 + Math.random() * 0.14);
+      this._put({ pos: at.clone(), vel: v, life: 0.25 + Math.random() * 0.3, size: 0.0025 + Math.random() * 0.003, colour, fall: 0.35 });
+    }
+    this._put({ pos: at.clone(), vel: new THREE.Vector3(), life: 0.16, size: 0.022, colour });
+  }
+
+  flame(from, to, colour, time) {
+    const { THREE } = this;
+    const spread = 0.028;
+    const vel = to.clone().add(new THREE.Vector3((Math.random() - 0.5) * spread, (Math.random() - 0.5) * spread, (Math.random() - 0.5) * spread)).sub(from).divideScalar(time);
+    this._put({ pos: from.clone(), vel, life: time * (0.9 + Math.random() * 0.25), size: 0.004 + Math.random() * 0.006, grow: 1.6, colour });
+  }
+
+  bolt(from, to, colour, time, land) {
+    const vel = to.clone().sub(from).divideScalar(time);
+    this._put({ pos: from.clone(), vel, life: time, size: 0.011, colour, trail: 0, steady: true });
+    this.later(time, land);
+  }
+
+  update(dt) {
+    for (let i = this.timers.length - 1; i >= 0; i--) {
+      const x = this.timers[i];
+      x.time -= dt;
+      if (x.time <= 0) { this.timers.splice(i, 1); x.run(); }
+    }
+    for (let i = this.items.length - 1; i >= 0; i--) {
+      const s = this.items[i];
+      s.t += dt;
+      if (s.t >= s.life) { this.items.splice(i, 1); continue; }
+      s.vel.y -= s.fall * dt;
+      s.pos.addScaledVector(s.vel, dt);
+      if (s.trail !== undefined) {
+        for (s.trail += dt * 90; s.trail >= 1; s.trail--) this._put({ pos: s.pos.clone(), vel: s.vel.clone().multiplyScalar(0.1), life: 0.22, size: 0.006, colour: s.colour });
+      }
+    }
+    const n = this.mesh.count = this.items.length;
+    if (!n) return;
+    this.items.forEach((s, i) => {
+      const k = s.t / s.life;
+      this.dummy.position.copy(s.pos);
+      this.dummy.scale.setScalar(Math.max(1e-4, s.size * (s.steady ? 1 : s.grow ? (0.5 + s.grow * k) * (1 - k * k) : 1 - k)));
+      this.dummy.updateMatrix();
+      this.mesh.setMatrixAt(i, this.dummy.matrix);
+      this.mesh.setColorAt(i, s.colour);
+    });
+    this.mesh.instanceMatrix.needsUpdate = true;
+    this.mesh.instanceColor.needsUpdate = true;
+  }
+}
+
+function shadowTexture(THREE, size = 32) {
+  const data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const r = Math.hypot(x - size / 2 + 0.5, y - size / 2 + 0.5) / (size / 2);
+    data[(y * size + x) * 4 + 3] = Math.round(150 * Math.max(0, 1 - r) ** 1.4);
+  }
+  const t = new THREE.DataTexture(data, size, size);
+  t.magFilter = t.minFilter = THREE.LinearFilter;
+  t.needsUpdate = true;
+  return t;
+}
+
+// The palette picture (see PALETTES), as the model files have it: row 0 is the light end.
+export function paletteTexture(THREE, stripes, rows = 32, wide = 4) {
+  const width = stripes.length * wide;
+  const data = new Uint8Array(width * rows * 4);
+  for (let y = 0; y < rows; y++) for (let x = 0; x < width; x++) {
+    const { dark, light } = stripes[Math.floor(x / wide)], k = y / (rows - 1), at = (y * width + x) * 4;
+    for (let c = 0; c < 3; c++) data[at + c] = Math.round(light[c] + (dark[c] - light[c]) * k);
+    data[at + 3] = 255;
+  }
+  const t = new THREE.DataTexture(data, width, rows);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.magFilter = t.minFilter = THREE.LinearFilter;
+  t.flipY = false;
+  t.needsUpdate = true;
+  return t;
+}

@@ -73,6 +73,7 @@ const MSG_RETRY = 1;
 const MSG_HINT = 2;
 const MSG_WIN = 5;
 const HINT_SELECTMSG = 3;
+const MSG_ATTACK = 110;
 
 export const MASTER_RULE_2020 = 5;
 const MESSAGE_CAP = 0x20000;
@@ -388,6 +389,15 @@ export async function loadCore(factory, data, { onMessage } = {}) {
     newDuel: (opts) => new Duel(opts),
     newOpponent: (level, seed) => new Opponent(level, seed),
   };
+}
+
+// The attack an engine message announces (MSG_ATTACK, which the engine always writes first in its
+// batch): where the attacking card is and its target, or null for no target, as { player, sequence }
+// in the Monster Zones. null when the message is something else.
+export function readAttack(batch) {
+  if (batch.length < 9 || batch[0] !== MSG_ATTACK) return null;
+  const at = i => (batch[i + 1] ? { player: batch[i], sequence: batch[i + 2] } : null);
+  return { from: at(1), target: at(5) };
 }
 
 // Places that a SELECT_PLACE / SELECT_DISFIELD flag leaves open, in the order a player would

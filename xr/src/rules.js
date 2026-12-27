@@ -7,7 +7,7 @@
 // Choices with a single possible answer are answered without asking. With bot on, player 2 is
 // played by the computer: the desktop client's computer opponent at the chosen level when the
 // engine has it (opponent, from core.newOpponent), else the plain botCommand.
-import { PROCESSOR, LOCATION, PHASE, IDLE, BATTLE, LIST, botCommand, makeAnswerer } from './core.js';
+import { PROCESSOR, LOCATION, PHASE, IDLE, BATTLE, LIST, botCommand, makeAnswerer, readAttack } from './core.js';
 import { readPrompt, answerPrompt, answerTrivial } from './prompt.js';
 
 const PILES = [
@@ -111,13 +111,14 @@ export class RulesGame extends DuelTable {
   // Runs the engine until a human player has a choice to make, or the duel ends. A Main Phase
   // or Battle Phase choice shows through cardActions() and phaseActions(); any other choice is
   // in this.prompt. Returns what happened on the way: { type: 'bot', kind, code } for the
-  // computer's moves and { type: 'auto', player } for choices answered with a default because
-  // there is no screen for them.
+  // computer's moves, { type: 'attack', uid, target, player } for each attack of either player
+  // (target null for a direct one) and { type: 'auto', player } for choices answered with a default
+  // because there is no screen for them.
   advance() {
     const events = [];
     this.prompt = null;
     for (let i = 0; i < 5000; ++i) {
-      const t = this.duel.run();
+      const t = this.duel.run(batch => { const a = this._attack(batch); if (a) events.push(a); });
       if (t === 0) { this.ended = true; break; }
       const p = this.duel.waitingPlayer();
       const human = !(this.bot && p === 1);
@@ -165,6 +166,14 @@ export class RulesGame extends DuelTable {
     this.sync();
     this.events = events;
     return events;
+  }
+
+  _attack(batch) {
+    const a = readAttack(batch);
+    if (!a?.from) return null;
+    const id = c => (c ? this.duel.cards(c.player, LOCATION.MZONE).find(x => x.sequence === c.sequence)?.id ?? null : null);
+    const uid = id(a.from);
+    return uid === null ? null : { type: 'attack', uid, target: id(a.target), player: a.from.player };
   }
 
   // Reads where every card is from the engine.
