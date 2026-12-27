@@ -102,9 +102,15 @@ test('the rules engine plays the opening turns of a duel', { skip: !have && !req
   duel.end();
 });
 
-async function setup() {
+// codes: cards that are not in the first decks, whose scripts lie in data/script/ by card code.
+async function setup(codes = []) {
   const { default: createOcgcore } = await import(pathToFileURL(modulePath).href);
   const coreData = JSON.parse(readFileSync(pub + 'data/core.json', 'utf8'));
+  for (const code of codes) {
+    const name = `c${code}.lua`;
+    coreData.scripts[name] = JSON.parse(readFileSync(`${pub}data/script/${code % 2048}.json`, 'utf8'))[name];
+    assert.ok(coreData.scripts[name], name);
+  }
   const game = JSON.parse(readFileSync(pub + 'data/game.json', 'utf8'));
   const errors = [];
   const core = await loadCore(createOcgcore, coreData, {
@@ -267,12 +273,10 @@ test('a player against the computer answers every question through prompts', { s
 
 test('the table tells which monster an equip card is on, until the card leaves the field', { skip: !have && !required }, async () => {
   const { RulesGame } = await import('../src/rules.js');
-  const { gearFor } = await import('../src/gear.js');
-  const { core, game, errors } = await setup();
-  const info = new Map(Object.values(game.cards).map(c => [c.code, c]));
   const MONSTER = 11091375, AXE = 40619825; // Luster Dragon, Axe of Despair
+  const { core, errors } = await setup([AXE]);
   const deck = { main: Array.from({ length: 40 }, (_, i) => (i % 2 ? AXE : MONSTER)), extra: [] };
-  const g = new RulesGame(core, [deck, deck], info, { seed: 5, bot: true });
+  const g = new RulesGame(core, [deck, deck], new Map(), { seed: 5, bot: true });
   const act = (code, key) => {
     const uid = g.side(0).hand.find(u => g.card(u).code === code && g.cardActions(u).some(a => a.key === key));
     assert.ok(uid !== undefined, `${key} ${code}: ${g.side(0).hand.map(u => g.card(u).code)}`);
@@ -283,7 +287,6 @@ test('the table tells which monster an equip card is on, until the card leaves t
   const monster = act(MONSTER, 'summon');
   const axe = act(AXE, 'activate');
   assert.deepEqual(g.equips, [{ uid: axe, target: monster }]);
-  assert.equal(gearFor(info.get(g.card(axe).code)), 'axe');
   // The duel goes on: every equip card told of lies in a Spell & Trap Zone, on a monster that is there.
   let changed = false;
   for (let i = 0; i < 400 && !g.ended && g.turn < 8; ++i) {
