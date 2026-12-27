@@ -406,7 +406,7 @@ export class MonsterStage {
   // A stream of small flames from the mouth to the target.
   _breathe(a, dt) {
     const V = this.THREE.Vector3;
-    a.shot += dt * 260;
+    a.shot += dt * 150;
     const from = this._mouth(a.m, new V()), to = this._aim(a, new V());
     const time = Math.max(0.12, from.distanceTo(to) / 1.1);
     for (; a.shot >= 1; a.shot--) this.sparks.flame(from, to, a.m.colour, time);
@@ -463,12 +463,12 @@ class Sparks {
     const { THREE } = this;
     const spread = 0.028;
     const vel = to.clone().add(new THREE.Vector3((Math.random() - 0.5) * spread, (Math.random() - 0.5) * spread, (Math.random() - 0.5) * spread)).sub(from).divideScalar(time);
-    this._put({ pos: from.clone(), vel, life: time * (0.9 + Math.random() * 0.25), size: 0.011 + Math.random() * 0.012, grow: 1.9, colour, hot: 0.75 });
+    this._put({ pos: from.clone(), vel, life: time * (0.9 + Math.random() * 0.25), size: 0.011 + Math.random() * 0.012, grow: 1.9, colour, hot: 0.3, glow: 0.6 });
   }
 
   bolt(from, to, colour, time, land) {
     const vel = to.clone().sub(from).divideScalar(time);
-    this._put({ pos: from.clone(), vel, life: time, size: 0.028, colour, trail: 0, steady: true, hot: 0.6 });
+    this._put({ pos: from.clone(), vel, life: time, size: 0.026, colour, trail: 0, steady: true, hot: 0.35 });
     this.later(time, land);
   }
 
@@ -501,7 +501,7 @@ class Sparks {
       this.dummy.updateMatrix();
       this.mesh.setMatrixAt(i, this.dummy.matrix);
       // White-hot when it starts, then the monster's own colour, dark at the end.
-      this.tint.copy(s.colour).lerp(this.white, (s.hot ?? 0) * Math.max(0, 1 - k * 2.5)).multiplyScalar(s.steady ? 1 : 1 - k * k);
+      this.tint.copy(s.colour).lerp(this.white, (s.hot ?? 0) * Math.max(0, 1 - k * 2.5)).multiplyScalar((s.glow ?? 1) * (s.steady ? 1 : 1 - k * k));
       this.mesh.setColorAt(i, this.tint);
     });
     this.mesh.instanceMatrix.needsUpdate = true;

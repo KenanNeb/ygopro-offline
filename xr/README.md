@@ -197,6 +197,24 @@ Eyni ünvanı Quest brauzerində açıb **VR-a gir** düyməsinə basın. Kartla
   Mühərrik sonra "hansı zona" və ya "hansı hədəf" soruşanda cavabı buraxdığınız yerdən özü verir.
   Sərbəst masada kart sadəcə ora köçür.
 
+## 3D canavarlar (VR və AR)
+
+Üzü açıq canavar kartının üstündə kartın növünə uyğun 3D canavar dayanır (`src/monsters.js`). Modellər növə
+uyğundur, kartdakı canavarın surəti deyil:
+
+| Kartın növü | Canavar | Hücum |
+|---|---|---|
+| Əjdaha, Wyrm | əjdaha (rəngi atributa görə dəyişir) | alov püskürür |
+| Döyüşçü | cəngavər | qaçıb qılıncla vurur |
+| Heyvan-Döyüşçü | barbar | qaçıb balta ilə vurur |
+| Sehrbaz | sehrbaz | sehr topu atır |
+| Zombi | skelet döyüşçü | tullanıb vurur |
+
+Qalan növlərdə hələlik yalnız kart görünür. Canavar çağırılanda kartdan böyüyür, müdafiə mövqeyində qorunur,
+zərbə alanda silkələnir, məhv olanda yıxılır. Kompüterin ardıcıl hücumları bir-bir göstərilir. Səviyyə artdıqca
+canavar böyük olur. Fayllar yalnız VR və ya AR-da, kart masaya gələndə yüklənir (hər biri 0,35 MB-dan az).
+Müəlliflər və lisenziyalar: `public/monsters/README.md`. Yeni canavar üçün: `tools/monsters/`.
+
 ## Parametrlər
 
 - `?lang=az|ru|tr|en` — dil (standart: brauzerin dili, yoxdursa az)
@@ -214,6 +232,7 @@ Bu həm kart məlumatını, həm də mühərrikin lazım olan Lua skriptlərini 
 
 ```
 npm test
+npm run build && npm run test:browser   # 3D canavarlar Chrome-da: VR, əsl duel, AR
 ```
 
 Mühərrik yığılıbsa, sınaqlar həqiqi duel də oynayır: iki kompüter oyunçusu üç duel oynayır və skript xətası

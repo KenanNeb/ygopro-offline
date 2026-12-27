@@ -289,6 +289,16 @@ class Monster:
                         I.append(len(P)); P.append(v[i]); N.append(n); S.append(slot); W.append(weights[i])
         P, N, W, I = np.array(P), np.array(N), np.array(W), np.array(I)
         shade = self._shade(P, N, I.reshape(-1, 3))
+        # Softer on the skin, so a horn or a spike leaves no dark spot on it.
+        t = I.reshape(-1, 3)[:len(tri)]
+        for _ in range(3):
+            total, count = shade * 1.0, np.ones(len(P))
+            for a, b in ((0, 1), (1, 2), (2, 0)):
+                np.add.at(total, t[:, a], shade[t[:, b]])
+                np.add.at(total, t[:, b], shade[t[:, a]])
+                np.add.at(count, t[:, a], 1)
+                np.add.at(count, t[:, b], 1)
+            shade = total / count
         uv = np.stack([[(self.slots.index(s) + 0.5) / len(self.slots) for s in S], 1 - shade], 1)
         top = np.argsort(-W, 1)[:, :4]
         weights = np.take_along_axis(W, top, 1)

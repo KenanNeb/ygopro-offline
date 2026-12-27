@@ -196,6 +196,7 @@ try {
     await page.evaluate(() => new Promise(r => setTimeout(r, 500)));
     await page.mouse.click(360, 700);
     await page.waitForFunction(() => ygo.tableRoot.visible, { timeout: 10000 });
+    assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('start')).display), 'none', 'the start button is gone');
     await layTable(page);
     await picture(page, 'ar-masa');
     await attackAndHold(page, 2, 3, 0.66);
