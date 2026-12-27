@@ -70,6 +70,8 @@ Tətbiq (və veb versiya) menyu ilə açılır (`src/menu.js`). Hamısı masaüs
   postamentin üstündə dayanır.
 - **Arena:** duelin keçdiyi yer: Kolizey, Vulkan, Buz məbədi, Səma adaları, Neon şəhər. **Təsadüfi** (ilkin seçim)
   hər duelə başqa arena verir. Arena VR-da görünür; oyun və AR tətbiqlərində bu düymə yoxdur və şəkillər yüklənmir.
+- **Canavarlar** (VR və AR): çağırılan canavarlar 3D görünsün (ilkin seçim), ya da yalnız kartlar. Dueldə
+  **Canavarlar: 3D / kart** düyməsi də bunu dərhal dəyişir. Seçim yadda qalır, oyun tətbiqində bu düymə yoxdur.
 
 Destələr, hekayədə irəliləyiş və personaj telefonda (səhifənin `localStorage`-ında) saxlanır. Duel zamanı
 **Menyu** düyməsi duelin bitəcəyini soruşub menyuya qaytarır, duel bitəndə nəticə menyuda göstərilir.
@@ -197,6 +199,26 @@ Eyni ünvanı Quest brauzerində açıb **VR-a gir** düyməsinə basın. Kartla
   Mühərrik sonra "hansı zona" və ya "hansı hədəf" soruşanda cavabı buraxdığınız yerdən özü verir.
   Sərbəst masada kart sadəcə ora köçür.
 
+## 3D canavarlar (VR və AR)
+
+Üzü açıq canavar kartının üstündə kartın növünə uyğun 3D canavar dayanır (`src/monsters.js`). Modellər növə
+uyğundur, kartdakı canavarın surəti deyil:
+
+| Kartın növü | Canavar | Hücum |
+|---|---|---|
+| Əjdaha, Wyrm | əjdaha (rəngi atributa görə dəyişir) | alov püskürür |
+| Döyüşçü | cəngavər | qaçıb qılıncla vurur |
+| Heyvan-Döyüşçü | barbar | qaçıb balta ilə vurur |
+| Sehrbaz | sehrbaz | sehr topu atır |
+| Zombi | skelet döyüşçü | tullanıb vurur |
+
+"Yalnız kartlar" seçiləndə masada adi kartlar qalır, hücum edən kart irəli əyilir və modellər heç yüklənmir.
+
+Qalan növlərdə hələlik yalnız kart görünür. Canavar çağırılanda kartdan böyüyür, müdafiə mövqeyində qorunur,
+zərbə alanda silkələnir, məhv olanda yıxılır. Kompüterin ardıcıl hücumları bir-bir göstərilir. Səviyyə artdıqca
+canavar böyük olur. Fayllar yalnız VR və ya AR-da, kart masaya gələndə yüklənir (hər biri 0,35 MB-dan az).
+Müəlliflər və lisenziyalar: `public/monsters/README.md`. Yeni canavar üçün: `tools/monsters/`.
+
 ## Parametrlər
 
 - `?lang=az|ru|tr|en` — dil (standart: brauzerin dili, yoxdursa az)
@@ -214,6 +236,7 @@ Bu həm kart məlumatını, həm də mühərrikin lazım olan Lua skriptlərini 
 
 ```
 npm test
+npm run build && npm run test:browser   # 3D canavarlar Chrome-da: VR, əsl duel, AR
 ```
 
 Mühərrik yığılıbsa, sınaqlar həqiqi duel də oynayır: iki kompüter oyunçusu üç duel oynayır və skript xətası

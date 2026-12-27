@@ -38,14 +38,14 @@ function storage() {
   const m = new Map();
   return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k), m };
 }
-function open(st = storage()) {
+function open(st = storage(), more = {}) {
   const root = document.getElementById('menu');
   const duels = [];
-  const arenas = [];
+  const arenas = [], monsters = [];
   const sys = id => game.strings.az[id] ?? game.strings.en[id] ?? `#${id}`;
-  const menu = createMenu({ root, M, sys, lang: 'az', library, storage: st, story, parts, avatarBase: 'avatar/', onDuel: async s => { duels.push(s); }, onArena: () => arenas.push(st.getItem('ygo-arena')), say: () => {} });
+  const menu = createMenu({ root, M, sys, lang: 'az', library, storage: st, story, parts, avatarBase: 'avatar/', onDuel: async s => { duels.push(s); }, onArena: () => arenas.push(st.getItem('ygo-arena')), onMonsters: () => monsters.push(st.getItem('ygo-monsters')), say: () => {}, ...more });
   menu.show('main');
-  return { menu, root, duels, arenas, st, sys };
+  return { menu, root, duels, arenas, monsters, st, sys };
 }
 const buttons = root => [...root.querySelectorAll('button')];
 const press = (root, label) => {
@@ -57,7 +57,9 @@ const settle = () => new Promise(r => setTimeout(r, 0));
 
 test('the main menu has the ways to play, the character and the arena', { skip }, () => {
   const { root, sys } = open();
-  assert.deepEqual(buttons(root).map(b => b.textContent), [M.vsComputer, sys(1630), M.deckEditor, M.character, M.arena.title]);
+  assert.deepEqual(buttons(root).map(b => b.textContent), [M.vsComputer, sys(1630), M.deckEditor, M.character, M.arena.title, M.monsters.title]);
+  const plain = open(storage(), { onArena: null, onMonsters: null });
+  assert.deepEqual(buttons(plain.root).map(b => b.textContent), [M.vsComputer, sys(1630), M.deckEditor, M.character], 'the game app');
 });
 
 test('a duel against the computer takes your deck, theirs and the level', { skip }, async () => {
@@ -175,4 +177,20 @@ test('the arena screen keeps the arena picked and shows it at once', { skip }, (
   assert.deepEqual(on(), [M.arena.names.ice]);
   press(root, M.arena.names.random);
   assert.equal(st.getItem('ygo-arena'), 'random');
+});
+
+test('the monsters screen keeps 3D monsters or cards only and tells the table', { skip }, () => {
+  const { root, st, monsters } = open();
+  press(root, M.monsters.title);
+  const on = () => [...root.querySelectorAll('.arenas button.on')].map(b => b.textContent);
+  assert.deepEqual(on(), [M.monsters.names['3d']], 'the monsters, until something is picked');
+  assert.equal(root.querySelectorAll('.arenas img').length, 2);
+  press(root, M.monsters.names.cards);
+  assert.deepEqual(on(), [M.monsters.names.cards]);
+  assert.equal(st.getItem('ygo-monsters'), 'cards');
+  press(root, M.back);
+  press(root, M.monsters.title);
+  assert.deepEqual(on(), [M.monsters.names.cards]);
+  press(root, M.monsters.names['3d']);
+  assert.deepEqual(monsters, ['cards', '3d']);
 });

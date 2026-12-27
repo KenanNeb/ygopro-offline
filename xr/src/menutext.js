@@ -35,6 +35,10 @@ const MENU = {
       title: 'Arena', note: 'VR-da duelin keçəcəyi yeri seç. Təsadüfi seçimdə hər duel başqa arenada keçir.',
       names: { random: 'Təsadüfi', colosseum: 'Kolizey', volcano: 'Vulkan', ice: 'Buz məbədi', islands: 'Səma adaları', neon: 'Neon şəhər' },
     },
+    monsters: {
+      title: 'Canavarlar', note: 'VR və AR-da canavar kartların necə görünsün? Dueldə də "Canavarlar" düyməsi ilə dəyişə bilərsən. 3D canavarı hələ olmayan növlər adi kart kimi qalır.',
+      names: { '3d': '3D canavarlar çağırılsın', cards: 'Yalnız kartlar' },
+    },
   },
   en: {
     title: 'YGOPro',
@@ -69,6 +73,10 @@ const MENU = {
     arena: {
       title: 'Arena', note: 'Pick the place for your duels in VR. With random, every duel is in another arena.',
       names: { random: 'Random', colosseum: 'Colosseum', volcano: 'Volcano', ice: 'Ice temple', islands: 'Sky islands', neon: 'Neon city' },
+    },
+    monsters: {
+      title: 'Monsters', note: 'How should your monster cards look in VR and AR? The "Monsters" button changes it during a duel too. Types that have no 3D monster yet stay plain cards.',
+      names: { '3d': 'Summon 3D monsters', cards: 'Cards only' },
     },
   },
   ru: {
@@ -105,6 +113,10 @@ const MENU = {
       title: 'Арена', note: 'Выберите место для дуэлей в VR. При случайном выборе каждая дуэль проходит на другой арене.',
       names: { random: 'Случайная', colosseum: 'Колизей', volcano: 'Вулкан', ice: 'Ледяной храм', islands: 'Небесные острова', neon: 'Неоновый город' },
     },
+    monsters: {
+      title: 'Монстры', note: 'Как показывать карты монстров в VR и AR? Во время дуэли это меняет кнопка «Монстры». Типы, у которых ещё нет 3D-монстра, остаются обычными картами.',
+      names: { '3d': 'Призывать 3D-монстров', cards: 'Только карты' },
+    },
   },
   tr: {
     title: 'YGOPro',
@@ -139,6 +151,10 @@ const MENU = {
     arena: {
       title: 'Arena', note: 'VR\'da düelloların geçeceği yeri seç. Rastgele seçimde her düello başka bir arenada geçer.',
       names: { random: 'Rastgele', colosseum: 'Kolezyum', volcano: 'Yanardağ', ice: 'Buz tapınağı', islands: 'Gökyüzü adaları', neon: 'Neon şehir' },
+    },
+    monsters: {
+      title: 'Canavarlar', note: 'VR ve AR\'da canavar kartların nasıl görünsün? Düelloda da "Canavarlar" düğmesiyle değiştirebilirsin. Henüz 3D canavarı olmayan türler normal kart olarak kalır.',
+      names: { '3d': '3D canavarlar çağrılsın', cards: 'Yalnızca kartlar' },
     },
   },
 };

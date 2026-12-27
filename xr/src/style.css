@@ -11,6 +11,7 @@ canvas { display: block; touch-action: none; }
 #buttons button.action { background: #2d5fb8; }
 #buttons button.on { background: #c98a1b; }
 #start { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); display: flex; flex-direction: column; gap: 10px; align-items: center; }
+#start[hidden] { display: none; }
 button { font: inherit; font-size: 14px; color: #fff; background: rgba(40,44,56,.9); border: 1px solid rgba(255,255,255,.25); border-radius: 8px; cursor: pointer; }
 button.big { font-size: 18px; padding: 14px 26px; background: #2d5fb8; }
 #no-xr { padding: 6px 12px; border-radius: 8px; background: rgba(0,0,0,.55); font-size: 13px; }

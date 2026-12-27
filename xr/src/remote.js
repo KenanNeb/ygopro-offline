@@ -504,8 +504,11 @@ export class RemoteGame extends DuelTable {
       }
       case MSG.ATTACK: {
         const c = L(r.u8()), l = r.u8(), s = r.u8();
+        r.u8();
+        const tc = L(r.u8()), tl = r.u8(), ts = r.u8();
         const card = this._get(c, l, s);
         if (c === 1 && card) events.push({ type: 'bot', kind: 'attack', code: card.code });
+        if (card) events.push({ type: 'attack', uid: card.uid, target: tl ? this._get(tc, tl, ts)?.uid ?? null : null, player: c });
         return;
       }
       case MSG.DRAW: {
