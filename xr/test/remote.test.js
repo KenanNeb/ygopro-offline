@@ -186,3 +186,22 @@ test('a lost connection ends the duel', () => {
   assert.equal(game.lobby.error, 'disconnected');
   assert.equal(game.ended, true);
 });
+
+test('an equip card is on its monster until it leaves the field, whichever player the engine calls me', () => {
+  for (const me of [0, 1]) {
+    const { game, msg, start } = setup({ me });
+    start();
+    msg(MSG.MOVE, u32(100), 1 - me, LOCATION.DECK, 0, 0, 1 - me, LOCATION.MZONE, 3, 0x1, u32(0));
+    msg(MSG.MOVE, u32(200), me, LOCATION.DECK, 0, 0, me, LOCATION.SZONE, 1, 0x5, u32(0));
+    assert.deepEqual(game.equips, []);
+    msg(MSG.EQUIP, me, LOCATION.SZONE, 1, 0, 1 - me, LOCATION.MZONE, 3, 0);
+    const equip = { uid: game.side(0).szone[1], target: game.side(1).mzone[3] };
+    assert.ok(Number.isInteger(equip.uid) && Number.isInteger(equip.target));
+    assert.deepEqual(game.equips, [equip]);
+    msg(MSG.MOVE, u32(200), me, LOCATION.SZONE, 1, 0x5, me, LOCATION.GRAVE, 0, 0x1, u32(0));
+    assert.deepEqual(game.equips, []);
+    // The same card set again is on nothing.
+    msg(MSG.MOVE, u32(200), me, LOCATION.GRAVE, 0, 0x1, me, LOCATION.SZONE, 1, 0x8, u32(0));
+    assert.deepEqual(game.equips, []);
+  }
+});

@@ -70,6 +70,11 @@ const MINE_3 = [1371589, 1287123, 1861629, 612115, 1799464];
 const THEIRS_3 = [176392, 4192696, 652362, 1697104, 373085];
 const MINE_4 = [2671330, 613013, 402568, 706925, 1528054];
 const THEIRS_4 = [10000000, 2992467, 2009101, 218704, 4472318];
+// Tables with equip cards: the monsters of both sides, and [side, zone, equip card] for each card.
+const ARMED = [
+  [MINE, THEIRS, 'vr-avadanliq-1', [[0, 0, 61854111], [0, 0, 7625614], [0, 1, 40619825], [0, 2, 60004971], [0, 2, 65169794], [0, 3, 12174035], [0, 4, 84877802], [1, 1, 95638658], [1, 2, 25231813], [1, 3, 81954378]]],
+  [MINE_3, THEIRS_3, 'vr-avadanliq-2', [[0, 0, 61854111], [0, 1, 76076738], [0, 2, 7625614], [0, 3, 40619825], [0, 4, 67775894], [1, 0, 84877802], [1, 1, 18937875], [1, 2, 82432018], [1, 3, 64047146], [1, 4, 7625614]]],
+];
 async function layTable(page, mine = MINE, theirs = THEIRS) {
   await page.evaluate((mine, theirs) => {
     const fill = codes => ({ main: [...codes, ...Array(20).fill(codes[0])] });
@@ -185,6 +190,47 @@ try {
         await picture(page, `${name}-hucum-${i + 1}`);
         await letGo(page);
       }
+    }
+    // Equip cards arm them: a sword, an axe, a bow, armour... and it goes when the card goes.
+    for (const [mine, theirs, name, cards] of ARMED) {
+      await layTable(page, mine, theirs);
+      const uids = await page.evaluate(cards => {
+        const { game } = ygo;
+        const out = [];
+        game.equips = [];
+        for (const [i, [player, on, code]] of cards.entries()) {
+          const uid = 100000 + i, target = game.side(player).mzone[on];
+          game.instances.set(uid, { uid, code, owner: player, faceUp: true, defense: false }); // as if it lay on the field
+          game.equips.push({ uid, target });
+          out.push([uid, target]);
+        }
+        ygo.refresh();
+        return out;
+      }, cards);
+      await page.waitForFunction(uids => uids.every(([uid, on]) => { const g = ygo.monsters.monsters.get(on)?.gear.get(uid); return g?.meshes.length && g.age > 0.5; }), { timeout: 60000 }, uids);
+      await picture(page, name);
+      if (name === 'vr-avadanliq-1') {
+        await attackAndHold(page, 0, 1, 0.45);
+        await picture(page, 'vr-avadanliq-hucum');
+        await letGo(page);
+        // The first card leaves the field: its piece dissolves, the rest stays.
+        await page.evaluate(() => {
+          const { game, monsters } = ygo;
+          const { uid, target } = game.equips.shift();
+          const update = monsters.update.bind(monsters);
+          monsters.update = (dt, camera) => { if (monsters.monsters.get(target).gear.get(uid)?.out >= 0.28) return; update(Math.min(dt, 1 / 40), camera); };
+          ygo.refresh();
+        });
+        await page.waitForFunction(([uid, on]) => ygo.monsters.monsters.get(on).gear.get(uid)?.out >= 0.28, { timeout: 60000 }, uids[0]);
+        await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+        await picture(page, 'vr-avadanliq-yoxolur');
+        await page.evaluate(() => { delete ygo.monsters.update; });
+        await page.waitForFunction(([uid, on]) => !ygo.monsters.monsters.get(on).gear.has(uid), { timeout: 60000 }, uids[0]);
+        await picture(page, 'vr-avadanliq-getdi');
+        assert.ok(await page.evaluate(uids => uids.every(([uid, on]) => ygo.monsters.monsters.get(on).gear.has(uid)), uids.slice(1)));
+      }
+      await page.evaluate(() => { ygo.game.equips = []; ygo.refresh(); });
+      await page.waitForFunction(() => [...ygo.monsters.monsters.values()].every(m => !m.gear.size && !m.grips.size), { timeout: 60000 });
     }
     // They all vanish alike: held at some moments, then gone, with the shader's program compiled before.
     const programs = await page.evaluate(() => ygo.renderer.info.programs.length);
