@@ -1550,6 +1550,14 @@ async function main() {
   addFigures();
   sendReady();
 }
+// ?inspect: a handle on the running page for the browser test (test/browser/).
+if (params.has('inspect')) {
+  window.ygo = {
+    get game() { return game; }, get monsters() { return monsters; }, get core() { return core; }, get cards() { return cardInfo; },
+    camera, tableRoot, renderer, act, answer, defaultPicks, refresh, startDuel, showAttack,
+    table(decks) { endCurrentDuel(); menu?.hide(); game = new Sandbox(decks, cardInfo, 1); refresh(); return game; },
+  };
+}
 const menuEl = document.getElementById('menu');
 main().catch(err => { say(String(err)); native?.ready({ rules: false, error: String(err) }); });
 

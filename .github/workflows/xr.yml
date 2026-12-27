@@ -99,6 +99,17 @@ jobs:
     - name: Build
       run: npm run build
 
+    # The page in Chrome as the VR and the AR app: the 3D monsters on their cards, their attacks, and
+    # a real duel. A commit message with [pictures] also prints the pictures in the log (base64).
+    - name: Check the 3D monsters in Chrome
+      timeout-minutes: 15
+      env:
+        XR_REQUIRE_CORE: '1'
+        MESSAGE: ${{ github.event.head_commit.message }}
+      run: |
+        case "$MESSAGE" in *'[pictures]'*) export PICTURES=1;; esac
+        npm run test:browser
+
     - name: Check the offline package
       run: |
         test -f dist/sw.js

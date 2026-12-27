@@ -1,0 +1,206 @@
+// Opens the built page (dist/) in Chrome as the VR app and as the AR app and checks the 3D monsters
+// there: they load, stand on their cards, attack, and a real duel sets them going.
+//
+//   npm run build && npm run test:browser
+//
+// CHROME: the browser to use (default google-chrome). PICTURES=1 prints each picture as a line
+// "PICTURE <name> <base64 JPEG>", so it can be read from a CI log; PICTURE_DIR=<folder> saves them.
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import puppeteer from 'puppeteer-core';
+
+const DIST = fileURLToPath(new URL('../../dist/', import.meta.url));
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.png': 'image/png', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
+const server = createServer((req, res) => {
+  if (req.url === '/favicon.ico') { res.writeHead(204).end(); return; }
+  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\]|\.\.)+/, '') || 'index.html';
+  try {
+    const body = readFileSync(join(DIST, path));
+    res.writeHead(200, { 'content-type': MIME[extname(path)] ?? 'application/octet-stream' }).end(body);
+  } catch { res.writeHead(404).end(); }
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const base = `http://127.0.0.1:${server.address().port}/`;
+
+const browser = await puppeteer.launch({
+  executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', headless: true, protocolTimeout: 240000,
+  args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'],
+});
+
+async function open(app, query) {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1280, height: 640 });
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e.stack ?? e)));
+  page.on('console', m => { if (m.type() === 'error' || /monster/.test(m.text())) errors.push(m.text()); });
+  // What the Android app would give the page (src/native.js).
+  await page.evaluateOnNewDocument(app => {
+    window.ygoAndroid = { postMessage() {}, info: () => JSON.stringify({ app, ar: app === 'ar' }) };
+  }, app);
+  await page.goto(`${base}?inspect&lang=az&${query}`);
+  await page.waitForFunction(() => window.ygo && (window.ygo.game || document.body.dataset.menu === 'ready'), { timeout: 60000 });
+  return { page, errors };
+}
+
+async function picture(page, name) {
+  const jpg = await page.screenshot({ type: 'jpeg', quality: 80 });
+  assert.ok(jpg.length > 8000, `${name}: the picture is empty`);
+  if (process.env.PICTURE_DIR) { mkdirSync(process.env.PICTURE_DIR, { recursive: true }); writeFileSync(join(process.env.PICTURE_DIR, `${name}.jpg`), jpg); }
+  if (process.env.PICTURES) console.log(`PICTURE ${name} ${Buffer.from(jpg).toString('base64')}`);
+}
+
+// One card of each type that has a model, and dragons of every attribute, face up on both sides.
+const MINE = [98234196, 69140098, 11091375, 14575467, 14898066];
+const THEIRS = [95788410, 87564352, 39111158, 56649609, 23923758];
+async function layTable(page) {
+  await page.evaluate((mine, theirs) => {
+    const fill = codes => ({ main: [...codes, ...Array(20).fill(codes[0])] });
+    const game = ygo.table([fill(mine), fill(theirs)]);
+    [mine, theirs].forEach((codes, player) => codes.forEach((code, index) => {
+      const uid = [...game.instances.values()].find(c => c.owner === player && c.code === code).uid;
+      const r = game.move(uid, { player, zone: 'mzone', index }, { faceUp: true });
+      if (!r.ok) throw new Error(`${code}: ${r.error}`);
+    }));
+    ygo.refresh();
+  }, MINE, THEIRS);
+  await page.waitForFunction(() => ygo.monsters.monsters.size === 10 && [...ygo.monsters.monsters.values()].every(m => m.age > 0.6), { timeout: 120000 });
+}
+
+// Starts an attack by the card on my zone `from` and stops the monsters in the middle of it.
+async function attackAndHold(page, from, to, share) {
+  await page.evaluate(async (from, to, share) => {
+    const { game, monsters } = ygo;
+    ygo.showAttack({ uid: game.side(0).mzone[from], target: to === null ? null : game.side(1).mzone[to], player: 0 });
+    const update = monsters.update.bind(monsters);
+    await new Promise((done, fail) => {
+      const giveUp = setTimeout(() => fail(new Error('the attack did not get there')), 60000);
+      monsters.update = dt => {
+        const a = monsters.current;
+        if (a?.phase === 'move' && a.t / a.times.move >= share) { clearTimeout(giveUp); monsters.update = () => {}; done(); return; }
+        update(Math.min(dt, 1 / 40));
+      };
+    });
+    window.release = () => { delete monsters.update; };
+  }, from, to, share);
+  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+}
+async function letGo(page) {
+  await page.evaluate(() => window.release());
+  await page.waitForFunction(() => !ygo.monsters.busy, { timeout: 60000 });
+}
+
+const look = (page, beta) => page.evaluate(beta => { dispatchEvent(new DeviceOrientationEvent('deviceorientation', { alpha: 0, beta, gamma: 0 })); }, beta);
+
+try {
+  // ---------- VR ----------
+  {
+    const { page, errors } = await open('vr', 'mode=free&arena=volcano');
+    assert.equal(await page.evaluate(() => ygo.monsters), null, 'nothing is loaded before VR starts');
+    await page.click('#enter-vr');
+    await page.waitForFunction(() => ygo.monsters !== null);
+    await look(page, 52);
+    await layTable(page);
+    await picture(page, 'vr-masa');
+    const sizes = await page.evaluate(() => [...ygo.monsters.monsters.values()].map(m => ({ key: m.key, height: m.height, scale: m.body.scale.x / m.scale })));
+    assert.deepEqual([...new Set(sizes.map(s => s.key))].sort(), ['barbarian', 'dragon', 'knight', 'mage', 'skeleton']);
+    for (const s of sizes) assert.ok(Math.abs(s.scale - 1) < 0.01 && s.height > 0.08 && s.height < 0.15, JSON.stringify(s));
+    // Nearer, as when leaning over the table.
+    await page.evaluate(() => { ygo.camera.position.set(0, 0.98, -0.3); });
+    await look(page, 55);
+    await picture(page, 'vr-yaxindan');
+    await attackAndHold(page, 2, 2, 0.66);
+    await picture(page, 'vr-ejdaha-hucum');
+    await letGo(page);
+    await attackAndHold(page, 0, 1, 0.45);
+    await picture(page, 'vr-cengaver-hucum');
+    await letGo(page);
+    await attackAndHold(page, 1, 3, 0.5);
+    await picture(page, 'vr-sehrbaz-hucum');
+    await letGo(page);
+    assert.deepEqual(errors, []);
+    await page.close();
+  }
+
+  // ---------- a real duel in VR: the engine's own attacks reach the monsters ----------
+  {
+    const { page, errors } = await open('vr', 'arena=ice');
+    const hasCore = await page.evaluate(() => !!ygo.core);
+    if (!hasCore) { assert.ok(!process.env.XR_REQUIRE_CORE, 'the rules engine is missing'); console.log('no rules engine: the duel part is left out'); }
+    else {
+      await page.evaluate(() => ygo.startDuel({ decks: [{ main: Array(40).fill(11091375) }, { main: Array(40).fill(32864) }], level: 1, story: null }));
+      await page.evaluate(() => { document.getElementById('menu').hidden = true; });
+      await page.evaluate(() => document.getElementById('enter-vr').click());
+      await page.waitForFunction(() => ygo.monsters !== null);
+      await look(page, 52);
+      const told = await page.evaluate(async () => {
+        const told = [];
+        const attack = ygo.monsters.attack.bind(ygo.monsters);
+        ygo.monsters.attack = a => { told.push({ ...a, stood: ygo.monsters.has(a.uid) }); attack(a); };
+        for (let i = 0; i < 400 && told.length < 3 && !ygo.game.ended; i++) {
+          const g = ygo.game;
+          if (g.prompt) ygo.answer(ygo.defaultPicks(g.prompt));
+          else {
+            const acts = [...g.activeCards()].flatMap(uid => g.cardActions(uid));
+            const act = acts.find(a => a.key === 'attack') ?? acts.find(a => a.key === 'summon');
+            const phase = g.phaseActions();
+            const next = act ?? phase.find(a => a.key === 'toBattle') ?? phase.find(a => a.key === 'endTurn') ?? phase[0];
+            if (!next) break;
+            ygo.act(next.response);
+          }
+          ygo.refresh();
+          await new Promise(r => setTimeout(r, 60));
+        }
+        return told;
+      });
+      assert.ok(told.length >= 3, `the duel told of ${told.length} attacks`);
+      assert.ok(told.every(a => Number.isFinite(a.at.x) && Number.isFinite(a.at.z)));
+      await page.waitForFunction(() => !ygo.monsters.busy, { timeout: 120000 });
+      const state = await page.evaluate(() => ({
+        field: ygo.game.placements().filter(p => p.zone === 'mzone' && ygo.game.card(p.uid).faceUp).map(p => p.uid).sort(),
+        stage: [...ygo.monsters.monsters.values()].filter(m => !m.leaving).map(m => m.uid).sort(),
+      }));
+      assert.deepEqual(state.stage, state.field);
+      assert.ok(state.field.length > 0);
+      await picture(page, 'vr-esl-duel');
+    }
+    assert.deepEqual(errors, []);
+    await page.close();
+  }
+
+  // ---------- AR ----------
+  {
+    const { page, errors } = await open('ar', 'mode=free');
+    await page.setViewport({ width: 720, height: 1280 });
+    await page.addStyleTag({ content: 'html { background: linear-gradient(#cfd6dc 0 24%, #9b7350 24% 24.4%, #b98a61 24.4%, #8f6540) !important; }' });
+    await page.click('#enter-ar');
+    // A phone held 45 cm over a table and 50 cm back, looking down at it.
+    await page.evaluate(() => {
+      const c = ygo.camera.clone();
+      c.matrixAutoUpdate = true;
+      c.position.set(0, 0.5, 0.52);
+      c.fov = 60; c.aspect = innerWidth / innerHeight; c.updateProjectionMatrix();
+      c.lookAt(0, 0, -0.02);
+      c.updateMatrixWorld(true);
+      const table = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+      window.frame = { c: [...c.matrixWorld.elements], p: [...c.projectionMatrix.elements], h: table, a: null, t: 'normal' };
+      ygoNative.frame(window.frame);
+    });
+    await page.evaluate(() => new Promise(r => setTimeout(r, 500)));
+    await page.mouse.click(360, 700);
+    await page.waitForFunction(() => ygo.tableRoot.visible, { timeout: 10000 });
+    await layTable(page);
+    await picture(page, 'ar-masa');
+    await attackAndHold(page, 2, 3, 0.66);
+    await picture(page, 'ar-ejdaha-hucum');
+    await letGo(page);
+    assert.deepEqual(errors, []);
+    await page.close();
+  }
+  console.log('3D monsters: VR, a real duel and AR are fine');
+} finally {
+  await browser.close();
+  server.close();
+}
