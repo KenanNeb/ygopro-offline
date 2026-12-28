@@ -141,6 +141,21 @@ static const std::vector<Setup> SETUPS = {
 	{ 54453775, { { 'g', "Dunamis Magistus" }, { 'f', "Number 39: Utopia" }, { 'd', "Rilliona, the Magistus of Verre" } }, EFFECT + 1 },
 	{ 59827495, { { 'g', "Rainbow Spider" }, { 'f', "Archfiend Soldier" }, { 'f', "Archfiend Soldier" }, { 'e', "Number 66: Master Key Beetle" }, { 'e', "Number 61: Volcasaurus" } }, EFFECT + 1 },
 	{ 83977964, { { 'd', "Magical Citadel of Endymion" } }, EFFECT + 0 }, // Rogue, the Dagger of Endymion
+	{ 18016631, { { 'f', "Number 104: Masquerade" }, { 'e', "Number C104: Umbral Horror Masquerade" }, { 'e', "Number 104: Masquerade" } }, ACTIVATED }, // Chaos Barian's Change
+	{ 22283204, { { 'f', "Dark Magician" }, { 'e', "Dark Paladin" }, { 'e', "Dark Magician the Dragon Knight" } }, ACTIVATED }, // The Gaze of Timaeus
+	{ 77856460, { { 'f', "Mechanicalchaser" }, { 'f', "Mechanicalchaser" }, { 'F', "Summoned Skull" } }, EFFECT + 0 }, // Helping Robo
+	{ 85672957, { { 'h', "Mask Change" }, { 'f', "Elemental HERO Burstinatrix" }, { 'g', "Masked HERO Acid" } }, EFFECT + 0 }, // Masked HERO Atomic
+	{ 32232538, { { 'f', "D/D Berfomet" }, { 'f', "D/D Berfomet" }, { 'd', "D/D Savant Galilei" } }, EFFECT + 0 }, // Wise King Solomon
+	{ 71440209, { { 'g', "Dark Magic Talisman" }, { 'g', "Dark Magician" }, { 'h', "Monster Reborn" } }, ACTIVATED }, // Dark Magic Talisman
+	{ 91461780, { { 'h', "Polymerization" }, { 'h', "Blue-Eyes White Dragon" }, { 'h', "Blue-Eyes White Dragon" }, { 'h', "Blue-Eyes White Dragon" } }, SUMMONED },
+	{ 91461780, { { 'f', "Blue-Eyes Ultimate Dragon, the God-Surpassing Servant" }, { 'S', "Mirror Force" }, { 'S', "Mirror Force" } }, ACTIVATED },
+	{ 38001022, { { 'f', "Number C104: Umbral Horror Masquerade" }, { 'H', "Pot of Greed" }, { 'H', "Pot of Greed" }, { 'H', "Raigeki" } }, ACTIVATED }, // Barian's Seal
+	{ 53038955, { { 'h', "Polymerization" }, { 'h', "Dark Magician" }, { 'h', "Blue-Eyes White Dragon" } }, SUMMONED }, // Dark Paladin - Wave-Motion
+	{ 53038955, { { 'f', "Dark Paladin - Wave-Motion" }, { 'H', "Pot of Greed" }, { 'H', "Pot of Greed" } }, ACTIVATED },
+	{ 9762295, { { 'h', "Mystical Elf" }, { 'g', "Mystical Elf" }, { 'g', "Summoned Skull" } }, ACTIVATED }, // Return Journey to the Light
+	{ 39123673, { { 'd', "Magical Citadel of Endymion" } }, ACTIVATED }, // Spell Power Attainment
+	{ 54641720, { { 'f', "Destiny HERO - Dreadmaster" }, { 'd', "Destiny HERO - Malicious" }, { 'd', "Destiny HERO - Diamond Dude" } }, EFFECT + 0 }, // Dreadnought Master
+	{ 57961015, { { 'f', "Cyber Commander" }, { 'f', "Cyber Commander" }, { 'f', "Cyber Commander" }, { 'F', "Summoned Skull" } }, ACTIVATED }, // Number 96: Dark Manipulator
 };
 
 struct Outcome { bool locked = false; int turns = 0; };
