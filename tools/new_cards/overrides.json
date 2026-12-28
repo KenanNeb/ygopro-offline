@@ -1,0 +1,62 @@
+{
+ "_note": "What the sources do not know yet, checked by hand. printed: cards Konami has printed though the list has no Konami ID or passcode for them. tcg_out: TCG sets that are out though the card data still says OCG only. archetypes: archetypes that cards the game already had belong to since a newer card names them. temporary: cards that were added under a temporary ID before they had their official one (old ID: official ID); saved decks keep working through the renames table of expansions/konami.cdb. buttons: button texts the card data leaves empty though the script uses them. anime: official cards that stay allowed in the Anime card pool too.",
+ "printed": [85211100, 10000110],
+ "tcg_out": {
+  "GLVI": "2026-12-04"
+ },
+ "archetypes": {
+  "81020646": [4293]
+ },
+ "buttons": {
+  "19403423": {"str3": "The effect of \"Time-Tearing Morganite\" is currently being applied."},
+  "24940422": {"str3": "The effect of \"Sekka's Light\" is currently being applied."},
+  "40366667": {"str3": "The effect of \"Dominus Impulse\" is currently being applied."},
+  "46961802": {"str2": "Select the monster that can attack directly"},
+  "58053438": {"str4": "The effect of \"Songs of the Dominators\" is currently being applied."},
+  "58704817": {"str3": "Treat as a Tuner?"},
+  "81756619": {"str3": "The effect of \"Succumbing-Song Morganite\" is currently being applied."},
+  "97045737": {"str3": "The effect of \"Dominus Purge\" is currently being applied."}
+ },
+ "temporary": {
+  "100200257": 3837261,
+  "100200260": 88039509,
+  "100200261": 60681372,
+  "100200300": 97426608,
+  "100240001": 8445808,
+  "100240002": 44839512,
+  "100240003": 71228611,
+  "100240004": 7622360,
+  "100240005": 33017964,
+  "100240006": 70105073,
+  "100240007": 2507443,
+  "100240008": 6500778,
+  "100240009": 33995387,
+  "100240010": 69389481,
+  "100242001": 59400890,
+  "100242002": 85899505,
+  "100242003": 22283204,
+  "100242024": 10808715,
+  "100242025": 58288218,
+  "100242026": 85672957,
+  "100463001": 10000110,
+  "101302201": 67322708,
+  "101302202": 93317313,
+  "101302203": 20715411,
+  "101302204": 71398055,
+  "101302205": 70576413,
+  "101302206": 32232538,
+  "101302207": 30998403,
+  "101302208": 32665564,
+  "101302209": 54936778,
+  "101403001": 82951145,
+  "101403002": 18446859,
+  "101403003": 45430558,
+  "101403004": 81839663,
+  "101403031": 64740385,
+  "101403051": 58406693,
+  "101403052": 85804398,
+  "101403072": 43266500,
+  "101403073": 79654215
+ },
+ "anime": [97426608, 10000110, 82951145, 18446859, 45430558, 81839663, 64740385, 58406693, 85804398, 43266500, 79654215]
+}

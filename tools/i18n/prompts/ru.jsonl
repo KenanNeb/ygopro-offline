@@ -970,7 +970,6 @@
 {"en": "Add 1 \"Stray Cat\" from your Graveyard to your hand.", "text": "Добавить 1 \"Stray Cat\" с вашего Кладбища в руку."}
 {"en": "Add 1 \"Subterror\" card from your Deck to your hand, except \"Subterror Guru\"", "text": "Добавить 1 карту \"Subterror\" из вашей Колоды в руку, кроме \"Subterror Guru\""}
 {"en": "Add 1 \"Subterror\" monster from your Deck to your hand", "text": "Добавить 1 монстра \"Subterror\" из вашей Колоды в руку"}
-{"en": "Add 1 \"Sun God\" monster from your Deck to your hand", "text": "Добавить 1 монстра \"Sun God\" из вашей Колоды в руку"}
 {"en": "Add 1 \"Super Polymerization\" from your Deck to your hand.", "text": "Добавить 1 \"Super Polymerization\" из вашей Колоды в руку."}
 {"en": "Add 1 \"Super Quant\" Spell from your Deck to your hand.", "text": "Добавить 1 Заклинание \"Super Quant\" из вашей Колоды в руку."}
 {"en": "Add 1 \"Super Quantal Fairy Alphan\" from Deck or GY", "text": "Добавить 1 \"Super Quantal Fairy Alphan\" из Колоды или с Кладбища"}
@@ -2042,8 +2041,6 @@
 {"en": "Affected by \"The Blazing Mars\": cannot Special Summon other monsters", "text": "Под действием \"The Blazing Mars\": нельзя призывать Особым Призывом других монстров"}
 {"en": "Affected by \"The Breaking Ruin God\"", "text": "Под действием \"The Breaking Ruin God\""}
 {"en": "Affected by \"The Monarchs Stormforth\"", "text": "Под действием \"The Monarchs Stormforth\""}
-{"en": "Affected by \"The Sun God's Steelcage - Lava Golem\": can only Special Summon once", "text": "Под действием \"The Sun God's Steelcage - Lava Golem\": может призвать Особым Призывом только один раз"}
-{"en": "Affected by \"The Sun God's Steelcage - Lava Golem\": cannot Special Summon", "text": "Под действием \"The Sun God's Steelcage - Lava Golem\": вы не можете призывать Особым Призывом"}
 {"en": "Affected by \"The Weather Rainbowed Canvas\", cannot Special Summon from the Deck", "text": "Под действием \"The Weather Rainbowed Canvas\": нельзя призывать Особым Призывом из Колоды"}
 {"en": "Affected by \"Thunder Sea Horse\": cannot Special Summon monsters", "text": "Под действием \"Thunder Sea Horse\": вы не можете призывать монстров Особым Призывом"}
 {"en": "Affected by \"Thunderbeetle Storm\"", "text": "Под действием \"Thunderbeetle Storm\""}
@@ -2900,7 +2897,6 @@
 {"en": "Can attack twice", "text": "Может атаковать дважды"}
 {"en": "Can attack, ignoring the Battle City or Virtual World Rules", "text": "Может атаковать, игнорируя правила Battle City или Виртуального Мира"}
 {"en": "Can be activated the turn it was Set", "text": "Можно активировать в тот же ход, когда она была выложена"}
-{"en": "Can be activated this turn", "text": "Можно активировать в этом ходу"}
 {"en": "Can conduct 1 Pendulum Summon of a monster(s) from your hand in addition to your Pendulum Summon.", "text": "Может совершить 1 Маятниковый Призыв монстра(ов) из вашей руки в дополнение к вашему Маятниковому Призыву."}
 {"en": "Can make 3 attacks this turn", "text": "Может совершить 3 атаки в этом ходу"}
 {"en": "Can make a second attack during each Battle Phase this turn", "text": "Может совершать вторую атаку в каждую Фазу Битвы в этом ходу"}
@@ -4505,7 +4501,6 @@
 {"en": "Discard 1 other card, and if you do, Special Summon this card from your hand.", "text": "Сбросить 1 другую карту, и если это сделано, призвать Особым Призывом эту карту из вашей руки."}
 {"en": "Discard 1 random card", "text": "Сбросить 1 случайную карту"}
 {"en": "Discard 1 random card from their hand, then banish the top 2 cards of their Deck.", "text": "Сбросить 1 случайную карту из руки противника, затем изгнать 2 верхних карт его Колоды."}
-{"en": "Discard 1 random card from their hand?", "text": "Сбросить 1 случайную карту из руки противника?"}
 {"en": "Discard 1 random card from your opponent's hand", "text": "Сбросить 1 случайную карту из руки противника"}
 {"en": "Discard 1 random card from your opponent's hand.", "text": "Сбросить 1 случайную карту из руки противника."}
 {"en": "Discard 1 random card.", "text": "Сбросить 1 случайную карту."}
@@ -4770,7 +4765,6 @@
 {"en": "During the End Phase of this turn, draw 1 card.", "text": "Во время Фазы Конца этого хода взять 1 карту."}
 {"en": "During the End Phase of this turn, draw cards equal to the number of different Monster Types among the monsters you control that are Insect, Plant, or Reptile.", "text": "Во время Фазы Конца этого хода взять столько карт, сколько разных Типов среди монстров под вашим контролем, которые являются Насекомыми, Растениями или Рептилиями."}
 {"en": "During the End Phase of this turn, send 1 random card from your opponent's hand to the GY.", "text": "Во время Фазы Конца этого хода отправить 1 случайную карту из руки противника на Кладбище."}
-{"en": "During the End Phase, if \"Immortal Sun God\" was sent to your GY this turn: You can add this card from your GY to your hand", "text": "Во время Фазы Конца если \"Immortal Sun God\" в этом ходу отправлена на ваше Кладбище: Вы можете добавить эту карту с вашего Кладбища в руку"}
 {"en": "During the Main Phase: Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field as material, including a \"Memento\" monster.", "text": "Во время Основной Фазы: Призвать Слиянием 1 Монстра Слияния из вашей Дополнительной Колоды, используя как материал монстров из вашей руки или с поля, включая монстра \"Memento\"."}
 {"en": "During the Main Phase: Place 1 card from your hand on the bottom of the Deck, then draw 1 card.", "text": "Во время Основной Фазы: Поместить 1 карту из вашей руки вниз Колоды, затем взять 1 карту."}
 {"en": "During the next Standby Phase, Special Summon 1 monster from your GY.", "text": "В следующую Фазу Ожидания призвать Особым Призывом 1 монстра с вашего Кладбища."}
@@ -4778,7 +4772,6 @@
 {"en": "During this turn, no Summon of a Spellcaster-Type monster can be negated, and when a Spellcaster-Type monster is Summoned, your opponent cannot activate cards or effects.", "text": "В этом ходу призыв монстров-Колдунов нельзя отменить, и при призыве монстра-Колдуна противник не может активировать карты или эффекты."}
 {"en": "During your End Phase, if this card did not attack this turn, you lose 300 Life points.", "text": "В вашу Фазу Конца, если эта карта не атаковала в этом ходу, вы теряете 300 LP."}
 {"en": "During your Main Phase this turn, you can Normal Summon 1 LIGHT or DARK monster in addition to your Normal Summon/Set. (You can only gain this effect once per turn.)", "text": "Во время вашей Основной Фазы в этом ходу вы можете призвать Обычным Призывом 1 монстра СВЕТА или ТЬМЫ в дополнение к вашему Обычному Призыву/Выкладыванию. (Вы можете получить этот эффект только один раз за ход.)"}
-{"en": "During your Main Phase, if this card is in your GY: You can discard 1 \"Sun God\" card; add this card to your hand", "text": "Во время вашей Основной Фазы, если эта карта на вашем Кладбище: Вы можете сбросить 1 карту \"Sun God\"; добавить эту карту в руку"}
 {"en": "During your Main Phase, you can Normal Summon 1 Level 4 or lower Zombie monster in addition to your Normal Summon/Set. (You can only gain this effect once per turn.)", "text": "Во время вашей Основной Фазы вы можете призвать Обычным Призывом 1 монстра-Зомби 4 Уровня или ниже в дополнение к вашему Обычному Призыву/Выкладыванию. (Вы можете получить этот эффект только один раз за ход.)"}
 {"en": "During your Main Phase: You can banish this card from your GY; add 1 Spell/Trap that mentions \"Slifer the Sky Dragon\" from your Deck to your hand", "text": "Во время вашей Основной Фазы: Вы можете изгнать эту карту с вашего Кладбища; добавить 1 Заклинание/Ловушку с упоминанием \"Slifer the Sky Dragon\" из вашей Колоды в руку"}
 {"en": "During your Standby Phase: You lose 1000 LP.", "text": "В вашу Фазу Ожидания: Вы теряете 1000 LP."}
@@ -5341,7 +5334,6 @@
 {"en": "I drew the card \"Rank-Up-Magic - The Seventh One\" !!!", "text": "Я взял карту \"Rank-Up-Magic - The Seventh One\"!"}
 {"en": "If \"Umi\" is on the field, Special Summon that monster in Defense Position.", "text": "Если \"Umi\" на поле, призвать этого монстра Особым Призывом в Позиции Защиты."}
 {"en": "If a \"Madolche\" card(s) in your GY is returned to the Deck and/or Extra Deck while this card is in your GY: You can attach this card to 1 Xyz Monster you control as material.", "text": "Если карта(ы) \"Madolche\" на вашем Кладбище возвращается(ются) в Колоду и/или Дополнительную Колоду, пока эта карта на вашем Кладбище: Вы можете прикрепить эту карту к 1 Монстру Икс под вашим контролем как материал."}
-{"en": "If a \"The Winged Dragon of Ra\" monster is on the field: Apply these effects in sequence", "text": "Если на поле есть монстр \"The Winged Dragon of Ra\": Применить эти эффекты по порядку"}
 {"en": "If a Flip monster(s) you control is flipped face-up, target 1 of them; inflict damage to your opponent equal to its Level x 200.", "text": "Если Монстр(ы) Переворота под вашим контролем перевёрнут(ы) лицом вверх, выбрать целью 1 из них; нанести противнику урон, равный его Уровню x 200."}
 {"en": "If a Fusion, Synchro, and/or Xyz Monster(s) you control is destroyed: Add 1 Pendulum Monster with the same original Type as 1 of those monsters, from your Deck to your Extra Deck face-up.", "text": "Если Монстр(ы) Слияния, Синхро и/или Икс под вашим контролем уничтожен(ы): Добавить 1 Монстра Маятника с тем же исходным Типом, что у 1 из этих монстров, из вашей Колоды лицом вверх в вашу Дополнительную Колоду."}
 {"en": "If a card(s) is discarded from your opponent's hand by a card effect: Inflict 400 damage to your opponent for each discarded card.", "text": "Если карта(ы) сброшена(ы) из руки противника эффектом карты: Нанести 400 урона противнику за каждую сброшенную карту."}
@@ -5352,8 +5344,6 @@
 {"en": "If a face-up Tuner(s) you control is destroyed by battle or card effect: Target 1 of those destroyed monsters; add it to your hand.", "text": "Если Тюнер(ы) лицом вверх под вашим контролем уничтожен(ы) в бою или эффектом карты: Выбрать целью 1 из этих уничтоженных монстров; добавить его в руку."}
 {"en": "If a monster battles: You take no battle damage from that battle.", "text": "Если монстр сражается: Вы не получаете боевой урон от этого боя."}
 {"en": "If a monster(s) is banished: Target 1 of them; Special Summon it to your field, ignoring its Summoning conditions.", "text": "Если монстр(ы) изгнан(ы): Выбрать целью 1 из них; призвать его Особым Призывом, игнорируя условия Призыва."}
-{"en": "If a monster(s) is destroyed by battle: Its controller takes damage equal to its original ATK, then if you have \"The Winged Dragon of Ra\" in your GY, you gain 1000 LP", "text": "Если монстр(ы) уничтожен(ы) в бою: Контролирующий его игрок получает урон, равный его исходной ATK, затем, если \"The Winged Dragon of Ra\" на вашем Кладбище, вы получаете 1000 LP"}
-{"en": "If a monster(s) is sent to your opponent's GY and you control a \"Sun God\" card, even during the Damage Step: You can Special Summon this card from your hand, and if you do, return 1 other card on the field to the hand/Extra Deck, and if you do that, inflict 800 damage to your opponent", "text": "Если монстр(ы) отправлен(ы) на Кладбище противника и вы контролируете карту \"Sun God\", даже во время Шага Урона: Вы можете призвать Особым Призывом эту карту из вашей руки, и если это сделано, вернуть 1 другую карту на поле в руку/Дополнительную Колоду, и если это сделано, нанести 800 урона противнику"}
 {"en": "If a monster(s) that is owned by your opponent is sent to the GY, or banished, by card effect: Attach 1 of them to this card as material.", "text": "Если монстр(ы), владелец которого(ых) противник, отправлен(ы) на Кладбище или изгнан(ы) эффектом карты: Прикрепить 1 из них к этой карте как материал."}
 {"en": "If a monster(s) you control is destroyed by battle or card effect, and sent to the GY or banished: 1 Tuner on the field gains ATK equal to half the ATK of 1 of them.", "text": "Если монстр(ы) под вашим контролем уничтожен(ы) в бою или эффектом карты и отправлен(ы) на Кладбище или изгнан(ы): 1 Тюнер на поле получает ATK, равную половине ATK 1 из них."}
 {"en": "If a monster(s) you control is destroyed by battle or card effect, and sent to the GY or banished: Shuffle 1 of them into the Deck, and if you do, draw 1 card.", "text": "Если монстр(ы) под вашим контролем уничтожен(ы) в бою или эффектом карты и отправлен(ы) на Кладбище или изгнан(ы): Замешать 1 из них в Колоду, и если это сделано, взять 1 карту."}
@@ -5384,15 +5374,11 @@
 {"en": "If this card destroys a monster by battle or by its effect: Draw 1 card.", "text": "Если эта карта уничтожает монстра в бою или своим эффектом: Взять 1 карту."}
 {"en": "If this card destroys an opponent's monster by battle, after damage calculation: Banish that opponents monster.", "text": "Если эта карта уничтожает монстра противника в бою, после подсчёта урона: Изгнать этого монстра противника."}
 {"en": "If this card destroys your opponent's monster by battle, it can attack once again in a row", "text": "Если эта карта уничтожает монстра противника в бою, она может атаковать ещё раз подряд"}
-{"en": "If this card is Normal or Special Summoned, or sent from the hand or field to the GY: You can Set 1 \"Sun God\" Spell/Trap from your hand or Deck, and if you Set a Trap or Quick-Play Spell, it can be activated this turn", "text": "Если эта карта призвана Обычным Призывом или Особым Призывом или отправлена из руки или с поля на Кладбище: Вы можете выложить 1 Заклинание/Ловушку \"Sun God\" из вашей руки или Колоды, и если вы выложили Ловушку или Быстрое Заклинание, эту карту можно активировать в этом ходу"}
 {"en": "If this card is Special Summoned: You can Normal Summon 1 \"Noble Knight\" monster during your Main Phase this turn, in addition to your Normal Summon/Set (you can only gain this effect once per turn), also, you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except \"Noble Knight\" monsters.", "text": "Если эта карта призвана Особым Призывом: Вы можете призвать Обычным Призывом 1 монстра \"Noble Knight\" во время вашей Основной Фазы в этом ходу в дополнение к вашему Обычному Призыву/Выкладыванию (вы можете получить этот эффект только один раз за ход), также до конца этого хода вы не можете призывать монстров Особым Призывом из Дополнительной Колоды, кроме монстров \"Noble Knight\"."}
-{"en": "If this card is Special Summoned: You can add 1 \"Sun God\" card from your Deck to your hand, except \"The Sun God's Poet - Helpoemer\", then if your opponent's LP are at least 2000 higher than yours, you can discard 1 random card from their hand", "text": "Если эта карта призвана Особым Призывом: Вы можете добавить 1 карту \"Sun God\" из вашей Колоды в руку, кроме \"The Sun God's Poet - Helpoemer\", затем, если LP противника хотя бы на 2000 больше ваших, вы можете сбросить 1 случайную карту из его руки"}
-{"en": "If this card is Special Summoned: You can add 1 \"Sun God\" card from your Deck to your hand, then if you added a monster by this effect during your opponent's turn, you can Special Summon it", "text": "Если эта карта призвана Особым Призывом: Вы можете добавить 1 карту \"Sun God\" из вашей Колоды в руку, затем, если вы добавили монстра этим эффектом в ход противника, вы можете призвать его Особым Призывом"}
 {"en": "If this card is Special Summoned: You can destroy all monsters your opponent controls.", "text": "Если эта карта призвана Особым Призывом: Вы можете уничтожить всех монстров под контролем противника."}
 {"en": "If this card is banished: Special Summon it, then you can add 1 \"Polymerization\" from your GY to your hand.", "text": "Если эта карта изгнана: Призвать её Особым Призывом, затем вы можете добавить 1 \"Polymerization\" с вашего Кладбища в руку."}
 {"en": "If this card is in your GY: You can reveal 1 \"Slifer the Sky Dragon\" in your hand; Special Summon this card, but banish it when it leaves the field", "text": "Если эта карта на вашем Кладбище: Вы можете показать 1 \"Slifer the Sky Dragon\" в вашей руке; призвать Особым Призывом эту карту, но изгнать её при уходе с поля"}
 {"en": "If this card is in your Graveyard: You can target 1 \"Blue-Eyes\" monster you control; shuffle it into the Deck, and if you do, Special Summon this card.", "text": "Если эта карта на вашем Кладбище: Вы можете выбрать целью 1 монстра \"Blue-Eyes\" под вашим контролем; замешать его в Колоду, и если это сделано, призвать Особым Призывом эту карту."}
-{"en": "If this card is in your hand and you control a \"Sun God\" card: You can Special Summon this card", "text": "Если эта карта в вашей руке и вы контролируете карту \"Sun God\": Вы можете призвать Особым Призывом эту карту"}
 {"en": "If you Normal Summon 1 Level 5 or higher \"D/D\" monster, you can do it without Tributing.", "text": "Если вы призываете Обычным Призывом 1 монстра \"D/D\" 5 Уровня или выше, вы можете сделать это без жертвы."}
 {"en": "If you control \"Shining Sarcophagus\", you can Normal Summon this card without Tributing.", "text": "Если вы контролируете \"Shining Sarcophagus\", вы можете призвать эту карту Обычным Призывом без жертвы."}
 {"en": "If you control \"Slifer the Sky Dragon\": Draw 2 cards", "text": "Если вы контролируете \"Slifer the Sky Dragon\": Взять 2 карты"}
@@ -6454,7 +6440,6 @@
 {"en": "Number of counters to remove", "text": "Число счётчиков для снятия"}
 {"en": "Odd Pendulum Scale", "text": "Нечётная Шкала Маятника"}
 {"en": "Once per turn, during the turn this card was Special Summoned, when your opponent activates a card or effect (Quick Effect): You can negate that effect.", "text": "Один раз за ход в ход, когда эта карта была призвана Особым Призывом, когда противник активирует карту или эффект (Быстрый Эффект): Вы можете отменить этот эффект."}
-{"en": "Once per turn, during your Standby Phase: Take 1000 damage", "text": "Один раз за ход в вашу Фазу Ожидания: Получить 1000 урона"}
 {"en": "Once per turn, during your opponent's Standby Phase: You can draw 1 card.", "text": "Один раз за ход в Фазу Ожидания противника: Вы можете взять 1 карту."}
 {"en": "Once per turn, if a monster(s) is sent from your hand or field to the Graveyard: You can draw 1 card.", "text": "Один раз за ход, если монстр(ы) отправлен(ы) из вашей руки или с поля на Кладбище: Вы можете взять 1 карту."}
 {"en": "Once per turn, when an opponent's monster declares an attack: Negate the attack, and if you do, change control of the equipped monster until the end of the Battle Phase.", "text": "Один раз за ход, когда монстр противника объявляет атаку: Отменить атаку, и если это сделано, сменить контроль над экипированным монстром до конца Фазы Битвы."}
@@ -8026,7 +8011,6 @@
 {"en": "Select the card to place on top of your Deck.", "text": "Выбрать карту, чтобы поместить на верх вашей Колоды."}
 {"en": "Select the card to place on your field", "text": "Выбрать карту, чтобы поместить на ваше поле"}
 {"en": "Select the card to place on your opponent's field", "text": "Выбрать карту, чтобы поместить на поле противника"}
-{"en": "Select the card to return to the hand/Extra Deck", "text": "Выбрать карту, чтобы вернуть в руку/Дополнительную Колоду"}
 {"en": "Select the card you want to Tribute or Banish \"Meow-Meow-Mu\" instead.", "text": "Выбрать карту, которую хотите принести в жертву, или вместо этого изгнать \"Meow-Meow-Mu\"."}
 {"en": "Select the center zone for destroying", "text": "Выбрать центральную зону для уничтожения"}
 {"en": "Select the monster that will receive the new Material", "text": "Выбрать монстра, который получит новый материал"}
@@ -8138,7 +8122,6 @@
 {"en": "Send 1 \"Sky Striker\" card from your Deck to the GY", "text": "Отправить 1 карту \"Sky Striker\" из вашей Колоды на Кладбище"}
 {"en": "Send 1 \"Speedroid\" Spell/Trap from your Deck to the GY.", "text": "Отправить 1 Заклинание/Ловушку \"Speedroid\" из вашей Колоды на Кладбище."}
 {"en": "Send 1 \"Springans\" monster from your Deck to GY.", "text": "Отправить 1 монстра \"Springans\" из вашей Колоды на Кладбище."}
-{"en": "Send 1 \"Sun God\" card from your Deck to the GY", "text": "Отправить 1 карту \"Sun God\" из вашей Колоды на Кладбище"}
 {"en": "Send 1 \"Super Quant\" monster from Deck to GY", "text": "Отправить 1 монстра \"Super Quant\" из Колоды на Кладбище"}
 {"en": "Send 1 \"Superheavy Samurai Big Benkei\" from your hand or Deck to the GY, and if you do, Special Summon this card from your hand.", "text": "Отправить 1 \"Superheavy Samurai Big Benkei\" из вашей руки или Колоды на Кладбище, и если это сделано, призвать Особым Призывом эту карту из вашей руки."}
 {"en": "Send 1 \"Swordsoul\" card or 1 Wyrm monster from your Deck to the GY.", "text": "Отправить 1 карту \"Swordsoul\" или 1 монстра-Вирма из вашей Колоды на Кладбище."}
@@ -8440,7 +8423,6 @@
 {"en": "Send how many cards ?", "text": "Сколько карт отправить?"}
 {"en": "Send how many cards to Graveyard?", "text": "Сколько карт отправить на Кладбище?"}
 {"en": "Send how many cards to the Graveyard?", "text": "Сколько карт отправить на Кладбище?"}
-{"en": "Send it to the GY and Special Summon 1 \"The Winged Dragon of Ra\" monster from your Extra Deck?", "text": "Отправить её на Кладбище и призвать Особым Призывом 1 монстра \"The Winged Dragon of Ra\" из вашей Дополнительной Колоды?"}
 {"en": "Send it to the GY, then its owner draws 2 cards.", "text": "Отправить её на Кладбище, затем её владелец берёт 2 карты."}
 {"en": "Send monster and destroy target", "text": "Отправить монстра и уничтожить цель"}
 {"en": "Send monster from the Deck", "text": "Отправить монстра из Колоды"}
@@ -9180,7 +9162,6 @@
 {"en": "Special Summon (\"Evil HERO Infernal Prodigy (Anime)\")", "text": "Призвать Особым Призывом (\"Evil HERO Infernal Prodigy (Anime)\")"}
 {"en": "Special Summon (\"Gearspring Spirit (Anime)\")", "text": "Призвать Особым Призывом (\"Gearspring Spirit (Anime)\")"}
 {"en": "Special Summon (\"Meklord Astro Dragon Asterisk (Anime)\")", "text": "Призвать Особым Призывом (\"Meklord Astro Dragon Asterisk (Anime)\")"}
-{"en": "Special Summon (\"The Sun God's Steelcage - Lava Golem\")", "text": "Призвать Особым Призывом (\"The Sun God's Steelcage - Lava Golem\")"}
 {"en": "Special Summon (GY)", "text": "Призвать Особым Призывом (Кладбище)"}
 {"en": "Special Summon (destruction by battle)", "text": "Призвать Особым Призывом (уничтожение в бою)"}
 {"en": "Special Summon (from your hand) by Tributing all face-up monsters on the field that activated an effect in your opponent's Monster Zone this turn.", "text": "Призвать Особым Призывом (из вашей руки), принеся в жертву всех монстров лицом вверх на поле, активировавших эффект в Зоне Монстров противника в этом ходу."}
@@ -9545,7 +9526,6 @@
 {"en": "Special Summon 1 \"The Crimson Dragon\" from your Extra Deck.", "text": "Призвать Особым Призывом 1 \"The Crimson Dragon\" из вашей Дополнительной Колоды."}
 {"en": "Special Summon 1 \"The Imprisoned Dragon Princess\" ?", "text": "Призвать Особым Призывом 1 \"The Imprisoned Dragon Princess\"?"}
 {"en": "Special Summon 1 \"The Weather Painter Rainbow\" from your Extra Deck.", "text": "Призвать Особым Призывом 1 \"The Weather Painter Rainbow\" из вашей Дополнительной Колоды."}
-{"en": "Special Summon 1 \"The Winged Dragon of Ra\" monster from your GY or banishment, ignoring its Summoning conditions, then if you Special Summoned \"The Winged Dragon of Ra\" by this effect, send it to the GY, and if you do, you can Special Summon 1 \"The Winged Dragon of Ra\" monster from your Extra Deck", "text": "Призвать Особым Призывом 1 монстра \"The Winged Dragon of Ra\" с вашего Кладбища или из изгнанных карт, игнорируя условия Призыва, затем, если вы призвали Особым Призывом \"The Winged Dragon of Ra\" этим эффектом, отправить эту карту на Кладбище, и если это сделано, вы можете призвать Особым Призывом 1 монстра \"The Winged Dragon of Ra\" из вашей Дополнительной Колоды"}
 {"en": "Special Summon 1 \"Therions\" monster from your GY.", "text": "Призвать Особым Призывом 1 монстра \"Therions\" с вашего Кладбища."}
 {"en": "Special Summon 1 \"Tindangle Token\"?", "text": "Призвать Особым Призывом 1 \"Tindangle Token\"?"}
 {"en": "Special Summon 1 \"Tistina\" monster from your Deck or GY.", "text": "Призвать Особым Призывом 1 монстра \"Tistina\" из вашей Колоды или с Кладбища."}
@@ -10447,7 +10427,6 @@
 {"en": "Special Summon this card from your hand?", "text": "Призвать Особым Призывом эту карту из вашей руки?"}
 {"en": "Special Summon this card in Attack Position", "text": "Призвать Особым Призывом эту карту в Позиции Атаки"}
 {"en": "Special Summon this card in Defense Position", "text": "Призвать Особым Призывом эту карту в Позиции Защиты"}
-{"en": "Special Summon this card in Defense Position as an Effect Monster (Aqua/WATER/Level 10/ATK 3000/DEF 3000) with the following effects (this card is also still a Trap)", "text": "Призвать Особым Призывом эту карту в Позиции Защиты как Монстра Эффекта (Водный/ВОДА/Уровень 10/ATK 3000/DEF 3000) со следующими эффектами (эта карта также остаётся Ловушкой)"}
 {"en": "Special Summon this card in Defense Position, then if \"Max Metalmorph\" is not in your GY, your opponent can Special Summon 1 monster from their hand.", "text": "Призвать Особым Призывом эту карту в Позиции Защиты, затем, если \"Max Metalmorph\" нет на вашем Кладбище, противник может призвать Особым Призывом 1 монстра из своей руки."}
 {"en": "Special Summon this card in Defense Position.", "text": "Призвать Особым Призывом эту карту в Позиции Защиты."}
 {"en": "Special Summon this card in face-down Defense Position, and if you do, return the targeted card to the hand.", "text": "Призвать Особым Призывом эту карту в Позиции Защиты лицом вниз, и если это сделано, вернуть выбранную карту в руку."}
@@ -10672,7 +10651,6 @@
 {"en": "Summoned with \"Raidraptor - Rapid Xyz\"", "text": "Призвана с помощью \"Raidraptor - Rapid Xyz\""}
 {"en": "Summoned with \"Refined Ritual Art\"", "text": "Призвана с помощью \"Refined Ritual Art\""}
 {"en": "Summoned with \"Salamangreat Wolvie\"", "text": "Призвана с помощью \"Salamangreat Wolvie\""}
-{"en": "Summoned with \"The Immortal Sun God\"", "text": "Призвана с помощью \"The Immortal Sun God\""}
 {"en": "Summoned with 2 materials", "text": "Призвана с 2 материалами"}
 {"en": "Summoned with 2 or less total levels", "text": "Призвана с суммой Уровней 2 или меньше"}
 {"en": "Summoned with 3 materials", "text": "Призвана с 3 материалами"}
@@ -12702,13 +12680,11 @@
 {"en": "You can activate \"Metalmorph\" Trap Cards the turn they are Set.", "text": "Вы можете активировать Карты Ловушек \"Metalmorph\" в тот же ход, когда они были выложены."}
 {"en": "You can apply these effects in sequence.\n● Add 1 LIGHT Insect monster from your GY to your hand, except \"Newbee!\".\n● Place 1 of your Traps that is banished or in your GY on either the top or bottom of the Deck.", "text": "Вы можете применить эти эффекты по порядку\n● Добавить 1 монстра-Насекомое СВЕТА с вашего Кладбища в руку, кроме \"Newbee!\"\n● Поместить 1 из ваших Ловушек из изгнания или с Кладбища на верх или вниз Колоды."}
 {"en": "You can banish 1 Machine-Type monster from your Graveyard; inflict 500 damage to your opponent.", "text": "Вы можете изгнать 1 монстра-Машину с вашего Кладбища; нанести 500 урона противнику."}
-{"en": "You can banish this card from your GY and Tribute 1 \"The Winged Dragon of Ra\" monster; gain LP equal to the ATK it had on the field", "text": "Вы можете изгнать эту карту с вашего Кладбища и принести в жертву 1 монстра \"The Winged Dragon of Ra\"; получить LP, равные его ATK на поле"}
 {"en": "You can banish this card from your Graveyard; banish 1 monster you control until the End Phase of this turn.", "text": "Вы можете изгнать эту карту с вашего Кладбища; изгнать 1 монстра под вашим контролем до Фазы Конца этого хода."}
 {"en": "You can banish this card, then target 1 monster your opponent controls; banish it until the Standby Phase of the next turn.", "text": "Вы можете изгнать эту карту, затем выбрать целью 1 монстра под контролем противника; изгнать его до Фазы Ожидания следующего хода."}
 {"en": "You can conduct up to 3 Normal Summons/Sets this turn, not just 1.", "text": "Вы можете провести до 3 Обычных Призывов/Выкладываний в этом ходу, а не только 1."}
 {"en": "You can conduct your next Battle Phase twice. ", "text": "Вы можете провести вашу следующую Фазу Битвы дважды."}
 {"en": "You can detach 1 Xyz Material from this card; both players shuffle their entire hands into the Decks, then each player draws the same number of cards they shuffled.", "text": "Вы можете открепить 1 Материал Икс от этой карты; оба игрока замешивают всю свою руку в Колоду, затем каждый игрок берёт столько же карт, сколько замешал."}
-{"en": "You can discard 1 other card; Special Summon this card from your hand", "text": "Вы можете сбросить 1 другую карту; призвать Особым Призывом эту карту из вашей руки"}
 {"en": "You can discard 2 cards, including this card; add 2 cards from your Deck to your hand that are either \"Clear World\" and/or Spells/Traps that mention it.", "text": "Вы можете сбросить 2 карты, включая эту карту; добавить из вашей Колоды в вашу руку 2 карты: \"Clear World\" и/или Заклинания/Ловушки, на которых указана эта карта."}
 {"en": "You can discard this card; add 1 \"Slifer the Sky Dragon\" or 1 Spell/Trap that mentions it from your Deck to your hand", "text": "Вы можете сбросить эту карту; добавить 1 \"Slifer the Sky Dragon\" или 1 Заклинание/Ловушку с её упоминанием из вашей Колоды в руку"}
 {"en": "You can only use the effect of \"Number 63: Shamoji Soldier\" once per turn. You can detach 1 Xyz Material from this card, then activate 1 of these effects", "text": "Вы можете использовать эффект \"Number 63: Shamoji Soldier\" только один раз за ход. Вы можете открепить 1 Материал Икс от этой карты, затем активировать 1 из этих эффектов"}
@@ -12845,3 +12821,329 @@
 {"en": "Tribute Summon (\"The Great Gallant Bandit\")", "text": "Призыв с Жертвой (\"The Great Gallant Bandit\")"}
 {"en": "Negate that effect and destroy that card", "text": "Отменить тот эффект и уничтожить ту карту"}
 {"en": "Change your opponent's monsters to Defense Position", "text": "Перевести монстров противника в Позицию Защиты"}
+{"en": "Placement effect", "text": "Эффект размещения"}
+{"en": "Search effect", "text": "Эффект поиска"}
+{"en": "As Xyz Material", "text": "Как Материал Xyz"}
+{"en": "Tribute and Special Summon", "text": "Принести в жертву и призвать Особым Призывом"}
+{"en": "Select the number of counters to place", "text": "Выберите количество размещаемых счётчиков"}
+{"en": "Place in the Field Zone", "text": "Поместить в Полевую Зону"}
+{"en": "The effect of \"Thousand Umbral Horror\" is currently being applied.", "text": "Сейчас применяется эффект \"Thousand Umbral Horror\"."}
+{"en": "Draw another card?", "text": "Взять ещё одну карту?"}
+{"en": "Select the number of Special Summons", "text": "Выберите количество Особых Призывов"}
+{"en": "Special Summon \"Swiftwind Panther Warrior\"?", "text": "Призвать Особым Призывом \"Swiftwind Panther Warrior\"?"}
+{"en": "Destruction effect", "text": "Эффект уничтожения"}
+{"en": "Set a Trap", "text": "Выложить Ловушку"}
+{"en": "Do nothing", "text": "Ничего не делать"}
+{"en": "Change ATK?", "text": "Изменить ATK?"}
+{"en": "Banish effect", "text": "Эффект изгнания"}
+{"en": "Special Summon a Normal Monster", "text": "Призвать Особым Призывом Обычного Монстра"}
+{"en": "Activate 1 of these effects;\n● When a card or effect is activated that would inflict damage to you: Make that effect damage to you 0. Immediately after that effect resolves, 1 face-up monster you control gains ATK equal to the damage you would have taken.\n● During damage calculation, if your monster battles an opponent's monster: Your battling monster gains ATK equal to that opponent's monster's ATK during damage calculation only.\n● When you take battle or effect damage: Inflict damage to your opponent equal to the damage you took.", "text": "Активируйте 1 из этих эффектов;\n● Когда активируется карта или эффект, который нанёс бы вам урон: Сделайте тот урон от эффекта вам равным 0. Сразу после разрешения этого эффекта 1 монстр лицом вверх, которого вы контролируете, получает ATK, равную урону, который вы получили бы.\n● Во время подсчёта урона, если ваш монстр сражается с монстром противника: Ваш сражающийся монстр получает ATK, равную ATK этого монстра противника, только во время подсчёта урона.\n● Когда вы получаете боевой урон или урон от эффекта: Нанесите вашему противнику урон, равный полученному вами урону."}
+{"en": "Make that effect damage to you 0", "text": "Сделайте тот урон от эффекта вам равным 0"}
+{"en": "Your battling monster gains ATK equal to that opponent's monster's ATK during damage calculation only", "text": "Ваш сражающийся монстр получает ATK, равную ATK этого монстра противника, только во время подсчёта урона"}
+{"en": "Inflict damage to your opponent equal to the damage you took", "text": "Нанесите вашему противнику урон, равный полученному вами урону"}
+{"en": "The effect of \"Cubic Defense\" is currently being applied.", "text": "Сейчас применяется эффект \"Cubic Defense\"."}
+{"en": "Activate by applying the effect of \"Amazoness Dramatic Rescue\".", "text": "Активировать, применив эффект \"Amazoness Dramatic Rescue\"."}
+{"en": "Change Level?", "text": "Изменить Уровень?"}
+{"en": "Increase", "text": "Увеличить"}
+{"en": "Decrease", "text": "Уменьшить"}
+{"en": "Activate the effect", "text": "Активировать эффект"}
+{"en": "Add \"Macro Cosmos\" or a card that mentions it to your hand", "text": "Добавить \"Macro Cosmos\" или упоминающую её карту в вашу руку"}
+{"en": "Add a monster to your hand", "text": "Добавить монстра в вашу руку"}
+{"en": "Banished face-down by effect ① of \"Burial Summit Xenovader△ Helheim\"", "text": "Изгнано рубашкой вверх эффектом ① карты \"Burial Summit Xenovader△ Helheim\""}
+{"en": "Banished face-down by effect ② of \"Burial Summit Xenovader△ Helheim\"", "text": "Изгнано рубашкой вверх эффектом ② карты \"Burial Summit Xenovader△ Helheim\""}
+{"en": "When your opponent activates a monster effect, or their monster declares an attack: Add up to 2 Level 7 or higher DARK monsters with 2500 DEF from your Deck to your hand", "text": "Когда ваш противник активирует эффект монстра или его монстр объявляет атаку: Добавьте до 2 монстров ТЬМЫ 7 Уровня или выше с 2500 DEF из вашей Колоды в вашу руку"}
+{"en": "If a face-up DARK monster(s) you control is destroyed by battle or card effect while this card is in your GY: You can banish this card, then target 1 face-up monster your opponent controls; negate its effects", "text": "Если монстр(ы) ТЬМЫ лицом вверх, которого вы контролируете, уничтожен(ы) в бою или эффектом карты, пока эта карта на вашем Кладбище: Вы можете изгнать эту карту, затем выбрать целью 1 монстра лицом вверх, которого контролирует ваш противник; отмените его эффекты"}
+{"en": "Banished face-down by \"Xenovader△ of Blue Tuonela\"", "text": "Изгнано рубашкой вверх с помощью \"Xenovader△ of Blue Tuonela\""}
+{"en": "Return the card to the Deck?", "text": "Вернуть карту в Колоду?"}
+{"en": "Attach Xyz material", "text": "Прикрепить Материал Xyz"}
+{"en": "Draw a card?", "text": "Взять карту?"}
+{"en": "Treat as a Normal Monster Card", "text": "Считать Картой Обычного Монстра"}
+{"en": "Special Summon (\"Illusion Palladium Oracle Mahad\")", "text": "Призвать Особым Призывом (\"Illusion Palladium Oracle Mahad\")"}
+{"en": "If this card destroys a monster by battle and you have \"Dark Magician\" in your field or GY: Inflict damage to your opponent equal to the destroyed monster's original ATK", "text": "Если эта карта уничтожает монстра в бою и у вас есть \"Dark Magician\" на поле или Кладбище: Нанесите вашему противнику урон, равный исходной ATK уничтоженного монстра"}
+{"en": "Apply the effect of \"Quick Summon\" to Summon without Tributing?", "text": "Применить эффект \"Quick Summon\", чтобы призвать без жертв?"}
+{"en": "Each player places 2 cards from their Deck on top of their Deck in any order, then they declare a number from 0 to 4, then they excavate the top 2 cards of their Deck. The player(s) whose declared number is the same as the number of monsters among all 4 excavated cards adds 1 of their excavated cards to their hand, also they place the other on the bottom of their Deck. The player(s) whose declared number is not the same places their excavated cards on the bottom of their Deck in any order. You can only activate 1 \"Finger Game\" per turn", "text": "Каждый игрок помещает 2 карты из своей Колоды на её верх в любом порядке, затем объявляет число от 0 до 4, затем открывает 2 верхние карты своей Колоды. Игрок(и), чьё объявленное число совпадает с числом монстров среди всех 4 открытых карт, добавляет 1 из своих открытых карт в свою руку, также помещает другую под низ своей Колоды. Игрок(и), чьё объявленное число не совпадает, помещает свои открытые карты под низ своей Колоды в любом порядке. Вы можете активировать только 1 \"Finger Game\" за ход"}
+{"en": "If this card is in your hand and you have 3 or more Spells with different names in your GY: You can Special Summon this card", "text": "Если эта карта в вашей руке и на вашем Кладбище есть 3 или больше Заклинаний с разными именами: Вы можете призвать эту карту Особым Призывом"}
+{"en": "You can target 1 \"Spellbook\" card and 1 Spell in your GY; banish 1 of them, and if you do, add the other to your hand, then if it is a \"Spellbook\" card, you can destroy 1 card on the field", "text": "Вы можете выбрать целью 1 карту \"Spellbook\" и 1 Заклинание на вашем Кладбище; изгоните 1 из них, и если вы это сделали, добавьте другую в вашу руку, затем, если это карта \"Spellbook\", вы можете уничтожить 1 карту на поле"}
+{"en": "If you control a WATER monster: Target 1 Attack Position monster your opponent controls; you take no effect damage for the rest of this turn, also change that monster to Defense Position, and if you do, negate its effects.", "text": "Если вы контролируете монстра ВОДЫ: Выберите целью 1 монстра в Позиции Атаки, которого контролирует ваш противник; до конца этого хода вы не получаете урона от эффектов, также измените позицию того монстра на Позицию Защиты, и если вы это сделали, отмените его эффекты."}
+{"en": "If you control 2 or more monsters with the same name and this card is in your GY: You can Set this card, but banish it when it leaves the field", "text": "Если вы контролируете 2 или больше монстров с одинаковым именем и эта карта на вашем Кладбище: Вы можете выложить эту карту, но изгоните её, когда она покинет поле"}
+{"en": "Affected by \"White Line\": they take no effect damage for the rest of this turn", "text": "Под действием \"White Line\": вы не получаете урон от эффектов до конца этого хода"}
+{"en": "Continue selecting?", "text": "Продолжить выбор?"}
+{"en": "Destroy Equip Card(s)", "text": "Уничтожить Карту(ы) Экипировки"}
+{"en": "Activate by applying the effect of \"Angelechy Endgame Problem\".", "text": "Активировать, применив эффект \"Angelechy Endgame Problem\"."}
+{"en": "Roll a die", "text": "Бросить кубик"}
+{"en": "Do not resolve the effect", "text": "Не разрешать эффект"}
+{"en": "Xyz Summon by using a Beast monster as material?", "text": "Призвать Призывом Xyz, используя монстра-Зверя как материал?"}
+{"en": "Destroy that monster?", "text": "Уничтожить того монстра?"}
+{"en": "Banish effect (Number 104: Masquerade Vain)", "text": "Эффект изгнания (Number 104: Masquerade Vain)"}
+{"en": "Banish 4 monsters and 1 Spell Card?", "text": "Изгнать 4 монстров и 1 Карту Заклинания?"}
+{"en": "Select a card?", "text": "Выбрать карту?"}
+{"en": "You can banish up to 4 cards from your hand, then activate this effect based on the number banished (but you can only use each effect of \"Craydeath the Four Dimensional Dragon\" once per turn);\n● 1: Special Summon 1 Level 4 or lower monster from your hand\n● 2: Banish 1 Level 4 or lower monster on the field\n● 3: Send 1 DARK monster from your Deck to the GY\n● 4: Draw 5 cards instead of 1 for your normal draw during your next Draw Phase", "text": "Вы можете изгнать до 4 карт из вашей руки, затем активировать этот эффект в зависимости от числа изгнанных карт (но вы можете использовать каждый эффект \"Craydeath the Four Dimensional Dragon\" только один раз за ход);\n● 1: Призовите Особым Призывом 1 монстра 4 Уровня или ниже из вашей руки\n● 2: Изгоните 1 монстра 4 Уровня или ниже на поле\n● 3: Отправьте 1 монстра ТЬМЫ из вашей Колоды на Кладбище\n● 4: Возьмите 5 карт вместо 1 при обычном взятии во время вашей следующей Фазы Взятия"}
+{"en": "When the fourth attack of each turn is declared: You can make this card's ATK become 4000", "text": "Когда объявляется четвёртая атака каждого хода: Вы можете сделать ATK этой карты равной 4000"}
+{"en": "● 1: Special Summon 1 Level 4 or lower monster", "text": "● 1: Призвать Особым Призывом 1 монстра 4 Уровня или ниже"}
+{"en": "● 2: Banish 1 Level 4 or lower monster on the field", "text": "● 2: Изгоните 1 монстра 4 Уровня или ниже на поле"}
+{"en": "● 3: Send 1 DARK monster from your Deck to the GY", "text": "● 3: Отправьте 1 монстра ТЬМЫ из вашей Колоды на Кладбище"}
+{"en": "● 4: Draw 5 cards instead of 1 for your normal draw", "text": "● 4: Взять 5 карт вместо 1 при обычном взятии"}
+{"en": "Affected by \"Craydeath the Four Dimensional Dragon\": will draw 5 cards instead of 1 for their normal draw", "text": "Под действием \"Craydeath the Four Dimensional Dragon\": при обычном взятии вы возьмёте 5 карт вместо 1"}
+{"en": "Set effect", "text": "Эффект выкладывания"}
+{"en": "Activate by applying the effect of \"Makyura, Destructor of the Sun God\".", "text": "Активировать, применив эффект \"Makyura, Destructor of the Sun God\"."}
+{"en": "Grant protection", "text": "Дать защиту"}
+{"en": "The effect of \"Ilios the Black Sun Dragon\" is currently being applied.", "text": "Сейчас применяется эффект \"Ilios the Black Sun Dragon\"."}
+{"en": "Link Summon by the effect of \"Salamangreat Shrine\"", "text": "Призвать Призывом Линк эффектом \"Salamangreat Shrine\""}
+{"en": "Exchange cards in your hand", "text": "Обменять карты в вашей руке"}
+{"en": "Attach Xyz Material?", "text": "Прикрепить Материал Xyz?"}
+{"en": "Search Typhoon", "text": "Найти Typhoon"}
+{"en": "Set a \"Dark Contract\" card", "text": "Выложить карту \"Dark Contract\""}
+{"en": "Return all cards your opponent controls to the hand?", "text": "Вернуть в руку все карты под контролем противника?"}
+{"en": "Tribute 1 Insect monster from your hand or field; increase the Levels of all Insect monsters you currently control by the Level the Tributed monster had, then you can add 1 Insect monster from your Deck to your hand with the same Level as an Insect monster you control", "text": "Принесите в жертву 1 монстра-Насекомое из вашей руки или с поля; увеличьте Уровни всех монстров-Насекомых, которых вы сейчас контролируете, на Уровень принесённого в жертву монстра, затем вы можете добавить 1 монстра-Насекомое из вашей Колоды в вашу руку с тем же Уровнем, что у монстра-Насекомого, которого вы контролируете"}
+{"en": "You can banish this card from your GY and Tribute 1 Insect monster; draw 1 card", "text": "Вы можете изгнать эту карту с вашего Кладбища и принести в жертву 1 монстра-Насекомое; возьмите 1 карту"}
+{"en": "Add 1 Insect monster from your Deck to your hand with the same Level as an Insect monster you control?", "text": "Добавить из вашей Колоды в руку 1 монстра-Насекомое с тем же Уровнем, что у монстра-Насекомого под вашим контролем?"}
+{"en": "Restore the original card name", "text": "Восстановить изначальное имя карты"}
+{"en": "When an opponent's monster with ATK greater than or equal to your LP declares a direct attack and you have no cards in your hand: You can banish this card from your GY; negate the attack, and if you do, Special Summon 1 \"Void Ogre Dragon\" monster from your Extra Deck (this is treated as a Synchro Summon). While it is face-up in the Monster Zone, you take no damage. When it leaves the field, take 4000 damage", "text": "Когда монстр противника с ATK, равной вашим LP или больше, объявляет прямую атаку и в вашей руке нет карт: Вы можете изгнать эту карту с вашего Кладбища; отмените атаку, и если вы это сделали, призовите Особым Призывом 1 монстра \"Void Ogre Dragon\" из вашей Дополнительной Колоды (это считается Синхро Призывом). Пока он лицом вверх в Зоне Монстров, вы не получаете урона. Когда он покидает поле, получите 4000 урона"}
+{"en": "Affected by \"Zero Gate of the Void\": will skip their next Draw Phase", "text": "Под действием \"Zero Gate of the Void\": вы пропустите вашу следующую Фазу Взятия"}
+{"en": "Summond with \"Zero Gate of the Void\"", "text": "Призван с помощью \"Zero Gate of the Void\""}
+{"en": "Send to the GY or banish", "text": "Отправить на Кладбище или изгнать"}
+{"en": "Banish?", "text": "Изгнать?"}
+{"en": "Return the monster to the hand?", "text": "Вернуть монстра в руку?"}
+{"en": "If this card is Normal Summoned: You can Special Summon 1 \"Infernity\" monster with 0 ATK from your Deck, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters", "text": "Если эта карта призвана Обычным Призывом: Вы можете призвать Особым Призывом 1 монстра \"Infernity\" с 0 ATK из вашей Колоды, также до конца этого хода вы не можете проводить Особый Призыв из Дополнительной Колоды, кроме Синхро-монстров"}
+{"en": "You can banish this card and 1 other \"Infernity\" card from your GY; send 1 \"Void\" Spell/Trap from your Deck to the GY", "text": "Вы можете изгнать эту карту и 1 другую карту \"Infernity\" с вашего Кладбища; отправьте 1 Заклинание/Ловушку \"Void\" из вашей Колоды на Кладбище"}
+{"en": "Affected by \"Infernity Spear Bearer\": cannot Special Summon from the Extra Dek, except Synchro Monsters", "text": "Под действием \"Infernity Spear Bearer\": вы не можете призывать Особым Призывом из Дополнительной Колоды, кроме Синхро-монстров"}
+{"en": "Place a monster", "text": "Поместить монстра"}
+{"en": "Apply the effect?", "text": "Применить эффект?"}
+{"en": "Special Summon (\"Cyber Thuban\")", "text": "Призвать Особым Призывом (\"Cyber Thuban\")"}
+{"en": "If this card is Special Summoned: You can add 1 Machine \"Cyber\" monster from your Deck to your hand, except \"Cyber Thuban\".", "text": "Если эта карта призвана Особым Призывом: Вы можете добавить 1 монстра-Машину \"Cyber\" из вашей Колоды в вашу руку, кроме \"Cyber Thuban\"."}
+{"en": "If this card is sent to the GY: You can activate this effect; your opponent cannot activate cards or effects when you Special Summon a Level 10 LIGHT Machine monster(s) this turn", "text": "Если эта карта отправлена на Кладбище: Вы можете активировать этот эффект; в этот ход ваш противник не может активировать карты или эффекты, когда вы призываете Особым Призывом монстра(ов)-Машину СВЕТА 10 Уровня"}
+{"en": "Affected by \"Cyber Thuban\": their opponent cannot activate cards or effects when they Special Summon a Level 10 LIGHT Machine monster(s)", "text": "Под действием \"Cyber Thuban\": когда вы призываете Особым Призывом монстра(ов)-Машину СВЕТА 10 Уровня, противник не может активировать карты или эффекты"}
+{"en": "Excavate the Deck", "text": "Открыть карты Колоды"}
+{"en": "Choose an effect to activate", "text": "Выберите эффект для активации"}
+{"en": "Target 1 \"Magistus\" or Spellcaster monster you control and 1 face-up monster your opponent controls; equip that opponent's face-up monster to your monster as an Equip Spell that gives it 500 ATK", "text": "Выберите целью 1 монстра \"Magistus\" или Колдуна, которого вы контролируете, и 1 монстра лицом вверх, которого контролирует ваш противник; экипируйте того монстра противника лицом вверх на вашего монстра как Заклинание Экипировки, дающее ему 500 ATK"}
+{"en": "During your Main Phase, if this card is in your GY: You can target 1 Fusion, Synchro, Xyz, or Link Monster in your GY; shuffle both it and this card into the Deck", "text": "Во время вашей Основной Фазы, если эта карта находится на вашем Кладбище: Вы можете выбрать целью 1 Монстра Слияния, Синхро, Xyz или Линк на вашем Кладбище; замешайте и его, и эту карту в Колоду"}
+{"en": "Recovery effect", "text": "Эффект возвращения"}
+{"en": "If this card is Special Summoned from the Extra Deck: You can target 1 card your opponent controls; destroy it", "text": "Если эта карта призвана Особым Призывом из Дополнительной Колоды: Вы можете выбрать целью 1 карту, которую контролирует ваш противник; уничтожьте её"}
+{"en": "When your opponent activates a monster effect, or their monster declares an attack, except during the turn this card was Special Summoned (Quick Effect): You can banish this card; Special Summon 1 \"Magistus\" or \"Invoked\" monster from your Extra Deck, except \"Invoked Magistus Heruvim\"", "text": "Когда ваш противник активирует эффект монстра или его монстр объявляет атаку, кроме хода, в котором эта карта была призвана Особым Призывом (Быстрый Эффект): Вы можете изгнать эту карту; призовите Особым Призывом 1 монстра \"Magistus\" или \"Invoked\" из вашей Дополнительной Колоды, кроме \"Invoked Magistus Heruvim\""}
+{"en": "Activate 1 of these effects;\n● Add 1 \"Magistus\", \"Endymion\", or \"Witchcrafter\" Spell/Trap from your Deck to your hand, except \"Epistle Magistus\".\n● If there are 4 or more face-up Spells on the field: Special Summon 1 Spellcaster monster from your Deck.\nYou can only activate 1 \"Epistle Magistus\" per turn. You cannot Special Summon from the hand, Deck, or GY the turn you activate this card, except Spellcaster monsters.", "text": "Активируйте 1 из этих эффектов;\n● Добавьте 1 Заклинание/Ловушку \"Magistus\", \"Endymion\" или \"Witchcrafter\" из вашей Колоды в вашу руку, кроме \"Epistle Magistus\".\n● Если на поле 4 или больше Заклинаний лицом вверх: Призовите Особым Призывом 1 монстра-Колдуна из вашей Колоды.\nВы можете активировать только 1 \"Epistle Magistus\" за ход. В ход, когда вы активируете эту карту, вы не можете проводить Особый Призыв из руки, Колоды или с Кладбища, кроме монстров-Колдунов."}
+{"en": "Affected by \"Epistle Magistus\": cannot Special Summon non-Spellcaster monsters from the hand, Deck, or GY", "text": "Под действием \"Epistle Magistus\": вы не можете призывать Особым Призывом из руки, Колоды или с Кладбища монстров, не являющихся Колдунами"}
+{"en": "Search 1 \"Magistus\"/\"Endymion\"/\"Witchcrafter\" card", "text": "Найти 1 карту \"Magistus\"/\"Endymion\"/\"Witchcrafter\""}
+{"en": "Special Summon 1 Spellcaster monster from your Deck", "text": "Призовите Особым Призывом 1 монстра-Колдуна из вашей Колоды"}
+{"en": "Xyz Summon using 1 face-down Defense Position \"Ghostrick\" monster you control that has a Level as material?", "text": "Призвать Призывом Xyz, используя как материал 1 монстра \"Ghostrick\" под вашим контролем, который имеет Уровень и находится в Позиции Защиты рубашкой вверх?"}
+{"en": "Activate by applying the effect of \"Marincess Overflow\".", "text": "Активировать, применив эффект \"Marincess Overflow\"."}
+{"en": "Ritual Summon?", "text": "Призвать Ритуальным Призывом?"}
+{"en": "The activation and effects of Dragon monster effects activated on your field cannot be negated this turn", "text": "В этот ход активация и эффекты монстров-Драконов, активированные на вашем поле, не могут быть отменены"}
+{"en": "If you control a Dragon monster that is a Normal Monster or whose effects are negated: You can banish this card from your GY; add 2 Dragon monsters from your Deck to your hand with the same ATK/DEF as each other, but different names", "text": "Если вы контролируете монстра-Дракона, который является Обычным Монстром или эффекты которого отменены: Вы можете изгнать эту карту с вашего Кладбища; добавьте 2 монстров-Драконов с одинаковыми ATK/DEF, но разными именами из вашей Колоды в вашу руку"}
+{"en": "Affected by \"Dragon's Orb\": the activation and effects of Dragon monster effects activated on their field cannot be negated", "text": "Под действием \"Dragon's Orb\": активация и эффекты монстров-Драконов, активированные на вашем поле, не могут быть отменены"}
+{"en": "Negate the Special Summon", "text": "Отменить Особый Призыв"}
+{"en": "ATK becomes half", "text": "ATK уменьшается вдвое"}
+{"en": "Apply another effect?", "text": "Применить другой эффект?"}
+{"en": "Destroy Spell/Trap Card(s)", "text": "Уничтожить Карту(ы) Заклинаний/Ловушек"}
+{"en": "Destroy and gain an additional Pendulum Summon", "text": "Уничтожить и получить дополнительный Маятниковый Призыв"}
+{"en": "Pendulum Summon using the effect of \"D/D/D Sky King Zeus Ragnarok\"", "text": "Призвать Маятниковым Призывом с помощью эффекта \"D/D/D Sky King Zeus Ragnarok\""}
+{"en": "Damage effect", "text": "Эффект урона"}
+{"en": "Grant an effect", "text": "Дать эффект"}
+{"en": "Destroy cards \"D/D/D Wise King Solomon\"", "text": "Уничтожить карты с помощью \"D/D/D Wise King Solomon\""}
+{"en": "The effect of \"D/D/D Wise King Solomon\" is currently being applied.", "text": "Сейчас применяется эффект \"D/D/D Wise King Solomon\"."}
+{"en": "Banish cards from the GY to activate?", "text": "Изгнать карты с Кладбища, чтобы активировать?"}
+{"en": "Banished face-down by \"Xenovader△ Territory - Valvols\"", "text": "Изгнано рубашкой вверх с помощью \"Xenovader△ Territory - Valvols\""}
+{"en": "Revealed by the effect of \"Mad Tempest Xenovader△ Ploutonion\"", "text": "Показано эффектом \"Mad Tempest Xenovader△ Ploutonion\""}
+{"en": "Return the monster to the Deck?", "text": "Вернуть монстра в Колоду?"}
+{"en": "Banished face-down by effect ① of \"Mad Tempest Xenovader△ Ploutonion\"", "text": "Изгнано рубашкой вверх эффектом ① карты \"Mad Tempest Xenovader△ Ploutonion\""}
+{"en": "Banished face-down by effect ② of \"Mad Tempest Xenovader△ Ploutonion\"", "text": "Изгнано рубашкой вверх эффектом ② карты \"Mad Tempest Xenovader△ Ploutonion\""}
+{"en": "Banished face-down by \"Xenovader△ of Scarlet Naraka\"", "text": "Изгнано рубашкой вверх с помощью \"Xenovader△ of Scarlet Naraka\""}
+{"en": "Banished face-down by \"Xenovader△ of Emptiness Gehenna\"", "text": "Изгнано рубашкой вверх с помощью \"Xenovader△ of Emptiness Gehenna\""}
+{"en": "Add 1 card from your Deck to your hand that has an effect that places Cubic Counter(s), then if you added a monster, inflict 800 damage to your opponent", "text": "Добавьте 1 карту с эффектом, помещающим Кубический(е) Счётчик(и), из вашей Колоды в вашу руку, затем, если вы добавили монстра, нанесите вашему противнику 800 урона"}
+{"en": "You can banish this card from your GY; Special Summon 1 \"Vijam the Cubic Seed\" from your GY, then you can Fusion Summon 1 \"Cubic\" Fusion Monster from your Extra Deck, using monsters from your hand or field", "text": "Вы можете изгнать эту карту с вашего Кладбища; призовите Особым Призывом 1 \"Vijam the Cubic Seed\" с вашего Кладбища, затем вы можете призвать Призывом Слияния 1 Монстра Слияния \"Cubic\" из вашей Дополнительной Колоды, используя монстров из вашей руки или с поля"}
+{"en": "Fusion Summon 1 \"Cubic\" Fusion Monster from your Extra Deck, using monsters from your hand or field?", "text": "Призвать Призывом Слияния 1 Монстра Слияния \"Cubic\" из вашей Дополнительной Колоды, используя монстров из вашей руки или с поля?"}
+{"en": "Effect already activated", "text": "Эффект уже активирован"}
+{"en": "Special Summon as a monster", "text": "Призвать Особым Призывом как монстра"}
+{"en": "Select 1 Xyz Monster", "text": "Выберите 1 Монстра Xyz"}
+{"en": "Negate the effects of face-up cards on the field", "text": "Отменить эффекты карт лицом вверх на поле"}
+{"en": "Negate a monster effect activated in the hand or GY", "text": "Отменить эффект монстра, активированный в руке или на Кладбище"}
+{"en": "Remove counters?", "text": "Убрать счётчики?"}
+{"en": "Select the number of counters to remove", "text": "Выберите количество убираемых счётчиков"}
+{"en": "Apply as a Link-3 for a Link Summon (Azure Ocean Dragon Lord - Neo-Daedalus Rage)", "text": "Применить как Линк-3 для Призыва Линк (Azure Ocean Dragon Lord - Neo-Daedalus Rage)"}
+{"en": "Activate by applying the effect of \"Stage of Destiny\".", "text": "Активировать, применив эффект \"Stage of Destiny\"."}
+{"en": "Send a card from your hand to the GY", "text": "Отправить карту из вашей руки на Кладбище"}
+{"en": "Halve the ATK", "text": "Уменьшить ATK вдвое"}
+{"en": "LP recovery effect", "text": "Эффект восстановления LP"}
+{"en": "Banish 10 cards", "text": "Изгнать 10 карт"}
+{"en": "Banish 15 cards", "text": "Изгнать 15 карт"}
+{"en": "If this card is Special Summoned: You can discard 1 card; this card gains this effect based on the discarded card's type (Monster, Spell, Trap).\n● Monster: Gains 800 ATK\n● Spell: If a monster(s) you control would be destroyed by card effect, you can destroy this card instead\n● Trap: Once per turn, if a monster(s) is Special Summoned to a zone(s) this card points to: You can destroy all monsters this card points to\nYou can only use this effect of \"Triad Proteus\" once per turn", "text": "Если эта карта призвана Особым Призывом: Вы можете сбросить 1 карту; эта карта получает этот эффект в зависимости от типа сброшенной карты (Монстр, Заклинание, Ловушка).\n● Монстр: Получает 800 ATK\n● Заклинание: Если монстр(ы), которого вы контролируете, должен быть уничтожен эффектом карты, вместо этого вы можете уничтожить эту карту\n● Ловушка: Один раз за ход, если монстр(ы) призван(ы) Особым Призывом в зону(ы), на которую указывает эта карта: Вы можете уничтожить всех монстров, на которых указывает эта карта\nВы можете использовать этот эффект \"Triad Proteus\" только один раз за ход"}
+{"en": "● Monster effect gained", "text": "● Получен эффект за Монстра"}
+{"en": "● Spell effect gained", "text": "● Получен эффект за Заклинание"}
+{"en": "● Trap effect gained", "text": "● Получен эффект за Ловушку"}
+{"en": "Once per turn, if a monster(s) is Special Summoned to a zone(s) this card points to: You can destroy all monsters this card points to", "text": "Один раз за ход, если монстр(ы) призван(ы) Особым Призывом в зону(ы), на которую указывает эта карта: Вы можете уничтожить всех монстров, на которых указывает эта карта"}
+{"en": "Special Summon 1 Level 6 or lower monster from your hand or GY", "text": "Призвать Особым Призывом 1 монстра 6 Уровня или ниже из вашей руки или с Кладбища"}
+{"en": "Add 1 Level 10 DARK monster to your hand", "text": "Добавить 1 монстра ТЬМЫ 10 Уровня в вашу руку"}
+{"en": "Special Summon 1 Level 10 monster from your hand or GY", "text": "Призовите Особым Призывом 1 монстра 10 Уровня из вашей руки или с Кладбища"}
+{"en": "If this card is Normal or Special Summoned: You can add 1 Level 7 or higher DARK monster with 2500 DEF, 1 \"Stairway to the Underworld\", or 1 \"Domain of the Dark Ruler\" from your Deck to your hand", "text": "Если эта карта призвана Обычным или Особым Призывом: Вы можете добавить 1 монстра ТЬМЫ 7 Уровня или выше с 2500 DEF, 1 \"Stairway to the Underworld\" или 1 \"Domain of the Dark Ruler\" из вашей Колоды в вашу руку"}
+{"en": "If this card is Tributed or banished: You can target 1 Counter Trap in your GY; add it to your hand", "text": "Если эта карта принесена в жертву или изгнана: Вы можете выбрать целью 1 Контрловушку на вашем Кладбище; добавьте её в вашу руку"}
+{"en": "Select the card to place on top of the Deck", "text": "Выберите карту, которую нужно поместить на верх Колоды"}
+{"en": "Both players draw", "text": "Оба игрока берут карты"}
+{"en": "Make another attack", "text": "Провести ещё одну атаку"}
+{"en": "Continuous draw", "text": "Постоянное взятие карт"}
+{"en": "Draw 1 card(s)", "text": "Взять 1 карту"}
+{"en": "You cannot search your Deck while \"Raise Moon Starter Squeeze\"'s effect is being applied.", "text": "Вы не можете искать карты в вашей Колоде, пока применяется эффект \"Raise Moon Starter Squeeze\"."}
+{"en": "You cannot Special Summon while \"Raise Moon Starter Squeeze\"'s effect is being applied.", "text": "Вы не можете проводить Особый Призыв, пока применяется эффект \"Raise Moon Starter Squeeze\"."}
+{"en": "Place it?", "text": "Поместить её?"}
+{"en": "Negate the activation and destroy", "text": "Отменить активацию и уничтожить"}
+{"en": "Special Summon (\"Cyber Alnair\")", "text": "Призвать Особым Призывом (\"Cyber Alnair\")"}
+{"en": "If this card is Special Summoned: You can add 1 \"Cyber Emergency\" from your Deck to your hand", "text": "Если эта карта призвана Особым Призывом: Вы можете добавить 1 \"Cyber Emergency\" из вашей Колоды в вашу руку"}
+{"en": "If this card is banished: You can activate this effect; during the End Phase of this turn, shuffle up to 7 of your banished Machine \"Cyber\" monsters into the Deck", "text": "Если эта карта изгнана: Вы можете активировать этот эффект; во время Фазы Конца этого хода замешайте до 7 ваших изгнанных монстров-Машин \"Cyber\" в Колоду"}
+{"en": "Affected by \"Cyber Alnair\": during the End Phase of this turn, they will shuffle up to 7 of their banished Machine \"Cyber\" monsters into the Deck", "text": "Под действием \"Cyber Alnair\": во время Фазы Конца этого хода вы замешаете до 7 ваших изгнанных монстров-Машин \"Cyber\" в Колоду"}
+{"en": "Banished by \"Flashforce Sword\"", "text": "Изгнано с помощью \"Flashforce Sword\""}
+{"en": "Destroy a monster and negate another monster's effects", "text": "Уничтожить монстра и отменить эффекты другого монстра"}
+{"en": "The effect of \"Dark Paladin - Wave-Motion\" is currently being applied.", "text": "Сейчас применяется эффект \"Dark Paladin - Wave-Motion\"."}
+{"en": "Xyz Summon by using \"Ghostrick Alucard\" as material?", "text": "Призвать Призывом Xyz, используя \"Ghostrick Alucard\" как материал?"}
+{"en": "Battle position", "text": "Боевая позиция"}
+{"en": "The effect of \"Ghostrick Freeze\" is currently being applied.", "text": "Сейчас применяется эффект \"Ghostrick Freeze\"."}
+{"en": "Special Summon (\"Endymion, the Lord of Magistus\")", "text": "Призвать Особым Призывом (\"Endymion, the Lord of Magistus\")"}
+{"en": "During your Main Phase: You can destroy this card, and if you do, add 1 \"Magistus\" or \"Endymion\" monster from your Deck to your hand, except a Level 7 monster", "text": "Во время вашей Основной Фазы: Вы можете уничтожить эту карту, и если вы это сделали, добавьте 1 монстра \"Magistus\" или \"Endymion\" из вашей Колоды в вашу руку, кроме монстра 7 Уровня"}
+{"en": "At the end of the Damage Step, if this card attacked: You can banish 1 face-up Spell you control, or remove 3 Spell Counters from your field; this card gains 500 ATK, also it can attack again in a row", "text": "В конце Шага Урона, если эта карта атаковала: Вы можете изгнать 1 Заклинание лицом вверх, которое вы контролируете, или убрать 3 Счётчика Заклинаний с вашего поля; эта карта получает 500 ATK, также она может атаковать ещё раз подряд"}
+{"en": "Banish 1 face-up Spell you control", "text": "Изгнать 1 Заклинание лицом вверх под вашим контролем"}
+{"en": "Remove 3 Spell Counters from your field", "text": "Убрать 3 Счётчика Заклинаний с вашего поля"}
+{"en": "Target 1 Fusion, Synchro, Xyz, or Link Monster Card you control; return it to the Extra Deck, then you can Special Summon 1 \"Magistus\" monster of the same type (Fusion, Synchro, Xyz, Link) from your Extra Deck", "text": "Выберите целью 1 Карту Монстра Слияния, Синхро, Xyz или Линк, которую вы контролируете; верните её в Дополнительную Колоду, затем вы можете призвать Особым Призывом 1 монстра \"Magistus\" того же вида (Слияние, Синхро, Xyz, Линк) из вашей Дополнительной Колоды"}
+{"en": "During your Main Phase: You can banish this card from your GY, then target 1 Xyz Monster you control; attach 1 \"Magistus\" monster from your Deck to it", "text": "Во время вашей Основной Фазы: Вы можете изгнать эту карту с вашего Кладбища, затем выбрать целью 1 Монстра Икс, которым вы управляете; прикрепите к нему 1 монстра \"Magistus\" из вашей Колоды"}
+{"en": "Special Summon 1 \"Magistus\" monster of the same type (Fusion, Synchro, Xyz, Link) from your Extra Deck?", "text": "Призвать Особым Призывом 1 монстра \"Magistus\" того же вида (Слияние, Синхро, Xyz, Линк) из вашей Дополнительной Колоды?"}
+{"en": "Banish by the effect of \"Misstic Call\"", "text": "Изгнать эффектом \"Misstic Call\""}
+{"en": "Place a Pendulum Monster", "text": "Поместить Маятникового Монстра"}
+{"en": "Place another one?", "text": "Поместить ещё одну?"}
+{"en": "Negate the effect? (Armor Wizard Pazoo)", "text": "Отменить эффект? (Armor Wizard Pazoo)"}
+{"en": "Do not apply the effect", "text": "Не применять эффект"}
+{"en": "The effect of \"Reinzwurm Butterfly\" is currently being applied.", "text": "Сейчас применяется эффект \"Reinzwurm Butterfly\"."}
+{"en": "If this card is Fusion Summoned: You can activate this effect; until the end of this turn, all face-up monsters your opponent currently controls lose 1800 ATK, also negate their effects", "text": "Если эта карта призвана Призывом Слияния: Вы можете активировать этот эффект; до конца этого хода все монстры лицом вверх, которых сейчас контролирует ваш противник, теряют 1800 ATK, также отмените их эффекты"}
+{"en": "You can banish this card from your GY, then target 1 \"Magistus\" or \"Aleister\" monster in your GY; Special Summon it", "text": "Вы можете изгнать эту карту с вашего Кладбища, затем выбрать целью 1 монстра \"Magistus\" или \"Aleister\" на вашем Кладбище; призовите его Особым Призывом"}
+{"en": "Send to the GY and Special Summon?", "text": "Отправить на Кладбище и призвать Особым Призывом?"}
+{"en": "Special Summon up to 2 Level 4 or lower WATER monsters from your hand, then if you control 2 or more monsters with the same name, you can treat 1 of them as a Tuner", "text": "Призовите Особым Призывом до 2 монстров ВОДЫ 4 Уровня или ниже из вашей руки, затем, если вы контролируете 2 или больше монстров с одинаковым именем, вы можете считать 1 из них Тюнером"}
+{"en": "If a WATER monster(s) is Special Summoned from your GY while this card is in your GY, and you have another monster in your field or GY with the same name as 1 of them: You can banish this card from your GY; draw 2 cards", "text": "Если монстр(ы) ВОДЫ призван(ы) Особым Призывом с вашего Кладбища, пока эта карта на вашем Кладбище, и на вашем поле или Кладбище есть другой монстр с тем же именем, что у 1 из них: Вы можете изгнать эту карту с вашего Кладбища; возьмите 2 карты"}
+{"en": "If this card is Normal Summoned: You can Special Summon 1 \"Infernity\" monster with 0 DEF from your hand or GY, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters", "text": "Если эта карта призвана Обычным Призывом: Вы можете призвать Особым Призывом 1 монстра \"Infernity\" с 0 DEF из вашей руки или с Кладбища, также до конца этого хода вы не можете проводить Особый Призыв из Дополнительной Колоды, кроме Синхро-монстров"}
+{"en": "You can banish this card from your GY; add 1 Level 5 or higher \"Infernity\" monster from your Deck or GY to your hand", "text": "Вы можете изгнать эту карту с вашего Кладбища; добавьте 1 монстра \"Infernity\" 5 Уровня или выше из вашей Колоды или Кладбища в вашу руку"}
+{"en": "Affected by Infernity Shield Bearerr\": cannot Special Summon from the Extra Dek, except Synchro Monsters", "text": "Под действием Infernity Shield Bearerr\": вы не можете призывать Особым Призывом из Дополнительной Колоды, кроме Синхро-монстров"}
+{"en": "Change the ATK?", "text": "Изменить ATK?"}
+{"en": "Link Summoned using \"King of Beasts, Risen from the Valley of Flames\" as material", "text": "Призван Призывом Линк с использованием \"King of Beasts, Risen from the Valley of Flames\" как материала"}
+{"en": "Sf this card is Normal Summoned: You can Special Summon 1 Level 4 Insect monster from your hand or GY", "text": "Если эта карта призвана Обычным Призывом: Вы можете призвать Особым Призывом 1 монстра-Насекомое 4 Уровня из вашей руки или с Кладбища"}
+{"en": "You can banish this card from your GY, then target 1 Insect Xyz Monster you control; detach 1 material from that monster you control, and if you do, Special Summon from your Extra Deck, 1 \"Number\" monster that is 1 Rank higher than that monster, by using it as material (this is treated as an Xyz Summon, transfer its materials), also you cannot Special Summon for the rest of this turn", "text": "Вы можете изгнать эту карту с вашего Кладбища, затем выбрать целью 1 Монстра Xyz-Насекомое, которого вы контролируете; открепите 1 материал от того монстра, которого вы контролируете, и если вы это сделали, призовите Особым Призывом из вашей Дополнительной Колоды 1 монстра \"Number\", Ранг которого на 1 выше, чем у того монстра, используя его как материал (это считается Призывом Xyz, перенесите его материалы), также до конца этого хода вы не можете проводить Особый Призыв"}
+{"en": "Affected by \"Rainbow Spider\": cannot Special Summon", "text": "Под действием \"Rainbow Spider\": вы не можете призывать Особым Призывом"}
+{"en": "Banished face-down by \"Emptiness Devouring Xenovader△ Jahannam\"", "text": "Изгнано рубашкой вверх с помощью \"Emptiness Devouring Xenovader△ Jahannam\""}
+{"en": "Banished face-down by effect ① of \"Sky Thunder Xenovader△ Yomi\"", "text": "Изгнано рубашкой вверх эффектом ① карты \"Sky Thunder Xenovader△ Yomi\""}
+{"en": "Banished face-down by effect ② of \"Sky Thunder Xenovader△ Yomi\"", "text": "Изгнано рубашкой вверх эффектом ② карты \"Sky Thunder Xenovader△ Yomi\""}
+{"en": "Activate this card when your monster is targeted for an attack: Neither battling monster can be destroyed by that battle, also banish them after damage calculation until their controller's 2nd Standby Phase", "text": "Активируйте эту карту, когда ваш монстр выбран целью атаки: Ни один из сражающихся монстров не может быть уничтожен в том бою, также изгоните их после подсчёта урона до 2-й Фазы Ожидания их контролирующего игрока"}
+{"en": "During your Draw Phase, instead of conducting your normal draw: You can add 1 monster from your Deck to your hand", "text": "Во время вашей Фазы Взятия, вместо обычного взятия: Вы можете добавить 1 монстра из вашей Колоды в вашу руку"}
+{"en": "The effect of \"Ars Magna of Purification and Corruption\" is currently being applied.", "text": "Сейчас применяется эффект \"Ars Magna of Purification and Corruption\"."}
+{"en": "If this card is added from the Deck to your hand, except by drawing it: You can Special Summon it", "text": "Если эта карта добавлена из Колоды в вашу руку, кроме как при взятии: Вы можете призвать её Особым Призывом"}
+{"en": "If this card is Special Summoned: You can pay half your LP; destroy as many other monsters on the field as possible, and if you do, inflict damage to your opponent equal to the highest ATK on the field among the destroyed face-up monsters they own, and if you do that, this card gains that much ATK", "text": "Если эта карта призвана Особым Призывом: Вы можете заплатить половину ваших LP; уничтожьте как можно больше других монстров на поле, и если вы это сделали, нанесите вашему противнику урон, равный наивысшей ATK на поле среди уничтоженных монстров лицом вверх, которыми он владеет, и если вы сделали это, эта карта получает столько же ATK"}
+{"en": "If this card is destroyed: You can add 1 \"Final Geas\" from your Deck to your hand", "text": "Если эта карта уничтожена: Вы можете добавить 1 \"Final Geas\" из вашей Колоды в вашу руку"}
+{"en": "Banish until the next Standby Phase", "text": "Изгнать до следующей Фазы Ожидания"}
+{"en": "Choose the number of cards to send to the GY", "text": "Выберите количество карт для отправки на Кладбище"}
+{"en": "No effect", "text": "Нет эффекта"}
+{"en": "Activate by applying the effect of \"Corpse-Seller Crow\".", "text": "Активировать, применив эффект \"Corpse-Seller Crow\"."}
+{"en": "Return the card to the hand?", "text": "Вернуть карту в руку?"}
+{"en": "Special Summon a monster from the GY", "text": "Призвать Особым Призывом монстра с Кладбища"}
+{"en": "Send the selected card to the GY?", "text": "Отправить выбранную карту на Кладбище?"}
+{"en": "Negate the card's effects?", "text": "Отменить эффекты карты?"}
+{"en": "Activate by applying the effect of \"Dominusteer Rosepamela\".", "text": "Активировать, применив эффект \"Dominusteer Rosepamela\"."}
+{"en": "Banish from the field/GY", "text": "Изгнать с поля/Кладбища"}
+{"en": "Banish from the hand/field/GY", "text": "Изгнать из руки/с поля/с Кладбища"}
+{"en": "Banish a card from your hand?", "text": "Изгнать карту из вашей руки?"}
+{"en": "Negate a monster?", "text": "Отменить эффекты монстра?"}
+{"en": "Select monsters to return to the Deck?", "text": "Выбрать монстров для возврата в Колоду?"}
+{"en": "Activate by applying the effect of \"Mind Mirror Force\".", "text": "Активировать, применив эффект \"Mind Mirror Force\"."}
+{"en": "Select the Level to increase", "text": "Выберите, на сколько увеличить Уровень"}
+{"en": "Send 1 Warrior monster from your hand or Deck to the GY, then target 1 face-up monster your opponent controls; it loses ATK equal to the sent monster's ATK", "text": "Отправьте 1 монстра-Воина из вашей руки или Колоды на Кладбище, затем выберите целью 1 монстра лицом вверх, которого контролирует ваш противник; он теряет ATK, равную ATK отправленного монстра"}
+{"en": "Tribute Summon using 1 Beast-Warrior monster", "text": "Призвать с Жертвой, используя 1 монстра-Зверя-Воина"}
+{"en": "Tribute Summon?", "text": "Призвать с Жертвой?"}
+{"en": "Send the card to the GY?", "text": "Отправить карту на Кладбище?"}
+{"en": "Deck manipulation", "text": "Управление Колодой"}
+{"en": "Perform a Fusion Summon?", "text": "Провести Призыв Слияния?"}
+{"en": "When your opponent activates a Spell/Trap Card and you have a Level 7 or higher DARK monster with 2500 DEF in your field or GY: Negate the activation, and if you do, destroy that card, then if this card was activated during your turn, you can apply this effect.\n● Neither player can activate Spell/Trap Cards for the rest of this turn", "text": "Когда ваш противник активирует Карту Заклинания/Ловушки и на вашем поле или Кладбище есть монстр ТЬМЫ 7 Уровня или выше с 2500 DEF: Отмените активацию, и если вы это сделали, уничтожьте ту карту, затем, если эта карта была активирована во время вашего хода, вы можете применить этот эффект.\n● До конца этого хода ни один игрок не может активировать Карты Заклинаний/Ловушек"}
+{"en": "Apply this effect?\n● Neither player can activate Spell/Trap Cards for the rest of this turn.", "text": "Применить этот эффект?\n● До конца этого хода ни один игрок не может активировать Карты Заклинаний/Ловушек."}
+{"en": "Affected by \"Domain of the Dark Ruler\": cannot activate Spells/Traps", "text": "Под действием \"Domain of the Dark Ruler\": вы не можете активировать Заклинания/Ловушки"}
+{"en": "Switch ATK", "text": "Поменять ATK местами"}
+{"en": "Select a card to place on top of the Deck.", "text": "Выберите карту, которую нужно поместить на верх Колоды."}
+{"en": "Banished face-down by \"Xenovader△ of Sky Sheol\"", "text": "Изгнано рубашкой вверх с помощью \"Xenovader△ of Sky Sheol\""}
+{"en": "Special Summon a \"Koala\" monster", "text": "Призвать Особым Призывом монстра \"Koala\""}
+{"en": "The effect of \"Eucalyptus Mole\" is currently being applied.", "text": "Сейчас применяется эффект \"Eucalyptus Mole\"."}
+{"en": "If this card is in your hand and you control a Normal Monster or a Dinosaur monster: You can Special Summon this card", "text": "Если эта карта в вашей руке и вы контролируете Обычного Монстра или монстра-Динозавра: Вы можете призвать эту карту Особым Призывом"}
+{"en": "If this card is destroyed by battle or card effect and sent to the GY: You can equip this card to 1 face-up monster on the field as an Equip Spell with these effects.\n● The equipped monster loses 2400 ATK\n● If the equipped monster has 2500 or more original ATK, neither player can activate its effects", "text": "Если эта карта уничтожена в бою или эффектом карты и отправлена на Кладбище: Вы можете экипировать эту карту на 1 монстра лицом вверх на поле как Заклинание Экипировки с этими эффектами.\n● Экипированный монстр теряет 2400 ATK\n● Если изначальная ATK экипированного монстра 2500 или больше, ни один игрок не может активировать его эффекты"}
+{"en": "Activate by applying the effect of \"Dark Magic Talisman\".", "text": "Активировать, применив эффект \"Dark Magic Talisman\"."}
+{"en": "Declare 2 Attributes", "text": "Объявить 2 Атрибута"}
+{"en": "Declare 3 Attributes", "text": "Объявить 3 Атрибута"}
+{"en": "Declare 4 Attributes", "text": "Объявить 4 Атрибута"}
+{"en": "Coin Toss effect", "text": "Эффект броска монеты"}
+{"en": "Return to the Deck and draw 1 card", "text": "Вернуть в Колоду и взять 1 карту"}
+{"en": "Change the effect?", "text": "Изменить эффект?"}
+{"en": "Dice effect", "text": "Эффект кубика"}
+{"en": "Take control?", "text": "Взять под контроль?"}
+{"en": "As material", "text": "Как материал"}
+{"en": "Return to the Deck and Special Summon", "text": "Вернуть в Колоду и призвать Особым Призывом"}
+{"en": "Fusion Summon using your hand, field, and Deck", "text": "Призвать Призывом Слияния, используя руку, поле и Колоду"}
+{"en": "Fusion Summon using monsters on both fields", "text": "Призвать Призывом Слияния, используя монстров на обоих полях"}
+{"en": "Destroy all face-up Spell Cards your opponent controls", "text": "Уничтожить все Карты Заклинаний лицом вверх под контролем противника"}
+{"en": "Make the targeted monster's ATK 0 and negate its effects", "text": "Сделать ATK выбранного монстра равной 0 и отменить его эффекты"}
+{"en": "Destroy 1 card in your opponent's hand or field", "text": "Уничтожить 1 карту в руке или на поле противника"}
+{"en": "Randomly select a card in your opponent's hand to destroy", "text": "Случайно выбрать карту в руке противника для уничтожения"}
+{"en": "Select 1 card your opponent controls to destroy", "text": "Выберите 1 карту под контролем противника для уничтожения"}
+{"en": "Apply as a Link-2 for a Link Summon (Levia-Dragoon - Daedalus)", "text": "Применить как Линк-2 для Призыва Линк (Levia-Dragoon - Daedalus)"}
+{"en": "Your opponent discards and draws", "text": "Противник сбрасывает и берёт карты"}
+{"en": "Xyz Summon by overlaying on a monster you control?", "text": "Призвать Призывом Xyz, наложив на монстра под вашим контролем?"}
+{"en": "Special Summon and negate the effect", "text": "Призвать Особым Призывом и отменить эффект"}
+{"en": "Tribute a monster to activate?", "text": "Принести монстра в жертву, чтобы активировать?"}
+{"en": "The effect of \"Ars Magna Academic Arcane Apparition Acropolis\" is currently being applied.", "text": "Сейчас применяется эффект \"Ars Magna Academic Arcane Apparition Acropolis\"."}
+{"en": "Randomly discard 1 card from your opponent's hand?", "text": "Сбросить 1 случайную карту из руки противника?"}
+{"en": "Place face-up", "text": "Поместить лицом вверх"}
+{"en": "If this card is Normal or Special Summoned: You can add 1 card that mentions \"Spell Counter\" in its effect text or 1 \"Endymion\" card from your Deck to your hand, except \"Rogue, the Dagger of Endymion\"", "text": "Если эта карта призвана Обычным или Особым Призывом: Вы можете добавить 1 карту, в тексте эффекта которой упоминается \"Spell Counter\", или 1 карту \"Endymion\" из вашей Колоды в вашу руку, кроме \"Rogue, the Dagger of Endymion\""}
+{"en": "During the Main Phase, if you have \"Regulus, the Prince of Endymion\" in your field or GY (Quick Effect): You can target 1 card your opponent controls; give control of this card to your opponent, and if you do, destroy that card", "text": "Во время Основной Фазы, если на вашем поле или Кладбище есть \"Regulus, the Prince of Endymion\" (Быстрый Эффект): Вы можете выбрать целью 1 карту, которую контролирует ваш противник; передайте контроль над этой картой вашему противнику, и если вы это сделали, уничтожьте ту карту"}
+{"en": "You can send any number of WATER monsters from your hand to the GY; WATER monsters you control gain 500 ATK for each monster sent to the GY this way for the rest of this turn.", "text": "Вы можете отправить любое количество монстров ВОДЫ из вашей руки на Кладбище; до конца этого хода монстры ВОДЫ, которых вы контролируете, получают 500 ATK за каждого монстра, отправленного на Кладбище этим способом."}
+{"en": "If this card is sent to the GY: You can Special Summon 1 WATER monster from your GY in Defense Position, and if you do, it is treated as a Tuner", "text": "Если эта карта отправлена на Кладбище: Вы можете призвать Особым Призывом 1 монстра ВОДЫ с вашего Кладбища в Позиции Защиты, и если вы это сделали, он считается Тюнером"}
+{"en": "Affected by \"White Nightmare\": WATER monsters they control gain 500 ATK for each monster sent to the GY this way", "text": "Под действием \"White Nightmare\": монстры ВОДЫ под вашим контролем получают 500 ATK за каждого монстра, отправленного на Кладбище этим способом"}
+{"en": "Status", "text": "Состояние"}
+{"en": "Normal Summon without Tributing (Final Journey of the Soul)", "text": "Призвать Обычным Призывом без жертв (Final Journey of the Soul)"}
+{"en": "If this card is Normal Summoned or flipped face-up: You can target 1 monster in your opponent's GY; Special Summon it to your field in Defense Position, but its effects are negated, also it becomes an Insect monster", "text": "Если эта карта призвана Обычным Призывом или перевёрнута лицом вверх: Вы можете выбрать целью 1 монстра на Кладбище вашего противника; призовите Особым Призывом его на ваше поле в Позиции Защиты, но его эффекты отменены, также он становится монстром-Насекомым"}
+{"en": "If this card is sent to the GY and you control a face-up non-Insect monster: You can banish 1 face-up monster on the field until the End Phase", "text": "Если эта карта отправлена на Кладбище и вы контролируете монстра лицом вверх, не являющегося Насекомым: Вы можете изгнать 1 монстра лицом вверх на поле до Фазы Конца"}
+{"en": "The effect of \"Timaeus the United Magical Dragon\" is currently being applied.", "text": "Сейчас применяется эффект \"Timaeus the United Magical Dragon\"."}
+{"en": "The effect of \"Angelechy Seneschal\" is currently being applied.", "text": "Сейчас применяется эффект \"Angelechy Seneschal\"."}
+{"en": "Return a card to the hand?", "text": "Вернуть карту в руку?"}
+{"en": "If this card is in your hand and a \"Magistus\" monster is on the field: You can Special Summon this card", "text": "Если эта карта в вашей руке и на поле есть монстр \"Magistus\": Вы можете призвать эту карту Особым Призывом"}
+{"en": "You can target 1 face-up monster your opponent controls; negate its effects until the end of this turn", "text": "Вы можете выбрать целью 1 монстра лицом вверх, которого контролирует ваш противник; отмените его эффекты до конца этого хода"}
+{"en": "If this card is sent to the GY: You can banish it, then target 1 \"Magistus\" or \"Witchcrafter\" monster in your GY; Special Summon it", "text": "Если эта карта отправлена на Кладбище: Вы можете изгнать её, затем выбрать целью 1 монстра \"Magistus\" или \"Witchcrafter\" на вашем Кладбище; призовите его Особым Призывом"}
+{"en": "If this card is Special Summoned from the Extra Deck: You can equip 1 \"Magistus\" or Spellcaster monster from your Extra Deck to this card as an Equip Spell", "text": "Если эта карта призвана Особым Призывом из Дополнительной Колоды: Вы можете экипировать 1 монстра \"Magistus\" или Колдуна из вашей Дополнительной Колоды на эту карту как Заклинание Экипировки"}
+{"en": "You can discard 1 card; return all Fusion, Synchro, Xyz, and Link Monsters from your opponent's field and GY to the Extra Deck", "text": "Вы можете сбросить 1 карту; верните всех Монстров Слияния, Синхро, Xyz и Линк с поля и Кладбища вашего противника в Дополнительную Колоду"}
+{"en": "During your opponent's Main Phase (Quick Effect): You can add 1 \"Magistus\" card from your GY or banishment to your hand", "text": "Во время Основной Фазы вашего противника (Быстрый Эффект): Вы можете добавить 1 карту \"Magistus\" с вашего Кладбища или из изгнания в вашу руку"}
+{"en": "Effect already used", "text": "Эффект уже использован"}
+{"en": "Lock effect", "text": "Эффект блокировки"}
+{"en": "Special Summon (\"Apprentice Magician of the Lamp\")", "text": "Призвать Особым Призывом (\"Apprentice Magician of the Lamp\")"}
+{"en": "Activate by applying the effect of \"Ghostrick Lich\".", "text": "Активировать, применив эффект \"Ghostrick Lich\"."}
+{"en": "Effect lock", "text": "Блокировка эффектов"}
+{"en": "Send 1 card from your hand to the GY, then activate 1 of these effects;\n● Target 1 monster in either GY; Special Summon it to your field.\n● Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field.\n● Ritual Summon 1 Ritual Monster from your hand, by Tributing monsters from your hand or field whose total Levels equal or exceed its Level.", "text": "Отправьте 1 карту из вашей руки на Кладбище, затем активируйте 1 из этих эффектов;\n● Выберите целью 1 монстра на любом Кладбище; призовите его Особым Призывом на ваше поле.\n● Призовите Призывом Слияния 1 Монстра Слияния из вашей Дополнительной Колоды, используя монстров из вашей руки или с поля.\n● Призовите Ритуальным Призывом 1 Ритуального Монстра из вашей руки, принеся в жертву монстров из вашей руки или с поля, общий Уровень которых равен его Уровню или больше."}
+{"en": "● Special Summon 1 monster from either GY", "text": "● Призвать Особым Призывом 1 монстра с любого Кладбища"}
+{"en": "● Fusion Summon 1 monster from your Extra Deck", "text": "● Призвать Призывом Слияния 1 монстра из вашей Дополнительной Колоды"}
+{"en": "● Ritual Summon 1 monster from your hand", "text": "● Призвать Ритуальным Призывом 1 монстра из вашей руки"}
+{"en": "Xyz Summon by using \"Teardrop the Rikka Queen\" as material?", "text": "Призвать Призывом Xyz, используя \"Teardrop the Rikka Queen\" как материал?"}
+{"en": "Tribute a monster?", "text": "Принести монстра в жертву?"}
+{"en": "Link Summon as Link-1 (Atlantis, City of the Sea Dragon)", "text": "Провести Призыв Линк как Линк-1 (Atlantis, City of the Sea Dragon)"}
+{"en": "If this card is Synchro Summoned: You can send 1 \"Infernity\" monster from your Deck to the GY", "text": "Если эта карта призвана Синхро Призывом: Вы можете отправить 1 монстра \"Infernity\" из вашей Колоды на Кладбище"}
+{"en": "When your opponent activates a card or effect and you have no cards in your hand (Quick Effect): You can negate the activation, and if you do, destroy that card, and if you do that, this card gains 500 ATK", "text": "Когда ваш противник активирует карту или эффект и в вашей руке нет карт (Быстрый Эффект): Вы можете отменить активацию, и если вы это сделали, уничтожьте ту карту, и если вы это сделали, эта карта получает 500 ATK"}
+{"en": "Summoned by the effect of \"Trirealm Rift Gospel\"", "text": "Призван эффектом \"Trirealm Rift Gospel\""}
+{"en": "Banished face-down by the activation of \"Trirealm Rift Gospel\"", "text": "Изгнано рубашкой вверх активацией \"Trirealm Rift Gospel\""}
+{"en": "Banished face-down by effect ② of \"Trirealm Rift Gospel\"", "text": "Изгнано рубашкой вверх эффектом ② карты \"Trirealm Rift Gospel\""}
+{"en": "Destroy or banish", "text": "Уничтожить или изгнать"}
+{"en": "Special Summon (\"Cyber Alsafi\")", "text": "Призвать Особым Призывом (\"Cyber Alsafi\")"}
+{"en": "If this card is Special Summoned: You can add 1 \"Born from Draconis\" from your Deck to your hand.", "text": "Если эта карта призвана Особым Призывом: Вы можете добавить 1 \"Born from Draconis\" из вашей Колоды в вашу руку."}
+{"en": "If this card is banished: You can activate this effect; until the end of your turn, the next battle damage your Level 10 LIGHT Machine monster inflicts to your opponent is doubled", "text": "Если эта карта изгнана: Вы можете активировать этот эффект; до конца вашего хода следующий боевой урон, который ваш монстр-Машина СВЕТА 10 Уровня наносит вашему противнику, удваивается"}
+{"en": "Affected by \"Cyber Alsafi\": the next battle damage their Level 10 LIGHT Machine monster inflicts to their opponent is doubled", "text": "Под действием \"Cyber Alsafi\": следующий боевой урон, который ваш монстр-Машина СВЕТА 10 Уровня наносит противнику, удваивается"}
+{"en": "Special Summon (\"Cyber Struve\")", "text": "Призвать Особым Призывом (\"Cyber Struve\")"}
+{"en": "If this card is Special Summoned: You can add 1 of these cards from your Deck to your hand.\n● Machine \"Cyber\" monster, except a Level 6 monster\n● Spell/Trap that mentions \"Cyber Dragon\"", "text": "Если эта карта призвана Особым Призывом: Вы можете добавить 1 из этих карт из вашей Колоды в вашу руку.\n● Монстр-Машина \"Cyber\", кроме монстра 6 Уровня\n● Заклинание/Ловушка, упоминающая \"Cyber Dragon\""}
+{"en": "Affected by \"Cyber Struve\": cannot activate monster effects, except Machine \"Cyber\" monsters'", "text": "Под действием \"Cyber Struve\": вы не можете активировать эффекты монстров, кроме монстров-Машин \"Cyber\""}
+{"en": "Make your opponent lose LP and increase ATK", "text": "Заставить противника потерять LP и увеличить ATK"}
+{"en": "Destroy and add to hand?", "text": "Уничтожить и добавить в руку?"}
+{"en": "GY effect", "text": "Эффект на Кладбище"}
+{"en": "Destroy your own cards", "text": "Уничтожить свои карты"}
+{"en": "Destroy an opponent's card", "text": "Уничтожить карту противника"}
+{"en": "Main Monster Zone", "text": "Основная Зона Монстров"}
+{"en": "Spell & Trap Zone", "text": "Зона Заклинаний и Ловушек"}
+{"en": "Select the number of cards to draw", "text": "Выберите количество карт для взятия"}
+{"en": "The effect of \"Time-Tearing Morganite\" is currently being applied.", "text": "Сейчас применяется эффект \"Time-Tearing Morganite\"."}
+{"en": "The effect of \"Sekka's Light\" is currently being applied.", "text": "Сейчас применяется эффект \"Sekka's Light\"."}
+{"en": "The effect of \"Dominus Impulse\" is currently being applied.", "text": "Сейчас применяется эффект \"Dominus Impulse\"."}
+{"en": "Select the monster that can attack directly", "text": "Выберите монстра, который сможет атаковать напрямую"}
+{"en": "The effect of \"Songs of the Dominators\" is currently being applied.", "text": "Сейчас применяется эффект \"Songs of the Dominators\"."}
+{"en": "Treat as a Tuner?", "text": "Считать Тюнером?"}
+{"en": "The effect of \"Succumbing-Song Morganite\" is currently being applied.", "text": "Сейчас применяется эффект \"Succumbing-Song Morganite\"."}
+{"en": "The effect of \"Dominus Purge\" is currently being applied.", "text": "Сейчас применяется эффект \"Dominus Purge\"."}

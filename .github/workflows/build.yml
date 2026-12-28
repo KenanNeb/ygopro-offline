@@ -361,10 +361,16 @@ jobs:
         g++ -O2 -std=c++17 -o tools/script_check/gallant_bandit_test tools/script_check/gallant_bandit_test.cpp gframe/duel_ai.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
         tools/script_check/gallant_bandit_test
 
-    - name: Every anime card's script loads
+    - name: Every anime card's and new printed card's script loads
       run: |
         g++ -O2 -std=c++17 -o tools/script_check/script_check tools/script_check/script_check.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
         tools/script_check/script_check --data cards.cdb expansions/anime.cdb expansions/script script
+        tools/script_check/script_check --data cards.cdb expansions/konami.cdb expansions/script script
+
+    - name: New printed cards (expansions/konami.cdb) in duels
+      run: |
+        g++ -O2 -std=c++17 -o tools/tests/new_cards_test tools/tests/new_cards_test.cpp gframe/duel_ai.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
+        tools/tests/new_cards_test 1
 
     - name: The words on the anime and Rush cards' buttons
       run: |
@@ -566,7 +572,7 @@ jobs:
       uses: actions/cache@v5
       with:
         path: card-pics-cache
-        key: card-pics-v1-${{ hashFiles('expansions/anime.cdb', 'expansions/rush.cdb') }}
+        key: card-pics-v1-${{ hashFiles('expansions/anime.cdb', 'expansions/rush.cdb', 'expansions/konami.cdb') }}
         restore-keys: card-pics-v1-
 
     - name: Package game with TDOANE data
@@ -587,9 +593,11 @@ jobs:
         python -m pip install --quiet pillow
         # card artwork from the picture server EDOPro uses; cards it does not have get a drawn picture
         Get-ChildItem card-pics-cache -Filter *.missing -ErrorAction SilentlyContinue | Remove-Item
-        python tools/card_images/fetch_card_images.py "$out/expansions/pics" expansions/anime.cdb expansions/rush.cdb --cache card-pics-cache
+        python tools/card_images/fetch_card_images.py "$out/expansions/pics" expansions/anime.cdb expansions/rush.cdb expansions/konami.cdb --cache card-pics-cache
         if ($LASTEXITCODE -ne 0) { throw "card picture download failed" }
         python tools/card_images/make_card_images.py expansions/anime.cdb "$out/expansions/pics" --skip-existing "$out/expansions/pics"
+        if ($LASTEXITCODE -ne 0) { throw "card image generation failed" }
+        python tools/card_images/make_card_images.py expansions/konami.cdb "$out/expansions/pics" --skip-existing "$out/expansions/pics"
         if ($LASTEXITCODE -ne 0) { throw "card image generation failed" }
         python tools/card_images/make_card_images.py expansions/fan.cdb "$out/expansions/pics" --skip-existing "$out/expansions/pics"
         if ($LASTEXITCODE -ne 0) { throw "card image generation failed" }

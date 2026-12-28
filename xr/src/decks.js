@@ -88,10 +88,17 @@ export function formatYdk(deck) {
 const cleanName = name => String(name ?? '').replace(/[\\/:*?"<>|\r\n\t]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
 const codeList = v => (Array.isArray(v) ? v.filter(n => Number.isInteger(n) && n > 0) : []);
 
+// Cards that were in the game under a temporary ID before Konami gave them their own (game.json's
+// renames, old ID -> new ID): a deck saved back then gets the IDs of today.
+export function currentCodes(codes, renames = {}) {
+  return codes.map(code => renames[code] ?? code);
+}
+
 // The player's decks in storage (localStorage, or anything with getItem/setItem).
 export class DeckStore {
-  constructor(storage) {
+  constructor(storage, renames = {}) {
     this.storage = storage;
+    this.renames = renames;
   }
 
   list() {
@@ -99,7 +106,8 @@ export class DeckStore {
     try { raw = JSON.parse(this.storage.getItem(KEY) ?? '[]'); } catch { raw = []; }
     if (!Array.isArray(raw)) return [];
     return raw.filter(d => d && typeof d.name === 'string').map(d => ({
-      name: cleanName(d.name) || '?', folder: d.folder === 'Story' ? 'Story' : '', main: codeList(d.main), extra: codeList(d.extra),
+      name: cleanName(d.name) || '?', folder: d.folder === 'Story' ? 'Story' : '',
+      main: currentCodes(codeList(d.main), this.renames), extra: currentCodes(codeList(d.extra), this.renames),
     }));
   }
 

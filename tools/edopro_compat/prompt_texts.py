@@ -72,7 +72,7 @@ def apply(repo):
                 f.write(fixed)
             scripts += 1
     texts = blanks = 0
-    for name in ("anime.cdb", "rush.cdb"):
+    for name in ("anime.cdb", "rush.cdb", "konami.cdb"):
         path = os.path.join(repo, "expansions", name)
         if not os.path.exists(path):
             continue

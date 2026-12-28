@@ -123,6 +123,12 @@ bool DataManager::ReadDB(sqlite3* pDB) {
 		}
 	}
 	sqlite3_finalize(pStmt);
+	// cards that were in the game under a temporary ID before Konami gave them their own: saved decks still have the old one
+	if (sqlite3_prepare_v2(pDB, "SELECT old, new FROM renames", -1, &pStmt, nullptr) == SQLITE_OK) {
+		while (sqlite3_step(pStmt) == SQLITE_ROW)
+			_renames[static_cast<uint32_t>(sqlite3_column_int64(pStmt, 0))] = static_cast<uint32_t>(sqlite3_column_int64(pStmt, 1));
+	}
+	sqlite3_finalize(pStmt);
 	for (auto& entry : _datas) {
 		auto& cd = entry.second;
 		if (cd.rule_code || !cd.alias || (cd.type & TYPE_TOKEN))
@@ -306,6 +312,10 @@ code_pointer DataManager::GetCodePointer(uint32_t code) const {
 }
 string_pointer DataManager::GetStringPointer(uint32_t code) const {
 	return _strings.find(code);
+}
+uint32_t DataManager::GetCurrentCode(uint32_t code) const {
+	auto it = _renames.find(code);
+	return (it != _renames.end() && _datas.find(code) == _datas.end()) ? it->second : code;
 }
 bool DataManager::GetData(uint32_t code, CardData* pData) const {
 	auto cdit = _datas.find(code);

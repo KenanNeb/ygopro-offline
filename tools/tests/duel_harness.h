@@ -272,6 +272,7 @@ static Result play(const Deck& d0, const Deck& d1, int level0, int level1, uint3
 // Loads the card databases and hooks the engine up to the readers above. Run from the repository root.
 static void init_engine() {
 	load_db("cards.cdb");
+	load_db("expansions/konami.cdb");
 	load_db("expansions/anime.cdb");
 	set_script_reader(reader);
 	set_card_reader(ai_card_reader);

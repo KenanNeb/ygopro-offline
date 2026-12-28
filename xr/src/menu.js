@@ -63,7 +63,7 @@ export function readStand(storage, story) {
 //   onMonsters() after 3D monsters or cards only is picked (none: an app without them) }
 export function createMenu(env) {
   const { root, M, sys, library, storage, story } = env;
-  const store = new DeckStore(storage);
+  const store = new DeckStore(storage, library.game.renames);
   const builtIn = library.game.bundled ?? { folders: [], decks: [] };
   const limits = library.game.banlist?.limits ?? {};
   let screen = 'main';
