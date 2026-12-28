@@ -1,5 +1,4 @@
 --ウィジャ盤
----@param c Card
 function c94212438.initial_effect(c)
 	--Activate
 	local e1=Effect.CreateEffect(c)
@@ -82,7 +81,7 @@ function c94212438.plop(e,tp,eg,ep,ev,re,r,rp)
 			e1:SetValue(c121191358.efilter)
 			e1:SetReset(RESET_EVENT+0x47c0000)
 			tc:RegisterEffect(e1)
-		end	
+		end
 		--cannot be target
 		local e2=Effect.CreateEffect(c)
 		e2:SetType(EFFECT_TYPE_SINGLE)

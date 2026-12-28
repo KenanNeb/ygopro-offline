@@ -121,6 +121,9 @@ def convert_card(text):
     if text.startswith("﻿"):
         text = text[1:]
     text = re.sub(r":SetCountLimit\(", ":EdoSetCountLimit(", text)
+    text = re.sub(r":SetMaterial\(", ":EdoSetMaterial(", text)
+    # several archetypes in one table: our engine takes them one after the other
+    text = re.sub(r"(:Is\w*SetCard)\(\{([^{}]*)\}", r"\1(\2", text)
     return "local _ENV=EDO_BOOT();" + text
 
 
@@ -130,6 +133,9 @@ LIBRARY_FIXES = [
     # ours never asks who controls the monster, so every face-up monster of the opponent was offered.
     ("proc_synchro.lua", "(mc:IsControler(tp) or mc:IsCanBeSynchroMaterial(c))",
      "(mc:IsControler(tp) or (mc:IsHasEffect(EFFECT_SYNCHRO_MATERIAL) and mc:IsCanBeSynchroMaterial(c)))", 6),
+    # our own cards that let a card in hand be a Synchro Material have a number as value, not a filter (shims.lua)
+    ("proc_synchro.lua", "thc:GetCardEffect(EFFECT_HAND_SYNCHRO)",
+     "EDO_HAND_FILTER(thc:GetCardEffect(EFFECT_HAND_SYNCHRO))", 7),
     # tried every order of the picked materials; Fusion.FindMixRep is in shims.lua
     ("proc_fusion.lua",
      "res=sg:IsExists(Fusion.CheckMixRepSelected,1,nil,tp,mg2,sg,mustg,g,fc,sub,sub2,contact,sumtype,chkf,fun1,minc,maxc,...)",

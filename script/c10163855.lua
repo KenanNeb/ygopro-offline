@@ -13,7 +13,7 @@ function c10163855.initial_effect(c)
 	--add/ss rock monster
 	local e2=Effect.CreateEffect(c)
 	e2:SetDescription(aux.Stringid(10163855,1))
-	e2:SetCategory(CATEGORY_SEARCH+CATEGORY_SPECIAL_SUMMON+CATEGORY_DECKDES)
+	e2:SetCategory(CATEGORY_SEARCH+CATEGORY_SPECIAL_SUMMON+CATEGORY_DECKDES+CATEGORY_DECK_SPSUMMON)
 	e2:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
 	e2:SetProperty(EFFECT_FLAG_DELAY)
 	e2:SetCode(EVENT_BATTLE_DESTROYED)
@@ -32,7 +32,7 @@ function c10163855.damtg(e,tp,eg,ep,ev,re,r,rp,chk)
 end
 function c10163855.damop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
-	if c:IsFaceup() and c:IsAttackPos() and c:IsRelateToEffect(e) and Duel.ChangePosition(c,POS_FACEUP_DEFENSE) then
+	if c:IsFaceup() and c:IsAttackPos() and c:IsRelateToEffect(e) and Duel.ChangePosition(c,POS_FACEUP_DEFENSE)>0 then
 		Duel.Damage(1-tp,500,REASON_EFFECT)
 	end
 end

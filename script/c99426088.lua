@@ -9,7 +9,6 @@ function c99426088.initial_effect(c)
 	e1:SetOperation(c99426088.activate)
 	c:RegisterEffect(e1)
 end
-c99426088.fusion_effect=true
 function c99426088.exconfilter(c)
 	return c:IsFaceup() and c:IsType(TYPE_NORMAL)
 end
@@ -35,7 +34,7 @@ end
 function c99426088.frcheck(tp,sg,fc)
 	return sg:FilterCount(Card.IsLocation,nil,LOCATION_DECK)<=1
 end
-function c99426088.gcheck(sg)
+function c99426088.gcheck(sg,ec)
 	return sg:FilterCount(Card.IsLocation,nil,LOCATION_DECK)<=1
 end
 function c99426088.target(e,tp,eg,ep,ev,re,r,rp,chk)
@@ -69,7 +68,7 @@ function c99426088.target(e,tp,eg,ep,ev,re,r,rp,chk)
 				rmg2=Duel.GetMatchingGroup(c99426088.rexfilter,tp,LOCATION_DECK,0,nil)
 			end
 			aux.RCheckAdditional=c99426088.frcheck
-			aux.RGCheckAdditional=c99426088.rgcheck
+			aux.RGCheckAdditional=c99426088.gcheck
 			res=Duel.IsExistingMatchingCard(aux.RitualUltimateFilter,tp,LOCATION_HAND,0,1,nil,c99426088.rfilter,e,tp,rmg1,rmg2,Card.GetLevel,"Greater")
 			aux.RCheckAdditional=nil
 			aux.RGCheckAdditional=nil
@@ -79,7 +78,6 @@ function c99426088.target(e,tp,eg,ep,ev,re,r,rp,chk)
 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,LOCATION_HAND+LOCATION_EXTRA)
 end
 function c99426088.activate(e,tp,eg,ep,ev,re,r,rp)
-	::cancel::
 	local chkf=tp
 	local fmg1=Duel.GetFusionMaterial(tp):Filter(c99426088.ffilter1,nil,e)
 	local exmat=false
@@ -112,8 +110,10 @@ function c99426088.activate(e,tp,eg,ep,ev,re,r,rp)
 		rmg2=Duel.GetMatchingGroup(c99426088.rexfilter,tp,LOCATION_DECK,0,nil)
 	end
 	aux.RCheckAdditional=c99426088.frcheck
-	aux.RGCheckAdditional=c99426088.rgcheck
+	aux.RGCheckAdditional=c99426088.gcheck
 	local rsg=Duel.GetMatchingGroup(aux.RitualUltimateFilter,tp,LOCATION_HAND,0,nil,c99426088.rfilter,e,tp,rmg1,rmg2,Card.GetLevel,"Greater")
+	aux.RCheckAdditional=nil
+	aux.RGCheckAdditional=nil
 	local off=1
 	local ops={}
 	local opval={}
@@ -143,23 +143,22 @@ function c99426088.activate(e,tp,eg,ep,ev,re,r,rp)
 			local mat1=Duel.SelectFusionMaterial(tp,tc,fmg1,nil,chkf)
 			aux.FCheckAdditional=nil
 			aux.GCheckAdditional=nil
-			if #mat1<2 then goto cancel end
 			tc:SetMaterial(mat1)
 			Duel.SendtoGrave(mat1,REASON_EFFECT+REASON_MATERIAL+REASON_FUSION)
 			Duel.BreakEffect()
 			Duel.SpecialSummon(tc,SUMMON_TYPE_FUSION,tp,tp,false,false,POS_FACEUP)
 		else
 			local mat2=Duel.SelectFusionMaterial(tp,tc,fmg3,nil,chkf)
-			if #mat2<2 then goto cancel end
 			local fop=ce:GetOperation()
 			fop(ce,e,tp,tc,mat2)
 		end
 		tc:CompleteProcedure()
 	else
+		::rcancel::
 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
 		local tc=rsg:Select(tp,1,1,nil):GetFirst()
 		aux.RCheckAdditional=c99426088.frcheck
-		aux.RGCheckAdditional=c99426088.rgcheck
+		aux.RGCheckAdditional=c99426088.gcheck
 		local rmg=rmg1:Filter(Card.IsCanBeRitualMaterial,tc,tc)
 		if rmg2 then rmg:Merge(rmg2) end
 		if tc.mat_filter then
@@ -171,10 +170,10 @@ function c99426088.activate(e,tp,eg,ep,ev,re,r,rp)
 		aux.GCheckAdditional=aux.RitualCheckAdditional(tc,tc:GetLevel(),"Greater")
 		local mat=rmg:SelectSubGroup(tp,aux.RitualCheck,true,1,tc:GetLevel(),tp,tc,tc:GetLevel(),"Greater")
 		aux.GCheckAdditional=nil
-		if not mat or mat:GetCount()==0 then
+		if not mat then
 			aux.RCheckAdditional=nil
 			aux.RGCheckAdditional=nil
-			goto cancel
+			goto rcancel
 		end
 		tc:SetMaterial(mat)
 		local dmat=mat:Filter(Card.IsLocation,nil,LOCATION_DECK)

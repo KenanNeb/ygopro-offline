@@ -25,7 +25,6 @@ function c70427670.initial_effect(c)
 	e2:SetOperation(c70427670.thop)
 	c:RegisterEffect(e2)
 end
-c70427670.fusion_effect=true
 function c70427670.fusfilter1(c,e)
 	return not c:IsImmuneToEffect(e)
 end
@@ -89,7 +88,7 @@ function c70427670.fusop(e,tp,eg,ep,ev,re,r,rp)
 end
 function c70427670.thcon(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
-	return (c:IsLocation(LOCATION_GRAVE) or c:IsFaceup() and c:IsLocation(LOCATION_EXTRA)) and r==REASON_FUSION
+	return (c:IsLocation(LOCATION_GRAVE) or c:IsFaceup() and c:IsLocation(LOCATION_EXTRA)) and r==REASON_FUSION and not c:IsReason(REASON_RETURN)
 end
 function c70427670.thfilter(c)
 	return c:IsFaceup() and c:IsAttribute(ATTRIBUTE_DARK) and c:IsType(TYPE_PENDULUM) and not c:IsCode(70427670) and c:IsAbleToHand()

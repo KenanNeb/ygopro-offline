@@ -19,6 +19,9 @@ function c22138839.initial_effect(c)
 	e2:SetOperation(c22138839.cop)
 	c:RegisterEffect(e2)
 end
+c22138839.mentioned_counter={
+	[0x1041]=true,
+}
 function c22138839.rfilter(c)
 	return c:GetCounter(0x1041)>0 and c:IsReleasable(REASON_SPSUMMON)
 end
@@ -53,6 +56,7 @@ function c22138839.cop(e,tp,eg,ep,ev,re,r,rp)
 		if tc:IsLevelAbove(2) then
 			local e1=Effect.CreateEffect(c)
 			e1:SetType(EFFECT_TYPE_SINGLE)
+			e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
 			e1:SetCode(EFFECT_CHANGE_LEVEL)
 			e1:SetReset(RESET_EVENT+RESETS_STANDARD)
 			e1:SetCondition(c22138839.lvcon)

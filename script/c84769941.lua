@@ -14,7 +14,6 @@ function c84769941.initial_effect(c)
 	local e2=Effect.CreateEffect(c)
 	e2:SetDescription(aux.Stringid(84769941,0))
 	e2:SetType(EFFECT_TYPE_IGNITION)
-	e2:SetCategory(CATEGORY_EQUIP)
 	e2:SetRange(LOCATION_MZONE)
 	e2:SetCountLimit(1)
 	e2:SetCost(c84769941.eqcost)
@@ -30,6 +29,9 @@ function c84769941.initial_effect(c)
 	e3:SetValue(c84769941.atkval)
 	c:RegisterEffect(e3)
 end
+c84769941.mentioned_counter={
+	[0x37]=true,
+}
 function c84769941.cfilter(c)
 	return c:IsFaceup() and c:IsSetCard(0xd3)
 end

@@ -2,7 +2,7 @@
 function c87669904.initial_effect(c)
 	--Activate
 	local e1=Effect.CreateEffect(c)
-	e1:SetCategory(CATEGORY_SPECIAL_SUMMON+CATEGORY_TOKEN+CATEGORY_HANDES+CATEGORY_FUSION_SUMMON)
+	e1:SetCategory(CATEGORY_SPECIAL_SUMMON+CATEGORY_TOKEN+CATEGORY_HANDES_SELF+CATEGORY_FUSION_SUMMON)
 	e1:SetType(EFFECT_TYPE_ACTIVATE)
 	e1:SetCode(EVENT_FREE_CHAIN)
 	e1:SetCountLimit(1,87669904+EFFECT_COUNT_CODE_OATH)
@@ -10,7 +10,6 @@ function c87669904.initial_effect(c)
 	e1:SetOperation(c87669904.activate)
 	c:RegisterEffect(e1)
 end
-c87669904.fusion_effect=true
 function c87669904.filter1(c,e)
 	return not c:IsImmuneToEffect(e)
 end
@@ -24,7 +23,7 @@ function c87669904.target(e,tp,eg,ep,ev,re,r,rp,chk)
 		and Duel.IsPlayerCanSpecialSummonMonster(tp,87669905,0x14f,TYPES_TOKEN_MONSTER,0,0,2,RACE_WARRIOR,ATTRIBUTE_LIGHT) end
 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,ft,0,0)
 	Duel.SetOperationInfo(0,CATEGORY_TOKEN,nil,ft,0,0)
-	Duel.SetOperationInfo(0,CATEGORY_HANDES,nil,0,tp,1)
+	Duel.SetOperationInfo(0,CATEGORY_HANDES_SELF,nil,0,tp,1)
 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,LOCATION_EXTRA)
 end
 function c87669904.activate(e,tp,eg,ep,ev,re,r,rp)
@@ -112,7 +111,7 @@ function c87669904.activate(e,tp,eg,ep,ev,re,r,rp)
 	end
 end
 function c87669904.desop(e,tp,eg,ep,ev,re,r,rp)
-	local tg=Duel.GetMatchingGroup(Card.IsType,tp,LOCATION_MZONE,0,nil,TYPE_TOKEN)
+	local tg=Duel.GetMatchingGroup(Card.IsType,tp,LOCATION_ONFIELD,0,nil,TYPE_TOKEN)
 	Duel.Destroy(tg,REASON_EFFECT)
 end
 function c87669904.splimit(e,c)

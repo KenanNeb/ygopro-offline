@@ -65,6 +65,9 @@ function c92559258.initial_effect(c)
 	e7:SetLabelObject(e6)
 	c:RegisterEffect(e7)
 end
+c92559258.mentioned_counter={
+	[0x1]=true,
+}
 function c92559258.counterop(e,tp,eg,ep,ev,re,r,rp)
 	if re:IsHasType(EFFECT_TYPE_ACTIVATE) and re:IsActiveType(TYPE_SPELL) and e:GetHandler():GetFlagEffect(FLAG_ID_CHAINING)>0 then
 		e:GetHandler():AddCounter(0x1,1)
@@ -110,8 +113,7 @@ function c92559258.countercost2(e,tp,eg,ep,ev,re,r,rp,chk)
 end
 function c92559258.countertg2(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
-	if chk==0 then return c:IsCanAddCounter(0x1,1)
-		and Duel.IsExistingMatchingCard(Card.IsCanAddCounter,tp,LOCATION_ONFIELD,0,1,c,0x1,1) end
+	if chk==0 then return c:IsCanAddCounter(0x1,1) end
 	local g=Duel.GetMatchingGroup(Card.IsCanAddCounter,tp,LOCATION_ONFIELD,0,c,0x1,1)
 	g:AddCard(c)
 	Duel.SetOperationInfo(0,CATEGORY_COUNTER,g,#g,0,0)

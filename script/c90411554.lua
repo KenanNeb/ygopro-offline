@@ -1,5 +1,4 @@
 --巌征竜－レドックス
----@param c Card
 function c90411554.initial_effect(c)
 	--special summon
 	local e1=Effect.CreateEffect(c)
@@ -110,6 +109,7 @@ end
 function c90411554.spop(e,tp,eg,ep,ev,re,r,rp)
 	local tc=Duel.GetFirstTarget()
 	local c=e:GetHandler()
+	if not aux.NecroValleyFilter()(tc) then return end
 	if tc:IsRelateToChain() or (tc==c and c:IsLocation(LOCATION_GRAVE) and c:IsPreviousLocation(LOCATION_HAND) and c:GetReasonEffect()==e) then
 		Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)
 	end

@@ -365,6 +365,122 @@ function D.ChangeAttackTarget(tc,...)
 	return false
 end
 -- Called after utility.lua has loaded EDOPro's summon procedures (proc_normal.lua) and helpers.
+-- A card in hand used as Synchro Material: in EDOPro's scripts the value of the effect is the filter for those cards, in
+-- ours a number (their limit), which EDOPro's Synchro procedure cannot use.
+function EDO_HAND_FILTER(te)
+	if G.type(te:GetValue())=="function" then return te end
+	return {GetValue=function() return function() return false end end}
+end
+-- Cards made for our own engine and the converted ones can be in the same duel, and what they hand each other differs.
+function EDO_PATCH_NATIVE(env)
+	if G.Card.__edo_native then return end
+	G.Card.__edo_native=true
+	G.Card.SetReasonEffect=G.Card.SetReasonEffect or function() end
+	G.Card.CanChainAttack=G.Card.CanChainAttack or G.Card.IsChainAttackable
+	-- EDOPro takes one Card as material too (the converted scripts call this one, build_bundle.py)
+	G.Card.EdoSetMaterial=function(c,g)
+		if g and G.aux.GetValueType(g)=="Card" then g=G.Group.FromCards(g) end
+		return c:SetMaterial(g)
+	end
+	-- a Group kept in the data of a Chain Link (the cards discarded or detached as cost) must outlive the script call
+	local get=G.Effect.GetChainData
+	if get then
+		G.Effect.GetChainData=function(e,ch)
+			local data=get(e,ch)
+			if data and not G.getmetatable(data) then
+				G.setmetatable(data,{__newindex=function(t,k,v)
+					if G.aux.GetValueType(v)=="Group" then v:KeepAlive() end
+					G.rawset(t,k,v)
+				end})
+			end
+			return data
+		end
+	end
+	-- the card that must be a Fusion Material is a Card in our engine's scripts, a Group in EDOPro's
+	local F=env.Fusion
+	local function group(gc)
+		if gc and G.aux.GetValueType(gc)=="Card" then return G.Group.FromCards(gc) end
+		return gc
+	end
+	for _,name in G.ipairs({"ConditionMix","ConditionMixRep","ConditionMixRepUnfix"}) do
+		local make=F and F[name]
+		if make then
+			F[name]=function(...)
+				local f=make(...)
+				return function(e,g,gc,...) return f(e,g,group(gc),...) end
+			end
+		end
+	end
+	for _,name in G.ipairs({"OperationMix","OperationMixRep","OperationMixRepUnfix"}) do
+		local make=F and F[name]
+		if make then
+			F[name]=function(...)
+				local f=make(...)
+				return function(e,tp,eg,ep,ev,re,r,rp,gc,...) return f(e,tp,eg,ep,ev,re,r,rp,group(gc),...) end
+			end
+		end
+	end
+	-- the same for the card that must be a Synchro Material
+	local S=env.Synchro
+	for _,name in G.ipairs({"Condition","MajesticCondition","DarkCondition"}) do
+		local make=S and S[name]
+		if make then
+			S[name]=function(...)
+				local f=make(...)
+				return function(e,c,smat,...) return f(e,c,group(smat),...) end
+			end
+		end
+	end
+	for _,name in G.ipairs({"Target","MajesticTarget","DarkTarget"}) do
+		local make=S and S[name]
+		if make then
+			S[name]=function(...)
+				local f=make(...)
+				return function(e,tp,eg,ep,ev,re,r,rp,chk,c,smat,...) return f(e,tp,eg,ep,ev,re,r,rp,chk,c,group(smat),...) end
+			end
+		end
+	end
+	-- Our engine's Duel.LinkSummon hands on (materials to pick from, card that must be used), its Duel.XyzSummon
+	-- (materials to pick from, min, max); EDOPro's procedures expect (cards that must be used, materials to pick from, min, max)
+	local function link(a,b,...)
+		if b and G.aux.GetValueType(b)=="Card" then return group(b),a,... end
+		return a,b,...
+	end
+	local function xyz(a,b,...)
+		if G.type(b)=="number" then return nil,a,b,... end
+		return a,b,...
+	end
+	for lib,order in G.pairs({Link=link,Xyz=xyz}) do
+		local P=env[lib]
+		for _,name in G.ipairs({"Condition","Condition2"}) do
+			local make=P and P[name]
+			if make then
+				P[name]=function(...)
+					local f=make(...)
+					return function(e,c,...) return f(e,c,order(...)) end
+				end
+			end
+		end
+		for _,name in G.ipairs({"Target","Target2"}) do
+			local make=P and P[name]
+			if make then
+				P[name]=function(...)
+					local f=make(...)
+					return function(e,tp,eg,ep,ev,re,r,rp,chk,c,...) return f(e,tp,eg,ep,ev,re,r,rp,chk,c,order(...)) end
+				end
+			end
+		end
+		for _,name in G.ipairs({"Operation","Operation2"}) do
+			local make=P and P[name]
+			if make then
+				P[name]=function(...)
+					local f=make(...)
+					return function(e,tp,eg,ep,ev,re,r,rp,c,...) return f(e,tp,eg,ep,ev,re,r,rp,c,order(...)) end
+				end
+			end
+		end
+	end
+end
 function EDO_PATCH_PROCS(env)
 	local A=env.Auxiliary
 	if A.__edo_procs then return end

@@ -6,7 +6,6 @@ function c63519819.initial_effect(c)
 	--equip
 	local e1=Effect.CreateEffect(c)
 	e1:SetDescription(aux.Stringid(63519819,0))
-	e1:SetCategory(CATEGORY_EQUIP)
 	e1:SetType(EFFECT_TYPE_IGNITION)
 	e1:SetProperty(EFFECT_FLAG_CARD_TARGET)
 	e1:SetRange(LOCATION_MZONE)
@@ -62,12 +61,15 @@ function c63519819.eqtg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
 		and Duel.IsExistingTarget(Card.IsAbleToChangeControler,tp,0,LOCATION_MZONE,1,nil) end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_EQUIP)
 	local g=Duel.SelectTarget(tp,Card.IsAbleToChangeControler,tp,0,LOCATION_MZONE,1,1,nil)
-	Duel.SetOperationInfo(0,CATEGORY_EQUIP,g,1,0,0)
 end
 function c63519819.eqlimit(e,c)
 	return e:GetOwner()==c
 end
 function c63519819.equip_monster(c,tp,tc)
+	if c:IsLocation(LOCATION_MZONE) and c:IsFaceup() and not c63519819.can_equip_monster(c) then
+		Duel.SendtoGrave(tc,REASON_RULE)
+		return
+	end
 	if not Duel.Equip(tp,tc,c,false) then return end
 	local e0=Effect.CreateEffect(c)
 	e0:SetType(EFFECT_TYPE_SINGLE)

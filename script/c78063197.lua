@@ -12,7 +12,6 @@ function c78063197.initial_effect(c)
 	--equip
 	local e2=Effect.CreateEffect(c)
 	e2:SetDescription(aux.Stringid(78063197,0))
-	e2:SetCategory(CATEGORY_EQUIP)
 	e2:SetType(EFFECT_TYPE_IGNITION)
 	e2:SetProperty(EFFECT_FLAG_CARD_TARGET)
 	e2:SetRange(LOCATION_GRAVE)
@@ -22,7 +21,6 @@ function c78063197.initial_effect(c)
 	e2:SetOperation(c78063197.eqop)
 	c:RegisterEffect(e2)
 end
-c78063197.fusion_effect=true
 function c78063197.filter0(c)
 	return c:IsAbleToRemove()
 end

@@ -10,7 +10,6 @@ function c73206827.initial_effect(c)
 	e2:SetDescription(aux.Stringid(73206827,0))
 	e2:SetCategory(CATEGORY_COIN)
 	e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_F)
-	e2:SetProperty(EFFECT_FLAG_COIN)
 	e2:SetRange(LOCATION_FZONE)
 	e2:SetCountLimit(1)
 	e2:SetCode(EVENT_PHASE+PHASE_STANDBY)
@@ -20,11 +19,12 @@ function c73206827.initial_effect(c)
 	c:RegisterEffect(e2)
 	--
 	local e3=Effect.CreateEffect(c)
-	e3:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
-	e3:SetCode(EVENT_CHAIN_SOLVING)
+	e3:SetType(EFFECT_TYPE_FIELD)
+	e3:SetCode(73206827)
+	e3:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
 	e3:SetRange(LOCATION_FZONE)
+	e3:SetTargetRange(1,0)
 	e3:SetCondition(c73206827.effectcon)
-	e3:SetOperation(c73206827.effectop)
 	c:RegisterEffect(e3)
 	--
 	local e4=Effect.CreateEffect(c)
@@ -37,18 +37,7 @@ function c73206827.initial_effect(c)
 	e4:SetTarget(c73206827.rectg)
 	e4:SetOperation(c73206827.recop)
 	c:RegisterEffect(e4)
-	--
-	local e5=Effect.CreateEffect(c)
-	e5:SetType(EFFECT_TYPE_FIELD)
-	e5:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
-	e5:SetRange(LOCATION_FZONE)
-	e5:SetTargetRange(1,0)
-	e5:SetCode(73206827)
-	e5:SetCondition(c73206827.effectcon2)
-	c:RegisterEffect(e5)
-
 end
-c73206827.toss_coin=true
 function c73206827.coincon(e,tp,eg,ep,ev,re,r,rp)
 	return tp==Duel.GetTurnPlayer()
 end
@@ -63,29 +52,14 @@ function c73206827.coinop(e,tp,eg,ep,ev,re,r,rp)
 		c:RegisterFlagEffect(73206828,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_STANDBY+RESET_SELF_TURN,0,2)
 	end
 end
-function c73206827.effectcon(e,tp,eg,ep,ev,re,r,rp)
+function c73206827.effectcon(e)
 	local c=e:GetHandler()
-	local loc,p=Duel.GetChainInfo(ev,CHAININFO_TRIGGERING_LOCATION,CHAININFO_TRIGGERING_PLAYER)
-	return (c:GetFlagEffect(73206828)==0 or c:IsHasEffect(EFFECT_CANNOT_DISABLE))
-		and p==tp and re:IsActiveType(TYPE_MONSTER) and loc==LOCATION_MZONE and re:GetHandler():IsSetCard(0x5)
-end
-function c73206827.effectop(e,tp,eg,ep,ev,re,r,rp)
-	local tc=re:GetHandler()
-	local c=e:GetHandler()
-	if tc:IsSetCard(0x5) then
-		local e1=Effect.CreateEffect(c)
-		e1:SetType(EFFECT_TYPE_SINGLE)
-		e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
-		e1:SetCode(73206827)
-		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_CHAIN)
-		tc:RegisterEffect(e1)
-	end
+	return c:GetFlagEffect(73206828)==0 or c:IsHasEffect(EFFECT_CANNOT_DISABLE)
 end
 function c73206827.reccon(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	local rc=eg:GetFirst()
-	return rc:IsRelateToBattle() and rc:IsSetCard(0x5) and rc:IsFaceup() and rc:IsControler(tp)
-		and (c:GetFlagEffect(73206828)==0 or c:IsHasEffect(EFFECT_CANNOT_DISABLE))
+	return c73206827.effectcon(e) and rc:IsRelateToBattle() and rc:IsSetCard(0x5) and rc:IsFaceup() and rc:IsControler(tp)
 end
 function c73206827.rectg(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return true end
@@ -98,9 +72,7 @@ function c73206827.rectg(e,tp,eg,ep,ev,re,r,rp,chk)
 end
 function c73206827.recop(e,tp,eg,ep,ev,re,r,rp)
 	local p,d=Duel.GetChainInfo(0,CHAININFO_TARGET_PLAYER,CHAININFO_TARGET_PARAM)
-	Duel.Recover(p,d,REASON_EFFECT)
-end
-function c73206827.effectcon2(e,tp,eg,ep,ev,re,r,rp)
-	local c=e:GetHandler()
-	return c:GetFlagEffect(73206828)==0 or c:IsHasEffect(EFFECT_CANNOT_DISABLE)
+	if d>0 then
+		Duel.Recover(p,d,REASON_EFFECT)
+	end
 end

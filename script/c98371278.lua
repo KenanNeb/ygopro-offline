@@ -3,7 +3,6 @@ function c98371278.initial_effect(c)
 	--equip
 	local e1=Effect.CreateEffect(c)
 	e1:SetDescription(aux.Stringid(98371278,0))
-	e1:SetCategory(CATEGORY_EQUIP)
 	e1:SetType(EFFECT_TYPE_IGNITION)
 	e1:SetRange(LOCATION_MZONE)
 	e1:SetProperty(EFFECT_FLAG_CARD_TARGET)
@@ -83,7 +82,7 @@ function c98371278.atktg(e,tp,eg,ep,ev,re,r,rp,chk)
 	local g=Duel.GetAttacker():GetEquipGroup()
 	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,#g,0,0)
 end
-function c98371278.atkop(e,tp,eg,ep,ev,re,r,rp,chk)
+function c98371278.atkop(e,tp,eg,ep,ev,re,r,rp)
 	local at=Duel.GetAttacker()
 	local g=at:GetEquipGroup()
 	if at:IsControler(tp) and Duel.Destroy(g,REASON_EFFECT)>0 then

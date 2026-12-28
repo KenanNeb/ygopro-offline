@@ -40,7 +40,6 @@ function c35606858.initial_effect(c)
 	c:RegisterEffect(e3)
 	aux.RegisterMergedDelayedEvent(c,35606858,EVENT_TO_GRAVE)
 end
-c35606858.toss_dice=true
 function c35606858.mtcon(e,tp,eg,ep,ev,re,r,rp)
 	return Duel.GetTurnPlayer()==tp
 end
