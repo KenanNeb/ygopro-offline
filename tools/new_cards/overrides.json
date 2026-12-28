@@ -1,11 +1,24 @@
 {
- "_note": "What the sources do not know yet, checked by hand. printed: cards Konami has printed though the list has no Konami ID or passcode for them. tcg_out: TCG sets that are out though the card data still says OCG only. archetypes: archetypes that cards the game already had belong to since a newer card names them. temporary: cards that were added under a temporary ID before they had their official one (old ID: official ID); saved decks keep working through the renames table of expansions/konami.cdb. buttons: button texts the card data leaves empty though the script uses them, and texts of cards that only hold their name. anime: official cards that stay allowed in the Anime card pool too.",
+ "_note": "What the sources do not know yet, checked by hand. printed: cards Konami has printed though the list has no Konami ID or passcode for them. tcg_out: TCG sets that are out though the card data still says OCG only. archetypes: archetypes that cards the game already had belong to since a newer card names them. temporary: cards that were added under a temporary ID before they had their official one (old ID: official ID); saved decks keep working through the renames table of expansions/konami.cdb. buttons: button texts the card data leaves empty though the script uses them, and texts of cards that only hold their name. names: archetypes, and names inside card texts, that got another English name when they were printed in English. printed_name: English names that the list has wrong. anime: official cards that stay allowed in the Anime card pool too.",
  "printed": [85211100, 10000110],
  "tcg_out": {
   "GLVI": "2026-12-04"
  },
  "archetypes": {
   "81020646": [4293]
+ },
+ "names": {
+  "Artmegia": "Artmage",
+  "Cooky☆Yummy Way": "Cooky★Yummy Way",
+  "Dragon Tail": "Dracotail",
+  "Imprisoned Deity": "Power Patron",
+  "K9 - #17 Izuna": "K9-17 Izuna",
+  "K9 - #66b Lantern": "K9-66b Lantern",
+  "Lollipo☆Yummy Way": "Lollipo★Yummy Way"
+ },
+ "printed_name": {
+  "48739627": "Theorealize",
+  "74733322": "Artmage Academic Arcane Arts Acropolis"
  },
  "buttons": {
   "19144623": {"desc": "The name that \"Fairy Tail - Matchgiru\" and \"Fairy Tail Ball\" give to a monster."},

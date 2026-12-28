@@ -105,7 +105,7 @@ static Deck deck_around(const Info& card, const std::vector<uint32_t>& pool, std
 
 // Cards whose effect needs something random duels almost never have: what to put where before the duel starts.
 // h: hand, f: face-up on the field, s: Set in the Spell & Trap Zone, g: Graveyard, r: banished, e: Extra Deck,
-// d: Main Deck; the capital letters are the opponent's
+// d: Main Deck, x: the Extra Monster Zone that points to the first two f; the capital letters are the opponent's
 struct Setup { uint32_t card; std::vector<std::pair<char, const char*>> cards; int want; };
 // what the duel has to show: the card is activated, it is on the field, or its effect with that button text is activated
 enum { ACTIVATED = 1, SUMMONED = 2, EFFECT = 16 };
@@ -223,6 +223,60 @@ static const std::vector<Setup> SETUPS = {
 	{ 33302589, { { 'f', "Constellar Castor" }, { 'f', "Constellar Pollux" }, { 'e', "Constellar Omega" }, { 'H', "Pot of Greed" }, { 'H', "Raigeki" } }, EFFECT + 1 },
 	{ 38984832, { { 'h', "Summoned Skull" } }, ACTIVATED }, // GMX 55th Experiment Report
 	{ 43989315, { { 'g', "Invoked Sorath" }, { 'g', "Aleister the Invoker" }, { 'g', "Mystical Elf" }, { 'f', "Summoned Skull" } }, EFFECT + 1 },
+	{ 11911336, { { 'd', "Aussa the Earth Charmer" }, { 'd', "Eria the Water Charmer" }, { 'd', "Hiita the Fire Charmer" }, { 'd', "Wynn the Wind Charmer" } }, EFFECT + 0 }, // Spellbook of the Grand Circle
+	{ 11911336, { { 'g', "Spellbook of the Grand Circle" }, { 'h', "Aussa the Earth Charmer" }, { 'h', "Familiar-Possessed - Aussa" }, { 'e', "Garura, Wings of Resonant Life" } }, EFFECT + 1 },
+	{ 13023431, { { 'f', "Chevreuil, Hunting Scout of the Deep Forest" }, { 'f', "Gilford the Legend" }, { 'g', "Marauding Captain" }, { 'F', "Kuriboh" }, { 'F', "Kuriboh" } }, EFFECT + 1 },
+	{ 23219323, { { 'f', "Junk Warrior/Assault Mode" }, { 'g', "Junk Warrior" }, { 'h', "Dark Hole" }, { 'F', "Blue-Eyes White Dragon" } }, EFFECT + 0 },
+	{ 38129297, { { 'g', "Autorokket Dragon" }, { 'g', "Magnarokket Dragon" }, { 'e', "Borreload Furious Dragon" } }, ACTIVATED }, // Double Interlock
+	{ 42138622, { { 's', "Vortex of Time" }, { 's', "Call of the Haunted" }, { 'f', "Zombie Master" }, { 'g', "Mystical Elf" }, { 'F', "Summoned Skull" }, { 'H', "Raigeki" }, { 'H', "Pot of Greed" }, { 'H', "Pot of Greed" } }, ACTIVATED },
+	{ 45409943, { { 'f', "Luce the Dusk's Dark" }, { 'f', "Mystical Elf" }, { 'h', "Dark Hole" }, { 'F', "Summoned Skull" } }, EFFECT + 2 },
+	{ 46985799, { { 'f', "Black Rose Dragon/Assault Mode" }, { 'H', "Monster Reborn" }, { 'G', "Mystical Elf" } }, EFFECT + 1 },
+	{ 46985799, { { 'f', "Black Rose Dragon/Assault Mode" }, { 'f', "Black Rose Dragon" }, { 'h', "Dark Hole" }, { 'F', "Blue-Eyes White Dragon" } }, EFFECT + 2 },
+	{ 51548207, { { 'f', "Hollowrokket Dragon" }, { 'f', "Booster Dragon" } }, EFFECT + 0 },
+	{ 68508433, { { 'f', "Master Spirit Tech Force - Pendulum Ruler" } }, EFFECT + 0 },
+	{ 68508433, { { 'f', "Master Spirit Tech Force - Pendulum Ruler" } }, EFFECT + 2 },
+	{ 84464389, { { 'h', "Polymerization" }, { 'd', "Autorokket Dragon" }, { 'f', "Booster Dragon" }, { 'h', "Magnarokket Dragon" } }, EFFECT + 0 }, // Borreload Fatalflare Dragon
+	{ 85154941, { { 'g', "Duke Archfiend" }, { 'f', "Crab Turtle" }, { 'F', "Blue-Eyes White Dragon" } }, EFFECT + 1 },
+	{ 58769832, { { 'g', "Royal Archfiend" }, { 'f', "Crab Turtle" }, { 'F', "Blue-Eyes White Dragon" } }, EFFECT + 1 },
+	{ 94467314, { { 's', "Rain of Frogs" }, { 'f', "Toadally Awesome" }, { 'F', "Summoned Skull" } }, EFFECT + 0 },
+	{ 98937206, { { 'f', "Union Carrier" }, { 'f', "Rokket Detonator" }, { 'h', "Magnarokket Dragon" } }, EFFECT + 1 },
+	{ 4891376, { { 'f', "Zalen the Shackled Dragon" }, { 's', "Mystical Space Typhoon" }, { 's', "Mystical Space Typhoon" }, { 'H', "Pot of Greed" }, { 'H', "Pot of Greed" }, { 'S', "Mystical Space Typhoon" }, { 'S', "Mystical Space Typhoon" } }, EFFECT + 1 },
+	{ 11688916, { { 'f', "Solfachord Primoa" }, { 'f', "Mystical Elf" }, { 'f', "DoSolfachord Cutia" }, { 'f', "ReSolfachord Dreamia" }, { 'e', "GranSolfachord Musecia" }, { 'g', "Solfachord Elegance" } }, EFFECT + 2 },
+	{ 33171768, { { 'f', "Axon Kicker Oracle" }, { 'H', "Cyber Dragon" }, { 'H', "Cyber Dragon" } }, EFFECT + 0 },
+	{ 33171768, { { 'h', "Polymerization" }, { 'h', "Psychic Snail" }, { 'f', "Junk Warrior" }, { 'g', "Emergency Teleport" }, { 'H', "Raigeki" }, { 'H', "Dark Hole" } }, EFFECT + 1 },
+	{ 75527221, { { 's', "Deadly Zombie Breath" }, { 's', "Call of the Haunted" }, { 'g', "Zombie Master" }, { 'f', "Zombie Master" }, { 'F', "Summoned Skull" } }, EFFECT + 0 },
+	{ 94503794, { { 'f', "Kerzebs, the Gaoled Glutton" }, { 'h', "Pot of Greed" }, { 'H', "Pot of Greed" } }, EFFECT + 0 },
+	{ 94503794, { { 'f', "Kerzebs, the Gaoled Glutton" }, { 'h', "Pot of Greed" }, { 'H', "Pot of Greed" } }, EFFECT + 1 },
+	{ 4909946, { { 'h', "Kuriboh" }, { 'd', "Victory Viper XX03" } }, EFFECT + 1 }, // Boss on Parade
+	{ 6260560, { { 'f', "Laevateinn the Burning Blade" }, { 'f', "Infernal Flame Emperor" }, { 'g', "Volcanic Shell" } }, EFFECT + 0 },
+	{ 11852093, { { 'g', "D/D/D Alfred the Divine Sage King" }, { 'g', "Dark Contract with the Gate" }, { 'g', "Dark Contract with the Swamp King" }, { 'f', "D/D/D Flame King Genghis" }, { 'h', "Soul Release" }, { 'h', "Soul Release" } }, EFFECT + 1 },
+	{ 17856505, { { 'f', "Ryu Kokki" }, { 'f', "Ryu Kokki" }, { 'F', "Summoned Skull" } }, EFFECT + 1 }, // Pumpking the Great Ghost King
+	{ 17856505, { { 'f', "Ryu Kokki" }, { 'f', "Ryu Kokki" }, { 'F', "Summoned Skull" } }, EFFECT + 2 },
+	{ 20049870, { { 'f', "GMX Researcher Selande" }, { 'f', "Evolved Daneen" }, { 'F', "Breaker the Magical Warrior" } }, EFFECT + 2 },
+	{ 22106558, { { 'f', "Mechanical Mechanic" }, { 'h', "Banner of Courage" }, { 'h', "Geartown" }, { 'd', "Speedroid Skull Marbles" } }, EFFECT + 2 },
+	{ 37458564, { { 'x', "Cyberse Contract Witch" }, { 'f', "Crab Turtle" }, { 'f', "Mystical Elf" }, { 'f', "Toadally Awesome" }, { 'h', "Dark Hole" } }, EFFECT + 1 },
+	{ 47247792, { { 'h', "Polymerization" }, { 'h', "Beta The Magnet Warrior" }, { 'h', "Gamma The Magnet Warrior" } }, EFFECT + 0 }, // Conduction Warrior Plasma Magnum
+	{ 47247792, { { 'f', "Conduction Warrior Plasma Magnum" }, { 'd', "Valkyrion the Magna Warrior" }, { 'h', "Alpha The Magnet Warrior" } }, EFFECT + 1 },
+	{ 50604072, { { 'f', "Crimson Blader/Assault Mode" }, { 'f', "Crimson Blader" }, { 'h', "Dark Hole" }, { 'F', "Blue-Eyes White Dragon" } }, EFFECT + 1 },
+	{ 55421040, { { 'h', "Marauding Captain" }, { 'h', "Gilford the Legend" }, { 'e', "Faisan, Hunting Scout of the Deep Forest" } }, ACTIVATED }, // Hunting Horn
+	{ 86038337, { { 'h', "Hunting Horn" }, { 'h', "Marauding Captain" }, { 'h', "Marauding Captain" }, { 'g', "Marauding Captain" }, { 'g', "Buster Blader" } }, EFFECT + 1 },
+	{ 3957130, { { 'f', "Magnarokket Dragon" }, { 'f', "Autorokket Dragon" }, { 'd', "Rapid Trigger" } }, EFFECT + 0 }, // Trisborrel Dragon
+	{ 3957130, { { 'f', "Trisborrel Dragon" }, { 'g', "Metalrokket Dragon" }, { 'f', "Mystical Elf" } }, EFFECT + 1 },
+	{ 5848934, { { 'f', "Dark Resonator" }, { 'f', "Marauding Captain" }, { 'g', "Emergency Teleport" } }, EFFECT + 0 }, // Serene Psychic Sorceress
+	{ 29927283, { { 'g', "Returned Dino Daneen" }, { 'f', "GMX - ALLOS" }, { 'd', "GMX Researcher Selande" } }, EFFECT + 0 },
+	{ 43150717, { { 'f', "Gagaga Magician" }, { 'f', "Mystical Elf" }, { 'f', "Mystical Elf" }, { 'e', "Number 39: Utopia" }, { 'd', "Xyz Reborn" } }, EFFECT + 1 }, // Xyz Lay
+	{ 70659412, { { 'f', "Psychic Omnibuster" }, { 'H', "Pot of Greed" }, { 'H', "Pot of Greed" }, { 'H', "Raigeki" } }, EFFECT + 0 },
+	{ 95448372, { { 'f', "Gouki The Giant Ogre" }, { 'd', "Dinowrestler Pankratops" } }, EFFECT + 1 }, // Gouki Gameface
+	{ 43871165, { { 'f', "Jupredo the Shademachine Power Patron" }, { 'e', "Jupiter the Power Patron of Destruction" } }, EFFECT + 1 },
+	{ 43871165, { { 'f', "Jupredo the Shademachine Power Patron" }, { 'e', "Jupiter the Power Patron of Destruction" } }, EFFECT + 2 },
+	{ 10266279, { { 'f', "Junoldo the Shadespirit Power Patron" }, { 'e', "Junora the Power Patron of Tuning" } }, EFFECT + 1 },
+	{ 10266279, { { 'f', "Junoldo the Shadespirit Power Patron" }, { 'e', "Junora the Power Patron of Tuning" }, { 'g', "Elfnote Lucina" } }, EFFECT + 2 },
+	{ 36709484, { { 'f', "DoomZ XII Zero - Drastea" }, { 'd', "Medius the Pure" } }, EFFECT + 0 }, // Theorealize Past Lull
+	{ 1595137, { { 'f', "Evolved Daneen" }, { 'h', "GMX Applied Experiment #55" }, { 'h', "GMX Applied Experiment #55" }, { 'd', "Returned Dino Daneen" } }, EFFECT + 1 },
+	{ 99311889, { { 'f', "Jupiter the Power Patron of Destruction" }, { 'e', "Junora the Power Patron of Tuning" }, { 'e', "Nerva the Power Patron of Creation" } }, ACTIVATED }, // Prohibitive Power Patron Purview - Vilaea
+	{ 65848113, { { 'f', "DoomZ XII End - Drastrius" }, { 'd', "DoomZ Change" } }, SUMMONED }, // DoomZ XIII Over - Graflareio
+	{ 65848113, { { 'f', "DoomZ XIII Over - Graflareio" }, { 'd', "DoomZ Raiders" }, { 'h', "Dark Hole" }, { 'F', "Blue-Eyes White Dragon" } }, EFFECT + 2 },
+	{ 75191028, { { 'f', "GMX - COMPREX" }, { 'h', "GMX Applied Experiment #55" }, { 'h', "GMX Applied Experiment #55" }, { 'd', "Returned Dino Daneen" }, { 'F', "Summoned Skull" } }, EFFECT + 1 },
 };
 
 struct Outcome { bool locked = false; int turns = 0; };
@@ -255,9 +309,9 @@ static Outcome play_new(const Deck& d0, const Deck& d1, int level0, int level1, 
 		if(!code) { std::printf("no card is named %s\n", e.second); res.locked = true; continue; }
 		const int p = e.first < 'a' ? 1 : 0;
 		const char w = (char)(e.first | 0x20);
-		const int where = w == 'h' ? LOCATION_HAND : w == 'f' ? LOCATION_MZONE : w == 's' ? LOCATION_SZONE : w == 'g' ? LOCATION_GRAVE
+		const int where = w == 'h' ? LOCATION_HAND : w == 'f' || w == 'x' ? LOCATION_MZONE : w == 's' ? LOCATION_SZONE : w == 'g' ? LOCATION_GRAVE
 			: w == 'r' ? LOCATION_REMOVED : w == 'e' ? LOCATION_EXTRA : LOCATION_DECK;
-		new_card(pduel, code, p, p, where, (where & LOCATION_ONFIELD) ? zone[p][w == 's']++ : where == LOCATION_DECK ? 1 : 0, // 1: at the bottom
+		new_card(pduel, code, p, p, where, w == 'x' ? 5 : (where & LOCATION_ONFIELD) ? zone[p][w == 's']++ : where == LOCATION_DECK ? 1 : 0, // 1: at the bottom
 			(where & (LOCATION_DECK | LOCATION_HAND | LOCATION_EXTRA | LOCATION_SZONE)) ? POS_FACEDOWN_DEFENSE : POS_FACEUP_ATTACK);
 	}
 	start_duel(pduel, 5u << 16);
@@ -353,7 +407,7 @@ int main(int argc, char** argv) {
 		g_used.erase(setup.card);
 		g_effects.erase(setup.card);
 		int n = 0;
-		for(; n < 40 && !shown(); ++n) {
+		for(; n < 200 && !shown(); ++n) {
 			std::mt19937 rng(setup.card + n);
 			Deck a = deck_around(card, pool, rng);
 			const Info& other = g_info[g_new[rng() % g_new.size()]];
