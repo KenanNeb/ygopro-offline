@@ -1,19 +1,22 @@
 """Add extra cards to the Anime card pool (expansions/anime.cdb + expansions/script).
 
 Usage:
-  python3 add_cards.py <CardScripts dir> <BabelCDB dir> <repo dir>
+  python3 add_cards.py <CardScripts dir> <BabelCDB dir> <repo dir> [card ID ...]
+With card IDs, only those cards of extra_cards.json are added; the others stay as they are.
 
 Reads tools/edopro_compat/extra_cards.json:
   "official": Project Ignis card IDs (official/ or pre-release/ scripts, data from any BabelCDB
-              database). Their scripts are converted like the anime scripts (build_bundle.convert_card).
+              database). Their scripts are converted like the anime scripts (build_bundle.convert_card),
+              unless tools/edopro_compat/custom/ has the card's script for our own Lua API: then that one
+              is copied (e.g. from Fluorohydride/ygopro-scripts, written for the same engine as ours).
   "custom":   our own cards: data in the JSON, scripts in tools/edopro_compat/custom/ (our own Lua API,
               copied as they are).
 Cards that the repo's cards.cdb already has are skipped (they stay where they are).
 All added cards get ot=4, so they are in the "Anime" card pool. Official cards that Konami has printed
 (found in BabelCDB's cards.cdb, not in a pre-release database) also keep their OCG/TCG marks, so they are
 legal in the OCG, TCG and OCG/TCG card pools too, as printed (e.g. an OCG-only card stays OCG-only).
-"printed_ot" gives those marks for pre-release cards whose printing Konami has announced (their set and
-text are official, BabelCDB still has them in a pre-release database), e.g. {"100457005": 1} = OCG.
+"printed_ot" gives those marks for cards that BabelCDB still has in a pre-release or release database, with
+the printing Konami has announced (their set and text are official), e.g. {"100457005": 1} = OCG, 3 = OCG and TCG.
 Run it after build_bundle.py (which rewrites anime.cdb).
 """
 import glob
@@ -47,6 +50,7 @@ def find_rows(babel, code):
 
 def main():
     src, babel, repo = sys.argv[1], sys.argv[2], sys.argv[3]
+    only = {int(a) for a in sys.argv[4:]}
     spec = json.load(open(os.path.join(HERE, "extra_cards.json"), encoding="utf-8"))
     ours = {r[0] for r in sqlite3.connect(os.path.join(repo, "cards.cdb")).execute("select id from datas")}
     anime = sqlite3.connect(os.path.join(repo, "expansions", "anime.cdb"))
@@ -60,12 +64,23 @@ def main():
         anime.execute("insert or replace into datas values (%s)" % ",".join("?" * len(d)), d)
         anime.execute("insert or replace into texts values (%s)" % ",".join("?" * len(t)), t)
 
+    unknown = only - set(spec["official"]) - {card["id"] for card in spec["custom"]}
+    if unknown:
+        raise SystemExit("not in extra_cards.json: %s" % sorted(unknown))
+
     for code in spec["official"]:
+        if only and code not in only:
+            continue
         if code in ours:
             skipped += 1
             continue
         d, t, db_name = find_rows(babel, code)
         put(d, t, d[1] & 3 if db_name == "cards.cdb" else printed.get(code, 0) & 3)
+        own = os.path.join(HERE, "custom", "c%d.lua" % code)
+        if os.path.exists(own):
+            shutil.copy(own, out_dir)
+            added += 1
+            continue
         for sub in ("official", "pre-release"):
             path = os.path.join(src, sub, "c%d.lua" % code)
             if os.path.exists(path):
@@ -77,6 +92,8 @@ def main():
         added += 1
 
     for card in spec["custom"]:
+        if only and card["id"] not in only:
+            continue
         d = [card.get(c, 0) for c in DATA_COLS]
         t = [card["id"], card["name"], card["desc"]] + (card.get("strings", []) + [""] * 16)[:16]
         put(d, t)
