@@ -23,7 +23,7 @@ export const MSG = {
   SELECT_UNSELECT_CARD: 26, CONFIRM_DECKTOP: 30, CONFIRM_CARDS: 31, SHUFFLE_DECK: 32,
   SHUFFLE_HAND: 33, SWAP_GRAVE_DECK: 35, SHUFFLE_SET_CARD: 36, DECK_TOP: 38, SHUFFLE_EXTRA: 39,
   NEW_TURN: 40, NEW_PHASE: 41, MOVE: 50, POS_CHANGE: 53, SET: 54, SWAP: 55, SUMMONING: 60,
-  SPSUMMONING: 62, FLIPSUMMONING: 64, CHAINING: 70, DRAW: 90, DAMAGE: 91, RECOVER: 92,
+  SPSUMMONING: 62, FLIPSUMMONING: 64, CHAINING: 70, DRAW: 90, DAMAGE: 91, RECOVER: 92, EQUIP: 93,
   LPUPDATE: 94, PAY_LPCOST: 100, ATTACK: 110, ROCK_PAPER_SCISSORS: 132, ANNOUNCE_RACE: 140,
   ANNOUNCE_ATTRIB: 141, ANNOUNCE_CARD: 142, ANNOUNCE_NUMBER: 143,
 };
@@ -300,6 +300,12 @@ export class RemoteGame extends DuelTable {
     }
   }
 
+  // The equip cards on the field and the monsters they are on, as RulesGame has them.
+  get equips() {
+    const monsters = new Set(this.z.flatMap(z => z[LOCATION.MZONE]).filter(Boolean).map(c => c.uid));
+    return this.z.flatMap(z => z[LOCATION.SZONE]).filter(c => c?.equip !== undefined && monsters.has(c.equip)).map(c => ({ uid: c.uid, target: c.equip }));
+  }
+
   _keep(c, owner, faceUp, defense) {
     Object.assign(c, { owner, faceUp, defense, overlays: c.ovl.length });
   }
@@ -467,6 +473,14 @@ export class RemoteGame extends DuelTable {
         if (code || cl === LOCATION.EXTRA) card.code = code & 0x7fffffff;
         if (cl === LOCATION.DECK && !code) card.code = 0;
         this._add(card, L(cc), cl, cs, cl & LOCATION.OVERLAY ? card.pos : cp);
+        if (cl !== LOCATION.SZONE) delete card.equip;
+        return;
+      }
+      case MSG.EQUIP: {
+        const card = this._get(L(r.u8()), r.u8(), r.u8());
+        r.u8();
+        const target = this._get(L(r.u8()), r.u8(), r.u8());
+        if (card && target) card.equip = target.uid;
         return;
       }
       case MSG.POS_CHANGE: {

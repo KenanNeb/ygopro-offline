@@ -36,6 +36,7 @@ import { HeadTracker } from './phonevr.js';
 import { loadDuelists, movesFor } from './duelists.js';
 import { createArenaRoom, nextArena, readArena } from './arenas.js';
 import { KEY_MONSTERS, MonsterStage, modelFor, readMonsters } from './monsters.js';
+import { gearFor } from './gear.js';
 import { CardLibrary, promptCode } from './cards.js';
 import { openStory } from './story.js';
 import { createMenu, readStand } from './menu.js';
@@ -455,13 +456,19 @@ function syncMonsters() {
   if (!monsters) return;
   monsters.group.visible = monstersOn();
   if (!monstersOn()) { monsters.clear(); return; }
+  // What the equip cards on each monster give it to hold or wear.
+  const gear = new Map();
+  for (const { uid, target } of game.equips ?? []) {
+    const inst = game.card(uid), piece = inst?.faceUp ? gearFor(cardInfo.get(inst.code)) : null;
+    if (piece) gear.set(target, [...gear.get(target) ?? [], { uid, piece }]);
+  }
   const list = [];
   for (const p of game.placements()) {
     if (p.zone !== 'mzone' && p.zone !== 'emz') continue;
     const inst = game.card(p.uid), card = cardInfo.get(inst.code);
     if (!inst.faceUp || !modelFor(card)) continue;
     const owner = p.zone === 'emz' ? inst.owner : p.player;
-    list.push({ uid: p.uid, card, owner, defense: !!inst.defense, ...zonePosition(owner, p.zone, p.index) });
+    list.push({ uid: p.uid, card, owner, defense: !!inst.defense, gear: gear.get(p.uid) ?? [], ...zonePosition(owner, p.zone, p.index) });
   }
   monsters.sync(list);
 }

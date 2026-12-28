@@ -190,6 +190,26 @@ def write_model(path, name, bones, prims, clips, image, extras=None, palette=Fal
     w.save(path, j)
 
 
+def write_pieces(path, pieces, image, extras=None):
+    """Plain meshes that share one picture of colour stripes. pieces: {name: dict(pos, nrm, uv, idx)}"""
+    w = Writer()
+    meshes = []
+    for name, p in pieces.items():
+        uv = np.clip(p['uv'], 0, 1)
+        meshes.append({'name': name, 'primitives': [{'material': 0, 'indices': w.accessor(p['idx'].reshape(-1, 1).astype(np.uint16), 'SCALAR', target=34963), 'attributes': {
+            'POSITION': w.accessor(p['pos'].astype(np.float32), 'VEC3', target=34962, bounds=True),
+            'NORMAL': w.accessor(np.round(p['nrm'] * 127).astype(np.int8), 'VEC3', True, 34962),
+            'TEXCOORD_0': w.accessor(np.round(uv * 65535).astype(np.uint16), 'VEC2', True, 34962)}}]})
+    w.save(path, {
+        'asset': {'version': '2.0', 'generator': 'ygopro xr/tools/monsters', **({'extras': extras} if extras else {})},
+        'extensionsUsed': ['KHR_mesh_quantization'], 'extensionsRequired': ['KHR_mesh_quantization'],
+        'scene': 0, 'scenes': [{'nodes': list(range(len(meshes)))}], 'nodes': [{'name': n, 'mesh': i} for i, n in enumerate(pieces)], 'meshes': meshes,
+        'images': [{'mimeType': 'image/png', 'bufferView': w.view(image)}],
+        'samplers': [{'magFilter': 9729, 'minFilter': 9729, 'wrapS': 33071, 'wrapT': 33071}], 'textures': [{'source': 0, 'sampler': 0}],
+        'materials': [{'name': 'gear', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicFactor': 0, 'roughnessFactor': 0.5}}],
+    })
+
+
 def weights8(weights):
     out = np.floor(weights * 255 + 0.5).astype(int)
     out[np.arange(len(out)), weights.argmax(1)] += 255 - out.sum(1)

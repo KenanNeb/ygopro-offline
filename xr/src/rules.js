@@ -204,6 +204,12 @@ export class RulesGame extends DuelTable {
     }
   }
 
+  // The equip cards on the field and the monsters they are on: [{ uid, target }].
+  get equips() {
+    const at = (p, s) => (s < 5 ? this.sides[p].mzone[s] : this.emz[p === 0 ? s - 5 : 6 - s]);
+    return this.duel.equips().map(e => ({ uid: e.id, target: at(e.target.player, e.target.sequence) })).filter(e => e.target !== null);
+  }
+
   _keep(c, owner, faceUp, defense) {
     const inst = this.instances.get(c.id) ?? { uid: c.id };
     Object.assign(inst, { code: c.code, owner, faceUp, defense, overlays: c.overlays });

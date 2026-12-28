@@ -74,6 +74,7 @@ const MSG_HINT = 2;
 const MSG_WIN = 5;
 const HINT_SELECTMSG = 3;
 const MSG_ATTACK = 110;
+const QUERY_EQUIP_CARD = 0x4000;
 
 export const MASTER_RULE_2020 = 5;
 const MESSAGE_CAP = 0x20000;
@@ -289,6 +290,20 @@ export async function loadCore(factory, data, { onMessage } = {}) {
       for (let i = 0; i < n; ++i) {
         const o = v.slice(i * 5, i * 5 + 5);
         out.push({ id: o[0] >>> 0, code: o[1] >>> 0, sequence: o[2], position: o[3], overlays: o[4] });
+      }
+      return out;
+    }
+
+    // The cards that are equipped to a monster now: [{ id, target: { player, sequence } }], each with
+    // the place of its monster in the Monster Zones.
+    equips() {
+      const out = [];
+      for (const player of [0, 1]) {
+        for (const c of this.cards(player, LOCATION.SZONE)) {
+          module._query_card(this.ptr, player, LOCATION.SZONE, c.sequence, QUERY_EQUIP_CARD, listBuf, 0);
+          const [, flag, at] = readInts(listBuf, 3); // the length, what follows, and the monster's place
+          if (flag & QUERY_EQUIP_CARD && ((at >>> 8) & 0xff) === LOCATION.MZONE) out.push({ id: c.id, target: { player: at & 0xff, sequence: (at >>> 16) & 0xff } });
+        }
       }
       return out;
     }

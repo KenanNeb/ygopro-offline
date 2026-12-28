@@ -13,6 +13,26 @@ None of them copies a monster shown on a card.
 | `robot.glb` | made for this game | CC0 1.0 | `tools/monsters/robot.py` |
 | `fiend.glb` | made for this game | CC0 1.0 | `tools/monsters/fiend.py` |
 | `fairy.glb` | made for this game | CC0 1.0 | `tools/monsters/fairy.py` |
+| `beast.glb` | made for this game | CC0 1.0 | `tools/monsters/beast.py` |
+| `bird.glb` | made for this game | CC0 1.0 | `tools/monsters/bird.py` |
+| `cyber.glb` | made for this game | CC0 1.0 | `tools/monsters/cyber.py` |
+| `toad.glb` | made for this game | CC0 1.0 | `tools/monsters/toad.py` |
+| `beetle.glb` | made for this game | CC0 1.0 | `tools/monsters/beetle.py` |
+| `golem.glb` | made for this game | CC0 1.0 | `tools/monsters/golem.py` |
+| `plant.glb` | made for this game | CC0 1.0 | `tools/monsters/plant.py` |
+| `lizard.glb` | made for this game | CC0 1.0 | `tools/monsters/lizard.py` |
+| `psychic.glb` | made for this game | CC0 1.0 | `tools/monsters/psychic.py` |
+| `flame.glb` | made for this game | CC0 1.0 | `tools/monsters/flame.py` |
+| `dino.glb` | made for this game | CC0 1.0 | `tools/monsters/dino.py` |
+| `fish.glb` | made for this game | CC0 1.0 | `tools/monsters/fish.py` |
+| `thunder.glb` | made for this game | CC0 1.0 | `tools/monsters/thunder.py` |
+| `serpent.glb` | made for this game | CC0 1.0 | `tools/monsters/serpent.py` |
+| `phantom.glb` | made for this game | CC0 1.0 | `tools/monsters/phantom.py` |
+| `titan.glb` | made for this game | CC0 1.0 | `tools/monsters/titan.py` |
+| `gear.glb` | made for this game | CC0 1.0 | `tools/monsters/gear.py` |
+
+`gear.glb` holds the weapons, armour and other things that equip cards give a monster (`src/gear.js`): one shared piece for
+each kind, not a copy of a card's picture.
 
 CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ (the licence is stated in each pack's `LICENSE.txt`).
 
