@@ -383,3 +383,17 @@ def test_tcg_pool_rejects_ocg_only_egyptian_god_support(server, clients):
 @pytest.mark.parametrize("server", [["--cards", "custom"]], indirect=True)
 def test_new_egyptian_god_support_still_in_anime_pool(server, clients):
     start_duel_with(server, clients, egyptian_god_deck(anime_filler()))
+
+
+# ---- "The Great Gallant Bandit" (expansions/anime.cdb): printed in the OCG and the TCG ----
+GALLANT_BANDIT = 24203749
+
+
+@pytest.mark.parametrize("server", [["--cards", "ocg"], ["--cards", "tcg"], ["--cards", "noexcl"]], indirect=True)
+def test_gallant_bandit_in_ocg_and_tcg_pools(server, clients):
+    start_duel_with(server, clients, [GALLANT_BANDIT] * 3 + valid_deck()[:37])
+
+
+@pytest.mark.parametrize("server", [["--cards", "custom"]], indirect=True)
+def test_gallant_bandit_still_in_anime_pool(server, clients):
+    start_duel_with(server, clients, [GALLANT_BANDIT] * 3 + anime_filler()[:37])

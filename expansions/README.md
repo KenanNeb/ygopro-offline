@@ -47,10 +47,14 @@ and OCG/TCG card pools as well, as printed.
   "Obelisk the Tormentor, the Pharaoh's Memory" (MVB1-JP001, DSOD 10th Anniversary Movie Box, 2026-12-19),
   "The Three Skyblaster Musketeers of Summoning God" (VJMP-JP300, V Jump February 2027, 2026-12-21),
   "Counterattack Hand" and "Lightning Blast" (VP26-JP005/006, "The God of Osiris Pack", 2026-12-28)
+- official, with a script of our own Lua API in `tools/edopro_compat/custom/`: "The Great Gallant Bandit"
+  (24203749, BETB-JP027 / BETB-EN027, "Beyond the Brave"), legal in the OCG and TCG pools. The script is
+  https://github.com/Fluorohydride/ygopro-scripts `c24203749.lua` as it is. Project Ignis's script picks the
+  Tributes in the target of a summon procedure, which our engine never calls (it would Summon with none).
 - custom: Egyptian God support proposed by TeamSamuraiX1 (IDs 260000101-260000106, scripts in
   `tools/edopro_compat/custom/`)
 
 Rebuild (after `build_bundle.py`):
 ```
-python3 tools/edopro_compat/add_cards.py <CardScripts> <BabelCDB dir> .
+python3 tools/edopro_compat/add_cards.py <CardScripts> <BabelCDB dir> . [only these card IDs ...]
 ```
