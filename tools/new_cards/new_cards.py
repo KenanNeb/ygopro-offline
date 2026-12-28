@@ -114,6 +114,11 @@ def code_of(card):
 NAMES = {}
 # Mistakes in the sources' scripts, found by tools/tests/new_cards_test.cpp: {card: [(line, our line)]}
 SCRIPT_FIXES = {
+    # "Dragon Card" is 0x1ee in the card data
+    25799717: [("IsSetCard(0x2ee)", "IsSetCard(0x1ee)")],
+    88300002: [("IsSetCard(0x2ee)", "IsSetCard(0x1ee)")],
+    # While no Chain resolves there is no column to compare
+    81965543: [("if (te:GetActivateLocation()&LOCATION_ONFIELD)==0 then", "if not seq or (te:GetActivateLocation()&LOCATION_ONFIELD)==0 then")],
     # Sent to the GY by a battle or a rule there is no effect to look at
     95136979: [("not re:GetHandler():IsCode(id)", "not (re and re:GetHandler():IsCode(id))")],
     # Group.GetClass (the different values in a Group) is only in EDOPro's engine
@@ -280,10 +285,10 @@ BY_NAME = {}
 
 
 def fill_buttons(db):
-    """Button texts that are empty in the card data (see overrides.json)."""
+    """Texts, mostly of buttons, that are empty in the card data (see overrides.json)."""
     for code, texts in OVERRIDES["buttons"].items():
         for col, text in texts.items():
-            db.execute("UPDATE texts SET %s=? WHERE id=?" % STRS[STRS.index(col)], (text, int(code)))
+            db.execute("UPDATE texts SET %s=? WHERE id=?" % (["desc"] + STRS)[(["desc"] + STRS).index(col)], (text, int(code)))
 
 
 def put(db, r):

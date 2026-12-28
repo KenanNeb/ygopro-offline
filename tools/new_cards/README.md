@@ -53,3 +53,5 @@ Nothing missing: done. Otherwise, on a new branch:
   scripts. When a new script calls a function it does not have, merge the newest one of
   Fluorohydride/ygopro-scripts into ours: our own parts are the EDOPro bundle at the end of `procedure.lua`
   and the lines marked with it.
+- **Our own fixes in `script/`** that a sync with Fluorohydride/ygopro-scripts has to keep: `c86758746.lua` (Amazoness
+  Secret Arts: the limit of 1 material from the Extra Deck, marked `--ours`).

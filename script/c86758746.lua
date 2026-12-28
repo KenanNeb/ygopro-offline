@@ -51,6 +51,17 @@ function s.initial_effect(c)
 			aux.FGoalCheckAdditional=_FGoalCheckAdditional
 			return res
 		end
+		--ours: the check knows the limit too, else a Fusion Monster that needs 2 materials from the Extra Deck is offered
+		--and the selection comes back to the same question forever
+		_CheckFusionMaterial=Card.CheckFusionMaterial
+		function Card.CheckFusionMaterial(fc,mg,...)
+			if mg==nil then return _CheckFusionMaterial(fc,mg,...) end
+			local _FGoalCheckAdditional=aux.FGoalCheckAdditional
+			aux.FGoalCheckAdditional=s.mtlim(_FGoalCheckAdditional)
+			local res=_CheckFusionMaterial(fc,mg,...)
+			aux.FGoalCheckAdditional=_FGoalCheckAdditional
+			return res
+		end
 		_SendtoGrave=Duel.SendtoGrave
 		function Duel.SendtoGrave(tg,reason)
 			if reason~=REASON_EFFECT+REASON_MATERIAL+REASON_FUSION or aux.GetValueType(tg)~="Group" then

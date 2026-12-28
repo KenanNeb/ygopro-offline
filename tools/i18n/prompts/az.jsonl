@@ -13147,3 +13147,141 @@
 {"en": "Treat as a Tuner?", "text": "Tüner sayılsın?"}
 {"en": "The effect of \"Succumbing-Song Morganite\" is currently being applied.", "text": "Hazırda \"Succumbing-Song Morganite\" effekti tətbiq edilir."}
 {"en": "The effect of \"Dominus Purge\" is currently being applied.", "text": "Hazırda \"Dominus Purge\" effekti tətbiq edilir."}
+{"en": "Reveal to your opponent?", "text": "Rəqibinə göstərilsin?"}
+{"en": "Place on bottom of the Deck", "text": "Destenin altına qoy"}
+{"en": "Special Summon from the hand, GY, or banishment", "text": "Əldən, Qəbiristanlıqdan və ya sürgündən Xüsusi Çağır"}
+{"en": "Negate and increase ATK", "text": "Ləğv et və ATK artır"}
+{"en": "Xyz Summon by using \"Melffy Mommy\" as material?", "text": "\"Melffy Mommy\" material kimi istifadə edilərək Xyz Çağırışla çağırılsın?"}
+{"en": "Xyz Summon by using a \"Stellarknight\" or a \"Constellar\" Xyz Monster as material?", "text": "\"Stellarknight\" və ya \"Constellar\" Xyz Canavarını material kimi istifadə edərək Xyz Çağırış edilsin?"}
+{"en": "Return to the Deck effect", "text": "Desteyə qaytarma effekti"}
+{"en": "Activate from the hand by applying the effect of \"Dominus Spark\"", "text": "\"Dominus Spark\" effektini tətbiq edərək əldən aktivləşdir"}
+{"en": "The effect of \"Dominus Spark\" is currently being applied.", "text": "Hazırda \"Dominus Spark\" effekti tətbiq edilir."}
+{"en": "Banish the monster?", "text": "Canavar sürgün edilsin?"}
+{"en": "Equip a monster?", "text": "Canavar təchiz edilsin?"}
+{"en": "Equip effect", "text": "Təchiz effekti"}
+{"en": "The effect of \"Penetration Fusion\" is currently being applied.", "text": "Hazırda \"Penetration Fusion\" effekti tətbiq edilir."}
+{"en": "Increase ATK (Penetration Fusion)", "text": "ATK artır (Penetration Fusion)"}
+{"en": "Change a monster to face-down Defense Position?", "text": "Canavar üzüqoylu Müdafiə Mövqeyinə keçirilsin?"}
+{"en": "Recover from the GY", "text": "Qəbiristanlıqdan geri götür"}
+{"en": "Select a Trap Card?", "text": "Tələ Kartı seçilsin?"}
+{"en": "Can make 2 attacks", "text": "2 hücum edə bilər"}
+{"en": "Activate by applying the effect of \"Protective Stone Gardenscaping\".", "text": "\"Protective Stone Gardenscaping\" effektini tətbiq etməklə aktivləşdir."}
+{"en": "Move to another zone?", "text": "Başqa zonaya köçürülsün?"}
+{"en": "Reveal the Deck", "text": "Desteni göstər"}
+{"en": "Take no effect damage", "text": "Effekt zərəri almamaq"}
+{"en": "Summoned by the effect of \"JJ \"Kewl Tune\"\"", "text": "\"JJ \"Kewl Tune\"\" effekti ilə çağırılıb"}
+{"en": "Tribute Summon by Tributing any number of monsters", "text": "İstənilən sayda canavarı qurban verməklə Qurban Çağırışı et"}
+{"en": "Change this card's name?", "text": "Bu kartın adı dəyişdirilsin?"}
+{"en": "Select the number of Xyz Materials to detach", "text": "Ayrılacaq Xyz Materiallarının sayını seç"}
+{"en": "Sent to the GY as Synchro Material", "text": "Sinxro Materialı kimi Qəbiristanlığa göndərilib"}
+{"en": "Return 1 card from your opponent's GY to the bottom of the Deck", "text": "Rəqibin Qəbiristanlığından 1 kartı Destenin altına qaytar"}
+{"en": "Reveal your opponent's hand", "text": "Rəqibin əlini göstər"}
+{"en": "Add a Spell/Trap Card to your hand?", "text": "Əlinə Sehr/Tələ Kartı əlavə edilsin?"}
+{"en": "The effect of \"King's Resonance\" is currently being applied.", "text": "Hazırda \"King's Resonance\" effekti tətbiq edilir."}
+{"en": "Fusion effect", "text": "Füzyon effekti"}
+{"en": "Apply the effect of \"Nervedo the Shadebeast Power Patron\" to negate?", "text": "Ləğv etmək üçün \"Nervedo the Shadebeast Power Patron\" effekti tətbiq edilsin?"}
+{"en": "Destroy a card", "text": "Kart məhv et"}
+{"en": "Change card name", "text": "Kartın adını dəyiş"}
+{"en": "The effect of \"Once Upon a Fairy Tail\" is currently being applied.", "text": "Hazırda \"Once Upon a Fairy Tail\" effekti tətbiq edilir."}
+{"en": "The effect of \"Power Vice Dragon\" is currently being applied.", "text": "Hazırda \"Power Vice Dragon\" effekti tətbiq edilir."}
+{"en": "Send a card to the GY to activate?", "text": "Aktivləşdirmək üçün kart Qəbiristanlığa göndərilsin?"}
+{"en": "Set?", "text": "Üzüqoylu qoyulsun?"}
+{"en": "Banish cards from the Deck?", "text": "Destedən kartlar sürgün edilsin?"}
+{"en": "Banish a card on the field?", "text": "Sahədəki kart sürgün edilsin?"}
+{"en": "Recover a monster", "text": "Canavarı geri götür"}
+{"en": "The effect of \"Charmer Quartet in Bloom\" is currently being applied.", "text": "Hazırda \"Charmer Quartet in Bloom\" effekti tətbiq edilir."}
+{"en": "Xyz Summon by using an Xyz Monster as material?", "text": "Xyz Canavarını material kimi istifadə edərək Xyz Çağırış edilsin?"}
+{"en": "Select the monster to resolve", "text": "Effekti tətbiq ediləcək canavarı seç"}
+{"en": "Already flipped", "text": "Artıq çevrilib"}
+{"en": "Special Summon from your hand/Deck", "text": "Əlindən/Destendən Xüsusi Çağır"}
+{"en": "Special Summoned by the effect of \"Glitch Clutch Nullgainer\"", "text": "\"Glitch Clutch Nullgainer\" effekti ilə Xüsusi Çağırışla çağırıldı"}
+{"en": "Normal Summon?", "text": "Adi Çağırış edilsin?"}
+{"en": "Banish from the Extra Deck?", "text": "Əlavə Destedən sürgün edilsin?"}
+{"en": "Negate the activation of a Spell Card effect (Constellar Castor)", "text": "Sehr Kartı effektinin aktivləşdirilməsini ləğv et (Constellar Castor)"}
+{"en": "Place a Trap Card", "text": "Tələ Kartı qoy"}
+{"en": "Special Summon a Token", "text": "Token Xüsusi Çağır"}
+{"en": "Continue attacking", "text": "Hücuma davam et"}
+{"en": "Special Summon and add to hand", "text": "Xüsusi Çağır və əlinə əlavə et"}
+{"en": "Summoned by the effect of \"Superdreadnought Rail Cannon Flying Launcher\"", "text": "\"Superdreadnought Rail Cannon Flying Launcher\" effekti ilə (Xüsusi Çağırışla) çağırılır."}
+{"en": "Reveal your opponent's Extra Deck and banish", "text": "Rəqibin Əlavə Destesini göstər və sürgün et"}
+{"en": "Banish cards from the Extra Deck?", "text": "Əlavə Destedən kartlar sürgün edilsin?"}
+{"en": "Banish until the End Phase", "text": "Son Fazayadək sürgün et"}
+{"en": "Return-to-hand effect", "text": "Ələ qaytarma effekti"}
+{"en": "Use a card from your hand as Xyz Material?", "text": "Əlindəki kart Xyz Materialı kimi istifadə edilsin?"}
+{"en": "Banish from the Extra Deck", "text": "Əlavə Destedən sürgün et"}
+{"en": "Recover a Spell Card", "text": "Sehr Kartını geri götür"}
+{"en": "Banish face-down", "text": "Üzüqoylu sürgün et"}
+{"en": "Return a Spell/Trap Card to the hand?", "text": "Sehr/Tələ Kartı ələ qaytarılsın?"}
+{"en": "Activate by applying the effect of \"Artmage Impasto -Recapture-\".", "text": "\"Artmage Impasto -Recapture-\" effektini tətbiq etməklə aktivləşdir."}
+{"en": "Change Type?", "text": "Növ dəyişdirilsin?"}
+{"en": "Set \"Polymerization/Fusion\"", "text": "\"Polymerization/Fusion\" üzüqoylu qoy"}
+{"en": "The effect of \"Magical King of the Swamp\" is currently being applied.", "text": "Hazırda \"Magical King of the Swamp\" effekti tətbiq edilir."}
+{"en": "Change the targeted monster to face-down Defense Position?", "text": "Hədəf alınmış canavar üzüqoylu Müdafiə Mövqeyinə keçirilsin?"}
+{"en": "Summoned by the effect of \"Funny Dark Rabbit\"", "text": "\"Funny Dark Rabbit\" effekti ilə (Xüsusi Çağırışla) çağırılır."}
+{"en": "Treat Rank as Level", "text": "Rütbəni Səviyyə say"}
+{"en": "The effect of \"The Phantom Knights of Decayed Cloak\" is currently being applied.", "text": "Hazırda \"The Phantom Knights of Decayed Cloak\" effekti tətbiq edilir."}
+{"en": "Special Summon a Token?", "text": "Token Xüsusi Çağırılsın?"}
+{"en": "Attack restriction", "text": "Hücum məhdudiyyəti"}
+{"en": "The effect of \"Thundercrash Snarecrow\" is currently being applied.", "text": "Hazırda \"Thundercrash Snarecrow\" effekti tətbiq edilir."}
+{"en": "Continue Special Summoning Tokens?", "text": "Tokenləri Xüsusi Çağırmağa davam edilsin?"}
+{"en": "Apply the following effect?", "text": "Aşağıdakı effekt tətbiq edilsin?"}
+{"en": "Activate by applying the effect of \"Armament Reincarnation\".", "text": "\"Armament Reincarnation\" effektini tətbiq etməklə aktivləşdir."}
+{"en": "Normal Summon without Tributing, by the effect of \"Rahamu, Envoy of the Sacred Tome\"", "text": "\"Rahamu, Envoy of the Sacred Tome\" effekti ilə qurbansız Adi Çağırış et"}
+{"en": "The first effect is already applied", "text": "Birinci effekt artıq tətbiq edilib"}
+{"en": "Transfer control", "text": "İdarəni ötür"}
+{"en": "Decrease by 1 Level", "text": "1 Səviyyə azalt"}
+{"en": "Decrease by 2 Levels", "text": "2 Səviyyə azalt"}
+{"en": "Return a Spell/Trap to the hand", "text": "Sehr/Tələni ələ qaytar"}
+{"en": "Add a Spell to hand", "text": "Sehri əlinə əlavə et"}
+{"en": "Treat as an Equip Card", "text": "Təchizat Kartı say"}
+{"en": "Search and discard", "text": "Axtar və at"}
+{"en": "Select 1 \"Aleister\" monster from your Deck", "text": "Destendən 1 \"Aleister\" canavarı seç"}
+{"en": "Set a Continuous Trap Card", "text": "Davamlı Tələ Kartını üzüqoylu qoy"}
+{"en": "You have already used the first effect of \"Red Nova Dragon - Burning Soul\"", "text": "\"Red Nova Dragon - Burning Soul\" kartının birinci effektindən artıq istifadə etmisən"}
+{"en": "Special Summoned by the effect of \"Fallen Paradise of the Sacred Beasts\"", "text": "\"Fallen Paradise of the Sacred Beasts\" effekti ilə Xüsusi Çağırışla çağırıldı"}
+{"en": "Set \"Mask Change\"", "text": "\"Mask Change\" üzüqoylu qoy"}
+{"en": "Special Summoned by the effect of \"The Crimson King\"", "text": "\"The Crimson King\" effekti ilə Xüsusi Çağırışla çağırıldı"}
+{"en": "Return to the GY", "text": "Qəbiristanlığa qaytar"}
+{"en": "Reveal the Extra Deck and activate the effect", "text": "Əlavə Desteni göstər və effekti aktivləşdir"}
+{"en": "Revealed by \"Fydraulis Harmonia\"", "text": "\"Fydraulis Harmonia\" ilə göstərilib"}
+{"en": "The effect of \"Fydraulis Harmonia\" is currently being applied.", "text": "Hazırda \"Fydraulis Harmonia\" effekti tətbiq edilir."}
+{"en": "Banish the card?", "text": "Kart sürgün edilsin?"}
+{"en": "Confirm the selected card", "text": "Seçilmiş kartı təsdiqlə"}
+{"en": "Confirm the unselected card", "text": "Seçilməmiş kartı təsdiqlə"}
+{"en": "Return to the hand/Extra Deck", "text": "Ələ/Əlavə Desteyə qaytar"}
+{"en": "Inflict additional damage?", "text": "Əlavə zərər vurulsun?"}
+{"en": "Additional Normal Summon", "text": "Əlavə Adi Çağırış"}
+{"en": "Change Level/Rank?", "text": "Səviyyə/Rütbə dəyişdirilsin?"}
+{"en": "3+ Dinosaur monsters used as Fusion Material", "text": "Füzyon Materialı kimi 3+ Dinozavr canavarı istifadə edilib"}
+{"en": "4+ Dinosaur monsters used as Fusion Material", "text": "Füzyon Materialı kimi 4+ Dinozavr canavarı istifadə edilib"}
+{"en": "5+ Dinosaur monsters used as Fusion Material", "text": "Füzyon Materialı kimi 5+ Dinozavr canavarı istifadə edilib"}
+{"en": "Negate that monster's effects?", "text": "Həmin canavarın effektləri ləğv edilsin?"}
+{"en": "Add this card to the Extra Deck?", "text": "Bu kart Əlavə Desteyə əlavə edilsin?"}
+{"en": "Choose the card to add to the Extra Deck", "text": "Əlavə Desteyə əlavə ediləcək kartı seç"}
+{"en": "Negate and banish", "text": "Ləğv et və sürgün et"}
+{"en": "Activate by applying the effect of \"Solemn Accusation\".", "text": "\"Solemn Accusation\" effektini tətbiq etməklə aktivləşdir."}
+{"en": "Activate by applying the effect of \"Angelechy Opening to e4\".", "text": "\"Angelechy Opening to e4\" effektini tətbiq etməklə aktivləşdir."}
+{"en": "The effect of \"Angelechy Opening to e4\" is currently being applied.", "text": "Hazırda \"Angelechy Opening to e4\" effekti tətbiq edilir."}
+{"en": "Reveal this card and 1 Spell/Trap in your hand", "text": "Əlindəki bu kartı və 1 Sehr/Tələni göstər"}
+{"en": "Flip effect", "text": "Çevirmə effekti"}
+{"en": "Special Summon to your field", "text": "Öz sahənə Xüsusi Çağır"}
+{"en": "Special Summon to your opponent's field", "text": "Rəqibin sahəsinə Xüsusi Çağır"}
+{"en": "Activate by applying the effect of \"Archfiend's Usurpation\".", "text": "\"Archfiend's Usurpation\" effektini tətbiq etməklə aktivləşdir."}
+{"en": "Summoned by the effect of \"Darkness Resonator\"", "text": "\"Darkness Resonator\" effekti ilə (Xüsusi Çağırışla) çağırılır."}
+{"en": "Increase Level/Rank", "text": "Səviyyəni/Rütbəni artır"}
+{"en": "Activate by applying the effect of \"The Phantom Knights of Umbrage Veil\".", "text": "\"The Phantom Knights of Umbrage Veil\" effektini tətbiq etməklə aktivləşdir."}
+{"en": "Destruction effect (Hyper-Rank-Up-Magic Ultimate Force)", "text": "Məhv etmə effekti (Hyper-Rank-Up-Magic Ultimate Force)"}
+{"en": "Inflict damage and end the Battle Phase", "text": "Zərər vur və Döyüş Fazasını bitir"}
+{"en": "Banish a card? (Imposter Shift)", "text": "Kart sürgün edilsin? (Imposter Shift)"}
+{"en": "Return 1 monster to the Deck", "text": "1 canavarı Desteyə qaytar"}
+{"en": "Return 2 monsters to the Deck", "text": "2 canavarı Desteyə qaytar"}
+{"en": "Return 3 monsters to the Deck", "text": "3 canavarı Desteyə qaytar"}
+{"en": "Xyz Summon by using \"Superdreadnought Rail Cannon Gustav Max\" as material?", "text": "\"Superdreadnought Rail Cannon Gustav Max\" material kimi istifadə edilərək Xyz Çağırışla çağırılsın?"}
+{"en": "Detach Xyz material?", "text": "Xyz materialı ayrılsın?"}
+{"en": "Activate by applying the effect of \"Red Dragon Archfiend's Chain\".", "text": "\"Red Dragon Archfiend's Chain\" effektini tətbiq etməklə aktivləşdir."}
+{"en": "Special Summoned by the effect of \"Unchained Enma Lord Yama\"", "text": "\"Unchained Enma Lord Yama\" effekti ilə Xüsusi Çağırışla çağırıldı"}
+{"en": "Place a Field Spell", "text": "Sahə Sehri qoy"}
+{"en": "Discard to activate the effect", "text": "Effekti aktivləşdirmək üçün at"}
+{"en": "Damage change", "text": "Zərərin dəyişməsi"}
+{"en": "Activate by applying the effect of \"Gurifoh\".", "text": "\"Gurifoh\" effektini tətbiq etməklə aktivləşdir."}
+{"en": "Banish \"Dead-End Power Patron Realm – Viraia\" instead?", "text": "Əvəzində \"Dead-End Power Patron Realm – Viraia\" sürgün edilsin?"}
