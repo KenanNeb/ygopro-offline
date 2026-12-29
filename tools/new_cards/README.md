@@ -49,6 +49,10 @@ Nothing missing: done. Otherwise, on a new branch:
   `overrides.json` under `temporary`. The `renames` table keeps saved decks working, in the game and in VR/AR.
 - **Lists of cards.** Some Project Ignis scripts ask which cards mention something, which our card data does
   not say; see `SCRIPT_FIXES` in `new_cards.py`.
+- **Cards printed without a passcode** (like the Egyptian Gods) are listed apart by `report`: add their ID in the
+  card data to `printed` in `overrides.json`. If another card has that ID here, give the new one another in `our_id`.
+- **Pictures** come from the server under the card's ID. A card that moved from a temporary ID keeps the picture of
+  that one until the server has the official one (`tools/card_images/fetch_card_images.py`).
 - **Printed names.** Cards the game got before their English print have a translated name. `refresh` gives them
   the printed one (`rename_cards`), in every text and translation that names them too. Archetypes and names that
   only stand in texts are in `overrides.json` under `names`, mistakes of the list under `printed_name`.

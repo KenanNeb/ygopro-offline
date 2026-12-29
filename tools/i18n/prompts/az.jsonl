@@ -5940,7 +5940,6 @@
 {"en": "Make the opponent send 1 card to the Graveyard", "text": "Rəqib 1 kartı Qəbiristanlığa göndərsin"}
 {"en": "Make the opponent send 1 monster to the GY", "text": "Rəqib 1 canavarı Qəbiristanlığa göndərsin"}
 {"en": "Make the opponent send cards", "text": "Rəqib kartlar göndərsin"}
-{"en": "Make the opponent send monsters to the GY", "text": "Rəqib canavarları Qəbiristanlığa göndərsin"}
 {"en": "Make the opponent's monster's ATK 0", "text": "Rəqibin canavarının ATK-sı 0 olsun"}
 {"en": "Make the second attack", "text": "İkinci hücumu et"}
 {"en": "Make the summoned monster gain ATK ?", "text": "Çağırılmış canavar ATK qazansın?"}
@@ -8002,7 +8001,6 @@
 {"en": "Select the \"Penguin\" monster in hand or field whose Level will be reduced.", "text": "Əldə və ya sahədə Səviyyəsi azaldılacaq \"Penguin\" canavarını seç."}
 {"en": "Select the Attack Position monster with the highest ATK", "text": "ATK-sı ən yüksək olan Hücum Mövqeyindəki canavarı seç"}
 {"en": "Select the Attack Position monster with the lowest ATK", "text": "ATK-sı ən aşağı olan Hücum Mövqeyindəki canavarı seç"}
-{"en": "Select the Monster Zones to send monsters to the GY from", "text": "Canavarların Qəbiristanlığa göndəriləcəyi Canavar Zonaları seç"}
 {"en": "Select the Set card cannot be activated this turn.", "text": "Bu növbə aktivləşdirilə bilməyəcək üzüqoylu kartı seç."}
 {"en": "Select the Xyz Monster whose effect will be activated", "text": "Effekti aktivləşdiriləcək Xyz Canavarını seç"}
 {"en": "Select the card to add to the Extra Deck face-up", "text": "Əlavə Desteyə üzüyuxarı əlavə ediləcək kartı seç"}
@@ -12546,7 +12544,6 @@
 {"en": "When a monster on the field activates its effect, except \"Bunny Instruct-ear\" (Quick Effect): You can place 1 Bunny Ears Counter on that monster.", "text": "\"Bunny Instruct-ear\" istisna olmaqla, sahədəki canavar effektini aktivləşdirəndə (Sürətli Effekt): Həmin canavara 1 Dovşan Qulağı Sayğacı qoya bilərsən."}
 {"en": "When a monster(s) is Normal or Special Summoned: You can increase its Level by 1.", "text": "Canavar(lar) Adi Çağırışla və ya Xüsusi Çağırışla çağırılanda: Onun Səviyyəsini 1 artıra bilərsən."}
 {"en": "When a monster(s) is destroyed by this card's previous effect: Target an equal number of face-up monsters your opponent controls; this card gains ATK equal to those monsters' total original ATK until the end of your next turn.", "text": "Canavar(lar) bu kartın əvvəlki effekti ilə məhv ediləndə: Bərabər sayda rəqibin idarə etdiyi üzüyuxarı canavarı hədəf al; bu kart növbəti növbənin sonuna qədər həmin canavarların ümumi ilkin ATK-sı qədər ATK qazanır."}
-{"en": "When an attack is declared involving this card: You can pay LP so that you only have 1 left; this card gains ATK/DEF equal to the amount of LP paid and the total ATK of all \"Sun God\" monsters currently in your GY", "text": "Bu kartın iştirak etdiyi hücum elan ediləndə: Yalnız 1 LP qalana qədər LP ödəyə bilərsən; bu kart ödənən LP miqdarı və hazırda Qəbiristanlığındakı bütün \"Sun God\" canavarlarının ümumi ATK-sı qədər ATK/DEF qazanır"}
 {"en": "When an attack is declared involving your \"Battlin' Boxer\" monster and an opponent's monster: Send 1 \"Battlin' Boxer\" monster from your hand or Deck to the GY, and if you do, attach that opponent's monster to this card as material.", "text": "\"Battlin' Boxer\" canavarın və rəqibin canavarı arasında hücum elan ediləndə: Əlindən və ya Destendən 1 \"Battlin' Boxer\" canavarını Qəbiristanlığa göndər, belə etsən, rəqibin həmin canavarını bu karta material kimi qoş."}
 {"en": "When an opponent's monster attacks: Target the attacking monster; change that target to Defense Position", "text": "Rəqibin canavarı hücum edəndə: Hücum edən canavarı hədəf al; həmin hədəfi Müdafiə Mövqeyinə keçir"}
 {"en": "When an opponent's monster declares an attack with this card: You can activate Trap Card(s) from your hand.", "text": "Rəqibin canavarı bu karta hücum elan edəndə: Əlindən Tələ kart(lar)ı aktivləşdirə bilərsən."}

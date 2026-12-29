@@ -7,6 +7,8 @@ For every card ID in the databases, gets <base-url>/<id>.jpg (default: the pictu
 EDOPro uses), scales it to 268x391 and writes <out dir>/<id>.jpg.
 --cache keeps the scaled pictures, and a "<id>.missing" mark for IDs the server does not have,
 so a later run downloads only what is new (CI keeps this folder between builds).
+A card that has moved from a temporary ID to its official one (table "renames" of a database) gets the
+picture of the temporary ID as long as the server has none under the official ID.
 Cards with no picture are left out: make_card_images.py draws those afterwards.
 """
 import argparse
@@ -34,6 +36,18 @@ def card_ids(paths):
         ids.update(code for (code,) in db.execute("select id from datas"))
         db.close()
     return sorted(ids)
+
+
+def old_ids(paths):
+    """{official ID: [temporary IDs the card had before]}"""
+    old = {}
+    for path in paths:
+        db = sqlite3.connect(path)
+        if db.execute("select 1 from sqlite_master where name='renames'").fetchone():
+            for before, now in db.execute("select old, new from renames order by old"):
+                old.setdefault(now, []).append(before)
+        db.close()
+    return old
 
 
 def download(url):
@@ -81,6 +95,17 @@ def fetch_one(code, base_url, cache):
     return "downloaded"
 
 
+def fetch_card(code, old, base_url, cache):
+    """Picture of a card; a card that has none yet under its official ID keeps the one of its temporary ID."""
+    result = fetch_one(code, base_url, cache)
+    if result != "missing":
+        return result
+    for before in old.get(code, ()):
+        if fetch_one(before, base_url, cache) in ("cached", "downloaded"):
+            return "old_id"
+    return result
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
@@ -93,20 +118,23 @@ def main():
     os.makedirs(cache, exist_ok=True)
     os.makedirs(args.out, exist_ok=True)
     ids = card_ids(args.cdb)
+    old = old_ids(args.cdb)
     counts = {}
     with ThreadPoolExecutor(args.workers) as pool:
-        for result in pool.map(lambda c: fetch_one(c, args.base_url.rstrip("/"), cache), ids):
+        for result in pool.map(lambda c: fetch_card(c, old, args.base_url.rstrip("/"), cache), ids):
             counts[result] = counts.get(result, 0) + 1
     copied = 0
-    if os.path.abspath(cache) != os.path.abspath(args.out):
-        for code in ids:
-            src = os.path.join(cache, f"{code}.jpg")
+    for code in ids:
+        for source in [code] + old.get(code, []):
+            src, dst = os.path.join(cache, f"{source}.jpg"), os.path.join(args.out, f"{code}.jpg")
             if os.path.exists(src):
-                shutil.copyfile(src, os.path.join(args.out, f"{code}.jpg"))
-                copied += 1
+                if os.path.abspath(src) != os.path.abspath(dst):
+                    shutil.copyfile(src, dst)
+                    copied += 1
+                break
     print(f"cards={len(ids)} " + " ".join(f"{k}={v}" for k, v in sorted(counts.items())) + f" copied={copied}")
     # most of the cards must have a picture: otherwise the server is down or has moved
-    have = counts.get("cached", 0) + counts.get("downloaded", 0)
+    have = counts.get("cached", 0) + counts.get("downloaded", 0) + counts.get("old_id", 0)
     if ids and have < len(ids) // 2:
         print("fewer than half of the cards got a picture", file=sys.stderr)
         return 1

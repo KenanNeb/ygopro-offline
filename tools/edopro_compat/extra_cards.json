@@ -13,15 +13,13 @@
   6547248,
   20448151,
   70058649,
-  101403030,
-  101403130,
   100457005,
   100457006,
   24203749
  ],
  "printed_ot": {
   "_note": "cards that BabelCDB does not have in cards.cdb yet, with their printing by Konami: OCG/TCG marks to keep (1 OCG, 2 TCG)",
-  "101403030": 1, "101403130": 1, "100457005": 1,
+  "100457005": 1,
   "100457006": 1,
   "24203749": 3
  },
