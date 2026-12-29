@@ -465,9 +465,61 @@ def add_archetypes(src):
     print("cards.cdb: %d cards belong to one more archetype" % n)
 
 
+def rename_cards(src):
+    """Cards that had a translated name before they were printed in English: the printed name, in every text too."""
+    by_code = {code_of(c): c for c in src.cards}
+    dbs = ("cards.cdb", "expansions/anime.cdb", "expansions/konami.cdb")
+    new_name = dict(OVERRIDES["names"])
+    for name in dbs:
+        for code, r in rows(os.path.join(ROOT, name)).items():
+            if r["alias"] or not r["ot"] & (OCG | TCG) or code not in by_code or not sets_of(by_code[code], "en"):
+                continue
+            printed = OVERRIDES["printed_name"].get(str(code), by_code[code]["name"]["en"])
+            if plain(printed) != plain(r["name"]):
+                new_name[r["name"]] = printed
+    # in texts a name stands in quotes; some names have quotes themselves
+    quoted = {('%s' if '"' in o else '"%s"') % o: ('%s' if '"' in o else '"%s"') % n for o, n in new_name.items()}
+    pattern = re.compile("|".join(re.escape(o) for o in sorted(quoted, key=len, reverse=True)))
+
+    def change(text):
+        return pattern.sub(lambda m: quoted[m[0]], text or "")
+    cards = texts = 0
+    for name in dbs:
+        db = sqlite3.connect(os.path.join(ROOT, name))
+        cols = ["desc"] + STRS
+        for row in db.execute("SELECT id, name, %s FROM texts" % ", ".join(cols)).fetchall():
+            new = [new_name.get(row[1], row[1]) if row[1] not in OVERRIDES["names"] else row[1]] + [change(t) for t in row[2:]]
+            if new != [t or "" for t in row[1:]]:
+                cards += new[0] != row[1]
+                texts += new[1:] != [t or "" for t in row[2:]]
+                db.execute("UPDATE texts SET name=?, %s WHERE id=?" % ", ".join(c + "=?" for c in cols), new + [row[0]])
+        db.commit()
+        db.close()
+    folder = os.path.dirname(SOURCE)
+    for path in glob.glob(os.path.join(folder, "source_*.jsonl")) + glob.glob(os.path.join(folder, "*", "*.jsonl")):
+        lines = open(path, encoding="utf-8").readlines()
+        out = []
+        for line in lines:
+            r = json.loads(line) if line.strip() else {}
+            new = {k: change(v) if k in ("desc", "en", "text") else new_name.get(v, v) if k == "name" else v for k, v in r.items()}
+            out.append(json.dumps(new, ensure_ascii=False) + "\n" if new != r else line)
+        if out != lines:
+            with open(path, "w", encoding="utf-8") as f:
+                f.writelines(out)
+    path = os.path.join(ROOT, "strings.conf")
+    with open(path, encoding="utf-8", newline="") as f:
+        conf = f.read()
+    new = re.sub(r"^(!setname 0x[0-9a-f]+ )([^\t\r\n]+)", lambda m: m[1] + OVERRIDES["names"].get(m[2], m[2]), conf, flags=re.M)
+    if new != conf:
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(new)
+    print("%d cards got their printed English name, %d texts changed with them" % (cards, texts))
+
+
 def refresh(src):
     """New pool flags and archetypes for the cards the game has, and native scripts for converted ones."""
     add_archetypes(src)
+    rename_cards(src)
     # cards that only Project Ignis has, printed all the same (their mark is in extra_cards.json)
     with open(os.path.join(ROOT, "tools", "edopro_compat", "extra_cards.json"), encoding="utf-8") as f:
         printed = json.load(f)["printed_ot"]

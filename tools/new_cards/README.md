@@ -49,6 +49,9 @@ Nothing missing: done. Otherwise, on a new branch:
   `overrides.json` under `temporary`. The `renames` table keeps saved decks working, in the game and in VR/AR.
 - **Lists of cards.** Some Project Ignis scripts ask which cards mention something, which our card data does
   not say; see `SCRIPT_FIXES` in `new_cards.py`.
+- **Printed names.** Cards the game got before their English print have a translated name. `refresh` gives them
+  the printed one (`rename_cards`), in every text and translation that names them too. Archetypes and names that
+  only stand in texts are in `overrides.json` under `names`, mistakes of the list under `printed_name`.
 - **The common script library** (`script/utility.lua`, `procedure.lua`, `constant.lua`) must be as new as the
   scripts. When a new script calls a function it does not have, merge the newest one of
   Fluorohydride/ygopro-scripts into ours: our own parts are the EDOPro bundle at the end of `procedure.lua`

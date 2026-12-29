@@ -174,7 +174,7 @@
 {"en": "Activate 1 of these effects", "text": "Bu effektlərdən 1-ni aktivləşdir"}
 {"en": "Activate 1 of these effects (but you can only use each effect of \"Dark Contact\" once per turn);\n● Fusion Summon 1 Fusion Monster from your Extra Deck that must be Special Summoned with \"Dark Fusion\", by shuffling its materials from your field, GY, and/or banishment into the Deck. (This is treated as a Fusion Summon with \"Dark Fusion\".)\n● Add 1 \"Supreme King's Castle\" or \"Dark Fusion\" from your Deck to your hand.", "text": "Bu effektlərdən 1-ni aktivləşdir (amma \"Dark Contact\" kartının hər effektindən növbədə yalnız bir dəfə istifadə edə bilərsən)\n● Sahəndən, Qəbiristanlığından və/və ya sürgündən materiallarını Desteyə qarışdırmaqla Əlavə Destendən \"Dark Fusion\" ilə Xüsusi Çağırışla çağırılmalı olan 1 Füzyon Canavarını Füzyon Çağırışı ilə çağır. (Bu, \"Dark Fusion\" ilə Füzyon Çağırışı sayılır.)\n● Destendən 1 \"Supreme King's Castle\" və ya \"Dark Fusion\" əlinə əlavə et."}
 {"en": "Activate 1 of these effects (but you can only use each effect of \"Gem-Knight Dispersion\" once per turn)", "text": "Bu effektlərdən 1-ni aktivləşdir (amma \"Gem-Knight Dispersion\" kartının hər effektindən növbədə yalnız bir dəfə istifadə edə bilərsən)"}
-{"en": "Activate 1 of these effects (but you can only use each effect of \"Layer 19: \"Preventing the Invasion! The Pitch-Black Super Quantum!!\"\" once per turn);", "text": "Bu effektlərdən 1-ni aktivləşdir (amma \"Layer 19: \" kartının hər effektindən növbədə yalnız bir dəfə istifadə edə bilərsən)"}
+{"en": "Activate 1 of these effects (but you can only use each effect of \"Layer 19 \"Sudden Incursion! Super Quantum Black!!\"\" once per turn);", "text": "Bu effektlərdən 1-ni aktivləşdir (amma \"Layer 19: \" kartının hər effektindən növbədə yalnız bir dəfə istifadə edə bilərsən)"}
 {"en": "Activate 1 of these effects (but you can only use each effect of \"Mitsurugi Ritual\" once per turn).", "text": "Bu effektlərdən 1-ni aktivləşdir (amma \"Mitsurugi Ritual\" kartının hər effektindən növbədə yalnız bir dəfə istifadə edə bilərsən)."}
 {"en": "Activate 1 of these effects (but you can only use each effect of \"Verre Magic - Lacrima of Light\" once per turn)", "text": "Bu effektlərdən 1-ni aktivləşdir (amma \"Verre Magic - Lacrima of Light\" kartının hər effektindən növbədə yalnız bir dəfə istifadə edə bilərsən)"}
 {"en": "Activate 1 of these effects (but you can only use each effect of \"Yummy☆Surprise\" once per turn);", "text": "Bu effektlərdən 1-ni aktivləşdir (amma \"Yummy☆Surprise\" kartının hər effektindən növbədə yalnız bir dəfə istifadə edə bilərsən)"}
@@ -495,8 +495,8 @@
 {"en": "Add 1 \"Armored Xyz\" card from your Deck or GY to your hand", "text": "Destendən və ya Qəbiristanlığından 1 \"Armored Xyz\" kartını əlinə əlavə et"}
 {"en": "Add 1 \"Aroma\" card from your Deck to your hand.", "text": "Destendən 1 \"Aroma\" kartını əlinə əlavə et."}
 {"en": "Add 1 \"Aroma\" monster from your Deck to your hand", "text": "Destendən 1 \"Aroma\" canavarını əlinə əlavə et"}
-{"en": "Add 1 \"Artmegia\" Spell/Trap from your Deck to your hand with a different name from the cards in your GY.", "text": "Destendən adı Qəbiristanlığındakı kartlardan fərqli olan 1 \"Artmegia\" Sehr/Tələsini əlinə əlavə et."}
-{"en": "Add 1 \"Artmegia\" card from your GY to your hand?", "text": "Qəbiristanlığından 1 \"Artmegia\" kartı əlinə əlavə edilsin?"}
+{"en": "Add 1 \"Artmage\" Spell/Trap from your Deck to your hand with a different name from the cards in your GY.", "text": "Destendən adı Qəbiristanlığındakı kartlardan fərqli olan 1 \"Artmage\" Sehr/Tələsini əlinə əlavə et."}
+{"en": "Add 1 \"Artmage\" card from your GY to your hand?", "text": "Qəbiristanlığından 1 \"Artmage\" kartı əlinə əlavə edilsin?"}
 {"en": "Add 1 \"Ashened\" card from your Deck to your hand, except \"Priestess of the Ashened City\".", "text": "\"Priestess of the Ashened City\" istisna olmaqla, Destendən 1 \"Ashened\" kartını əlinə əlavə et."}
 {"en": "Add 1 \"Atlantean\" or \"Mermail\" monster from your Deck to your hand.", "text": "Destendən 1 \"Atlantean\" və ya \"Mermail\" canavarını əlinə əlavə et."}
 {"en": "Add 1 \"Azamina\" or \"Sinful Spoils\" card from your Deck to your hand.", "text": "Destendən 1 \"Azamina\" və ya \"Sinful Spoils\" kartını əlinə əlavə et."}
@@ -577,7 +577,7 @@
 {"en": "Add 1 \"Draco the Rider\" or \"Vengeful Dragon's Counterattack\"", "text": "1 \"Draco the Rider\" və ya \"Vengeful Dragon's Counterattack\" əlavə et"}
 {"en": "Add 1 \"Dracoslayer\" Pendulum Monster with a different original name from your Deck to your hand.", "text": "Destendən fərqli ilkin adlı 1 \"Dracoslayer\" Pendulum Canavarını əlinə əlavə et."}
 {"en": "Add 1 \"Dragon Knight of Darkness\" or Level 9 Dragon with 2500 ATK ?", "text": "1 \"Dragon Knight of Darkness\" və ya ATK-sı 2500 olan Səviyyə 9 Əjdaha canavarı əlavə edilsin?"}
-{"en": "Add 1 \"Dragon Tail\" monster from your Deck to your hand, except \"Dragon Tail Lucias\".", "text": "\"Dragon Tail Lucias\" istisna olmaqla, Destendən 1 \"Dragon Tail\" canavarını əlinə əlavə et."}
+{"en": "Add 1 \"Dracotail\" monster from your Deck to your hand, except \"Dracotail Lukias\".", "text": "\"Dracotail Lukias\" istisna olmaqla, Destendən 1 \"Dracotail\" canavarını əlinə əlavə et."}
 {"en": "Add 1 \"Dragon's Boost Fusion\" or \"Dragon's Burst Fusion\" ?", "text": "1 \"Dragon's Boost Fusion\" və ya \"Dragon's Burst Fusion\" əlavə edilsin?"}
 {"en": "Add 1 \"Dragonmaid\" card from your Deck to your hand.", "text": "Destendən 1 \"Dragonmaid\" kartını əlinə əlavə et."}
 {"en": "Add 1 \"Dragons Boost Fusion\" or \"Dragons Burst Fusion\" ?", "text": "1 \"Dragons Boost Fusion\" və ya \"Dragons Burst Fusion\" əlavə edilsin?"}
@@ -773,7 +773,7 @@
 {"en": "Add 1 \"Magikey Maftea\" from your Deck to your hand, then place 1 card from your hand on the bottom of the Deck.", "text": "Destendən 1 \"Magikey Maftea\" əlinə əlavə et, sonra əlindən 1 kartı Destenin altına qoy."}
 {"en": "Add 1 \"Magikey\" monster from your Deck to your hand?", "text": "Destendən 1 \"Magikey\" canavarı əlinə əlavə edilsin?"}
 {"en": "Add 1 \"Magistus\" Spell/Trap from your Deck to your hand.", "text": "Destendən 1 \"Magistus\" Sehr/Tələsini əlinə əlavə et."}
-{"en": "Add 1 \"Magistus\" monster from your Deck to your hand, except \"Spoon, the Seal of Magistus\".", "text": "\"Spoon, the Seal of Magistus\" istisna olmaqla, Destendən 1 \"Magistus\" canavarını əlinə əlavə et."}
+{"en": "Add 1 \"Magistus\" monster from your Deck to your hand, except \"Spenta, the Magistus Sealer\".", "text": "\"Spenta, the Magistus Sealer\" istisna olmaqla, Destendən 1 \"Magistus\" canavarını əlinə əlavə et."}
 {"en": "Add 1 \"Magistus\" monster to the hand", "text": "1 \"Magistus\" canavarını əlinə əlavə et"}
 {"en": "Add 1 \"Magna Warrior\" to your hand", "text": "1 \"Magna Warrior\" əlinə əlavə et"}
 {"en": "Add 1 \"Magnet Warrior\" to your hand", "text": "1 \"Magnet Warrior\" əlinə əlavə et"}
@@ -786,7 +786,7 @@
 {"en": "Add 1 \"Mathmech\" Spell/Trap from your Deck to your hand?", "text": "Destendən 1 \"Mathmech\" Sehr/Tələsi əlinə əlavə edilsin?"}
 {"en": "Add 1 \"Mathmech\" card from your Deck to your hand", "text": "Destendən 1 \"Mathmech\" kartını əlinə əlavə et"}
 {"en": "Add 1 \"Maximum Flare Fusion\" or \"Chemicalizer Wing\"", "text": "1 \"Maximum Flare Fusion\" və ya \"Chemicalizer Wing\" əlavə et"}
-{"en": "Add 1 \"Medius the Innocent\" from your Deck to your hand?", "text": "Destendən 1 \"Medius the Innocent\" əlinə əlavə edilsin?"}
+{"en": "Add 1 \"Medius the Pure\" from your Deck to your hand?", "text": "Destendən 1 \"Medius the Pure\" əlinə əlavə edilsin?"}
 {"en": "Add 1 \"Megalith\" monster from your Deck", "text": "Destendən 1 \"Megalith\" canavarını əlavə et"}
 {"en": "Add 1 \"Meklord\" Spell/Trap to your hand.", "text": "1 \"Meklord\" Sehr/Tələsini əlinə əlavə et."}
 {"en": "Add 1 \"Meklord\" monster to your hand?", "text": "1 \"Meklord\" canavarı əlinə əlavə edilsin?"}
@@ -1062,7 +1062,7 @@
 {"en": "Add 1 \"Yosenju\" Pendulum Monster from your Deck to your hand.", "text": "Destendən 1 \"Yosenju\" Pendulum Canavarını əlinə əlavə et."}
 {"en": "Add 1 \"Yosenju\" card from your Deck", "text": "Destendən 1 \"Yosenju\" kartını əlavə et"}
 {"en": "Add 1 \"Yosenju\" card from your Deck to your hand", "text": "Destendən 1 \"Yosenju\" kartını əlinə əlavə et"}
-{"en": "Add 1 \"Yummy\" card from your Deck to your hand, except \"Cupsie☆Yummy\", or, if this card was Special Summoned by a Synchro Monster's effect, you can draw 1 card instead.", "text": "\"Cupsie☆Yummy\" istisna olmaqla, Destendən 1 \"Yummy\" kartını əlinə əlavə et və ya bu kart Sinxro Canavarının effekti ilə Xüsusi Çağırışla çağırılıbsa, əvəzində 1 kart çəkə bilərsən."}
+{"en": "Add 1 \"Yummy\" card from your Deck to your hand, except \"Cupsy☆Yummy\", or, if this card was Special Summoned by a Synchro Monster's effect, you can draw 1 card instead.", "text": "\"Cupsy☆Yummy\" istisna olmaqla, Destendən 1 \"Yummy\" kartını əlinə əlavə et və ya bu kart Sinxro Canavarının effekti ilə Xüsusi Çağırışla çağırılıbsa, əvəzində 1 kart çəkə bilərsən."}
 {"en": "Add 1 \"ZEXAL\" Spell/Trap from your GY", "text": "Qəbiristanlığından 1 \"ZEXAL\" Sehr/Tələsini əlavə et"}
 {"en": "Add 1 \"ZEXAL\" card from your Deck to your hand", "text": "Destendən 1 \"ZEXAL\" kartını əlinə əlavə et"}
 {"en": "Add 1 \"ZW -\" monster from Deck", "text": "Destedən 1 \"ZW -\" canavarını əlavə et"}
@@ -2347,7 +2347,7 @@
 {"en": "Banish 1 \"Mekk-Knight\" to search", "text": "Axtarış üçün 1 \"Mekk-Knight\" sürgün et"}
 {"en": "Banish 1 \"Metaphys\" monster?", "text": "1 \"Metaphys\" canavarı sürgün edilsin?"}
 {"en": "Banish 1 \"Monarch\" S/T; Tribute Summon", "text": "1 \"Monarch\" Sehr/Tələsini sürgün et; Qurbanla Çağırış et"}
-{"en": "Banish 1 \"Monarch\" Spell/Trap from your GY, then activate 1 of these effects (but you can only use each effect of \"Culmination of the Monarchs\" once per turn);", "text": "Qəbiristanlığından 1 \"Monarch\" Sehr/Tələsini sürgün et, sonra bu effektlərdən 1-ni aktivləşdir (amma \"Culmination of the Monarchs\" kartının hər effektindən növbədə yalnız bir dəfə istifadə edə bilərsən)"}
+{"en": "Banish 1 \"Monarch\" Spell/Trap from your GY, then activate 1 of these effects (but you can only use each effect of \"Monarchic Perfection\" once per turn);", "text": "Qəbiristanlığından 1 \"Monarch\" Sehr/Tələsini sürgün et, sonra bu effektlərdən 1-ni aktivləşdir (amma \"Monarchic Perfection\" kartının hər effektindən növbədə yalnız bir dəfə istifadə edə bilərsən)"}
 {"en": "Banish 1 \"Morganite\" Spell from your GY; negate that attack.", "text": "Qəbiristanlığından 1 \"Morganite\" Sehrini sürgün et; həmin hücumu ləğv et."}
 {"en": "Banish 1 \"Ninja\" monster from your GY, then target 1 card on the field; destroy it.", "text": "Qəbiristanlığından 1 \"Ninja\" canavarını sürgün et, sonra sahədəki 1 kartı hədəf al; onu məhv et."}
 {"en": "Banish 1 \"PSY-Frame\" monster from your hand or face-up from your side of the field to banish 1 card on the field", "text": "Sahədəki 1 kartı sürgün etmək üçün əlindən və ya sahənin sənə aid tərəfindən 1 üzüyuxarı \"PSY-Frame\" canavarını sürgün et"}
@@ -2683,7 +2683,7 @@
 {"en": "Banish this card from your GY, and if you do, send 1 \"Volcanic\" monster from your Deck to the GY, except \"Volcanic Rimfire\".", "text": "Bu kartı Qəbiristanlığından sürgün et, belə etsən, \"Volcanic Rimfire\" istisna olmaqla, Destendən 1 \"Volcanic\" canavarını Qəbiristanlığa göndər."}
 {"en": "Banish this card from your GY, then reveal 1 \"Morganite\" card in your hand; place the revealed card on the bottom of the Deck, then draw 1 card.", "text": "Bu kartı Qəbiristanlığından sürgün et, sonra əlindəki 1 \"Morganite\" kartını göstər; göstərilən kartı Destenin altına qoy, sonra 1 kart çək."}
 {"en": "Banish this card from your GY, then target 1 \"Altergeist\" monster in your GY; add it to your hand.", "text": "Bu kartı Qəbiristanlığından sürgün et, sonra Qəbiristanlığındakı 1 \"Altergeist\" canavarını hədəf al; onu əlinə əlavə et."}
-{"en": "Banish this card from your GY, then target 1 \"Artmegia\" monster you control; return it to the hand/Extra Deck, and if you do, destroy 1 card your opponent controls.", "text": "Bu kartı Qəbiristanlığından sürgün et, sonra idarə etdiyin 1 \"Artmegia\" canavarını hədəf al; onu ələ/Əlavə Desteyə qaytar, belə etsən, rəqibin idarə etdiyi 1 kartı məhv et."}
+{"en": "Banish this card from your GY, then target 1 \"Artmage\" monster you control; return it to the hand/Extra Deck, and if you do, destroy 1 card your opponent controls.", "text": "Bu kartı Qəbiristanlığından sürgün et, sonra idarə etdiyin 1 \"Artmage\" canavarını hədəf al; onu ələ/Əlavə Desteyə qaytar, belə etsən, rəqibin idarə etdiyi 1 kartı məhv et."}
 {"en": "Banish this card from your GY, then target 1 \"Azamina\" monster in your GY; Special Summon it.", "text": "Bu kartı Qəbiristanlığından sürgün et, sonra Qəbiristanlığındakı 1 \"Azamina\" canavarını hədəf al; onu Xüsusi Çağırışla çağır."}
 {"en": "Banish this card from your GY, then target 1 \"Blue-Eyes White Dragon\" you control; equip 1 \"Blue-Eyes\" monster from your Extra Deck to it as an Equip Spell that gives it 400 ATK.", "text": "Bu kartı Qəbiristanlığından sürgün et, sonra idarə etdiyin 1 \"Blue-Eyes White Dragon\" hədəf al; Əlavə Destendən 1 \"Blue-Eyes\" canavarını ona 400 ATK verən Təchizat Sehri kimi təchiz et."}
 {"en": "Banish this card from your GY, then target 1 \"Crystron\" monster in your GY; Special Summon it.", "text": "Bu kartı Qəbiristanlığından sürgün et, sonra Qəbiristanlığındakı 1 \"Crystron\" canavarını hədəf al; onu Xüsusi Çağırışla çağır."}
@@ -2774,7 +2774,7 @@
 {"en": "Banish this card from your GY; immediately after this effect resolves, Normal Summon 1 WATER monster.", "text": "Bu kartı Qəbiristanlığından sürgün et; bu effekt həll olunandan dərhal sonra 1 SU canavarını Adi Çağırışla çağır."}
 {"en": "Banish this card from your GY; immediately after this effect resolves, Xyz Summon 1 Xyz Monster using monsters you control, including a \"Ryzeal\" monster.", "text": "Bu kartı Qəbiristanlığından sürgün et; bu effekt həll olunandan dərhal sonra \"Ryzeal\" canavarı daxil olmaqla idarə etdiyin canavarlardan istifadə edərək 1 Xyz Canavarını Xyz Çağırışı ilə çağır."}
 {"en": "Banish this card from your GY; increase the Levels of all monsters your opponent controls by 5.", "text": "Bu kartı Qəbiristanlığından sürgün et; rəqibin idarə etdiyi bütün canavarların Səviyyəsini 5 artır."}
-{"en": "Banish this card from your GY; negate that attack, then you can Special Summon 1 \"Medius the Innocent\" from your hand.", "text": "Bu kartı Qəbiristanlığından sürgün et; həmin hücumu ləğv et, sonra əlindən 1 \"Medius the Innocent\" Xüsusi Çağırışla çağıra bilərsən."}
+{"en": "Banish this card from your GY; negate that attack, then you can Special Summon 1 \"Medius the Pure\" from your hand.", "text": "Bu kartı Qəbiristanlığından sürgün et; həmin hücumu ləğv et, sonra əlindən 1 \"Medius the Pure\" Xüsusi Çağırışla çağıra bilərsən."}
 {"en": "Banish this card from your GY; negate the activation.", "text": "Bu kartı Qəbiristanlığından sürgün et; aktivləşdirməni ləğv et."}
 {"en": "Banish this card from your GY; neither player can activate the effects of Link Monsters on the field this turn.", "text": "Bu kartı Qəbiristanlığından sürgün et; bu növbə heç bir oyunçu sahədəki Link Canavarlarının effektlərini aktivləşdirə bilməz."}
 {"en": "Banish this card from your GY; place 1 \"Monster Reborn\" from your Deck or GY on top of your Deck, then, if a Divine-Beast monster is in your GY, draw 1 card. ", "text": "Bu kartı Qəbiristanlığından sürgün et; Destendən və ya Qəbiristanlığından 1 \"Monster Reborn\" Destenin üstünə qoy, sonra Qəbiristanlığında İlahi-Heyvan canavarı varsa, 1 kart çək."}
@@ -3716,7 +3716,7 @@
 {"en": "Destroy 1 card the opponent controls", "text": "Rəqibin idarə etdiyi 1 kartı məhv et"}
 {"en": "Destroy 1 card then draw 1 card", "text": "1 kartı məhv et, sonra 1 kart çək"}
 {"en": "Destroy 1 card you control (Mandatory)", "text": "İdarə etdiyin 1 kartı məhv et (məcburi)"}
-{"en": "Destroy 1 card you control, and if you do, send 1 Dinosaur monster from your Deck to the GY, then you can Special Summon \"Jurrac\" monsters from your hand and/or Deck whose total Levels equal the sent monster's Level, except \"Jurrac Stigo\", ignoring their Summoning conditions, also you cannot Special Summon for the rest of this turn, except Dinosaur monsters.", "text": "İdarə etdiyin 1 kartı məhv et, belə etsən, Destendən 1 Dinozavr canavarını Qəbiristanlığa göndər, sonra çağırış şərtlərini nəzərə almadan əlindən və/və ya Destendən Səviyyələri cəmi göndərilən canavarın Səviyyəsinə bərabər olan, \"Jurrac Stigo\" istisna olmaqla \"Jurrac\" canavarlarını Xüsusi Çağırışla çağıra bilərsən, həmçinin bu növbənin qalanında Dinozavr canavarları istisna olmaqla Xüsusi Çağırışla çağıra bilməzsən."}
+{"en": "Destroy 1 card you control, and if you do, send 1 Dinosaur monster from your Deck to the GY, then you can Special Summon \"Jurrac\" monsters from your hand and/or Deck whose total Levels equal the sent monster's Level, except \"Jurrac Stego\", ignoring their Summoning conditions, also you cannot Special Summon for the rest of this turn, except Dinosaur monsters.", "text": "İdarə etdiyin 1 kartı məhv et, belə etsən, Destendən 1 Dinozavr canavarını Qəbiristanlığa göndər, sonra çağırış şərtlərini nəzərə almadan əlindən və/və ya Destendən Səviyyələri cəmi göndərilən canavarın Səviyyəsinə bərabər olan, \"Jurrac Stego\" istisna olmaqla \"Jurrac\" canavarlarını Xüsusi Çağırışla çağıra bilərsən, həmçinin bu növbənin qalanında Dinozavr canavarları istisna olmaqla Xüsusi Çağırışla çağıra bilməzsən."}
 {"en": "Destroy 1 card you control?", "text": "İdarə etdiyin 1 kart məhv edilsin?"}
 {"en": "Destroy 1 card your opponent controls", "text": "Rəqibin idarə etdiyi 1 kartı məhv et"}
 {"en": "Destroy 1 card your opponent controls ?", "text": "Rəqibin idarə etdiyi 1 kart məhv edilsin?"}
@@ -4540,7 +4540,7 @@
 {"en": "Discard this card and 1 other \"Performapal\" monster, except \"Performapal Lady Ange\"; draw 2 cards.", "text": "\"Performapal Lady Ange\" istisna olmaqla, bu kartı və 1 başqa \"Performapal\" canavarını at; 2 kart çək."}
 {"en": "Discard this card and 1 other WATER monster; add 1 WATER monster from your Deck to your hand with an equal or higher Level than the other discarded monster, also you cannot activate non-WATER monster effects for the rest of this turn.", "text": "Bu kartı və 1 başqa SU canavarını at; Destendən Səviyyəsi atılan digər canavara bərabər və ya ondan yuxarı olan 1 SU canavarını əlinə əlavə et, həmçinin bu növbənin qalanında SU olmayan canavar effektlərini aktivləşdirə bilməzsən."}
 {"en": "Discard this card to the GY; add 1 \"The Gates of Dark World\" from your Deck to your hand.", "text": "Bu kartı at; Destendən 1 \"The Gates of Dark World\" əlinə əlavə et."}
-{"en": "Discard this card, then activate 1 of these effects;\n● Add 1 \"Magistus\" monster from your Deck to your hand, except \"Spoon, the Seal of Magistus\".\n●  Halve the ATK of 1 face-up monster your opponent controls until the end of this turn.", "text": "Bu kartı at, sonra bu effektlərdən 1-ni aktivləşdir\n● \"Spoon, the Seal of Magistus\" istisna olmaqla, Destendən 1 \"Magistus\" canavarını əlinə əlavə et\n● Rəqibin idarə etdiyi 1 üzüyuxarı canavarın ATK-sını bu növbənin sonuna qədər yarıya endir."}
+{"en": "Discard this card, then activate 1 of these effects;\n● Add 1 \"Magistus\" monster from your Deck to your hand, except \"Spenta, the Magistus Sealer\".\n●  Halve the ATK of 1 face-up monster your opponent controls until the end of this turn.", "text": "Bu kartı at, sonra bu effektlərdən 1-ni aktivləşdir\n● \"Spenta, the Magistus Sealer\" istisna olmaqla, Destendən 1 \"Magistus\" canavarını əlinə əlavə et\n● Rəqibin idarə etdiyi 1 üzüyuxarı canavarın ATK-sını bu növbənin sonuna qədər yarıya endir."}
 {"en": "Discard this card, then target 1 \"Kuriboh\" monster you control; it gains 1500 ATK.", "text": "Bu kartı at, sonra idarə etdiyin 1 \"Kuriboh\" canavarını hədəf al; o, 1500 ATK qazanır."}
 {"en": "Discard this card, then target 1 Defense Position \"Superheavy Samurai\" monster you control", "text": "Bu kartı at, sonra idarə etdiyin 1 Müdafiə Mövqeyindəki \"Superheavy Samurai\" canavarını hədəf al"}
 {"en": "Discard this card, then target 1 Rank 3 Xyz Monster you control; it gains 1500 ATK until the end of this turn.", "text": "Bu kartı at, sonra idarə etdiyin 1 Rütbə 3 Xyz Canavarını hədəf al; o bu növbənin sonuna qədər 1500 ATK qazanır."}
@@ -5013,11 +5013,11 @@
 {"en": "Fusion Summon \"Supreme King Dragon Starving Venom\"", "text": "\"Supreme King Dragon Starving Venom\" Füzyon Çağırışı ilə çağır"}
 {"en": "Fusion Summon (Deck Master Ability)", "text": "Füzyon Çağırışı (Deste Ustası Qabiliyyəti)"}
 {"en": "Fusion Summon 1 \"Amazoness\" Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material. ", "text": "Əlindən və ya sahəndən canavarları material kimi istifadə edərək Əlavə Destendən 1 \"Amazoness\" Füzyon Canavarını Füzyon Çağırışı ilə çağır."}
-{"en": "Fusion Summon 1 \"Artmegia\" Fusion Monster or \"Nerva the Imprisoned Deity of Creation\" from your Extra Deck, using monsters from your hand or field, including this card you control.", "text": "İdarə etdiyin bu kart daxil olmaqla əlindən və ya sahəndən canavarları istifadə edərək Əlavə Destendən 1 \"Artmegia\" Füzyon Canavarını və ya \"Nerva the Imprisoned Deity of Creation\" Füzyon Çağırışı ilə çağır."}
+{"en": "Fusion Summon 1 \"Artmage\" Fusion Monster or \"Nerva the Power Patron of Creation\" from your Extra Deck, using monsters from your hand or field, including this card you control.", "text": "İdarə etdiyin bu kart daxil olmaqla əlindən və ya sahəndən canavarları istifadə edərək Əlavə Destendən 1 \"Artmage\" Füzyon Canavarını və ya \"Nerva the Power Patron of Creation\" Füzyon Çağırışı ilə çağır."}
 {"en": "Fusion Summon 1 \"Azamina\" Fusion Monster from your Extra Deck, using monsters from your hand or field.", "text": "Əlindən və ya sahəndən canavarları material kimi istifadə edərək Əlavə Destendən 1 \"Azamina\" Füzyon Canavarını Füzyon Çağırışı ilə çağır."}
 {"en": "Fusion Summon 1 \"D/D/D\" Fusion Monster", "text": "1 \"D/D/D\" Füzyon Canavarını Füzyon Çağırışı ilə çağır"}
 {"en": "Fusion Summon 1 \"Dinowrestler\" monster", "text": "1 \"Dinowrestler\" canavarını Füzyon Çağırışı ilə çağır"}
-{"en": "Fusion Summon 1 \"Dragon Tail\" Fusion Monster from your Extra Deck, using monsters from your hand or field, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Fusion Monsters.", "text": "Əlindən və ya sahəndən canavarları material kimi istifadə edərək Əlavə Destendən 1 \"Dragon Tail\" Füzyon Canavarını Füzyon Çağırışı ilə çağır, həmçinin bu növbənin qalanında Füzyon Canavarları istisna olmaqla Əlavə Destedən Xüsusi Çağırışla çağıra bilməzsən."}
+{"en": "Fusion Summon 1 \"Dracotail\" Fusion Monster from your Extra Deck, using monsters from your hand or field, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Fusion Monsters.", "text": "Əlindən və ya sahəndən canavarları material kimi istifadə edərək Əlavə Destendən 1 \"Dracotail\" Füzyon Canavarını Füzyon Çağırışı ilə çağır, həmçinin bu növbənin qalanında Füzyon Canavarları istisna olmaqla Əlavə Destedən Xüsusi Çağırışla çağıra bilməzsən."}
 {"en": "Fusion Summon 1 \"Earthbound\" Fusion Monster from your Extra Deck, by banishing Fusion Materials mentioned on it from your hand, field, and/or GY.", "text": "Əlindən, sahəndən və/və ya Qəbiristanlığından mətnində adı çəkilən Füzyon Materiallarını sürgün etməklə Əlavə Destendən 1 \"Earthbound\" Füzyon Canavarını Füzyon Çağırışı ilə çağır."}
 {"en": "Fusion Summon 1 \"Gem-Knight\" Fusion Monster from your Extra Deck, using monsters from your hand or field as material. If you have \"Gem-Knight Fusion\" in your GY, you can also use up to 2 non-Rock \"Gem-Knight\" monsters from your Deck or Extra Deck.", "text": "Əlindən və ya sahəndən canavarları material kimi istifadə edərək Əlavə Destendən 1 \"Gem-Knight\" Füzyon Canavarını Füzyon Çağırışı ilə çağır. Qəbiristanlığında \"Gem-Knight Fusion\" varsa, Destendən və ya Əlavə Destendən ən çox 2 Qaya olmayan \"Gem-Knight\" canavarını da istifadə edə bilərsən."}
 {"en": "Fusion Summon 1 \"Gem-Knight\" Fusion Monster?", "text": "1 \"Gem-Knight\" Füzyon Canavarı Füzyon Çağırışı ilə çağırılsın?"}
@@ -6648,7 +6648,7 @@
 {"en": "Place 1 \"Amazoness\" Pendulum Monster in your Pendulum Zone, from your Deck.", "text": "Destendən 1 \"Amazoness\" Pendulum Canavarını Pendulum Zonana qoy."}
 {"en": "Place 1 \"Amazoness\" Pendulum Monster in your Pendulum Zone, from your GY or face-up Extra Deck.", "text": "Qəbiristanlığından və ya üzüyuxarı Əlavə Destendən 1 \"Amazoness\" Pendulum Canavarını Pendulum Zonana qoy."}
 {"en": "Place 1 \"Amorphage\" Pendulum Monster", "text": "1 \"Amorphage\" Pendulum Canavarını qoy"}
-{"en": "Place 1 \"Artmegia the Academy City of Divine Arts\" from your Deck or GY face-up in your Field Zone, or, if you control \"Artmegia the Academy City of Divine Arts\", you can add 1 \"Artmegia\" card from your Deck to your hand instead, except \"Artmegia Banish - Change\".", "text": "Destendən və ya Qəbiristanlığından 1 \"Artmegia the Academy City of Divine Arts\" Sahə Zonana üzüyuxarı qoy və ya \"Artmegia the Academy City of Divine Arts\" idarə edirsənsə, əvəzində \"Artmegia Banish - Change\" istisna olmaqla, Destendən 1 \"Artmegia\" kartını əlinə əlavə edə bilərsən."}
+{"en": "Place 1 \"Artmage Academic Arcane Arts Acropolis\" from your Deck or GY face-up in your Field Zone, or, if you control \"Artmage Academic Arcane Arts Acropolis\", you can add 1 \"Artmage\" card from your Deck to your hand instead, except \"Artmage Varnish -Alteration-\".", "text": "Destendən və ya Qəbiristanlığından 1 \"Artmage Academic Arcane Arts Acropolis\" Sahə Zonana üzüyuxarı qoy və ya \"Artmage Academic Arcane Arts Acropolis\" idarə edirsənsə, əvəzində \"Artmage Varnish -Alteration-\" istisna olmaqla, Destendən 1 \"Artmage\" kartını əlinə əlavə edə bilərsən."}
 {"en": "Place 1 \"Attack Salary Cut\" or \"Battle Demotion\" from your GY on the bottom of the Deck?", "text": "Qəbiristanlığından 1 \"Attack Salary Cut\" və ya \"Battle Demotion\" Destenin altına qoyulsun?"}
 {"en": "Place 1 \"Black Whirlwind\" from the Deck", "text": "Destedən 1 \"Black Whirlwind\" qoy"}
 {"en": "Place 1 \"Break the Seal\" from your Deck or GY face-up on your field.", "text": "Destendən və ya Qəbiristanlığından 1 \"Break the Seal\" sahənə üzüyuxarı qoy."}
@@ -6660,8 +6660,8 @@
 {"en": "Place 1 \"Diabellstar\" monster from your hand, Deck, or GY face-up in its owner's Spell & Trap Zone as a Continuous Spell.", "text": "Əlindən, Destendən və ya Qəbiristanlığından 1 \"Diabellstar\" canavarını Davamlı Sehr kimi sahibinin Sehr və Tələ Zonasına üzüyuxarı qoy."}
 {"en": "Place 1 \"Divine Domain Baatistina\" from your Deck, face-up in your Field Zone", "text": "Destendən 1 \"Divine Domain Baatistina\" Sahə Zonana üzüyuxarı qoy"}
 {"en": "Place 1 \"Doremichord\" in your Pendulum Zone", "text": "Pendulum Zonana 1 \"Doremichord\" qoy"}
-{"en": "Place 1 \"Dragon Tail\" card from your GY or banishment on the bottom of the Deck, except \"Dragon Tail Flame\", then draw 1 card?", "text": "\"Dragon Tail Flame\" istisna olmaqla, Qəbiristanlığından və ya sürgündən 1 \"Dragon Tail\" kartı Destenin altına qoyulsun, sonra 1 kart çəkilsin?"}
-{"en": "Place 1 \"Dragon Tail\" card from your GY or banishment on the bottom of the Deck, except \"Dragon Tail Horn\", then draw 1 card?", "text": "\"Dragon Tail Horn\" istisna olmaqla, Qəbiristanlığından və ya sürgündən 1 \"Dragon Tail\" kartı Destenin altına qoyulsun, sonra 1 kart çəkilsin?"}
+{"en": "Place 1 \"Dracotail\" card from your GY or banishment on the bottom of the Deck, except \"Dracotail Flame\", then draw 1 card?", "text": "\"Dracotail Flame\" istisna olmaqla, Qəbiristanlığından və ya sürgündən 1 \"Dracotail\" kartı Destenin altına qoyulsun, sonra 1 kart çəkilsin?"}
+{"en": "Place 1 \"Dracotail\" card from your GY or banishment on the bottom of the Deck, except \"Dracotail Horn\", then draw 1 card?", "text": "\"Dracotail Horn\" istisna olmaqla, Qəbiristanlığından və ya sürgündən 1 \"Dracotail\" kartı Destenin altına qoyulsun, sonra 1 kart çəkilsin?"}
 {"en": "Place 1 \"Dream Mirror of Joy\" or \"Dream Mirror of Terror\" from banished/GY into field zone", "text": "Sürgündən/Qəbiristanlıqdan 1 \"Dream Mirror of Joy\" və ya \"Dream Mirror of Terror\" Sahə Zonasına qoy"}
 {"en": "Place 1 \"Exosister\" card from your hand on the bottom of the Deck; draw 1 card.", "text": "Əlindən 1 \"Exosister\" kartını Destenin altına qoy; 1 kart çək."}
 {"en": "Place 1 \"Fire King Island\" from your Deck face-up in your Field Zone?", "text": "Destendən 1 \"Fire King Island\" Sahə Zonana üzüyuxarı qoyulsun?"}
@@ -6881,7 +6881,7 @@
 {"en": "Place this card in your Pendulum Zone, then you can add 1 Pendulum Monster from your GY to your Extra Deck face-up.", "text": "Bu kartı Pendulum Zonana qoy, sonra Qəbiristanlığından 1 Pendulum Canavarını Əlavə Destenə üzüyuxarı əlavə edə bilərsən."}
 {"en": "Place this card in your Pendulum Zone.", "text": "Bu kartı Pendulum Zonana qoy."}
 {"en": "Place this card in your Pendulum Zone?", "text": "Bu kart Pendulum Zonana qoyulsun?"}
-{"en": "Place this card on the bottom of the Deck, and if you do, Special Summon 1 non-Fusion \"Dragon Tail\" monster from your GY.", "text": "Bu kartı Destenin altına qoy, belə etsən, Qəbiristanlığından 1 qeyri-Füzyon \"Dragon Tail\" canavarını Xüsusi Çağırışla çağır."}
+{"en": "Place this card on the bottom of the Deck, and if you do, Special Summon 1 non-Fusion \"Dracotail\" monster from your GY.", "text": "Bu kartı Destenin altına qoy, belə etsən, Qəbiristanlığından 1 qeyri-Füzyon \"Dracotail\" canavarını Xüsusi Çağırışla çağır."}
 {"en": "Place this card on the bottom of the Deck, then you can return 1 face-up card on the field you own to your hand.", "text": "Bu kartı Destenin altına qoy, sonra sahədəki, sahibi olduğun 1 üzüyuxarı kartı əlinə qaytara bilərsən."}
 {"en": "Place this card on the bottom of the Deck.", "text": "Bu kartı Destenin altına qoy."}
 {"en": "Place this card on the top of the Deck.", "text": "Bu kartı Destenin üstünə qoy."}
@@ -8089,7 +8089,7 @@
 {"en": "Send 1 \"Horus\" monster from your Deck to the GY", "text": "Destendən 1 \"Horus\" canavarını Qəbiristanlığa göndər"}
 {"en": "Send 1 \"Infernity\" monster from your Deck to GY", "text": "Destendən 1 \"Infernity\" canavarını Qəbiristanlığa göndər"}
 {"en": "Send 1 \"Jurrac\" monster from your Deck or Extra Deck to the GY, except \"Jurrac Megalo\".", "text": "\"Jurrac Megalo\" istisna olmaqla, Destendən və ya Əlavə Destendən 1 \"Jurrac\" canavarını Qəbiristanlığa göndər."}
-{"en": "Send 1 \"K9\" card from your Deck to the GY, except \"K9 - #17 Izuna\".", "text": "\"K9 - #17 Izuna\" istisna olmaqla, Destendən 1 \"K9\" kartını Qəbiristanlığa göndər."}
+{"en": "Send 1 \"K9\" card from your Deck to the GY, except \"K9-17 Izuna\".", "text": "\"K9-17 Izuna\" istisna olmaqla, Destendən 1 \"K9\" kartını Qəbiristanlığa göndər."}
 {"en": "Send 1 \"Koa'ki Meiru\" monster from your hand to the Graveyard", "text": "Əlindən 1 \"Koa'ki Meiru\" canavarını Qəbiristanlığa göndər"}
 {"en": "Send 1 \"Lunalight\" card from your hand to the GY, and if you do, draw 1 card", "text": "Əlindən 1 \"Lunalight\" kartını Qəbiristanlığa göndər, belə etsən, 1 kart çək"}
 {"en": "Send 1 \"Lunalight\" monster from your Deck to the GY.", "text": "Destendən 1 \"Lunalight\" canavarını Qəbiristanlığa göndər."}
@@ -8099,7 +8099,7 @@
 {"en": "Send 1 \"Marincess\" monster from your hand to the GY", "text": "Əlindən 1 \"Marincess\" canavarını Qəbiristanlığa göndər"}
 {"en": "Send 1 \"Mathmech\" monster from your Deck to the GY, except \"Mathmech Circular\"; Special Summon this card from your hand.", "text": "\"Mathmech Circular\" istisna olmaqla, Destendən 1 \"Mathmech\" canavarını Qəbiristanlığa göndər; bu kartı əlindən Xüsusi Çağırışla çağır."}
 {"en": "Send 1 \"Memento\" card from your Deck to the GY, except \"Mementotlan Mystical Sheep\".", "text": "\"Mementotlan Mystical Sheep\" istisna olmaqla, Destendən 1 \"Memento\" kartını Qəbiristanlığa göndər."}
-{"en": "Send 1 \"Monarch\" Spell/Trap from your Deck to the GY, except \"Scheme of the Monarchs\".", "text": "\"Scheme of the Monarchs\" istisna olmaqla, Destendən 1 \"Monarch\" Sehr/Tələsini Qəbiristanlığa göndər."}
+{"en": "Send 1 \"Monarch\" Spell/Trap from your Deck to the GY, except \"The Monarchs Masterplan\".", "text": "\"The Monarchs Masterplan\" istisna olmaqla, Destendən 1 \"Monarch\" Sehr/Tələsini Qəbiristanlığa göndər."}
 {"en": "Send 1 \"Naturia\" card from your Deck to the GY.", "text": "Destendən 1 \"Naturia\" kartını Qəbiristanlığa göndər."}
 {"en": "Send 1 \"Necloth\" monster from your Deck to the Graveyard", "text": "Destendən 1 \"Necloth\" canavarını Qəbiristanlığa göndər"}
 {"en": "Send 1 \"Ninja\" monster from your hand to the GY; Set 1 \"Ninjitsu Art\" Spell/Trap directly from your Deck", "text": "Əlindən 1 \"Ninja\" canavarını Qəbiristanlığa göndər; birbaşa Destendən 1 \"Ninjitsu Art\" Sehr/Tələsini üzüqoylu qoy"}
@@ -8613,7 +8613,7 @@
 {"en": "Set 1 \"Altergeist\" Trap directly from your Deck.", "text": "Birbaşa Destendən 1 \"Altergeist\" Tələsini üzüqoylu qoy."}
 {"en": "Set 1 \"Apophis\" Trap from your Deck, except \"Apophis the Serpent\"?", "text": "\"Apophis the Serpent\" istisna olmaqla, Destendən 1 \"Apophis\" Tələsi üzüqoylu qoyulsun?"}
 {"en": "Set 1 \"Apophis\" Trap from your Deck?", "text": "Destendən 1 \"Apophis\" Tələsi üzüqoylu qoyulsun?"}
-{"en": "Set 1 \"Artmegia\" Spell from your Deck?", "text": "Destendən 1 \"Artmegia\" Sehri üzüqoylu qoyulsun?"}
+{"en": "Set 1 \"Artmage\" Spell from your Deck?", "text": "Destendən 1 \"Artmage\" Sehri üzüqoylu qoyulsun?"}
 {"en": "Set 1 \"Attraction\" Trap directly from your Deck.", "text": "Birbaşa Destendən 1 \"Attraction\" Tələsini üzüqoylu qoy."}
 {"en": "Set 1 \"Black Magic Ritual\"", "text": "1 \"Black Magic Ritual\" üzüqoylu qoy"}
 {"en": "Set 1 \"Centurion\" Spell/Trap directly from your Deck.", "text": "Birbaşa Destendən 1 \"Centurion\" Sehr/Tələsini üzüqoylu qoy."}
@@ -8624,17 +8624,17 @@
 {"en": "Set 1 \"Dark Revelation\" from your GY ?", "text": "Qəbiristanlığından 1 \"Dark Revelation\" üzüqoylu qoyulsun?"}
 {"en": "Set 1 \"Deep Warning Fusion\" ?", "text": "1 \"Deep Warning Fusion\" üzüqoylu qoyulsun?"}
 {"en": "Set 1 \"Dimension Pair Link L\" or \"Dimension Pair Link R\"", "text": "1 \"Dimension Pair Link L\" və ya \"Dimension Pair Link R\" üzüqoylu qoy"}
-{"en": "Set 1 \"Dragon Tail\" Spell/Trap from your Deck, then you can destroy 1 Spell/Trap on the field.", "text": "Destendən 1 \"Dragon Tail\" Sehr/Tələsini üzüqoylu qoy, sonra sahədəki 1 Sehr/Tələni məhv edə bilərsən."}
-{"en": "Set 1 \"Dragon Tail\" Spell/Trap from your Deck, then you can destroy 1 monster on the field.", "text": "Destendən 1 \"Dragon Tail\" Sehr/Tələsini üzüqoylu qoy, sonra sahədəki 1 canavarı məhv edə bilərsən."}
-{"en": "Set 1 \"Dragon Tail\" Spell/Trap from your Deck, then you can negate the effects of 1 face-up monster your opponent controls.", "text": "Destendən 1 \"Dragon Tail\" Sehr/Tələsini üzüqoylu qoy, sonra rəqibin idarə etdiyi 1 üzüyuxarı canavarın effektlərini ləğv edə bilərsən."}
-{"en": "Set 1 \"Dragon Tail\" Spell/Trap from your Deck. ", "text": "Destendən 1 \"Dragon Tail\" Sehr/Tələsini üzüqoylu qoy."}
+{"en": "Set 1 \"Dracotail\" Spell/Trap from your Deck, then you can destroy 1 Spell/Trap on the field.", "text": "Destendən 1 \"Dracotail\" Sehr/Tələsini üzüqoylu qoy, sonra sahədəki 1 Sehr/Tələni məhv edə bilərsən."}
+{"en": "Set 1 \"Dracotail\" Spell/Trap from your Deck, then you can destroy 1 monster on the field.", "text": "Destendən 1 \"Dracotail\" Sehr/Tələsini üzüqoylu qoy, sonra sahədəki 1 canavarı məhv edə bilərsən."}
+{"en": "Set 1 \"Dracotail\" Spell/Trap from your Deck, then you can negate the effects of 1 face-up monster your opponent controls.", "text": "Destendən 1 \"Dracotail\" Sehr/Tələsini üzüqoylu qoy, sonra rəqibin idarə etdiyi 1 üzüyuxarı canavarın effektlərini ləğv edə bilərsən."}
+{"en": "Set 1 \"Dracotail\" Spell/Trap from your Deck. ", "text": "Destendən 1 \"Dracotail\" Sehr/Tələsini üzüqoylu qoy."}
 {"en": "Set 1 \"Dragon of Double Curse\" from your Graveyard ?", "text": "Qəbiristanlığından 1 \"Dragon of Double Curse\" üzüqoylu qoyulsun?"}
 {"en": "Set 1 \"Dragon's Fortitude\" From your GY?", "text": "Qəbiristanlığından 1 \"Dragon's Fortitude\" üzüqoylu qoyulsun?"}
 {"en": "Set 1 \"Eldlixir\" Spell/Trap", "text": "1 \"Eldlixir\" Sehr/Tələsini üzüqoylu qoy"}
 {"en": "Set 1 \"Evo-Force\" or \"Evo-Instant\" directly from your Deck.", "text": "Birbaşa Destendən 1 \"Evo-Force\" və ya \"Evo-Instant\" üzüqoylu qoy."}
 {"en": "Set 1 \"Evolutionary Bridge\" or \"Evo-Singularity\" directly from your Deck", "text": "Birbaşa Destendən 1 \"Evolutionary Bridge\" və ya \"Evo-Singularity\" üzüqoylu qoy"}
 {"en": "Set 1 \"Exodo\" Spell/Trap or 1 \"Obliterate!!!\" directly from your Deck.", "text": "Birbaşa Destendən 1 \"Exodo\" Sehr/Tələsini və ya 1 \"Obliterate!!!\" üzüqoylu qoy."}
-{"en": "Set 1 \"Fabled\" Spell/Trap from your Deck, except \"Fabled Realm Resurrection\"?", "text": "\"Fabled Realm Resurrection\" istisna olmaqla, Destendən 1 \"Fabled\" Sehr/Tələsi üzüqoylu qoyulsun?"}
+{"en": "Set 1 \"Fabled\" Spell/Trap from your Deck, except \"Fabled Realm's Revival\"?", "text": "\"Fabled Realm's Revival\" istisna olmaqla, Destendən 1 \"Fabled\" Sehr/Tələsi üzüqoylu qoyulsun?"}
 {"en": "Set 1 \"Fiendish Chain\" from your Deck or GY?", "text": "Destendən və ya Qəbiristanlığından 1 \"Fiendish Chain\" üzüqoylu qoyulsun?"}
 {"en": "Set 1 \"Fire Formation\" Spell Card", "text": "1 \"Fire Formation\" Sehrini üzüqoylu qoy"}
 {"en": "Set 1 \"Fire Formation\" Spell Card directly from your Deck?", "text": "Birbaşa Destendən 1 \"Fire Formation\" Sehr Kartı üzüqoylu qoyulsun?"}
@@ -9095,7 +9095,7 @@
 {"en": "Special Summon \"Jinzo\" monsters?", "text": "\"Jinzo\" canavarları Xüsusi Çağırışla çağırılsın?"}
 {"en": "Special Summon \"Jointech Spike Centipede\" ?", "text": "\"Jointech Spike Centipede\" Xüsusi Çağırışla çağırılsın?"}
 {"en": "Special Summon \"Junk\" monster", "text": "\"Junk\" canavarını Xüsusi Çağırışla çağır"}
-{"en": "Special Summon \"Jurrac\" monsters from your hand and/or Deck whose total Levels equal the sent monster's Level, except \"Jurrac Stigo\", ignoring their Summoning conditions?", "text": "Çağırış şərtlərini nəzərə almadan əlindən və/və ya Destendən Səviyyələri cəmi göndərilən canavarın Səviyyəsinə bərabər olan, \"Jurrac Stigo\" istisna olmaqla \"Jurrac\" canavarları Xüsusi Çağırışla çağırılsın?"}
+{"en": "Special Summon \"Jurrac\" monsters from your hand and/or Deck whose total Levels equal the sent monster's Level, except \"Jurrac Stego\", ignoring their Summoning conditions?", "text": "Çağırış şərtlərini nəzərə almadan əlindən və/və ya Destendən Səviyyələri cəmi göndərilən canavarın Səviyyəsinə bərabər olan, \"Jurrac Stego\" istisna olmaqla \"Jurrac\" canavarları Xüsusi Çağırışla çağırılsın?"}
 {"en": "Special Summon \"Kozmo\" monster", "text": "\"Kozmo\" canavarını Xüsusi Çağırışla çağır"}
 {"en": "Special Summon \"Krawler\" monsters with different names from your hand, Deck, and/or GY whose total Levels equal the amount reduced, in face-up or face-down Defense Position.", "text": "Əlindən, Destendən və/və ya Qəbiristanlığından Səviyyələri cəmi azaldılan miqdara bərabər olan fərqli adlı \"Krawler\" canavarlarını üzüyuxarı və ya üzüqoylu Müdafiə Mövqeyində Xüsusi Çağırışla çağır."}
 {"en": "Special Summon \"Kuriboh\"s", "text": "\"Kuriboh\" kartlarını Xüsusi Çağırışla çağır"}
@@ -9192,8 +9192,8 @@
 {"en": "Special Summon 1 \"Armityle the Chaos Phantasm\" from their Extra Deck, ignoring its Summoning conditions?", "text": "Rəqibin Əlavə Destesindən 1 \"Armityle the Chaos Phantasm\" Çağırış şərtlərini nəzərə almadan Xüsusi Çağırışla çağırılsın?"}
 {"en": "Special Summon 1 \"Aroma\" monster", "text": "1 \"Aroma\" canavarını Xüsusi Çağırışla çağır"}
 {"en": "Special Summon 1 \"Artifact\" monster", "text": "1 \"Artifact\" canavarını Xüsusi Çağırışla çağır"}
-{"en": "Special Summon 1 \"Artmegia\" monster from your hand or GY, except \"Artmegia Litera\", then return this card from the field to the hand.", "text": "\"Artmegia Litera\" istisna olmaqla, əlindən və ya Qəbiristanlığından 1 \"Artmegia\" canavarını Xüsusi Çağırışla çağır, sonra bu kartı sahədən ələ qaytar."}
-{"en": "Special Summon 1 \"Artmegia\" monster or \"Medius the Innocent\" from your Deck, also, this turn, the activation of your cards and effects that include an effect that Fusion Summons a Fusion Monster cannot be negated, also your opponent cannot activate cards or effects when a monster is Fusion Summoned this way.", "text": "Destendən 1 \"Artmegia\" canavarını və ya \"Medius the Innocent\" Xüsusi Çağırışla çağır, həmçinin bu növbə Füzyon Canavarını Füzyon Çağırışı ilə çağıran effekti olan kartlarının və effektlərinin aktivləşdirilməsi ləğv edilə bilməz, həmçinin canavar bu yolla Füzyon Çağırışı ilə çağırılanda rəqib kart və ya effekt aktivləşdirə bilməz."}
+{"en": "Special Summon 1 \"Artmage\" monster from your hand or GY, except \"Artmage Litera\", then return this card from the field to the hand.", "text": "\"Artmage Litera\" istisna olmaqla, əlindən və ya Qəbiristanlığından 1 \"Artmage\" canavarını Xüsusi Çağırışla çağır, sonra bu kartı sahədən ələ qaytar."}
+{"en": "Special Summon 1 \"Artmage\" monster or \"Medius the Pure\" from your Deck, also, this turn, the activation of your cards and effects that include an effect that Fusion Summons a Fusion Monster cannot be negated, also your opponent cannot activate cards or effects when a monster is Fusion Summoned this way.", "text": "Destendən 1 \"Artmage\" canavarını və ya \"Medius the Pure\" Xüsusi Çağırışla çağır, həmçinin bu növbə Füzyon Canavarını Füzyon Çağırışı ilə çağıran effekti olan kartlarının və effektlərinin aktivləşdirilməsi ləğv edilə bilməz, həmçinin canavar bu yolla Füzyon Çağırışı ilə çağırılanda rəqib kart və ya effekt aktivləşdirə bilməz."}
 {"en": "Special Summon 1 \"Artorigus\" monster, or add to your hand 1 \"Noble Arms\" card, from your Deck or GY?", "text": "Destendən və ya Qəbiristanlığından 1 \"Artorigus\" canavarı Xüsusi Çağırışla çağırılsın və ya 1 \"Noble Arms\" kartı əlinə əlavə edilsin?"}
 {"en": "Special Summon 1 \"Ashened\" monster from your hand, except \"King of the Ashened City\", or if your opponent controls a monster with 2800 or more ATK, you can Special Summon it from your Deck instead.", "text": "\"King of the Ashened City\" istisna olmaqla, əlindən 1 \"Ashened\" canavarını Xüsusi Çağırışla çağır və ya rəqibin ATK-sı 2800 və ya çox olan canavar idarə edirsə, əvəzində onu Destendən Xüsusi Çağırışla çağıra bilərsən."}
 {"en": "Special Summon 1 \"Baby Mantis Token\".", "text": "1 \"Baby Mantis Token\" Xüsusi Çağırışla çağır."}
@@ -9260,7 +9260,7 @@
 {"en": "Special Summon 1 \"Dracoslayer\"", "text": "1 \"Dracoslayer\" Xüsusi Çağırışla çağır"}
 {"en": "Special Summon 1 \"Dragoknight\" monster from your Deck", "text": "Destendən 1 \"Dragoknight\" canavarını Xüsusi Çağırışla çağır"}
 {"en": "Special Summon 1 \"Dragon Ruler\" monster from your hand, GY, or banishment, then, immediately after this effect resolves, you can Xyz Summon 1 \"Dragon Ruler\" monster using only \"Dragon Ruler\" monsters you control as material.", "text": "Əlindən, Qəbiristanlığından və ya sürgündən 1 \"Dragon Ruler\" canavarını Xüsusi Çağırışla çağır, sonra bu effekt həll olunandan dərhal sonra material kimi yalnız idarə etdiyin \"Dragon Ruler\" canavarlarından istifadə edərək 1 \"Dragon Ruler\" canavarını Xyz Çağırışı ilə çağıra bilərsən."}
-{"en": "Special Summon 1 \"Dragonmaid\" monster from your GY or banishment, except \"Dragonmaid Stern\".", "text": "\"Dragonmaid Stern\" istisna olmaqla, Qəbiristanlığından və ya sürgündən 1 \"Dragonmaid\" canavarını Xüsusi Çağırışla çağır."}
+{"en": "Special Summon 1 \"Dragonmaid\" monster from your GY or banishment, except \"Dragonmaid Cehrmba\".", "text": "\"Dragonmaid Cehrmba\" istisna olmaqla, Qəbiristanlığından və ya sürgündən 1 \"Dragonmaid\" canavarını Xüsusi Çağırışla çağır."}
 {"en": "Special Summon 1 \"Dragonoid Token\"", "text": "1 \"Dragonoid Token\" Xüsusi Çağırışla çağır"}
 {"en": "Special Summon 1 \"Dragunity\" monster from your hand, then equip it with this card.", "text": "Əlindən 1 \"Dragunity\" canavarını Xüsusi Çağırışla çağır, sonra onu bu kartla təchiz et."}
 {"en": "Special Summon 1 \"Drytron\" monster from your GY?", "text": "Qəbiristanlığından 1 \"Drytron\" canavarı Xüsusi Çağırışla çağırılsın?"}
@@ -9376,8 +9376,8 @@
 {"en": "Special Summon 1 \"Marincess\" monster from your Deck.", "text": "Destendən 1 \"Marincess\" canavarını Xüsusi Çağırışla çağır."}
 {"en": "Special Summon 1 \"Mecha Phantom Beast Token\"", "text": "1 \"Mecha Phantom Beast Token\" Xüsusi Çağırışla çağır"}
 {"en": "Special Summon 1 \"Mecha Phantom Beast\" monster from hand", "text": "Əldən 1 \"Mecha Phantom Beast\" canavarını Xüsusi Çağırışla çağır"}
-{"en": "Special Summon 1 \"Medius the Innocent\" from your hand, Deck, or banishment.", "text": "Əlindən, Destendən və ya sürgündən 1 \"Medius the Innocent\" Xüsusi Çağırışla çağır."}
-{"en": "Special Summon 1 \"Medius the Innocent\" from your hand?", "text": "Əlindən 1 \"Medius the Innocent\" Xüsusi Çağırışla çağırılsın?"}
+{"en": "Special Summon 1 \"Medius the Pure\" from your hand, Deck, or banishment.", "text": "Əlindən, Destendən və ya sürgündən 1 \"Medius the Pure\" Xüsusi Çağırışla çağır."}
+{"en": "Special Summon 1 \"Medius the Pure\" from your hand?", "text": "Əlindən 1 \"Medius the Pure\" Xüsusi Çağırışla çağırılsın?"}
 {"en": "Special Summon 1 \"Melffy\" Xyz Monster from your Extra Deck.", "text": "Əlavə Destendən 1 \"Melffy\" Xyz Canavarını Xüsusi Çağırışla çağır."}
 {"en": "Special Summon 1 \"Memento\" monster from your hand or GY.", "text": "Əlindən və ya Qəbiristanlığından 1 \"Memento\" canavarını Xüsusi Çağırışla çağır."}
 {"en": "Special Summon 1 \"Mementoral Tectolica, the Netherskull Dragon\" from your hand or Deck, ignoring its Summoning conditions.", "text": "Əlindən və ya Destendən 1 \"Mementoral Tectolica, the Netherskull Dragon\" Çağırış şərtlərini nəzərə almadan Xüsusi Çağırışla çağır."}
@@ -10411,10 +10411,10 @@
 {"en": "Special Summon this card from your hand, then look at up to 5 cards from the top of each player's Deck?", "text": "Bu kart əlindən Xüsusi Çağırışla çağırılsın, sonra hər oyunçunun Destesinin üstündən ən çox 5 karta baxılsın?"}
 {"en": "Special Summon this card from your hand, then take 1 \"Cyber Dragon\" from your Deck, and either Special Summon it or equip it to this card, also you cannot Special Summon for the rest of this turn, except Machine monsters.", "text": "Bu kartı əlindən Xüsusi Çağırışla çağır, sonra Destendən 1 \"Cyber Dragon\" götür və ya Xüsusi Çağırışla çağır, ya da bu karta təchiz et, həmçinin bu növbənin qalanında Maşın canavarları istisna olmaqla Xüsusi Çağırışla çağıra bilməzsən."}
 {"en": "Special Summon this card from your hand, then take 700 damage, also you cannot Special Summon monsters from the Extra Deck, except Synchro Monsters, while this card is face-up in the Monster Zone.", "text": "Bu kartı əlindən Xüsusi Çağırışla çağır, sonra 700 zərər al, həmçinin bu kart Canavar Zonada üzüyuxarı olduğu müddətdə Sinxro Canavarları istisna olmaqla, Əlavə Destedən canavarları Xüsusi Çağırışla çağıra bilməzsən."}
-{"en": "Special Summon this card from your hand, then you can Set 1 \"Artmegia\" Spell from your Deck.", "text": "Bu kartı əlindən Xüsusi Çağırışla çağır, sonra Destendən 1 \"Artmegia\" Sehrini üzüqoylu qoya bilərsən."}
+{"en": "Special Summon this card from your hand, then you can Set 1 \"Artmage\" Spell from your Deck.", "text": "Bu kartı əlindən Xüsusi Çağırışla çağır, sonra Destendən 1 \"Artmage\" Sehrini üzüqoylu qoya bilərsən."}
 {"en": "Special Summon this card from your hand, then you can Special Summon 1 \"Icejade Token\".", "text": "Bu kartı əlindən Xüsusi Çağırışla çağır, sonra 1 \"Icejade Token\" Xüsusi Çağırışla çağıra bilərsən."}
 {"en": "Special Summon this card from your hand, then you can add 1 \"Amazement Family Faces\" from your Deck or GY to your hand.", "text": "Bu kartı əlindən Xüsusi Çağırışla çağır, sonra Destendən və ya Qəbiristanlığından 1 \"Amazement Family Faces\" əlinə əlavə edə bilərsən."}
-{"en": "Special Summon this card from your hand, then you can add 1 \"Artmegia\" card from your GY to your hand.", "text": "Bu kartı əlindən Xüsusi Çağırışla çağır, sonra Qəbiristanlığından 1 \"Artmegia\" kartını əlinə əlavə edə bilərsən."}
+{"en": "Special Summon this card from your hand, then you can add 1 \"Artmage\" card from your GY to your hand.", "text": "Bu kartı əlindən Xüsusi Çağırışla çağır, sonra Qəbiristanlığından 1 \"Artmage\" kartını əlinə əlavə edə bilərsən."}
 {"en": "Special Summon this card from your hand, then you can add 1 \"Clear New World\" from your Deck or GY to your hand.", "text": "Bu kartı əlindən Xüsusi Çağırışla çağır, sonra Destendən və ya Qəbiristanlığından 1 \"Clear New World\" əlinə əlavə edə bilərsən."}
 {"en": "Special Summon this card from your hand, then you can add 1 \"Tistina\" Spell/Trap from your Deck to your hand.", "text": "Bu kartı əlindən Xüsusi Çağırışla çağır, sonra Destendən 1 \"Tistina\" Sehr/Tələsini əlinə əlavə edə bilərsən."}
 {"en": "Special Summon this card from your hand, then you can add 1 \"Ursarctic\" or \"Drytron\" Spell/Trap from your Deck to your hand.", "text": "Bu kartı əlindən Xüsusi Çağırışla çağır, sonra Destendən 1 \"Ursarctic\" və ya \"Drytron\" Sehr/Tələsini əlinə əlavə edə bilərsən."}
@@ -10727,7 +10727,7 @@
 {"en": "Take 1 \"Dracoslayer\" or \"Dracoverlord\" monster from your Deck, and either add it to your hand or Special Summon it.", "text": "Destendən 1 \"Dracoslayer\" və ya \"Dracoverlord\" canavarını götür və ya əlinə əlavə et, ya da Xüsusi Çağırışla çağır."}
 {"en": "Take 1 \"G Golem Pebble Dog\" from your Deck, and either add it to your hand or Special Summon it.", "text": "Destendən 1 \"G Golem Pebble Dog\" götür və ya əlinə əlavə et, ya da Xüsusi Çağırışla çağır."}
 {"en": "Take 1 \"Icejade\" monster from your Deck, and either send it to the GY or Special Summon it.", "text": "Destendən 1 \"Icejade\" canavarını götür və ya Qəbiristanlığa göndər, ya da Xüsusi Çağırışla çağır."}
-{"en": "Take 1 \"Imprisoned Deity\" monster from your Deck and either add it to your hand or Special Summon it.", "text": "Destendən 1 \"Imprisoned Deity\" canavarını götür və ya əlinə əlavə et, ya da Xüsusi Çağırışla çağır."}
+{"en": "Take 1 \"Power Patron\" monster from your Deck and either add it to your hand or Special Summon it.", "text": "Destendən 1 \"Power Patron\" canavarını götür və ya əlinə əlavə et, ya da Xüsusi Çağırışla çağır."}
 {"en": "Take 1 \"Mausoleum of White\" from your Deck, and either add it to your hand or send it to the GY.", "text": "Destendən 1 \"Mausoleum of White\" götür və ya əlinə əlavə et, ya da Qəbiristanlığa göndər."}
 {"en": "Take 1 \"Photon\" or \"Galaxy\" Continuous Spell/Trap from your Deck, and either add it to your hand or place it face-up on your field.", "text": "Destendən 1 \"Photon\" və ya \"Galaxy\" Davamlı Sehr/Tələsini götür və ya əlinə əlavə et, ya da sahənə üzüyuxarı qoy."}
 {"en": "Take 1 \"Photon\" or \"Galaxy\" card from the Deck", "text": "Destedən 1 \"Photon\" və ya \"Galaxy\" kartını götür"}
@@ -11211,7 +11211,7 @@
 {"en": "Target 1 Spell/Trap your opponent controls; destroy it.", "text": "Rəqibin idarə etdiyi 1 Sehr/Tələni hədəf al; onu məhv et."}
 {"en": "Target 1 Spell/Trap your opponent controls; return it to the hand?", "text": "Rəqibin idarə etdiyi 1 Sehr/Tələ hədəf alınsın; o kart ələ qaytarılsın?"}
 {"en": "Target 1 Spell/Trap your opponent controls; send both it and this card to the GY.", "text": "Rəqibin idarə etdiyi 1 Sehr/Tələni hədəf al; həm onu, həm də bu kartı Qəbiristanlığa göndər."}
-{"en": "Target 1 Spellcaster \"Dragon Tail\" monster in your GY; place this card on the bottom of the Deck, and if you do, add that monster to your hand.", "text": "Qəbiristanlığındakı 1 \"Dragon Tail\" Sehrbaz canavarını hədəf al; bu kartı Destenin altına qoy, belə etsən, həmin canavarı əlinə əlavə et."}
+{"en": "Target 1 Spellcaster \"Dracotail\" monster in your GY; place this card on the bottom of the Deck, and if you do, add that monster to your hand.", "text": "Qəbiristanlığındakı 1 \"Dracotail\" Sehrbaz canavarını hədəf al; bu kartı Destenin altına qoy, belə etsən, həmin canavarı əlinə əlavə et."}
 {"en": "Target 1 Spellcaster Monster Card in your Spell & Trap Zone treated as an Equip Spell; return it to the hand.", "text": "Sehr və Tələ Zonandakı, Təchizat Sehri sayılan 1 Sehrbaz Canavar Kartını hədəf al; onu ələ qaytar."}
 {"en": "Target 1 Spellcaster to send to the Deck", "text": "Desteyə göndərmək üçün 1 Sehrbazı hədəf al"}
 {"en": "Target 1 Spellcaster-Type monster you control; if it attacks this turn, your opponent cannot activate cards or effects until the end of the Damage Step.", "text": "İdarə etdiyin 1 Sehrbaz canavarını hədəf al; o, bu növbə hücum edərsə, rəqibin Zərər Mərhələsinin sonuna qədər kart və ya effekt aktivləşdirə bilməz."}
@@ -11422,7 +11422,7 @@
 {"en": "Target 1 face-up monster you control; return that face-up monster to the hand.", "text": "İdarə etdiyin 1 üzüyuxarı canavarı hədəf al; həmin üzüyuxarı canavarı ələ qaytar."}
 {"en": "Target 1 face-up monster you control; send 1 Fiend Tuner from your hand or Deck to the GY, and if you do, increase or decrease the targeted monster's Level by 1.", "text": "İdarə etdiyin 1 üzüyuxarı canavarı hədəf al; əlindən və ya Destendən 1 Şeytan Tünerini Qəbiristanlığa göndər, belə etsən, hədəf alınan canavarın Səviyyəsini 1 artır və ya azalt."}
 {"en": "Target 1 face-up monster you control; send 1 other Plant monster you control to the GY, and if you do, the next time the targeted monster would be destroyed by battle or card effect this turn, it is not destroyed.", "text": "İdarə etdiyin 1 üzüyuxarı canavarı hədəf al; idarə etdiyin 1 başqa Bitki canavarını Qəbiristanlığa göndər, belə etsən, hədəf alınan canavar bu növbə döyüşdə və ya kart effekti ilə növbəti dəfə məhv ediləcəyi zaman məhv edilmir."}
-{"en": "Target 1 face-up monster you control; that face-up monster can be treated as an \"Artmegia\" monster if used as Fusion Material this turn.", "text": "İdarə etdiyin 1 üzüyuxarı canavarı hədəf al; bu növbə həmin üzüyuxarı canavar Füzyon Materialı kimi istifadə edilərsə, \"Artmegia\" canavarı sayıla bilər."}
+{"en": "Target 1 face-up monster you control; that face-up monster can be treated as an \"Artmage\" monster if used as Fusion Material this turn.", "text": "İdarə etdiyin 1 üzüyuxarı canavarı hədəf al; bu növbə həmin üzüyuxarı canavar Füzyon Materialı kimi istifadə edilərsə, \"Artmage\" canavarı sayıla bilər."}
 {"en": "Target 1 face-up monster you control; that target gains 800 ATK", "text": "İdarə etdiyin 1 üzüyuxarı canavarı hədəf al; həmin hədəf 800 ATK qazanır"}
 {"en": "Target 1 face-up monster you control; this turn, it can attack all Special Summoned monsters your opponent controls, once each", "text": "İdarə etdiyin 1 üzüyuxarı canavarı hədəf al; bu növbə o, rəqibin idarə etdiyi Xüsusi Çağırışla çağırılmış bütün canavarların hər birinə bir dəfə hücum edə bilər"}
 {"en": "Target 1 face-up monster you control; this turn, your opponent chooses the attack targets", "text": "İdarə etdiyin 1 üzüyuxarı canavarı hədəf al; bu növbə hücum hədəflərini rəqib seçir"}
@@ -11852,7 +11852,7 @@
 {"en": "That Link Monster can make a second attack during each Battle Phase this turn?", "text": "Həmin Link Canavarı bu növbə hər Döyüş Fazasında ikinci hücum edə bilsin?"}
 {"en": "That Ritual Summoned monster cannot be destroyed by battle.", "text": "Ritual Çağırışı ilə çağırılmış həmin canavar döyüşdə məhv edilə bilməz."}
 {"en": "That Set card can be activated during this turn.", "text": "Həmin üzüqoylu kart bu növbə ərzində aktivləşdirilə bilər."}
-{"en": "That face-up monster can be treated as an \"Artmegia\" monster if used as Fusion Material this turn.", "text": "Bu növbə həmin üzüyuxarı canavar Füzyon Materialı kimi istifadə edilərsə, \"Artmegia\" canavarı sayıla bilər."}
+{"en": "That face-up monster can be treated as an \"Artmage\" monster if used as Fusion Material this turn.", "text": "Bu növbə həmin üzüyuxarı canavar Füzyon Materialı kimi istifadə edilərsə, \"Artmage\" canavarı sayıla bilər."}
 {"en": "That monster cannot attack this turn.", "text": "Həmin canavar bu növbə hücum edə bilməz."}
 {"en": "That monster gains ATK.", "text": "Həmin canavar ATK qazanır."}
 {"en": "That monster's ATK becomes your current LP.", "text": "Həmin canavarın ATK-sı sənin cari LP-nə bərabər olur."}
@@ -12558,7 +12558,7 @@
 {"en": "When this card declares an attack: You can destroy 1 card your opponent controls", "text": "Bu kart hücum elan edəndə: Rəqibin idarə etdiyi 1 kartı məhv edə bilərsən"}
 {"en": "When this card destroys a monster by battle and sends it to the Graveyard, inflict damage to your opponent equal to the ATK of the destroyed monster", "text": "Bu kart canavarı döyüşdə məhv edib Qəbiristanlığa göndərəndə rəqibinə məhv edilmiş canavarın ATK-sı qədər zərər vur"}
 {"en": "When this card inflicts 1000 or more battle damage to your opponent: Draw 1 card for every 1000 damage they took.", "text": "Bu kart rəqibinə 1000 və ya çox döyüş zərəri vuranda: Aldığı hər 1000 zərər üçün 1 kart çək."}
-{"en": "When this card is activated: You can Set 1 \"Fabled\" Spell/Trap from your Deck, except \"Fabled Realm Resurrection\".", "text": "Bu kart aktivləşdiriləndə: \"Fabled Realm Resurrection\" istisna olmaqla, Destendən 1 \"Fabled\" Sehr/Tələsini üzüqoylu qoya bilərsən."}
+{"en": "When this card is activated: You can Set 1 \"Fabled\" Spell/Trap from your Deck, except \"Fabled Realm's Revival\".", "text": "Bu kart aktivləşdiriləndə: \"Fabled Realm's Revival\" istisna olmaqla, Destendən 1 \"Fabled\" Sehr/Tələsini üzüqoylu qoya bilərsən."}
 {"en": "When this card is activated: You can add 1 \"Slifer the Sky Dragon\" from your GY to your hand", "text": "Bu kart aktivləşdiriləndə: Qəbiristanlığından 1 \"Slifer the Sky Dragon\" əlinə əlavə edə bilərsən"}
 {"en": "When this card is activated: You can send 1 Level 5 or higher Zombie monster from your Deck to the GY.", "text": "Bu kart aktivləşdiriləndə: Destendən 1 Səviyyə 5 və ya yuxarı Zombi canavarını Qəbiristanlığa göndərə bilərsən."}
 {"en": "When you activate a \"Purrely\" Quick-Play Spell Card (Quick Effect): You can attach that card on the field to this card as material, then you can Set 1 \"Purrely\" Trap directly from your Deck.", "text": "\"Purrely\" Sürətli Sehr Kartını aktivləşdirəndə (Sürətli Effekt): Həmin kartı sahədən bu karta material kimi qoşa bilərsən, sonra birbaşa Destendən 1 \"Purrely\" Tələsini üzüqoylu qoya bilərsən."}
@@ -12600,7 +12600,7 @@
 {"en": "XYZ Summon", "text": "Xyz Çağırışı et"}
 {"en": "Xyz", "text": "Xyz"}
 {"en": "Xyz Summon", "text": "Xyz Çağırışı et"}
-{"en": "Xyz Summon \"Argostars - Courageous Arion\" by using 1 \"Argostars\" monster you control (transfer its materials to this card).", "text": "İdarə etdiyin 1 \"Argostars\" canavarından istifadə edərək \"Argostars - Courageous Arion\" Xyz Çağırışı ilə çağır (onun materiallarını bu karta köçür)."}
+{"en": "Xyz Summon \"Argostars - Adventurous Arion\" by using 1 \"Argostars\" monster you control (transfer its materials to this card).", "text": "İdarə etdiyin 1 \"Argostars\" canavarından istifadə edərək \"Argostars - Adventurous Arion\" Xyz Çağırışı ilə çağır (onun materiallarını bu karta köçür)."}
 {"en": "Xyz Summon \"Full Armored Utopic Ray Lancer\" by discarding 1 Spell/Trap and using 1 Rank 4 or lower Xyz Monster you control. (Transfer its materials to this card.)", "text": "1 Sehr/Tələ atmaqla və idarə etdiyin 1 Rütbə 4 və ya aşağı Xyz Canavarından istifadə etməklə \"Full Armored Utopic Ray Lancer\" Xyz Çağırışı ilə çağır. (Materiallarını bu karta köçür.)"}
 {"en": "Xyz Summon \"Gaia Stream, the Graceful Force\" by using 1 Rank 5 or 7 Xyz Monster you control (transfer its materials to this card).", "text": "İdarə etdiyin 1 Rütbə 5 və ya 7 Xyz Canavarından istifadə edərək \"Gaia Stream, the Graceful Force\" Xyz Çağırışı ilə çağır (onun materiallarını bu karta köçür)."}
 {"en": "Xyz Summon \"Madolche Queen Tiara-a-la-Fraise\" by using \"Madolche Queen Tiaramisu\" you control. (Transfer its materials to this card.)", "text": "İdarə etdiyin \"Madolche Queen Tiaramisu\" istifadə edərək \"Madolche Queen Tiara-a-la-Fraise\" Xyz Çağırışı ilə çağır. (Materiallarını bu karta köçür.)"}
@@ -13285,3 +13285,120 @@
 {"en": "Damage change", "text": "Zərərin dəyişməsi"}
 {"en": "Activate by applying the effect of \"Gurifoh\".", "text": "\"Gurifoh\" effektini tətbiq etməklə aktivləşdir."}
 {"en": "Banish \"Dead-End Power Patron Realm – Viraia\" instead?", "text": "Əvəzində \"Dead-End Power Patron Realm – Viraia\" sürgün edilsin?"}
+{"en": "Sent to the GY after being Ritual Summoned", "text": "Ritual Çağırışla çağırıldıqdan sonra Qəbiristanlığa göndərilib"}
+{"en": "Gain an effect", "text": "Effekt qazan"}
+{"en": "The effect of \"Orichalcos Sword of Sealing\" is currently being applied.", "text": "Hazırda \"Orichalcos Sword of Sealing\" effekti tətbiq edilir."}
+{"en": "Destruction effect (Orichalcos Sword of Sealing)", "text": "Məhv etmə effekti (Orichalcos Sword of Sealing)"}
+{"en": "Apply the effect of \"Horoscope Sorcerer, the Stargazer Magician\" to negate?", "text": "Ləğv etmək üçün \"Horoscope Sorcerer, the Stargazer Magician\" effekti tətbiq edilsin?"}
+{"en": "Activate by applying the effect of \"Magical Musket Mastermind Caspar\".", "text": "\"Magical Musket Mastermind Caspar\" effektini tətbiq etməklə aktivləşdir."}
+{"en": "Copy Ritual", "text": "Ritualı kopyala"}
+{"en": "Negate the chained effect", "text": "Zəncirlənmiş effekti ləğv et"}
+{"en": "Negate the effect that was chained to", "text": "Zəncirlədiyin effekti ləğv et"}
+{"en": "Destruction replacement", "text": "Məhvin əvəz edilməsi"}
+{"en": "Activate by applying the effect of \"Malefic Paradigm Shift\".", "text": "\"Malefic Paradigm Shift\" effektini tətbiq etməklə aktivləşdir."}
+{"en": "Cannot be used as material", "text": "Material kimi istifadə edilə bilməz"}
+{"en": "The effect of \"Junora the Power Patron of Tuning\" is currently being applied.", "text": "Hazırda \"Junora the Power Patron of Tuning\" effekti tətbiq edilir."}
+{"en": "Move it?", "text": "Yeri dəyişdirilsin?"}
+{"en": "Special Summoned by the effect of \"Gouki Sheik Ogre\"", "text": "\"Gouki Sheik Ogre\" effekti ilə Xüsusi Çağırışla çağırıldı"}
+{"en": "Place the Continuous/Field card?", "text": "Davamlı/Sahə kartı qoyulsun?"}
+{"en": "Add \"Polymerization\" to your hand?", "text": "\"Polymerization\" əlinə əlavə edilsin?"}
+{"en": "Special Summoned by the effect of \"Lunalight Scarlet Tiger\"", "text": "\"Lunalight Scarlet Tiger\" effekti ilə Xüsusi Çağırışla çağırıldı"}
+{"en": "Use Ritual Materials from the GY", "text": "Qəbiristanlıqdakı Ritual materiallarından istifadə et"}
+{"en": "Tribute a Spell/Trap Card?", "text": "Sehr/Tələ Kartı qurban verilsin?"}
+{"en": "Change to face-down Defense Position?", "text": "Üzüqoylu Müdafiə Mövqeyinə keçirilsin?"}
+{"en": "Switch positions", "text": "Yerləri dəyişdir"}
+{"en": "Change its ATK to 0?", "text": "ATK-sı 0 edilsin?"}
+{"en": "Special Summon from your hand?", "text": "Əlindən Xüsusi Çağırışla çağırılsın?"}
+{"en": "The effect of \"Quadogmatika Beast\" is currently being applied.", "text": "Hazırda \"Quadogmatika Beast\" effekti tətbiq edilir."}
+{"en": "Reveal your hand to your opponent?", "text": "Əlin rəqibinə göstərilsin?"}
+{"en": "Recover a Trap", "text": "Tələni geri al"}
+{"en": "Detach material or take damage", "text": "Material ayır və ya zərər al"}
+{"en": "Negate that card's effects?", "text": "Həmin kartın effektləri ləğv edilsin?"}
+{"en": "Special Summoned by the effect of \"Nightmare Hands\"", "text": "\"Nightmare Hands\" effekti ilə Xüsusi Çağırışla çağırıldı"}
+{"en": "Select a monster from your Deck", "text": "Destendən canavar seç"}
+{"en": "Become a Tuner", "text": "Tüner olsun"}
+{"en": "Revealed by the effect of \"Gouki Machine Suprex\"", "text": "\"Gouki Machine Suprex\" effekti ilə göstərilib"}
+{"en": "Special Summoned by the effect of \"Gouki Machine Suprex\"", "text": "\"Gouki Machine Suprex\" effekti ilə Xüsusi Çağırışla çağırıldı"}
+{"en": "Return all monsters to the Deck", "text": "Bütün canavarları Desteyə qaytar"}
+{"en": "Return all Spell/Trap Cards to the Deck", "text": "Bütün Sehr/Tələ Kartlarını Desteyə qaytar"}
+{"en": "Banish a card from the Extra Deck", "text": "Əlavə Destedən kart sürgün et"}
+{"en": "The effect of \"Axon Kicker Oracle\" is currently being applied.", "text": "Hazırda \"Axon Kicker Oracle\" effekti tətbiq edilir."}
+{"en": "Add a Ritual Monster to your hand", "text": "Ritual Canavarını əlinə əlavə et"}
+{"en": "Activate Pendulum Effect", "text": "Pendulum Effektini aktivləşdir"}
+{"en": "Place as a Continuous Spell", "text": "Davamlı Sehr kimi yerləşdir"}
+{"en": "Return to the hand / Extra Deck", "text": "Ələ / Əlavə Desteyə qaytar"}
+{"en": "Activate from the hand by applying the effect of \"Dominus Spiral\"", "text": "\"Dominus Spiral\" effektini tətbiq edərək əldən aktivləşdir"}
+{"en": "The effect of \"Dominus Spiral\" is currently being applied.", "text": "Hazırda \"Dominus Spiral\" effekti tətbiq edilir."}
+{"en": "Xyz Summon by overlaying on a Rank 6 Zombie Xyz Monster?", "text": "Rütbə 6 Zombi Xyz Canavarının üzərinə qoyaraq Xyz Çağırışı edilsin?"}
+{"en": "Summoned by the effect of \"Synchro Fellowship\"", "text": "\"Synchro Fellowship\" effekti ilə (Xüsusi Çağırışla) çağırılır."}
+{"en": "Counter the chain", "text": "Zəncirə cavab ver"}
+{"en": "Destroy cards on the field", "text": "Sahədəki kartları məhv et"}
+{"en": "Recover banished cards", "text": "Sürgün edilmiş kartları geri al"}
+{"en": "Reveal the hand", "text": "Əli göstər"}
+{"en": "Special Summoned by the effect of \"K9-04 Noroi\"", "text": "\"K9-04 Noroi\" effekti ilə Xüsusi Çağırışla çağırıldı"}
+{"en": "End", "text": "Bitir"}
+{"en": "Special Summon again?", "text": "Yenidən Xüsusi Çağırış edilsin?"}
+{"en": "Activate by applying the effect of \"Synchro Emergency\".", "text": "\"Synchro Emergency\" effektini tətbiq etməklə aktivləşdir."}
+{"en": "The effect of \"Synchro Emergency\" is currently being applied.", "text": "Hazırda \"Synchro Emergency\" effekti tətbiq edilir."}
+{"en": "Halve battle damage involving the equipped monster", "text": "Təchiz edilmiş canavarın iştirak etdiyi döyüşlərin zərərini yarıya endir"}
+{"en": "Move to another zone", "text": "Başqa zonaya keçir"}
+{"en": "Banish the Deck", "text": "Desteni sürgün et"}
+{"en": "Select the number of cards to reveal", "text": "Göstəriləcək kartların sayını seç"}
+{"en": "The effect of \"Stare of the Snake Hair\" is currently being applied.", "text": "Hazırda \"Stare of the Snake Hair\" effekti tətbiq edilir."}
+{"en": "Recover an Xyz Monster", "text": "Xyz Canavarını geri al"}
+{"en": "Add 1 more to your hand?", "text": "Əlinə daha 1 kart əlavə edilsin?"}
+{"en": "Halve the monster's ATK?", "text": "Canavarın ATK-sı yarıya endirilsin?"}
+{"en": "Destroy an opponent's monster", "text": "Rəqibin canavarını məhv et"}
+{"en": "Change Type/Attribute", "text": "Növü/Atributu dəyiş"}
+{"en": "Declare an Attribute", "text": "Atribut elan et"}
+{"en": "Declare a monster type", "text": "Canavar Növü elan et"}
+{"en": "Pendulum Summon using the effect of \"Odd-Eyes Override Dragon\"", "text": "\"Odd-Eyes Override Dragon\" effektindən istifadə edərək Pendulum Çağırışla çağır"}
+{"en": "Summoned by the effect of \"Royal Archfiend\"", "text": "\"Royal Archfiend\" effekti ilə (Xüsusi Çağırışla) çağırılır."}
+{"en": "Unaffected by effects", "text": "Effektlərin təsirindən azaddır"}
+{"en": "The effect of \"First Striker Advantage\" 1·4 is currently being applied.", "text": "Hazırda \"First Striker Advantage\" 1·4 effekti tətbiq edilir."}
+{"en": "The effect of \"First Striker Advantage\" 2·5 is currently being applied.", "text": "Hazırda \"First Striker Advantage\" 2·5 effekti tətbiq edilir."}
+{"en": "The effect of \"First Striker Advantage\" 3·6 is currently being applied.", "text": "Hazırda \"First Striker Advantage\" 3·6 effekti tətbiq edilir."}
+{"en": "Banish it instead?", "text": "Əvəzinə sürgün edilsin?"}
+{"en": "Special Summon a Tuner", "text": "Tüneri Xüsusi Çağırışla çağır"}
+{"en": "Add \"Conduction Warrior Linear Magnum Plus Minus\" or a Level 4 or lower \"Magnet Warrior\" monster to your hand", "text": "\"Conduction Warrior Linear Magnum Plus Minus\" və ya Səviyyə 4 və ya aşağı \"Magnet Warrior\" canavarını əlinə əlavə et"}
+{"en": "Add a Level 8 \"Magna Warrior\" to your hand", "text": "Səviyyə 8 \"Magna Warrior\" canavarını əlinə əlavə et"}
+{"en": "Add that monster to your hand?", "text": "Həmin canavar əlinə əlavə edilsin?"}
+{"en": "Effect ③ already activated", "text": "③ effekti artıq aktivləşdirilib"}
+{"en": "Add a \"Radiant Typhoon\" monster to your hand", "text": "\"Radiant Typhoon\" canavarını əlinə əlavə et"}
+{"en": "Add \"Mystical Space Typhoon\" to your hand", "text": "\"Mystical Space Typhoon\" kartını əlinə əlavə et"}
+{"en": "Xyz Summon by using a monster with an Equip Card as material?", "text": "Təchizat Kartı olan canavarı material kimi istifadə edərək Xyz Çağırışı edilsin?"}
+{"en": "Destroy (DoomZ Command \"D.O.O.M.D.U.R.G.\")", "text": "(DoomZ Command \"D.O.O.M.D.U.R.G.\") məhv et"}
+{"en": "Add a \"Rose Dragon\" monster to your hand?", "text": "\"Rose Dragon\" canavarı əlinə əlavə edilsin?"}
+{"en": "The effect of \"Gouki Dragon Ogre\" is currently being applied.", "text": "Hazırda \"Gouki Dragon Ogre\" effekti tətbiq edilir."}
+{"en": "Revealed by the effect of \"WAKE CUP! Macchia\"", "text": "\"WAKE CUP! Macchia\" effekti ilə göstərilib"}
+{"en": "Destroy only 1 card", "text": "Yalnız 1 kartı məhv et"}
+{"en": "Activate by applying the effect of \"Dogmatika Fleurdelis, the Thunderbolt\".", "text": "\"Dogmatika Fleurdelis, the Thunderbolt\" effektini tətbiq etməklə aktivləşdir."}
+{"en": "Special Summon ignoring its Summoning conditions?", "text": "Çağırış şərtlərinə məhəl qoymadan Xüsusi Çağırışla çağırılsın?"}
+{"en": "Special Summoned by the effect of \"Underworld Circle\"", "text": "\"Underworld Circle\" effekti ilə Xüsusi Çağırışla çağırıldı"}
+{"en": "Activate by applying the effect of \"Nightwinged Cleric\".", "text": "\"Nightwinged Cleric\" effektini tətbiq etməklə aktivləşdir."}
+{"en": "Recover and draw a card?", "text": "Geri alıb kart çəkilsin?"}
+{"en": "Equip from the Deck", "text": "Destedən təchiz et"}
+{"en": "Set a card?", "text": "Kart qoyulsun?"}
+{"en": "The effect of \"Call of the Forgotten\" is currently being applied.", "text": "Hazırda \"Call of the Forgotten\" effekti tətbiq edilir."}
+{"en": "Activate by applying the effect of \"Pumpking the King of Grave Ghosts\".", "text": "\"Pumpking the King of Grave Ghosts\" effektini tətbiq etməklə aktivləşdir."}
+{"en": "Set a \"Mikanko\" Spell/Trap?", "text": "\"Mikanko\" Sehr/Tələsi qoyulsun?"}
+{"en": "Tribute to activate?", "text": "Aktivləşdirmək üçün qurban verilsin?"}
+{"en": "Apply the effect of \"Solfachord Solfegia\" to negate?", "text": "Ləğv etmək üçün \"Solfachord Solfegia\" effekti tətbiq edilsin?"}
+{"en": "Return a Spell/Trap to the hand?", "text": "Sehr/Tələ ələ qaytarılsın?"}
+{"en": "Life Points", "text": "Həyat Xalları"}
+{"en": "Activate by applying the effect of \"Borrel Reboot\".", "text": "\"Borrel Reboot\" effektini tətbiq etməklə aktivləşdir."}
+{"en": "Change card name and Level", "text": "Kartın adını və Səviyyəsini dəyiş"}
+{"en": "Special Summon up to 3 monsters instead?", "text": "Əvəzinə 3-dək canavar Xüsusi Çağırışla çağırılsın?"}
+{"en": "Add to the Extra Deck", "text": "Əlavə Desteyə əlavə et"}
+{"en": "Select a card to add to the Extra Deck", "text": "Əlavə Desteyə əlavə ediləcək kartı seç"}
+{"en": "Additional Tribute", "text": "Əlavə qurban"}
+{"en": "Add a monster to your hand?", "text": "Canavar əlinə əlavə edilsin?"}
+{"en": "Equip an Equip Card?", "text": "Təchizat Kartı təchiz edilsin?"}
+{"en": "Send that monster to the GY?", "text": "Həmin canavar Qəbiristanlığa göndərilsin?"}
+{"en": "Additional Pendulum Summon", "text": "Əlavə Pendulum Çağırışı"}
+{"en": "Pendulum Summon using the effect of \"Solfachord Happiness\"", "text": "\"Solfachord Happiness\" effektindən istifadə edərək Pendulum Çağırışla çağır"}
+{"en": "Send a \"Radiant Typhoon\" monster to the GY", "text": "\"Radiant Typhoon\" canavarını Qəbiristanlığa göndər"}
+{"en": "Select the Level to change", "text": "Dəyişdiriləcək Səviyyəni seç"}
+{"en": "Destroy Tokens", "text": "Tokenləri məhv et"}
+{"en": "Equip your opponent's monster?", "text": "Rəqibinin canavarı təchiz edilsin?"}
+{"en": "The effect of \"Forbidden Crown\" is currently being applied.", "text": "Hazırda \"Forbidden Crown\" effekti tətbiq edilir."}
