@@ -357,7 +357,7 @@ def test_clown_crew_still_in_anime_pool(server, clients):
 
 
 # ---- New Egyptian God support (expansions/anime.cdb, pre-release IDs): printed in the OCG only ----
-EGYPTIAN_GOD_OCG = [100200300, 100457005, 100457006, 100463001]  # Musketeers, Counterattack Hand,
+EGYPTIAN_GOD_OCG = [97426608, 100457005, 100457006, 10000110]  # Musketeers, Counterattack Hand,
 # Lightning Blast, Obelisk the Tormentor, the Pharaoh's Memory
 
 

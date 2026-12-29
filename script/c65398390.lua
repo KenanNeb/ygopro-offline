@@ -1,4 +1,4 @@
---焰圣骑士将-奥利佛
+--焔聖騎士将－オリヴィエ
 function c65398390.initial_effect(c)
 	--synchro summon
 	aux.AddSynchroProcedure(c,nil,aux.NonTuner(nil),1)
@@ -17,7 +17,7 @@ function c65398390.initial_effect(c)
 	--spsummon
 	local e2=Effect.CreateEffect(c)
 	e2:SetDescription(aux.Stringid(65398390,1))
-	e2:SetCategory(CATEGORY_SPECIAL_SUMMON+CATEGORY_EQUIP)
+	e2:SetCategory(CATEGORY_SPECIAL_SUMMON)
 	e2:SetType(EFFECT_TYPE_IGNITION)
 	e2:SetProperty(EFFECT_FLAG_CARD_TARGET)
 	e2:SetRange(LOCATION_GRAVE)
@@ -27,7 +27,7 @@ function c65398390.initial_effect(c)
 	e2:SetOperation(c65398390.spop)
 	c:RegisterEffect(e2)
 end
-c65398390.self_tuner=true
+c65398390.treat_itself_tuner=true
 function c65398390.descon(e,tp,eg,ep,ev,re,r,rp)
 	return e:GetHandler():GetEquipCount()>0
 end
@@ -55,7 +55,6 @@ function c65398390.sptg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_EQUIP)
 	local g=Duel.SelectTarget(tp,c65398390.eqfilter,tp,LOCATION_MZONE,0,1,1,nil)
 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,c,1,0,0)
-	Duel.SetOperationInfo(0,CATEGORY_EQUIP,g,1,0,0)
 end
 function c65398390.spop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
@@ -96,4 +95,3 @@ end
 function c65398390.eqlimit(e,c)
 	return c==e:GetLabelObject()
 end
-

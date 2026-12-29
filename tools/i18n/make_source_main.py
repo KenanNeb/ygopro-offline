@@ -1,7 +1,8 @@
 """Write tools/i18n/source_main.jsonl: every card text not in source_anime.jsonl.
 
 Usage: python3 make_source_main.py
-Reads cards.cdb, expansions/anime.cdb and expansions/rush.cdb. Alternate artworks (alias) are left
+Reads cards.cdb, expansions/anime.cdb and expansions/rush.cdb. expansions/konami.cdb has
+its own source_konami.jsonl (tools/new_cards writes it). Alternate artworks (alias) are left
 out, because build_locale.py gives them their original card's translation. Cards used most in the
 bundled decks come first, so the cards players meet most get translated first.
 """

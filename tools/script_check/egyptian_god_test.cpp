@@ -26,8 +26,8 @@
 #include "../../ocgcore/card.h"
 #include "../../ocgcore/effect.h"
 
-static constexpr uint32_t MUSKETEERS = 100200300, COUNTERATTACK = 100457005, LIGHTNING = 100457006;
-static constexpr uint32_t PHARAOH_OBELISK = 100463001;
+static constexpr uint32_t MUSKETEERS = 97426608, COUNTERATTACK = 100457005, LIGHTNING = 100457006;
+static constexpr uint32_t PHARAOH_OBELISK = 10000110;
 static constexpr uint32_t SLIFER = 10000020, THUNDERFORCE = 42469671; // TDOANE cards
 static constexpr uint32_t FILLER = 89631139; // Blue-Eyes White Dragon
 static constexpr uint32_t CYBER_DRAGON = 70095154, WARWOLF = 69247929; // Effect / Normal Monster
@@ -323,6 +323,7 @@ static void pharaoh_obelisk_duel() {
 
 int main() {
 	load_db("cards.cdb");
+	load_db("expansions/konami.cdb");
 	load_db("expansions/anime.cdb");
 	set_script_reader(reader);
 	set_card_reader(cc_read_card);

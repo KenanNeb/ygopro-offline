@@ -1,10 +1,10 @@
 --サクリファイス
 function c64631466.initial_effect(c)
+	aux.AddCodeList(c,41426869)
 	c:EnableReviveLimit()
 	--equip
 	local e1=Effect.CreateEffect(c)
 	e1:SetDescription(aux.Stringid(64631466,0))
-	e1:SetCategory(CATEGORY_EQUIP)
 	e1:SetType(EFFECT_TYPE_IGNITION)
 	e1:SetProperty(EFFECT_FLAG_CARD_TARGET)
 	e1:SetRange(LOCATION_MZONE)
@@ -55,27 +55,18 @@ function c64631466.eqtg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
 		and Duel.IsExistingTarget(Card.IsAbleToChangeControler,tp,0,LOCATION_MZONE,1,nil) end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_EQUIP)
 	local g=Duel.SelectTarget(tp,Card.IsAbleToChangeControler,tp,0,LOCATION_MZONE,1,1,nil)
-	Duel.SetOperationInfo(0,CATEGORY_EQUIP,g,1,0,0)
 end
 function c64631466.eqlimit(e,c)
 	return e:GetOwner()==c
 end
 function c64631466.equip_monster(c,tp,tc)
-	local l=nil
-	if tc:IsType(TYPE_TRAPMONSTER) then
-		l=3
-		if tc:GetTextAttack()<0 then l=l~1 end
-		if tc:GetTextDefense()<0 then l=l~2 end
+	if c:IsLocation(LOCATION_MZONE) and c:IsFaceup() and not c64631466.can_equip_monster(c) then
+		Duel.SendtoGrave(tc,REASON_RULE)
+		return
 	end
 	if not Duel.Equip(tp,tc,c,false) then return end
-	local e0=Effect.CreateEffect(c)
-	e0:SetType(EFFECT_TYPE_SINGLE)
-	e0:SetCode(EFFECT_ADD_TYPE)
-	e0:SetValue(tc:GetOriginalType()&TYPE_TOKEN)
-	e0:SetReset(RESET_EVENT+RESETS_STANDARD)
-	tc:RegisterEffect(e0)
 	--Add Equip limit
-	tc:RegisterFlagEffect(64631466,RESET_EVENT+RESETS_STANDARD,0,0,l)
+	tc:RegisterFlagEffect(64631466,RESET_EVENT+RESETS_STANDARD,0,0)
 	local e1=Effect.CreateEffect(c)
 	e1:SetType(EFFECT_TYPE_SINGLE)
 	e1:SetProperty(EFFECT_FLAG_OWNER_RELATE)
@@ -120,10 +111,8 @@ function c64631466.atkval(e,c)
 	local c=e:GetHandler()
 	local g=c:GetEquipGroup():Filter(c64631466.eqfilter,nil)
 	local atk=g:GetFirst():GetTextAttack()
-	if g:GetFirst():IsFacedown() or g:GetFirst():GetOriginalType()&TYPE_MONSTER==0 or atk<0 then
-		local l=g:GetFirst():GetFlagEffectLabel(64631466)
-		if l then return atk*(l&1)
-		else return 0 end
+	if g:GetFirst():IsFacedown() or bit.band(g:GetFirst():GetOriginalType(),TYPE_MONSTER)==0 or atk<0 then
+		return 0
 	else
 		return atk
 	end
@@ -132,10 +121,8 @@ function c64631466.defval(e,c)
 	local c=e:GetHandler()
 	local g=c:GetEquipGroup():Filter(c64631466.eqfilter,nil)
 	local def=g:GetFirst():GetTextDefense()
-	if g:GetFirst():IsFacedown() or g:GetFirst():GetOriginalType()&TYPE_MONSTER==0 or def<0 then
-		local l=g:GetFirst():GetFlagEffectLabel(64631466)
-		if l then return (l&2)//2*def
-		else return 0 end
+	if g:GetFirst():IsFacedown() or bit.band(g:GetFirst():GetOriginalType(),TYPE_MONSTER)==0 or def<0 then
+		return 0
 	else
 		return def
 	end

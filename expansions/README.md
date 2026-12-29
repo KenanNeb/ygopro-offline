@@ -41,12 +41,9 @@ to `anime.cdb` (ot=4, card pool "Anime"); cards that `cards.cdb` already has are
 Official cards that Konami has printed also keep their OCG/TCG marks, so they are legal in the OCG, TCG
 and OCG/TCG card pools as well, as printed.
 - official: Clown Crew (13, printed: 12 in the OCG and TCG, "Clown Crew Cappello" in the OCG only) and the
-  Sun God cards from "Immortal Phoenix" (Project Ignis pre-release IMPH, Anime pool only until printed),
-  and the December 2026 Egyptian God support (Project Ignis pre-release IDs, official OCG text), legal in
-  the OCG pool as Konami printed them in the OCG (`printed_ot` in `extra_cards.json`):
-  "Obelisk the Tormentor, the Pharaoh's Memory" (MVB1-JP001, DSOD 10th Anniversary Movie Box, 2026-12-19),
-  "The Three Skyblaster Musketeers of Summoning God" (VJMP-JP300, V Jump February 2027, 2026-12-21),
-  "Counterattack Hand" and "Lightning Blast" (VP26-JP005/006, "The God of Osiris Pack", 2026-12-28)
+  December 2026 Egyptian God support that only Project Ignis has so far (pre-release IDs, official OCG text),
+  legal in the OCG pool as Konami printed it (`printed_ot` in `extra_cards.json`). The ones that have their
+  official ID by now, and the Sun God cards from "Immortal Phoenix", moved to `konami.cdb`.
 - official, with a script of our own Lua API in `tools/edopro_compat/custom/`: "The Great Gallant Bandit"
   (24203749, BETB-JP027 / BETB-EN027, "Beyond the Brave"), legal in the OCG and TCG pools. The script is
   https://github.com/Fluorohydride/ygopro-scripts `c24203749.lua` as it is. Project Ignis's script picks the
@@ -58,3 +55,15 @@ Rebuild (after `build_bundle.py`):
 ```
 python3 tools/edopro_compat/add_cards.py <CardScripts> <BabelCDB dir> . [only these card IDs ...]
 ```
+
+# New printed cards
+
+- `konami.cdb` — cards Konami has printed since the game's own card list (`cards.cdb`) was made, legal in the
+  OCG and TCG pools as printed. Texts and button texts: https://github.com/moecube/ygopro-database and
+  https://github.com/DawnbrandBots/yaml-yugi.
+- Their scripts (`script/c<ID>.lua`) come from https://github.com/Fluorohydride/ygopro-scripts; cards too new
+  for it have Project Ignis's script, converted the same way as the anime cards' (first line `EDO_BOOT()`).
+- The `renames` table has the temporary IDs some of these cards had in the game before, so saved decks still
+  find them.
+
+How to look for new ones and add them: `tools/new_cards/README.md`.

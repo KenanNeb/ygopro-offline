@@ -62,7 +62,8 @@ class Cards:
         self.by_name = {}
         self.types = {}
         paths = ((os.path.join(repo, "expansions", "rush.cdb"),) if rush else
-                 (os.path.join(repo, "cards.cdb"), os.path.join(repo, "expansions", "anime.cdb")))
+                 (os.path.join(repo, "cards.cdb"), os.path.join(repo, "expansions", "anime.cdb"),
+                  os.path.join(repo, "expansions", "konami.cdb")))
         for path in paths:
             db = sqlite3.connect(path)
             for code, name, ctype, alias in db.execute(

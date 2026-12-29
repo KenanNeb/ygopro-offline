@@ -174,7 +174,7 @@ uint32_t DeckManager::LoadDeck(Deck& deck, uint32_t dbuf[], uint32_t mainc, uint
 	uint32_t errorcode = 0;
 	auto& _datas = dataManager.GetDataTable();
 	for(uint32_t i = 0; i < mainc; ++i) {
-		auto code = dbuf[i];
+		auto code = dataManager.GetCurrentCode(dbuf[i]);
 		auto it = _datas.find(code);
 		if(it == _datas.end()) {
 			errorcode = code;
@@ -199,7 +199,7 @@ uint32_t DeckManager::LoadDeck(Deck& deck, uint32_t dbuf[], uint32_t mainc, uint
 		}
 	}
 	for(uint32_t i = 0; i < sidec; ++i) {
-		auto code = dbuf[mainc + i];
+		auto code = dataManager.GetCurrentCode(dbuf[mainc + i]);
 		auto it = _datas.find(code);
 		if(it == _datas.end()) {
 			errorcode = code;

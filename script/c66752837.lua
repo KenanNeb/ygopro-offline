@@ -21,7 +21,8 @@ function c66752837.initial_effect(c)
 	aux.RegisterMergedDelayedEvent(c,66752837,EVENT_TO_GRAVE)
 end
 function c66752837.tricon(e,c)
-	return c:IsRace(RACE_DRAGON)
+	local ec=e:GetHandler()
+	return c:IsRace(RACE_DRAGON) and (ec:IsFaceup() or c:GetControler()==ec:GetControler())
 end
 function c66752837.cfilter(c)
 	return c:IsRace(RACE_DRAGON) and c:GetPreviousRaceOnField()==RACE_DRAGON

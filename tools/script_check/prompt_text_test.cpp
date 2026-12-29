@@ -3,8 +3,8 @@
 // A card script names a prompt text as aux.Stringid(card code, n); the engine passes the number on in 32
 // bits and the clients (gframe/data_manager.cpp GetDesc, xr/src/promptui.js describeText) read it back as
 // code * 16 + n. EDOPro's scripts used to count another way, and their buttons showed "???".
-//   1. Every card of expansions/anime.cdb and expansions/rush.cdb is loaded, and the text of each of its
-//      effects is looked up the way the clients do. None may point at nothing; an effect whose text is
+//   1. Every card of expansions/anime.cdb, expansions/rush.cdb and expansions/konami.cdb is loaded, and the
+//      text of each of its effects is looked up the way the clients do. None may point at nothing; an effect whose text is
 //      empty in the database counts as "name only" (the clients show the card's name and a number).
 //   2. Enemy Controller (Anime) is played in a duel: its 8 buttons have to be the arrows and letters.
 // Build and run from the repository root:
@@ -228,13 +228,15 @@ int main() {
 	auto official = load_db("cards.cdb");
 	auto anime = load_db("expansions/anime.cdb");
 	auto rush = load_db("expansions/rush.cdb");
+	auto konami = load_db("expansions/konami.cdb");
 	set_script_reader(reader);
 	set_card_reader(test_read_card);
 	set_message_handler(on_message);
 	sweep("official cards (for comparison)", official, false);
 	int lost = sweep("anime cards", anime, false);
 	lost += sweep("Rush cards", rush, true);
-	check(lost == 0, "every effect text of an anime or Rush card is found", std::to_string(lost), "0");
+	lost += sweep("newly printed cards", konami, false);
+	check(lost == 0, "every effect text of an anime, Rush or newly printed card is found", std::to_string(lost), "0");
 	enemy_controller();
 	std::printf(g_fail ? "FAILED %d\n" : "PASSED\n", g_fail);
 	return g_fail ? 1 : 0;

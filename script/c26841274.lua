@@ -9,7 +9,6 @@ function c26841274.initial_effect(c)
 	e1:SetOperation(c26841274.activate)
 	c:RegisterEffect(e1)
 end
-c26841274.fusion_effect=true
 function c26841274.filter1(c,e)
 	return (c:IsOnField() or c:IsHasEffect(EFFECT_EXTRA_FUSION_MATERIAL,c:GetControler())) and c:IsSetCard(0xc008) and not c:IsImmuneToEffect(e)
 end

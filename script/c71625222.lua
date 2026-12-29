@@ -1,5 +1,4 @@
 --時の魔術師
----@param c Card
 function c71625222.initial_effect(c)
 	--destroy
 	local e1=Effect.CreateEffect(c)
@@ -12,7 +11,6 @@ function c71625222.initial_effect(c)
 	e1:SetOperation(c71625222.desop)
 	c:RegisterEffect(e1)
 end
-c71625222.toss_coin=true
 function c71625222.destg(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return true end
 	local g=Duel.GetMatchingGroup(nil,tp,0,LOCATION_MZONE,nil)
@@ -32,10 +30,10 @@ function c71625222.desop(e,tp,eg,ep,ev,re,r,rp)
 	else
 		local g=Duel.GetMatchingGroup(aux.TRUE,tp,LOCATION_MZONE,0,nil)
 		Duel.Destroy(g,REASON_EFFECT)
-		local dg=Duel.GetOperatedGroup()
+		local dg=Duel.GetOperatedGroup():Filter(Card.IsPreviousPosition,nil,POS_FACEUP)
 		local sum=0
 		for c in aux.Next(dg) do
-			sum=sum+math.max(c:GetAttack(),0)
+			sum=sum+math.max(c:GetPreviousAttackOnField(),0)
 		end
 		if sum>0 then
 			Duel.Damage(tp,math.floor(sum/2),REASON_EFFECT)

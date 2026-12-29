@@ -1,5 +1,4 @@
 --現世と冥界の逆転
----@param c Card
 function c17484499.initial_effect(c)
 	--Activate
 	local e1=Effect.CreateEffect(c)
@@ -18,7 +17,7 @@ function c17484499.condition(e,tp,eg,ep,ev,re,r,rp)
 	return Duel.GetFieldGroupCount(tp,LOCATION_GRAVE,0)>=15
 	else return Duel.GetFieldGroupCount(tp,LOCATION_GRAVE,0)>=15
 			and Duel.GetFieldGroupCount(tp,0,LOCATION_GRAVE)>=15
-	end	
+	end
 end
 function c17484499.cost(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return Duel.CheckLPCost(tp,1000) end

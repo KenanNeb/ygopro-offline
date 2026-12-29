@@ -28,11 +28,14 @@ function c54040484.initial_effect(c)
 	e3:SetOperation(c54040484.repop)
 	c:RegisterEffect(e3)
 end
+c54040484.mentioned_counter={
+	[0x57]=true,
+}
 function c54040484.countcon1(e,tp,eg,ep,ev,re,r,rp)
 	return eg:IsContains(e:GetHandler())
 end
 function c54040484.countcon2(e,tp,eg,ep,ev,re,r,rp)
-	return Duel.GetAttacker():IsControler(1-tp)
+	return Duel.GetAttacker():IsControler(1-tp) and e:GetHandler()==Duel.GetAttackTarget()
 end
 function c54040484.tgfilter(c)
 	return c:IsCode(6007213,32491822,69890967) and c:IsAbleToGrave()

@@ -19,7 +19,8 @@ sys.path.insert(0, HERE)
 from check_translations import problems, prompt_problems  # noqa: E402
 
 
-DATABASES = ("cards.cdb", "expansions/anime.cdb", "expansions/fan.cdb", "expansions/rush.cdb")
+DATABASES = ("cards.cdb", "expansions/anime.cdb", "expansions/fan.cdb", "expansions/rush.cdb",
+             "expansions/konami.cdb")
 STRS = [f"str{i}" for i in range(1, 17)]
 
 
@@ -88,7 +89,7 @@ def main():
     db.execute(f"CREATE TABLE texts (id INTEGER PRIMARY KEY, name TEXT, desc TEXT, {', '.join(s + ' TEXT' for s in STRS)})")
     out = {cid: (src[cid]["name"], d) for cid, d in rows.items()}
     # alternate artworks share their original card's text
-    for name in ("cards.cdb", "expansions/anime.cdb", "expansions/rush.cdb"):
+    for name in ("cards.cdb", "expansions/anime.cdb", "expansions/rush.cdb", "expansions/konami.cdb"):
         cdb = sqlite3.connect(os.path.join(ROOT, name))
         for cid, alias in cdb.execute("SELECT id, alias FROM datas WHERE alias != 0"):
             if alias in rows and cid not in out:

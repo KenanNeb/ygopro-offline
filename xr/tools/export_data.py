@@ -120,6 +120,19 @@ def is_pre_errata(name):
     return bool(name) and name.lower().endswith("(pre-errata)")
 
 
+def renames(dbs):
+    """Cards that had a temporary ID before Konami gave them their own ({old: new}): saved decks still have the old one."""
+    out = {}
+    for db in dbs:
+        con = sqlite3.connect(db)
+        try:
+            if con.execute("select 1 from sqlite_master where name='renames'").fetchone():
+                out.update(con.execute("select old, new from renames"))
+        finally:
+            con.close()
+    return out
+
+
 def core_rows(db, codes):
     """The engine's card_data for each code, as the desktop client's DataManager builds it."""
     if not codes or not os.path.exists(db):
@@ -416,6 +429,7 @@ def main():
     write_json(os.path.join(data_dir, "game.json"), {
         "decks": decks, "cards": cards, "strings": strings, "story": story,
         "banlist": banlist(os.path.join(ROOT, "lflist.conf")),
+        "renames": {str(old): new for old, new in sorted(renames(dbs).items()) if old not in known},
         "shards": {"text": TEXT_SHARDS, "script": SCRIPT_SHARDS},
     })
     write_json(os.path.join(data_dir, "cards.json"), catalog)

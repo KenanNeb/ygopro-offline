@@ -46,7 +46,8 @@ def get(params):
 
 def known_codes(repo):
     codes = {}
-    for path in ("cards.cdb", os.path.join("expansions", "anime.cdb"), os.path.join("expansions", "fan.cdb")):
+    for path in ("cards.cdb", os.path.join("expansions", "anime.cdb"), os.path.join("expansions", "fan.cdb"),
+                 os.path.join("expansions", "konami.cdb")):
         for code, alias in sqlite3.connect(os.path.join(repo, path)).execute("select id, alias from datas"):
             codes[code] = alias
     return codes

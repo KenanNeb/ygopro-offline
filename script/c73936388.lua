@@ -1,4 +1,4 @@
---Mirage Swordsman
+--幻炎の剣士－ミラージュ・ソードマン－
 local s,id,o=GetID()
 function s.initial_effect(c)
 	aux.AddCodeList(c,45231177)
@@ -74,7 +74,7 @@ function s.desop(e,tp,eg,ep,ev,re,r,rp)
 	if tc:IsRelateToBattle() then Duel.Destroy(Group.FromCards(c,tc),REASON_EFFECT) end
 end
 function s.spcon2(e,tp,eg,ep,ev,re,r,rp)
-	return bit.band(r,REASON_EFFECT+REASON_BATTLE)~=0 
+	return bit.band(r,REASON_EFFECT+REASON_BATTLE)~=0
 		and not re~=e:GetLabelObject() and re:GetHandler()~=e:GetHandler()
 end
 function s.spfilter(c,e,tp)

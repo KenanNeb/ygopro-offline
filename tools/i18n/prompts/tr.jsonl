@@ -970,7 +970,6 @@
 {"en": "Add 1 \"Stray Cat\" from your Graveyard to your hand.", "text": "Mezarlığından 1 \"Stray Cat\" eline ekle."}
 {"en": "Add 1 \"Subterror\" card from your Deck to your hand, except \"Subterror Guru\"", "text": "\"Subterror Guru\" hariç, Destenden 1 \"Subterror\" kartını eline ekle"}
 {"en": "Add 1 \"Subterror\" monster from your Deck to your hand", "text": "Destenden 1 \"Subterror\" canavarını eline ekle"}
-{"en": "Add 1 \"Sun God\" monster from your Deck to your hand", "text": "Destenden 1 \"Sun God\" canavarını eline ekle"}
 {"en": "Add 1 \"Super Polymerization\" from your Deck to your hand.", "text": "Destenden 1 \"Super Polymerization\" eline ekle."}
 {"en": "Add 1 \"Super Quant\" Spell from your Deck to your hand.", "text": "Destenden 1 \"Super Quant\" Büyüsünü eline ekle."}
 {"en": "Add 1 \"Super Quantal Fairy Alphan\" from Deck or GY", "text": "Desteden veya Mezarlıktan 1 \"Super Quantal Fairy Alphan\" ekle"}
@@ -2042,8 +2041,6 @@
 {"en": "Affected by \"The Blazing Mars\": cannot Special Summon other monsters", "text": "Etkisinde: \"The Blazing Mars\": başka canavar Özel Çağıramaz"}
 {"en": "Affected by \"The Breaking Ruin God\"", "text": "Etkisinde: \"The Breaking Ruin God\""}
 {"en": "Affected by \"The Monarchs Stormforth\"", "text": "Etkisinde: \"The Monarchs Stormforth\""}
-{"en": "Affected by \"The Sun God's Steelcage - Lava Golem\": can only Special Summon once", "text": "Etkisinde: \"The Sun God's Steelcage - Lava Golem\": yalnızca bir kez Özel Çağırabilir"}
-{"en": "Affected by \"The Sun God's Steelcage - Lava Golem\": cannot Special Summon", "text": "Etkisinde: \"The Sun God's Steelcage - Lava Golem\": Özel Çağıramazsın"}
 {"en": "Affected by \"The Weather Rainbowed Canvas\", cannot Special Summon from the Deck", "text": "\"The Weather Rainbowed Canvas\" etkisinde: Desteden Özel Çağıramaz"}
 {"en": "Affected by \"Thunder Sea Horse\": cannot Special Summon monsters", "text": "Etkisinde: \"Thunder Sea Horse\": canavar Özel Çağıramazsın"}
 {"en": "Affected by \"Thunderbeetle Storm\"", "text": "Etkisinde: \"Thunderbeetle Storm\""}
@@ -2900,7 +2897,6 @@
 {"en": "Can attack twice", "text": "İki kez saldırabilir"}
 {"en": "Can attack, ignoring the Battle City or Virtual World Rules", "text": "Battle City veya Sanal Dünya kurallarını yok sayarak saldırabilir"}
 {"en": "Can be activated the turn it was Set", "text": "Koyulduğu turda aktifleştirilebilir"}
-{"en": "Can be activated this turn", "text": "Bu tur aktifleştirilebilir"}
 {"en": "Can conduct 1 Pendulum Summon of a monster(s) from your hand in addition to your Pendulum Summon.", "text": "Pendulum Çağırmana ek olarak elinden canavar(lar) için 1 Pendulum Çağırma yapabilir."}
 {"en": "Can make 3 attacks this turn", "text": "Bu tur 3 saldırı yapabilir"}
 {"en": "Can make a second attack during each Battle Phase this turn", "text": "Bu tur her Savaş Aşamasında ikinci bir saldırı yapabilir"}
@@ -4505,7 +4501,6 @@
 {"en": "Discard 1 other card, and if you do, Special Summon this card from your hand.", "text": "1 başka kartı at, öyle yaparsan, bu kartı elinden Özel Çağır."}
 {"en": "Discard 1 random card", "text": "1 rastgele kartı at"}
 {"en": "Discard 1 random card from their hand, then banish the top 2 cards of their Deck.", "text": "Rakibinin elinden 1 rastgele kartı at, sonra onun Destesinin üstündeki 2 kartı sürgün et."}
-{"en": "Discard 1 random card from their hand?", "text": "Rakibinin elinden 1 rastgele kart atılsın mı?"}
 {"en": "Discard 1 random card from your opponent's hand", "text": "Rakibinin elinden 1 rastgele kartı at"}
 {"en": "Discard 1 random card from your opponent's hand.", "text": "Rakibinin elinden 1 rastgele kartı at."}
 {"en": "Discard 1 random card.", "text": "1 rastgele kartı at."}
@@ -4770,7 +4765,6 @@
 {"en": "During the End Phase of this turn, draw 1 card.", "text": "Bu turun Bitiş Aşamasında 1 kart çek."}
 {"en": "During the End Phase of this turn, draw cards equal to the number of different Monster Types among the monsters you control that are Insect, Plant, or Reptile.", "text": "Bu turun Bitiş Aşamasında kontrol ettiğin Böcek, Bitki veya Sürüngen canavarlarındaki farklı canavar Türlerinin sayısı kadar kart çek."}
 {"en": "During the End Phase of this turn, send 1 random card from your opponent's hand to the GY.", "text": "Bu turun Bitiş Aşamasında rakibinin elinden 1 rastgele kartı Mezarlığa gönder."}
-{"en": "During the End Phase, if \"Immortal Sun God\" was sent to your GY this turn: You can add this card from your GY to your hand", "text": "Bitiş Aşamasında \"Immortal Sun God\" bu tur Mezarlığına gönderildiyse: Bu kartı Mezarlığından eline ekleyebilirsin"}
 {"en": "During the Main Phase: Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field as material, including a \"Memento\" monster.", "text": "Ana Aşama sırasında: Bir \"Memento\" canavarı dahil, elindeki veya sahandaki canavarları materyal olarak kullanarak Ekstra Destenden 1 Füzyon Canavarını Füzyon Çağır."}
 {"en": "During the Main Phase: Place 1 card from your hand on the bottom of the Deck, then draw 1 card.", "text": "Ana Aşama sırasında: Elinden 1 kartı Destenin altına koy, sonra 1 kart çek."}
 {"en": "During the next Standby Phase, Special Summon 1 monster from your GY.", "text": "Sonraki Bekleme Aşamasında Mezarlığından 1 canavarı Özel Çağır."}
@@ -4778,7 +4772,6 @@
 {"en": "During this turn, no Summon of a Spellcaster-Type monster can be negated, and when a Spellcaster-Type monster is Summoned, your opponent cannot activate cards or effects.", "text": "Bu tur Büyücü canavarların çağrılması geçersiz kılınamaz ve bir Büyücü canavarı çağrıldığında rakibin kart veya efekt aktifleştiremez."}
 {"en": "During your End Phase, if this card did not attack this turn, you lose 300 Life points.", "text": "Bitiş Aşamanda, bu kart bu tur saldırmadıysa 300 LP kaybedersin."}
 {"en": "During your Main Phase this turn, you can Normal Summon 1 LIGHT or DARK monster in addition to your Normal Summon/Set. (You can only gain this effect once per turn.)", "text": "Bu tur Ana Aşamanda Normal Çağırmana/Kapalı Koymana ek olarak 1 IŞIK veya KARANLIK canavarını Normal Çağırabilirsin. (Bu efekti her turda yalnızca bir kez kazanabilirsin.)"}
-{"en": "During your Main Phase, if this card is in your GY: You can discard 1 \"Sun God\" card; add this card to your hand", "text": "Ana Aşamanda, bu kart Mezarlığındaysa: 1 \"Sun God\" kartını atabilirsin; bu kartı eline ekle"}
 {"en": "During your Main Phase, you can Normal Summon 1 Level 4 or lower Zombie monster in addition to your Normal Summon/Set. (You can only gain this effect once per turn.)", "text": "Ana Aşamanda Normal Çağırmana/Kapalı Koymana ek olarak 1 Seviye 4 veya daha düşük Zombi canavarını Normal Çağırabilirsin. (Bu efekti her turda yalnızca bir kez kazanabilirsin.)"}
 {"en": "During your Main Phase: You can banish this card from your GY; add 1 Spell/Trap that mentions \"Slifer the Sky Dragon\" from your Deck to your hand", "text": "Ana Aşamanda: Bu kartı Mezarlığından sürgün edebilirsin; Destenden metninde \"Slifer the Sky Dragon\" geçen 1 Büyü/Tuzağı eline ekle"}
 {"en": "During your Standby Phase: You lose 1000 LP.", "text": "Bekleme Aşamanda: 1000 LP kaybedersin."}
@@ -5341,7 +5334,6 @@
 {"en": "I drew the card \"Rank-Up-Magic - The Seventh One\" !!!", "text": "\"Rank-Up-Magic - The Seventh One\" kartını çektim!"}
 {"en": "If \"Umi\" is on the field, Special Summon that monster in Defense Position.", "text": "Sahada \"Umi\" varsa o canavarı Savunma Pozisyonunda Özel Çağır."}
 {"en": "If a \"Madolche\" card(s) in your GY is returned to the Deck and/or Extra Deck while this card is in your GY: You can attach this card to 1 Xyz Monster you control as material.", "text": "Bu kart Mezarlığındayken Mezarlığındaki bir \"Madolche\" kart(lar)ı Desteye ve/veya Ekstra Desteye geri döndürülürse: Bu kartı kontrol ettiğin 1 Xyz Canavarına materyal olarak ekleyebilirsin."}
-{"en": "If a \"The Winged Dragon of Ra\" monster is on the field: Apply these effects in sequence", "text": "Sahada bir \"The Winged Dragon of Ra\" canavarı varsa: Bu efektleri sırayla uygula"}
 {"en": "If a Flip monster(s) you control is flipped face-up, target 1 of them; inflict damage to your opponent equal to its Level x 200.", "text": "Kontrol ettiğin bir Çevirme Canavar(lar)ı açık çevrilirse onlardan 1 tanesini hedef al; rakibine Seviyesi x 200 kadar hasar ver."}
 {"en": "If a Fusion, Synchro, and/or Xyz Monster(s) you control is destroyed: Add 1 Pendulum Monster with the same original Type as 1 of those monsters, from your Deck to your Extra Deck face-up.", "text": "Kontrol ettiğin Füzyon, Senkro ve/veya Xyz Canavar(lar)ı yok edilirse: Destenden, orijinal Türü o canavarlardan 1 tanesiyle aynı olan 1 Pendulum Canavarını açık olarak Ekstra Destene ekle."}
 {"en": "If a card(s) is discarded from your opponent's hand by a card effect: Inflict 400 damage to your opponent for each discarded card.", "text": "Rakibinin elinden kart(lar) bir kart efektiyle atılırsa: Atılan her kart için rakibine 400 hasar ver."}
@@ -5352,8 +5344,6 @@
 {"en": "If a face-up Tuner(s) you control is destroyed by battle or card effect: Target 1 of those destroyed monsters; add it to your hand.", "text": "Kontrol ettiğin açık bir Tuner(lar) savaşta veya kart efektiyle yok edilirse: Yok edilen o canavarlardan 1'ini hedef al; onu eline ekle."}
 {"en": "If a monster battles: You take no battle damage from that battle.", "text": "Bir canavar savaşırsa: O savaştan savaş hasarı almazsın."}
 {"en": "If a monster(s) is banished: Target 1 of them; Special Summon it to your field, ignoring its Summoning conditions.", "text": "Canavar(lar) sürgün edilirse: Onlardan 1'ini hedef al; onu Çağırma koşullarını yok sayarak Özel Çağır."}
-{"en": "If a monster(s) is destroyed by battle: Its controller takes damage equal to its original ATK, then if you have \"The Winged Dragon of Ra\" in your GY, you gain 1000 LP", "text": "Canavar(lar) savaşta yok edilirse: Kontrolcüsü orijinal ATK'sı kadar hasar alır, sonra Mezarlığında \"The Winged Dragon of Ra\" varsa 1000 LP kazanırsın"}
-{"en": "If a monster(s) is sent to your opponent's GY and you control a \"Sun God\" card, even during the Damage Step: You can Special Summon this card from your hand, and if you do, return 1 other card on the field to the hand/Extra Deck, and if you do that, inflict 800 damage to your opponent", "text": "Canavar(lar) rakibinin Mezarlığına gönderilirse ve bir \"Sun God\" kartı kontrol ediyorsan, Hasar Adımında bile: Bu kartı elinden Özel Çağırabilirsin, öyle yaparsan, sahadaki başka 1 kartı ele/Ekstra Desteye geri döndür, öyle yaparsan, rakibine 800 hasar ver"}
 {"en": "If a monster(s) that is owned by your opponent is sent to the GY, or banished, by card effect: Attach 1 of them to this card as material.", "text": "Sahibi rakibin olan canavar(lar) kart efektiyle Mezarlığa gönderilirse veya sürgün edilirse: Onlardan 1'ini bu karta materyal olarak ekle."}
 {"en": "If a monster(s) you control is destroyed by battle or card effect, and sent to the GY or banished: 1 Tuner on the field gains ATK equal to half the ATK of 1 of them.", "text": "Kontrol ettiğin canavar(lar) savaşta veya kart efektiyle yok edilip Mezarlığa gönderilirse veya sürgün edilirse: sahadaki 1 Tuner, onlardan 1 tanesinin ATK'sının yarısı kadar ATK kazanır."}
 {"en": "If a monster(s) you control is destroyed by battle or card effect, and sent to the GY or banished: Shuffle 1 of them into the Deck, and if you do, draw 1 card.", "text": "Kontrol ettiğin canavar(lar) savaşta veya kart efektiyle yok edilip Mezarlığa gönderilirse veya sürgün edilirse: Onlardan 1'sini Desteye karıştır, öyle yaparsan, 1 kart çek."}
@@ -5384,15 +5374,11 @@
 {"en": "If this card destroys a monster by battle or by its effect: Draw 1 card.", "text": "Bu kart bir canavarı savaşta veya kendi efektiyle yok ederse: 1 kart çek."}
 {"en": "If this card destroys an opponent's monster by battle, after damage calculation: Banish that opponents monster.", "text": "Bu kart rakibin bir canavarını savaşta yok ederse, hasar hesaplamasından sonra: Rakibin o canavarını sürgün et."}
 {"en": "If this card destroys your opponent's monster by battle, it can attack once again in a row", "text": "Bu kart rakibinin canavarını savaşta yok ederse, art arda bir kez daha saldırabilir"}
-{"en": "If this card is Normal or Special Summoned, or sent from the hand or field to the GY: You can Set 1 \"Sun God\" Spell/Trap from your hand or Deck, and if you Set a Trap or Quick-Play Spell, it can be activated this turn", "text": "Bu kart Normal veya Özel Çağrılırsa ya da elden veya sahadan Mezarlığa gönderilirse: Elinden veya Destenden 1 \"Sun God\" Büyü/Tuzağını kapalı koyabilirsin ve Tuzak veya Hızlı Büyü koyarsan, o kart bu tur aktifleştirilebilir"}
 {"en": "If this card is Special Summoned: You can Normal Summon 1 \"Noble Knight\" monster during your Main Phase this turn, in addition to your Normal Summon/Set (you can only gain this effect once per turn), also, you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except \"Noble Knight\" monsters.", "text": "Bu kart Özel Çağrılırsa: Bu turun Ana Aşamasında Normal Çağırmana/Kapalı Koymana ek olarak 1 \"Noble Knight\" canavarını Normal Çağırabilirsin (bu efekti her turda yalnızca bir kez kazanabilirsin), ayrıca bu turun geri kalanında \"Noble Knight\" canavarları hariç Ekstra Desteden canavar Özel Çağıramazsın."}
-{"en": "If this card is Special Summoned: You can add 1 \"Sun God\" card from your Deck to your hand, except \"The Sun God's Poet - Helpoemer\", then if your opponent's LP are at least 2000 higher than yours, you can discard 1 random card from their hand", "text": "Bu kart Özel Çağrılırsa: \"The Sun God's Poet - Helpoemer\" hariç, Destenden 1 \"Sun God\" kartını eline ekleyebilirsin, sonra rakibinin LP'si seninkinden en az 2000 yüksekse onun elinden rastgele 1 kart atabilirsin"}
-{"en": "If this card is Special Summoned: You can add 1 \"Sun God\" card from your Deck to your hand, then if you added a monster by this effect during your opponent's turn, you can Special Summon it", "text": "Bu kart Özel Çağrılırsa: Destenden 1 \"Sun God\" kartını eline ekleyebilirsin, sonra bu efektle rakibinin turunda bir canavar eklediysen onu Özel Çağırabilirsin"}
 {"en": "If this card is Special Summoned: You can destroy all monsters your opponent controls.", "text": "Bu kart Özel Çağrılırsa: Rakibinin kontrol ettiği tüm canavarları yok edebilirsin."}
 {"en": "If this card is banished: Special Summon it, then you can add 1 \"Polymerization\" from your GY to your hand.", "text": "Bu kart sürgün edilirse: Onu Özel Çağır, sonra Mezarlığından 1 \"Polymerization\" eline ekleyebilirsin."}
 {"en": "If this card is in your GY: You can reveal 1 \"Slifer the Sky Dragon\" in your hand; Special Summon this card, but banish it when it leaves the field", "text": "Bu kart Mezarlığındaysa: Elindeki 1 \"Slifer the Sky Dragon\" gösterebilirsin; bu kartı Özel Çağır, ama onu sahadan ayrıldığında sürgün et"}
 {"en": "If this card is in your Graveyard: You can target 1 \"Blue-Eyes\" monster you control; shuffle it into the Deck, and if you do, Special Summon this card.", "text": "Bu kart Mezarlığındaysa: Kontrol ettiğin 1 \"Blue-Eyes\" canavarını hedef alabilirsin; onu Desteye karıştır, öyle yaparsan, bu kartı Özel Çağır."}
-{"en": "If this card is in your hand and you control a \"Sun God\" card: You can Special Summon this card", "text": "Bu kart elindeyse ve bir \"Sun God\" kartı kontrol ediyorsan: Bu kartı Özel Çağırabilirsin"}
 {"en": "If you Normal Summon 1 Level 5 or higher \"D/D\" monster, you can do it without Tributing.", "text": "1 Seviye 5 veya daha yüksek \"D/D\" canavarını Normal Çağırırsan bunu kurbansız yapabilirsin."}
 {"en": "If you control \"Shining Sarcophagus\", you can Normal Summon this card without Tributing.", "text": "\"Shining Sarcophagus\" kontrol ediyorsan bu kartı kurbansız Normal Çağırabilirsin."}
 {"en": "If you control \"Slifer the Sky Dragon\": Draw 2 cards", "text": "\"Slifer the Sky Dragon\" kontrol ediyorsan: 2 kart çek"}
@@ -6454,7 +6440,6 @@
 {"en": "Number of counters to remove", "text": "Kaldırılacak sayaç sayısı"}
 {"en": "Odd Pendulum Scale", "text": "Tek Pendulum Ölçeği"}
 {"en": "Once per turn, during the turn this card was Special Summoned, when your opponent activates a card or effect (Quick Effect): You can negate that effect.", "text": "Her turda bir kez bu kartın Özel Çağrıldığı turda, rakibin bir kart veya efekt aktifleştirdiğinde (Hızlı Efekt): O efekti geçersiz kılabilirsin."}
-{"en": "Once per turn, during your Standby Phase: Take 1000 damage", "text": "Her turda bir kez Bekleme Aşamanda: 1000 hasar al"}
 {"en": "Once per turn, during your opponent's Standby Phase: You can draw 1 card.", "text": "Her turda bir kez rakibinin Bekleme Aşamasında: 1 kart çekebilirsin."}
 {"en": "Once per turn, if a monster(s) is sent from your hand or field to the Graveyard: You can draw 1 card.", "text": "Her turda bir kez canavar(lar) elinden veya sahandan Mezarlığa gönderilirse: 1 kart çekebilirsin."}
 {"en": "Once per turn, when an opponent's monster declares an attack: Negate the attack, and if you do, change control of the equipped monster until the end of the Battle Phase.", "text": "Her turda bir kez rakibinin bir canavarı saldırı ilan ettiğinde: Saldırıyı geçersiz kıl, öyle yaparsan, kuşandırılmış canavarın kontrolünü Savaş Aşamasının sonuna kadar değiştir."}
@@ -8026,7 +8011,6 @@
 {"en": "Select the card to place on top of your Deck.", "text": "Destenin üstüne koyulacak kartı seç."}
 {"en": "Select the card to place on your field", "text": "Sahana yerleştirilecek kartı seç"}
 {"en": "Select the card to place on your opponent's field", "text": "Rakibinin sahasına yerleştirilecek kartı seç"}
-{"en": "Select the card to return to the hand/Extra Deck", "text": "Ele/Ekstra Desteye geri döndürülecek kartı seç"}
 {"en": "Select the card you want to Tribute or Banish \"Meow-Meow-Mu\" instead.", "text": "Kurban etmek istediğin kartı seç veya bunun yerine \"Meow-Meow-Mu\" sürgün et."}
 {"en": "Select the center zone for destroying", "text": "Yok etme için merkez bölgeyi seç"}
 {"en": "Select the monster that will receive the new Material", "text": "Yeni materyali alacak canavarı seç"}
@@ -8138,7 +8122,6 @@
 {"en": "Send 1 \"Sky Striker\" card from your Deck to the GY", "text": "Destenden 1 \"Sky Striker\" kartını Mezarlığa gönder"}
 {"en": "Send 1 \"Speedroid\" Spell/Trap from your Deck to the GY.", "text": "Destenden 1 \"Speedroid\" Büyü/Tuzağını Mezarlığa gönder."}
 {"en": "Send 1 \"Springans\" monster from your Deck to GY.", "text": "Destenden 1 \"Springans\" canavarını Mezarlığa gönder."}
-{"en": "Send 1 \"Sun God\" card from your Deck to the GY", "text": "Destenden 1 \"Sun God\" kartını Mezarlığa gönder"}
 {"en": "Send 1 \"Super Quant\" monster from Deck to GY", "text": "Desteden 1 \"Super Quant\" canavarını Mezarlığa gönder"}
 {"en": "Send 1 \"Superheavy Samurai Big Benkei\" from your hand or Deck to the GY, and if you do, Special Summon this card from your hand.", "text": "Elinden veya Destenden 1 \"Superheavy Samurai Big Benkei\" Mezarlığa gönder, öyle yaparsan, bu kartı elinden Özel Çağır."}
 {"en": "Send 1 \"Swordsoul\" card or 1 Wyrm monster from your Deck to the GY.", "text": "Destenden 1 \"Swordsoul\" kartını veya 1 Wyrm canavarını Mezarlığa gönder."}
@@ -8440,7 +8423,6 @@
 {"en": "Send how many cards ?", "text": "Kaç kart gönderilsin?"}
 {"en": "Send how many cards to Graveyard?", "text": "Mezarlığa kaç kart gönderilsin?"}
 {"en": "Send how many cards to the Graveyard?", "text": "Mezarlığa kaç kart gönderilsin?"}
-{"en": "Send it to the GY and Special Summon 1 \"The Winged Dragon of Ra\" monster from your Extra Deck?", "text": "O kart Mezarlığa gönderilsin ve Ekstra Destenden 1 \"The Winged Dragon of Ra\" canavarı Özel Çağrılsın mı?"}
 {"en": "Send it to the GY, then its owner draws 2 cards.", "text": "Onu Mezarlığa gönder, sonra sahibi 2 kart çeker."}
 {"en": "Send monster and destroy target", "text": "Canavarı gönder ve hedefi yok et"}
 {"en": "Send monster from the Deck", "text": "Desteden canavarı gönder"}
@@ -9180,7 +9162,6 @@
 {"en": "Special Summon (\"Evil HERO Infernal Prodigy (Anime)\")", "text": "Özel Çağır (\"Evil HERO Infernal Prodigy (Anime)\")"}
 {"en": "Special Summon (\"Gearspring Spirit (Anime)\")", "text": "Özel Çağır (\"Gearspring Spirit (Anime)\")"}
 {"en": "Special Summon (\"Meklord Astro Dragon Asterisk (Anime)\")", "text": "Özel Çağır (\"Meklord Astro Dragon Asterisk (Anime)\")"}
-{"en": "Special Summon (\"The Sun God's Steelcage - Lava Golem\")", "text": "Özel Çağır (\"The Sun God's Steelcage - Lava Golem\")"}
 {"en": "Special Summon (GY)", "text": "Özel Çağır (Mezarlık)"}
 {"en": "Special Summon (destruction by battle)", "text": "Özel Çağır (savaşta yok edilme)"}
 {"en": "Special Summon (from your hand) by Tributing all face-up monsters on the field that activated an effect in your opponent's Monster Zone this turn.", "text": "Bu tur rakibinin Canavar Bölgesinde efekt aktifleştirmiş, sahadaki tüm açık canavarları kurban ederek Özel Çağır (elinden)."}
@@ -9545,7 +9526,6 @@
 {"en": "Special Summon 1 \"The Crimson Dragon\" from your Extra Deck.", "text": "Ekstra Destenden 1 \"The Crimson Dragon\" Özel Çağır."}
 {"en": "Special Summon 1 \"The Imprisoned Dragon Princess\" ?", "text": "1 \"The Imprisoned Dragon Princess\" Özel Çağrılsın mı?"}
 {"en": "Special Summon 1 \"The Weather Painter Rainbow\" from your Extra Deck.", "text": "Ekstra Destenden 1 \"The Weather Painter Rainbow\" Özel Çağır."}
-{"en": "Special Summon 1 \"The Winged Dragon of Ra\" monster from your GY or banishment, ignoring its Summoning conditions, then if you Special Summoned \"The Winged Dragon of Ra\" by this effect, send it to the GY, and if you do, you can Special Summon 1 \"The Winged Dragon of Ra\" monster from your Extra Deck", "text": "Mezarlığından veya sürgünden 1 \"The Winged Dragon of Ra\" canavarını Çağırma koşullarını yok sayarak Özel Çağır, sonra bu efektle \"The Winged Dragon of Ra\" kartını Özel Çağırdıysan onu Mezarlığa gönder, öyle yaparsan, Ekstra Destenden 1 \"The Winged Dragon of Ra\" canavarını Özel Çağırabilirsin"}
 {"en": "Special Summon 1 \"Therions\" monster from your GY.", "text": "Mezarlığından 1 \"Therions\" canavarını Özel Çağır."}
 {"en": "Special Summon 1 \"Tindangle Token\"?", "text": "1 \"Tindangle Token\" Özel Çağrılsın mı?"}
 {"en": "Special Summon 1 \"Tistina\" monster from your Deck or GY.", "text": "Destenden veya Mezarlığından 1 \"Tistina\" canavarını Özel Çağır."}
@@ -10447,7 +10427,6 @@
 {"en": "Special Summon this card from your hand?", "text": "Bu kart elinden Özel Çağrılsın mı?"}
 {"en": "Special Summon this card in Attack Position", "text": "Bu kartı Saldırı Pozisyonunda Özel Çağır"}
 {"en": "Special Summon this card in Defense Position", "text": "Bu kartı Savunma Pozisyonunda Özel Çağır"}
-{"en": "Special Summon this card in Defense Position as an Effect Monster (Aqua/WATER/Level 10/ATK 3000/DEF 3000) with the following effects (this card is also still a Trap)", "text": "Bu kartı şu efektlere sahip bir Efekt Canavarı olarak (Su/SU/Seviye 10/ATK 3000/DEF 3000) Savunma Pozisyonunda Özel Çağır (bu kart aynı zamanda hâlâ bir Tuzaktır)"}
 {"en": "Special Summon this card in Defense Position, then if \"Max Metalmorph\" is not in your GY, your opponent can Special Summon 1 monster from their hand.", "text": "Bu kartı Savunma Pozisyonunda Özel Çağır, sonra Mezarlığında \"Max Metalmorph\" yoksa rakibin elinden 1 canavarı Özel Çağırabilir."}
 {"en": "Special Summon this card in Defense Position.", "text": "Bu kartı Savunma Pozisyonunda Özel Çağır."}
 {"en": "Special Summon this card in face-down Defense Position, and if you do, return the targeted card to the hand.", "text": "Bu kartı kapalı Savunma Pozisyonunda Özel Çağır, öyle yaparsan, hedef alınan kartı ele geri döndür."}
@@ -10672,7 +10651,6 @@
 {"en": "Summoned with \"Raidraptor - Rapid Xyz\"", "text": "\"Raidraptor - Rapid Xyz\" ile çağrıldı"}
 {"en": "Summoned with \"Refined Ritual Art\"", "text": "\"Refined Ritual Art\" ile çağrıldı"}
 {"en": "Summoned with \"Salamangreat Wolvie\"", "text": "\"Salamangreat Wolvie\" ile çağrıldı"}
-{"en": "Summoned with \"The Immortal Sun God\"", "text": "\"The Immortal Sun God\" ile çağrıldı"}
 {"en": "Summoned with 2 materials", "text": "2 materyalle çağrıldı"}
 {"en": "Summoned with 2 or less total levels", "text": "Toplam 2 veya daha az Seviyeyle çağrıldı"}
 {"en": "Summoned with 3 materials", "text": "3 materyalle çağrıldı"}
@@ -12702,13 +12680,11 @@
 {"en": "You can activate \"Metalmorph\" Trap Cards the turn they are Set.", "text": "\"Metalmorph\" Tuzak Kartlarını koyuldukları turda aktifleştirebilirsin."}
 {"en": "You can apply these effects in sequence.\n● Add 1 LIGHT Insect monster from your GY to your hand, except \"Newbee!\".\n● Place 1 of your Traps that is banished or in your GY on either the top or bottom of the Deck.", "text": "Bu efektleri sırayla uygulayabilirsin\n● \"Newbee!\" hariç, Mezarlığından 1 IŞIK Böcek canavarını eline ekle\n● Sürgün edilmiş veya Mezarlığındaki Tuzaklarından 1'ini Destenin üstüne veya altına koy."}
 {"en": "You can banish 1 Machine-Type monster from your Graveyard; inflict 500 damage to your opponent.", "text": "Mezarlığından 1 Makine canavarını sürgün edebilirsin; rakibine 500 hasar ver."}
-{"en": "You can banish this card from your GY and Tribute 1 \"The Winged Dragon of Ra\" monster; gain LP equal to the ATK it had on the field", "text": "Mezarlığından bu kartı sürgün et ve 1 \"The Winged Dragon of Ra\" canavarını kurban edebilirsin; sahadaki ATK'sı kadar LP kazan"}
 {"en": "You can banish this card from your Graveyard; banish 1 monster you control until the End Phase of this turn.", "text": "Bu kartı Mezarlığından sürgün edebilirsin; kontrol ettiğin 1 canavarı bu turun Bitiş Aşamasına kadar sürgün et."}
 {"en": "You can banish this card, then target 1 monster your opponent controls; banish it until the Standby Phase of the next turn.", "text": "Bu kartı sürgün edebilirsin, sonra rakibinin kontrol ettiği 1 canavarı hedef al; onu sonraki turun Bekleme Aşamasına kadar sürgün et."}
 {"en": "You can conduct up to 3 Normal Summons/Sets this turn, not just 1.", "text": "Bu tur yalnızca 1 değil, en fazla 3 Normal Çağırma/Kapalı Koyma yapabilirsin."}
 {"en": "You can conduct your next Battle Phase twice. ", "text": "Sonraki Savaş Aşamanı iki kez yapabilirsin."}
 {"en": "You can detach 1 Xyz Material from this card; both players shuffle their entire hands into the Decks, then each player draws the same number of cards they shuffled.", "text": "Bu karttan 1 Xyz Materyali ayırabilirsin; iki oyuncu da elinin tamamını Destesine karıştırır, sonra her oyuncu karıştırdığı kart sayısı kadar kart çeker."}
-{"en": "You can discard 1 other card; Special Summon this card from your hand", "text": "1 başka kartı atabilirsin; bu kartı elinden Özel Çağır"}
 {"en": "You can discard 2 cards, including this card; add 2 cards from your Deck to your hand that are either \"Clear World\" and/or Spells/Traps that mention it.", "text": "Bu kart dahil 2 kart atabilirsin; Destenden \"Clear World\" ve/veya metninde onun ismi geçen Büyü/Tuzaklardan 2 kartı eline ekle."}
 {"en": "You can discard this card; add 1 \"Slifer the Sky Dragon\" or 1 Spell/Trap that mentions it from your Deck to your hand", "text": "Bu kartı atabilirsin; Destenden 1 \"Slifer the Sky Dragon\" veya metninde onun adı geçen 1 Büyü/Tuzağı eline ekle"}
 {"en": "You can only use the effect of \"Number 63: Shamoji Soldier\" once per turn. You can detach 1 Xyz Material from this card, then activate 1 of these effects", "text": "\"Number 63: Shamoji Soldier\" efektini her turda yalnızca bir kez kullanabilirsin. Bu karttan 1 Xyz Materyali ayırabilirsin, sonra bu efektlerden 1'ini aktifleştir"}
@@ -12845,3 +12821,329 @@
 {"en": "Tribute Summon (\"The Great Gallant Bandit\")", "text": "Kurbanla Çağırma (\"The Great Gallant Bandit\")"}
 {"en": "Negate that effect and destroy that card", "text": "O efekti geçersiz kıl ve o kartı yok et"}
 {"en": "Change your opponent's monsters to Defense Position", "text": "Rakibinin canavarlarını Savunma Pozisyonuna geçir"}
+{"en": "Placement effect", "text": "Yerleştirme efekti"}
+{"en": "Search effect", "text": "Arama efekti"}
+{"en": "As Xyz Material", "text": "Xyz Materyali olarak"}
+{"en": "Tribute and Special Summon", "text": "Kurban et ve Özel Çağır"}
+{"en": "Select the number of counters to place", "text": "Koyulacak sayaç sayısını seç"}
+{"en": "Place in the Field Zone", "text": "Saha Bölgesine yerleştir"}
+{"en": "The effect of \"Thousand Umbral Horror\" is currently being applied.", "text": "Şu anda \"Thousand Umbral Horror\" efekti uygulanıyor."}
+{"en": "Draw another card?", "text": "Bir kart daha çekilsin mi?"}
+{"en": "Select the number of Special Summons", "text": "Özel Çağrı sayısını seç"}
+{"en": "Special Summon \"Swiftwind Panther Warrior\"?", "text": "\"Swiftwind Panther Warrior\" Özel Çağrılsın mı?"}
+{"en": "Destruction effect", "text": "Yok etme efekti"}
+{"en": "Set a Trap", "text": "Bir Tuzağı Kapalı Koy"}
+{"en": "Do nothing", "text": "Hiçbir şey yapma"}
+{"en": "Change ATK?", "text": "ATK değiştirilsin mi?"}
+{"en": "Banish effect", "text": "Sürgün efekti"}
+{"en": "Special Summon a Normal Monster", "text": "Bir Normal Canavarı Özel Çağır"}
+{"en": "Activate 1 of these effects;\n● When a card or effect is activated that would inflict damage to you: Make that effect damage to you 0. Immediately after that effect resolves, 1 face-up monster you control gains ATK equal to the damage you would have taken.\n● During damage calculation, if your monster battles an opponent's monster: Your battling monster gains ATK equal to that opponent's monster's ATK during damage calculation only.\n● When you take battle or effect damage: Inflict damage to your opponent equal to the damage you took.", "text": "Bu efektlerden 1 tanesini aktifleştir;\n● Sana hasar verecek bir kart veya efekt aktifleştirildiğinde: Sana verilecek o efekt hasarını 0 yap. O efekt çözüldükten hemen sonra, kontrol ettiğin 1 açık canavar alacağın hasar kadar ATK kazanır.\n● Hasar hesaplaması sırasında, canavarın rakibin bir canavarıyla savaşıyorsa: Savaşan canavarın yalnızca hasar hesaplaması sırasında rakibin o canavarının ATK değeri kadar ATK kazanır.\n● Savaş veya efekt hasarı aldığında: Rakibine aldığın hasar kadar hasar ver."}
+{"en": "Make that effect damage to you 0", "text": "Sana verilecek o efekt hasarını 0 yap"}
+{"en": "Your battling monster gains ATK equal to that opponent's monster's ATK during damage calculation only", "text": "Savaşan canavarın yalnızca hasar hesaplaması sırasında rakibin o canavarının ATK değeri kadar ATK kazanır"}
+{"en": "Inflict damage to your opponent equal to the damage you took", "text": "Rakibine aldığın hasar kadar hasar ver"}
+{"en": "The effect of \"Cubic Defense\" is currently being applied.", "text": "Şu anda \"Cubic Defense\" efekti uygulanıyor."}
+{"en": "Activate by applying the effect of \"Amazoness Dramatic Rescue\".", "text": "\"Amazoness Dramatic Rescue\" efektini uygulayarak aktifleştir."}
+{"en": "Change Level?", "text": "Seviye değiştirilsin mi?"}
+{"en": "Increase", "text": "Artır"}
+{"en": "Decrease", "text": "Azalt"}
+{"en": "Activate the effect", "text": "Efekti aktifleştir"}
+{"en": "Add \"Macro Cosmos\" or a card that mentions it to your hand", "text": "\"Macro Cosmos\" veya onu anan bir kartı eline ekle"}
+{"en": "Add a monster to your hand", "text": "Bir canavarı eline ekle"}
+{"en": "Banished face-down by effect ① of \"Burial Summit Xenovader△ Helheim\"", "text": "\"Burial Summit Xenovader△ Helheim\" kartının ① efektiyle kapalı sürgün edildi"}
+{"en": "Banished face-down by effect ② of \"Burial Summit Xenovader△ Helheim\"", "text": "\"Burial Summit Xenovader△ Helheim\" kartının ② efektiyle kapalı sürgün edildi"}
+{"en": "When your opponent activates a monster effect, or their monster declares an attack: Add up to 2 Level 7 or higher DARK monsters with 2500 DEF from your Deck to your hand", "text": "Rakibin bir canavar efekti aktifleştirdiğinde veya canavarı saldırı ilan ettiğinde: Destenden DEF değeri 2500 olan en fazla 2 Seviye 7 veya daha yüksek KARANLIK canavarını eline ekle"}
+{"en": "If a face-up DARK monster(s) you control is destroyed by battle or card effect while this card is in your GY: You can banish this card, then target 1 face-up monster your opponent controls; negate its effects", "text": "Bu kart Mezarlığındayken kontrol ettiğin bir veya daha fazla açık KARANLIK canavarı savaşta veya kart efektiyle yok edilirse: Bu kartı sürgün edebilir, sonra rakibinin kontrol ettiği 1 açık canavarı hedef alabilirsin; efektlerini geçersiz kıl"}
+{"en": "Banished face-down by \"Xenovader△ of Blue Tuonela\"", "text": "\"Xenovader△ of Blue Tuonela\" ile kapalı sürgün edildi"}
+{"en": "Return the card to the Deck?", "text": "Kart Desteye döndürülsün mü?"}
+{"en": "Attach Xyz material", "text": "Xyz Materyali bağla"}
+{"en": "Draw a card?", "text": "Kart çekilsin mi?"}
+{"en": "Treat as a Normal Monster Card", "text": "Normal Canavar Kartı say"}
+{"en": "Special Summon (\"Illusion Palladium Oracle Mahad\")", "text": "(\"Illusion Palladium Oracle Mahad\") Özel Çağır"}
+{"en": "If this card destroys a monster by battle and you have \"Dark Magician\" in your field or GY: Inflict damage to your opponent equal to the destroyed monster's original ATK", "text": "Bu kart savaşta bir canavarı yok ederse ve sahanda veya Mezarlığında \"Dark Magician\" varsa: Rakibine yok edilen canavarın orijinal ATK değeri kadar hasar ver"}
+{"en": "Apply the effect of \"Quick Summon\" to Summon without Tributing?", "text": "\"Quick Summon\" efekti uygulanıp Kurban vermeden Çağrılsın mı?"}
+{"en": "Each player places 2 cards from their Deck on top of their Deck in any order, then they declare a number from 0 to 4, then they excavate the top 2 cards of their Deck. The player(s) whose declared number is the same as the number of monsters among all 4 excavated cards adds 1 of their excavated cards to their hand, also they place the other on the bottom of their Deck. The player(s) whose declared number is not the same places their excavated cards on the bottom of their Deck in any order. You can only activate 1 \"Finger Game\" per turn", "text": "Her oyuncu Destesinden 2 kartı istediği sırayla Destesinin üstüne yerleştirir, sonra 0 ile 4 arasında bir sayı ilan eder, sonra Destesinin üstündeki 2 kartı açar. İlan ettiği sayı, açılan 4 kartın tümü arasındaki canavar sayısıyla aynı olan oyuncu(lar) açtığı kartlardan 1 tanesini kendi eline ekler, ayrıca diğerini Destesinin altına yerleştirir. İlan ettiği sayı aynı olmayan oyuncu(lar) açtığı kartları istediği sırayla Destesinin altına yerleştirir. Turda yalnızca 1 \"Finger Game\" aktifleştirebilirsin"}
+{"en": "If this card is in your hand and you have 3 or more Spells with different names in your GY: You can Special Summon this card", "text": "Bu kart elindeyse ve Mezarlığında adları farklı 3 veya daha fazla Büyü varsa: Bu kartı Özel Çağırabilirsin"}
+{"en": "You can target 1 \"Spellbook\" card and 1 Spell in your GY; banish 1 of them, and if you do, add the other to your hand, then if it is a \"Spellbook\" card, you can destroy 1 card on the field", "text": "Mezarlığındaki 1 \"Spellbook\" kartını ve 1 Büyüyü hedef alabilirsin; onlardan 1 tanesini sürgün et ve öyle yaparsan diğerini eline ekle, sonra o bir \"Spellbook\" kartıysa sahadaki 1 kartı yok edebilirsin"}
+{"en": "If you control a WATER monster: Target 1 Attack Position monster your opponent controls; you take no effect damage for the rest of this turn, also change that monster to Defense Position, and if you do, negate its effects.", "text": "Bir SU canavarı kontrol ediyorsan: Rakibinin kontrol ettiği Saldırı Pozisyonundaki 1 canavarı hedefle; bu turun geri kalanında efekt hasarı almazsın, ayrıca o canavarı Savunma Pozisyonuna değiştir ve öyle yaparsan efektlerini geçersiz kıl."}
+{"en": "If you control 2 or more monsters with the same name and this card is in your GY: You can Set this card, but banish it when it leaves the field", "text": "Aynı ada sahip 2 veya daha fazla canavar kontrol ediyorsan ve bu kart Mezarlığındaysa: Bu kartı Kapalı Koyabilirsin, ancak sahadan ayrıldığında onu sürgün et"}
+{"en": "Affected by \"White Line\": they take no effect damage for the rest of this turn", "text": "Etkisinde: \"White Line\": bu turun geri kalanında efekt hasarı almazsın"}
+{"en": "Continue selecting?", "text": "Seçmeye devam edilsin mi?"}
+{"en": "Destroy Equip Card(s)", "text": "Kuşanma Kart(lar)ını yok et"}
+{"en": "Activate by applying the effect of \"Angelechy Endgame Problem\".", "text": "\"Angelechy Endgame Problem\" efektini uygulayarak aktifleştir."}
+{"en": "Roll a die", "text": "Zar at"}
+{"en": "Do not resolve the effect", "text": "Efekti çözme"}
+{"en": "Xyz Summon by using a Beast monster as material?", "text": "Bir Hayvan canavarı materyal olarak kullanılarak Xyz Çağrılsın mı?"}
+{"en": "Destroy that monster?", "text": "O canavar yok edilsin mi?"}
+{"en": "Banish effect (Number 104: Masquerade Vain)", "text": "Sürgün efekti (Number 104: Masquerade Vain)"}
+{"en": "Banish 4 monsters and 1 Spell Card?", "text": "4 canavar ve 1 Büyü Kartı sürgün edilsin mi?"}
+{"en": "Select a card?", "text": "Kart seçilsin mi?"}
+{"en": "You can banish up to 4 cards from your hand, then activate this effect based on the number banished (but you can only use each effect of \"Craydeath the Four Dimensional Dragon\" once per turn);\n● 1: Special Summon 1 Level 4 or lower monster from your hand\n● 2: Banish 1 Level 4 or lower monster on the field\n● 3: Send 1 DARK monster from your Deck to the GY\n● 4: Draw 5 cards instead of 1 for your normal draw during your next Draw Phase", "text": "Elinden en fazla 4 kartı sürgün edip, sonra sürgün edilen kart sayısına göre bu efekti aktifleştirebilirsin (ancak \"Craydeath the Four Dimensional Dragon\" kartının her efektini turda yalnızca bir kez kullanabilirsin);\n● 1: Elinden 1 Seviye 4 veya daha düşük canavarı Özel Çağır\n● 2: Sahadaki 1 Seviye 4 veya daha düşük canavarı sürgün et\n● 3: Destenden 1 KARANLIK canavarı Mezarlığa gönder\n● 4: Bir sonraki Çekme Aşamanda normal çekişinde 1 yerine 5 kart çek"}
+{"en": "When the fourth attack of each turn is declared: You can make this card's ATK become 4000", "text": "Her turun dördüncü saldırısı ilan edildiğinde: Bu kartın ATK değerini 4000 yapabilirsin"}
+{"en": "● 1: Special Summon 1 Level 4 or lower monster", "text": "● 1: 1 Seviye 4 veya daha düşük canavarı Özel Çağır"}
+{"en": "● 2: Banish 1 Level 4 or lower monster on the field", "text": "● 2: Sahadaki 1 Seviye 4 veya daha düşük canavarı sürgün et"}
+{"en": "● 3: Send 1 DARK monster from your Deck to the GY", "text": "● 3: Destenden 1 KARANLIK canavarını Mezarlığa gönder"}
+{"en": "● 4: Draw 5 cards instead of 1 for your normal draw", "text": "● 4: Normal çekişinde 1 yerine 5 kart çek"}
+{"en": "Affected by \"Craydeath the Four Dimensional Dragon\": will draw 5 cards instead of 1 for their normal draw", "text": "Etkisinde: \"Craydeath the Four Dimensional Dragon\": normal çekişinde 1 yerine 5 kart çekeceksin"}
+{"en": "Set effect", "text": "Kapalı Koyma efekti"}
+{"en": "Activate by applying the effect of \"Makyura, Destructor of the Sun God\".", "text": "\"Makyura, Destructor of the Sun God\" efektini uygulayarak aktifleştir."}
+{"en": "Grant protection", "text": "Koruma sağla"}
+{"en": "The effect of \"Ilios the Black Sun Dragon\" is currently being applied.", "text": "Şu anda \"Ilios the Black Sun Dragon\" efekti uygulanıyor."}
+{"en": "Link Summon by the effect of \"Salamangreat Shrine\"", "text": "\"Salamangreat Shrine\" efektiyle Link Çağır"}
+{"en": "Exchange cards in your hand", "text": "Elindeki kartları değiştir"}
+{"en": "Attach Xyz Material?", "text": "Xyz Materyali bağlansın mı?"}
+{"en": "Search Typhoon", "text": "Typhoon ara"}
+{"en": "Set a \"Dark Contract\" card", "text": "Bir \"Dark Contract\" kartını Kapalı Koy"}
+{"en": "Return all cards your opponent controls to the hand?", "text": "Rakibin kontrol ettiği tüm kartlar ele döndürülsün mü?"}
+{"en": "Tribute 1 Insect monster from your hand or field; increase the Levels of all Insect monsters you currently control by the Level the Tributed monster had, then you can add 1 Insect monster from your Deck to your hand with the same Level as an Insect monster you control", "text": "Elinden veya sahandan 1 Böcek canavarını Kurban et; şu anda kontrol ettiğin tüm Böcek canavarlarının Seviyelerini Kurban edilen canavarın Seviyesi kadar artır, sonra Destenden kontrol ettiğin bir Böcek canavarıyla aynı Seviyede 1 Böcek canavarını eline ekleyebilirsin"}
+{"en": "You can banish this card from your GY and Tribute 1 Insect monster; draw 1 card", "text": "Bu kartı Mezarlığından sürgün edip 1 Böcek canavarını Kurban edebilirsin; 1 kart çek"}
+{"en": "Add 1 Insect monster from your Deck to your hand with the same Level as an Insect monster you control?", "text": "Destenden, kontrol ettiğin bir Böcek canavarıyla aynı Seviyede 1 Böcek canavarı eline eklensin mi?"}
+{"en": "Restore the original card name", "text": "Kartın orijinal adını geri getir"}
+{"en": "When an opponent's monster with ATK greater than or equal to your LP declares a direct attack and you have no cards in your hand: You can banish this card from your GY; negate the attack, and if you do, Special Summon 1 \"Void Ogre Dragon\" monster from your Extra Deck (this is treated as a Synchro Summon). While it is face-up in the Monster Zone, you take no damage. When it leaves the field, take 4000 damage", "text": "ATK değeri senin LP değerine eşit veya daha fazla olan bir rakip canavarı doğrudan saldırı ilan ettiğinde ve elinde kart yoksa: Bu kartı Mezarlığından sürgün edebilirsin; saldırıyı geçersiz kıl ve öyle yaparsan Ekstra Destenden 1 \"Void Ogre Dragon\" canavarını Özel Çağır (bu bir Senkro Çağırma sayılır). O, Canavar Bölgesinde açık olduğu sürece hasar almazsın. O sahadan ayrıldığında 4000 hasar al"}
+{"en": "Affected by \"Zero Gate of the Void\": will skip their next Draw Phase", "text": "Etkisinde: \"Zero Gate of the Void\": bir sonraki Çekme Aşamanı atlayacaksın"}
+{"en": "Summond with \"Zero Gate of the Void\"", "text": "\"Zero Gate of the Void\" ile Çağrıldı"}
+{"en": "Send to the GY or banish", "text": "Mezarlığa gönder veya sürgün et"}
+{"en": "Banish?", "text": "Sürgün edilsin mi?"}
+{"en": "Return the monster to the hand?", "text": "Canavar ele döndürülsün mü?"}
+{"en": "If this card is Normal Summoned: You can Special Summon 1 \"Infernity\" monster with 0 ATK from your Deck, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters", "text": "Bu kart Normal Çağrılırsa: Destenden ATK değeri 0 olan 1 \"Infernity\" canavarı Özel Çağırabilirsin, ayrıca bu turun geri kalanında Senkro Canavarları hariç Ekstra Desteden Özel Çağrı yapamazsın"}
+{"en": "You can banish this card and 1 other \"Infernity\" card from your GY; send 1 \"Void\" Spell/Trap from your Deck to the GY", "text": "Mezarlığından bu kartı ve başka 1 \"Infernity\" kartını sürgün edebilirsin; Destenden 1 \"Void\" Büyü/Tuzağını Mezarlığa gönder"}
+{"en": "Affected by \"Infernity Spear Bearer\": cannot Special Summon from the Extra Dek, except Synchro Monsters", "text": "Etkisinde: \"Infernity Spear Bearer\": Senkro Canavarları hariç, Ekstra Desteden Özel Çağıramazsın"}
+{"en": "Place a monster", "text": "Bir canavar yerleştir"}
+{"en": "Apply the effect?", "text": "Efekt uygulansın mı?"}
+{"en": "Special Summon (\"Cyber Thuban\")", "text": "(\"Cyber Thuban\") Özel Çağır"}
+{"en": "If this card is Special Summoned: You can add 1 Machine \"Cyber\" monster from your Deck to your hand, except \"Cyber Thuban\".", "text": "Bu kart Özel Çağrılırsa: \"Cyber Thuban\" hariç, Destenden 1 Makine \"Cyber\" canavarı eline ekleyebilirsin."}
+{"en": "If this card is sent to the GY: You can activate this effect; your opponent cannot activate cards or effects when you Special Summon a Level 10 LIGHT Machine monster(s) this turn", "text": "Bu kart Mezarlığa gönderilirse: Bu efekti aktifleştirebilirsin; bu tur bir veya daha fazla Seviye 10 IŞIK Makine canavarını Özel Çağırdığında rakibin kart veya efekt aktifleştiremez"}
+{"en": "Affected by \"Cyber Thuban\": their opponent cannot activate cards or effects when they Special Summon a Level 10 LIGHT Machine monster(s)", "text": "Etkisinde: \"Cyber Thuban\": Seviye 10 IŞIK Makine canavar(lar)ı Özel Çağırdığında rakibin kart veya efekt aktifleştiremez"}
+{"en": "Excavate the Deck", "text": "Desteden kart kaz"}
+{"en": "Choose an effect to activate", "text": "Aktifleştirilecek efekti seç"}
+{"en": "Target 1 \"Magistus\" or Spellcaster monster you control and 1 face-up monster your opponent controls; equip that opponent's face-up monster to your monster as an Equip Spell that gives it 500 ATK", "text": "Kontrol ettiğin 1 \"Magistus\" veya Büyücü canavarını ve rakibinin kontrol ettiği 1 açık canavarı hedef al; rakibin o açık canavarını, senin canavarına 500 ATK veren bir Kuşanma Büyüsü olarak kuşandır"}
+{"en": "During your Main Phase, if this card is in your GY: You can target 1 Fusion, Synchro, Xyz, or Link Monster in your GY; shuffle both it and this card into the Deck", "text": "Ana Aşaman sırasında, bu kart Mezarlığındaysa: Mezarlığındaki 1 Füzyon, Senkro, Xyz veya Link Canavarını hedef alabilirsin; hem onu hem de bu kartı Desteye karıştır"}
+{"en": "Recovery effect", "text": "Geri alma efekti"}
+{"en": "If this card is Special Summoned from the Extra Deck: You can target 1 card your opponent controls; destroy it", "text": "Bu kart Ekstra Desteden Özel Çağrılırsa: Rakibinin kontrol ettiği 1 kartı hedef alabilirsin; onu yok et"}
+{"en": "When your opponent activates a monster effect, or their monster declares an attack, except during the turn this card was Special Summoned (Quick Effect): You can banish this card; Special Summon 1 \"Magistus\" or \"Invoked\" monster from your Extra Deck, except \"Invoked Magistus Heruvim\"", "text": "Bu kartın Özel Çağrıldığı tur hariç, rakibin bir canavar efekti aktifleştirdiğinde veya canavarı saldırı ilan ettiğinde (Hızlı Efekt): Bu kartı sürgün edebilirsin; \"Invoked Magistus Heruvim\" hariç, Ekstra Destenden 1 \"Magistus\" veya \"Invoked\" canavarı Özel Çağır"}
+{"en": "Activate 1 of these effects;\n● Add 1 \"Magistus\", \"Endymion\", or \"Witchcrafter\" Spell/Trap from your Deck to your hand, except \"Epistle Magistus\".\n● If there are 4 or more face-up Spells on the field: Special Summon 1 Spellcaster monster from your Deck.\nYou can only activate 1 \"Epistle Magistus\" per turn. You cannot Special Summon from the hand, Deck, or GY the turn you activate this card, except Spellcaster monsters.", "text": "Bu efektlerden 1 tanesini aktifleştir;\n● \"Epistle Magistus\" hariç, Destenden 1 \"Magistus\", \"Endymion\" veya \"Witchcrafter\" Büyü/Tuzağını eline ekle.\n● Sahada 4 veya daha fazla açık Büyü varsa: Destenden 1 Büyücü canavarını Özel Çağır.\nTurda yalnızca 1 \"Epistle Magistus\" aktifleştirebilirsin. Bu kartı aktifleştirdiğin tur, Büyücü canavarları hariç elden, Desteden veya Mezarlıktan Özel Çağrı yapamazsın."}
+{"en": "Affected by \"Epistle Magistus\": cannot Special Summon non-Spellcaster monsters from the hand, Deck, or GY", "text": "Etkisinde: \"Epistle Magistus\": elden, Desteden veya Mezarlıktan Büyücü olmayan canavarları Özel Çağıramazsın"}
+{"en": "Search 1 \"Magistus\"/\"Endymion\"/\"Witchcrafter\" card", "text": "1 \"Magistus\"/\"Endymion\"/\"Witchcrafter\" kartını ara"}
+{"en": "Special Summon 1 Spellcaster monster from your Deck", "text": "Destenden 1 Büyücü canavarını Özel Çağır"}
+{"en": "Xyz Summon using 1 face-down Defense Position \"Ghostrick\" monster you control that has a Level as material?", "text": "Kontrol ettiğin, Seviyesi olan, kapalı Savunma Pozisyonundaki 1 \"Ghostrick\" canavarı materyal olarak kullanılarak Xyz Çağrılsın mı?"}
+{"en": "Activate by applying the effect of \"Marincess Overflow\".", "text": "\"Marincess Overflow\" efektini uygulayarak aktifleştir."}
+{"en": "Ritual Summon?", "text": "Ritüel Çağrılsın mı?"}
+{"en": "The activation and effects of Dragon monster effects activated on your field cannot be negated this turn", "text": "Bu tur senin sahanda aktifleştirilen Ejderha canavar efektlerinin aktifleştirilmesi ve efektleri geçersiz kılınamaz"}
+{"en": "If you control a Dragon monster that is a Normal Monster or whose effects are negated: You can banish this card from your GY; add 2 Dragon monsters from your Deck to your hand with the same ATK/DEF as each other, but different names", "text": "Normal Canavar olan veya efektleri geçersiz kılınmış bir Ejderha canavarı kontrol ediyorsan: Bu kartı Mezarlığından sürgün edebilirsin; Destenden ATK/DEF değerleri birbiriyle aynı, ancak adları farklı 2 Ejderha canavarını eline ekle"}
+{"en": "Affected by \"Dragon's Orb\": the activation and effects of Dragon monster effects activated on their field cannot be negated", "text": "Etkisinde: \"Dragon's Orb\": sahanda aktifleştirilen Ejderha canavar efektlerinin aktifleştirilmesi ve efektleri geçersiz kılınamaz"}
+{"en": "Negate the Special Summon", "text": "Özel Çağrıyı geçersiz kıl"}
+{"en": "ATK becomes half", "text": "ATK yarıya iner"}
+{"en": "Apply another effect?", "text": "Başka bir efekt uygulansın mı?"}
+{"en": "Destroy Spell/Trap Card(s)", "text": "Büyü/Tuzak Kart(lar)ını yok et"}
+{"en": "Destroy and gain an additional Pendulum Summon", "text": "Yok et ve ek bir Pendulum Çağrısı kazan"}
+{"en": "Pendulum Summon using the effect of \"D/D/D Sky King Zeus Ragnarok\"", "text": "\"D/D/D Sky King Zeus Ragnarok\" efektini kullanarak Pendulum Çağır"}
+{"en": "Damage effect", "text": "Hasar efekti"}
+{"en": "Grant an effect", "text": "Bir efekt ver"}
+{"en": "Destroy cards \"D/D/D Wise King Solomon\"", "text": "\"D/D/D Wise King Solomon\" ile kartları yok et"}
+{"en": "The effect of \"D/D/D Wise King Solomon\" is currently being applied.", "text": "Şu anda \"D/D/D Wise King Solomon\" efekti uygulanıyor."}
+{"en": "Banish cards from the GY to activate?", "text": "Aktifleştirmek için Mezarlıktan kartlar sürgün edilsin mi?"}
+{"en": "Banished face-down by \"Xenovader△ Territory - Valvols\"", "text": "\"Xenovader△ Territory - Valvols\" ile kapalı sürgün edildi"}
+{"en": "Revealed by the effect of \"Mad Tempest Xenovader△ Ploutonion\"", "text": "\"Mad Tempest Xenovader△ Ploutonion\" efektiyle gösterildi"}
+{"en": "Return the monster to the Deck?", "text": "Canavar Desteye döndürülsün mü?"}
+{"en": "Banished face-down by effect ① of \"Mad Tempest Xenovader△ Ploutonion\"", "text": "\"Mad Tempest Xenovader△ Ploutonion\" kartının ① efektiyle kapalı sürgün edildi"}
+{"en": "Banished face-down by effect ② of \"Mad Tempest Xenovader△ Ploutonion\"", "text": "\"Mad Tempest Xenovader△ Ploutonion\" kartının ② efektiyle kapalı sürgün edildi"}
+{"en": "Banished face-down by \"Xenovader△ of Scarlet Naraka\"", "text": "\"Xenovader△ of Scarlet Naraka\" ile kapalı sürgün edildi"}
+{"en": "Banished face-down by \"Xenovader△ of Emptiness Gehenna\"", "text": "\"Xenovader△ of Emptiness Gehenna\" ile kapalı sürgün edildi"}
+{"en": "Add 1 card from your Deck to your hand that has an effect that places Cubic Counter(s), then if you added a monster, inflict 800 damage to your opponent", "text": "Destenden Küp Sayacı(lar) koyan bir efekti olan 1 kartı eline ekle, sonra bir canavar eklediysen rakibine 800 hasar ver"}
+{"en": "You can banish this card from your GY; Special Summon 1 \"Vijam the Cubic Seed\" from your GY, then you can Fusion Summon 1 \"Cubic\" Fusion Monster from your Extra Deck, using monsters from your hand or field", "text": "Bu kartı Mezarlığından sürgün edebilirsin; Mezarlığından 1 \"Vijam the Cubic Seed\" kartını Özel Çağır, sonra elinden veya sahandan canavarları kullanarak Ekstra Destenden 1 \"Cubic\" Füzyon Canavarını Füzyon Çağırabilirsin"}
+{"en": "Fusion Summon 1 \"Cubic\" Fusion Monster from your Extra Deck, using monsters from your hand or field?", "text": "Elinden veya sahandan canavarlar kullanılarak Ekstra Destenden 1 \"Cubic\" Füzyon Canavarı Füzyon Çağrılsın mı?"}
+{"en": "Effect already activated", "text": "Efekt zaten aktifleştirildi"}
+{"en": "Special Summon as a monster", "text": "Canavar olarak Özel Çağır"}
+{"en": "Select 1 Xyz Monster", "text": "1 Xyz Canavarı seç"}
+{"en": "Negate the effects of face-up cards on the field", "text": "Sahadaki açık kartların efektlerini geçersiz kıl"}
+{"en": "Negate a monster effect activated in the hand or GY", "text": "Elde veya Mezarlıkta aktifleştirilen bir canavar efektini geçersiz kıl"}
+{"en": "Remove counters?", "text": "Sayaçlar çıkarılsın mı?"}
+{"en": "Select the number of counters to remove", "text": "Çıkarılacak sayaç sayısını seç"}
+{"en": "Apply as a Link-3 for a Link Summon (Azure Ocean Dragon Lord - Neo-Daedalus Rage)", "text": "Bir Link Çağrısı için Link-3 olarak uygula (Azure Ocean Dragon Lord - Neo-Daedalus Rage)"}
+{"en": "Activate by applying the effect of \"Stage of Destiny\".", "text": "\"Stage of Destiny\" efektini uygulayarak aktifleştir."}
+{"en": "Send a card from your hand to the GY", "text": "Elinden bir kartı Mezarlığa gönder"}
+{"en": "Halve the ATK", "text": "ATK'yı yarıya indir"}
+{"en": "LP recovery effect", "text": "LP kazanma efekti"}
+{"en": "Banish 10 cards", "text": "10 kart sürgün et"}
+{"en": "Banish 15 cards", "text": "15 kart sürgün et"}
+{"en": "If this card is Special Summoned: You can discard 1 card; this card gains this effect based on the discarded card's type (Monster, Spell, Trap).\n● Monster: Gains 800 ATK\n● Spell: If a monster(s) you control would be destroyed by card effect, you can destroy this card instead\n● Trap: Once per turn, if a monster(s) is Special Summoned to a zone(s) this card points to: You can destroy all monsters this card points to\nYou can only use this effect of \"Triad Proteus\" once per turn", "text": "Bu kart Özel Çağrılırsa: 1 kart atabilirsin; bu kart, atılan kartın türüne (Canavar, Büyü, Tuzak) göre bu efekti kazanır.\n● Canavar: 800 ATK kazanır\n● Büyü: Kontrol ettiğin canavar(lar) kart efektiyle yok edilecekse, bunun yerine bu kartı yok edebilirsin\n● Tuzak: Turda bir kez, bu kartın gösterdiği bölge(ler)e canavar(lar) Özel Çağrılırsa: Bu kartın gösterdiği tüm canavarları yok edebilirsin\n\"Triad Proteus\" kartının bu efektini turda yalnızca bir kez kullanabilirsin"}
+{"en": "● Monster effect gained", "text": "● Canavar efekti kazanıldı"}
+{"en": "● Spell effect gained", "text": "● Büyü efekti kazanıldı"}
+{"en": "● Trap effect gained", "text": "● Tuzak efekti kazanıldı"}
+{"en": "Once per turn, if a monster(s) is Special Summoned to a zone(s) this card points to: You can destroy all monsters this card points to", "text": "Turda bir kez, bu kartın gösterdiği bölge(ler)e canavar(lar) Özel Çağrılırsa: Bu kartın gösterdiği tüm canavarları yok edebilirsin"}
+{"en": "Special Summon 1 Level 6 or lower monster from your hand or GY", "text": "Elinden veya Mezarlığından 1 Seviye 6 veya daha düşük canavarı Özel Çağır"}
+{"en": "Add 1 Level 10 DARK monster to your hand", "text": "1 Seviye 10 KARANLIK canavarını eline ekle"}
+{"en": "Special Summon 1 Level 10 monster from your hand or GY", "text": "Elinden veya Mezarlığından 1 Seviye 10 canavarı Özel Çağır"}
+{"en": "If this card is Normal or Special Summoned: You can add 1 Level 7 or higher DARK monster with 2500 DEF, 1 \"Stairway to the Underworld\", or 1 \"Domain of the Dark Ruler\" from your Deck to your hand", "text": "Bu kart Normal veya Özel Çağrılırsa: Destenden DEF değeri 2500 olan 1 Seviye 7 veya daha yüksek KARANLIK canavarını, 1 \"Stairway to the Underworld\" veya 1 \"Domain of the Dark Ruler\" kartını eline ekleyebilirsin"}
+{"en": "If this card is Tributed or banished: You can target 1 Counter Trap in your GY; add it to your hand", "text": "Bu kart Kurban edilirse veya sürgün edilirse: Mezarlığındaki 1 Karşı Tuzağı hedef alabilirsin; onu eline ekle"}
+{"en": "Select the card to place on top of the Deck", "text": "Destenin üstüne yerleştirilecek kartı seç"}
+{"en": "Both players draw", "text": "İki oyuncu da kart çeker"}
+{"en": "Make another attack", "text": "Bir saldırı daha yap"}
+{"en": "Continuous draw", "text": "Sürekli çekiş"}
+{"en": "Draw 1 card(s)", "text": "1 kart çek"}
+{"en": "You cannot search your Deck while \"Raise Moon Starter Squeeze\"'s effect is being applied.", "text": "\"Raise Moon Starter Squeeze\" efekti uygulandığı sürece Destende arama yapamazsın."}
+{"en": "You cannot Special Summon while \"Raise Moon Starter Squeeze\"'s effect is being applied.", "text": "\"Raise Moon Starter Squeeze\" efekti uygulandığı sürece Özel Çağrı yapamazsın."}
+{"en": "Place it?", "text": "Yerleştirilsin mi?"}
+{"en": "Negate the activation and destroy", "text": "Aktifleştirmeyi geçersiz kıl ve yok et"}
+{"en": "Special Summon (\"Cyber Alnair\")", "text": "(\"Cyber Alnair\") Özel Çağır"}
+{"en": "If this card is Special Summoned: You can add 1 \"Cyber Emergency\" from your Deck to your hand", "text": "Bu kart Özel Çağrılırsa: Destenden 1 \"Cyber Emergency\" kartını eline ekleyebilirsin"}
+{"en": "If this card is banished: You can activate this effect; during the End Phase of this turn, shuffle up to 7 of your banished Machine \"Cyber\" monsters into the Deck", "text": "Bu kart sürgün edilirse: Bu efekti aktifleştirebilirsin; bu turun Bitiş Aşamasında sürgün edilmiş en fazla 7 Makine \"Cyber\" canavarını Desteye karıştır"}
+{"en": "Affected by \"Cyber Alnair\": during the End Phase of this turn, they will shuffle up to 7 of their banished Machine \"Cyber\" monsters into the Deck", "text": "Etkisinde: \"Cyber Alnair\": bu turun Bitiş Aşamasında sürgün edilmiş en fazla 7 Makine \"Cyber\" canavarını Desteye karıştıracaksın"}
+{"en": "Banished by \"Flashforce Sword\"", "text": "\"Flashforce Sword\" ile sürgün edildi"}
+{"en": "Destroy a monster and negate another monster's effects", "text": "Bir canavarı yok et ve başka bir canavarın efektlerini geçersiz kıl"}
+{"en": "The effect of \"Dark Paladin - Wave-Motion\" is currently being applied.", "text": "Şu anda \"Dark Paladin - Wave-Motion\" efekti uygulanıyor."}
+{"en": "Xyz Summon by using \"Ghostrick Alucard\" as material?", "text": "\"Ghostrick Alucard\" materyal olarak kullanılarak Xyz Çağrılsın mı?"}
+{"en": "Battle position", "text": "Savaş pozisyonu"}
+{"en": "The effect of \"Ghostrick Freeze\" is currently being applied.", "text": "Şu anda \"Ghostrick Freeze\" efekti uygulanıyor."}
+{"en": "Special Summon (\"Endymion, the Lord of Magistus\")", "text": "(\"Endymion, the Lord of Magistus\") Özel Çağır"}
+{"en": "During your Main Phase: You can destroy this card, and if you do, add 1 \"Magistus\" or \"Endymion\" monster from your Deck to your hand, except a Level 7 monster", "text": "Ana Aşaman sırasında: Bu kartı yok edebilirsin ve öyle yaparsan Seviye 7 bir canavar hariç Destenden 1 \"Magistus\" veya \"Endymion\" canavarını eline ekle"}
+{"en": "At the end of the Damage Step, if this card attacked: You can banish 1 face-up Spell you control, or remove 3 Spell Counters from your field; this card gains 500 ATK, also it can attack again in a row", "text": "Hasar Adımının sonunda, bu kart saldırdıysa: Kontrol ettiğin 1 açık Büyüyü sürgün edebilir veya sahandan 3 Büyü Sayacı çıkarabilirsin; bu kart 500 ATK kazanır, ayrıca art arda yeniden saldırabilir"}
+{"en": "Banish 1 face-up Spell you control", "text": "Kontrol ettiğin 1 açık Büyüyü sürgün et"}
+{"en": "Remove 3 Spell Counters from your field", "text": "Sahandan 3 Büyü Sayacı çıkar"}
+{"en": "Target 1 Fusion, Synchro, Xyz, or Link Monster Card you control; return it to the Extra Deck, then you can Special Summon 1 \"Magistus\" monster of the same type (Fusion, Synchro, Xyz, Link) from your Extra Deck", "text": "Kontrol ettiğin 1 Füzyon, Senkro, Xyz veya Link Canavar Kartını hedef al; onu Ekstra Desteye döndür, sonra Ekstra Destenden aynı türden (Füzyon, Senkro, Xyz, Link) 1 \"Magistus\" canavarını Özel Çağırabilirsin"}
+{"en": "During your Main Phase: You can banish this card from your GY, then target 1 Xyz Monster you control; attach 1 \"Magistus\" monster from your Deck to it", "text": "Ana Aşaman sırasında: Bu kartı Mezarlığından sürgün edebilirsin, ardından kontrol ettiğin 1 Xyz Canavarını hedef al; Destenden 1 \"Magistus\" canavarını ona bağla"}
+{"en": "Special Summon 1 \"Magistus\" monster of the same type (Fusion, Synchro, Xyz, Link) from your Extra Deck?", "text": "Ekstra Destenden aynı türde (Füzyon, Senkro, Xyz, Link) 1 \"Magistus\" canavarı Özel Çağrılsın mı?"}
+{"en": "Banish by the effect of \"Misstic Call\"", "text": "\"Misstic Call\" efektiyle sürgün et"}
+{"en": "Place a Pendulum Monster", "text": "Bir Pendulum Canavarı yerleştir"}
+{"en": "Place another one?", "text": "Bir tane daha yerleştirilsin mi?"}
+{"en": "Negate the effect? (Armor Wizard Pazoo)", "text": "Efekt geçersiz kılınsın mı? (Armor Wizard Pazoo)"}
+{"en": "Do not apply the effect", "text": "Efekti uygulama"}
+{"en": "The effect of \"Reinzwurm Butterfly\" is currently being applied.", "text": "Şu anda \"Reinzwurm Butterfly\" efekti uygulanıyor."}
+{"en": "If this card is Fusion Summoned: You can activate this effect; until the end of this turn, all face-up monsters your opponent currently controls lose 1800 ATK, also negate their effects", "text": "Bu kart Füzyon Çağrılırsa: Bu efekti aktifleştirebilirsin; bu turun sonuna kadar rakibinin şu anda kontrol ettiği tüm açık canavarlar 1800 ATK kaybeder, ayrıca efektlerini geçersiz kıl"}
+{"en": "You can banish this card from your GY, then target 1 \"Magistus\" or \"Aleister\" monster in your GY; Special Summon it", "text": "Bu kartı Mezarlığından sürgün edebilir, ardından Mezarlığındaki 1 \"Magistus\" veya \"Aleister\" canavarını hedef alabilirsin; onu Özel Çağır"}
+{"en": "Send to the GY and Special Summon?", "text": "Mezarlığa gönderilip Özel Çağrılsın mı?"}
+{"en": "Special Summon up to 2 Level 4 or lower WATER monsters from your hand, then if you control 2 or more monsters with the same name, you can treat 1 of them as a Tuner", "text": "Elinden en fazla 2 Seviye 4 veya daha düşük SU canavarını Özel Çağır, sonra aynı ada sahip 2 veya daha fazla canavar kontrol ediyorsan onlardan 1 tanesini Tuner sayabilirsin"}
+{"en": "If a WATER monster(s) is Special Summoned from your GY while this card is in your GY, and you have another monster in your field or GY with the same name as 1 of them: You can banish this card from your GY; draw 2 cards", "text": "Bu kart Mezarlığındayken Mezarlığından SU canavar(lar)ı Özel Çağrılırsa ve sahanda veya Mezarlığında onlardan 1 tanesiyle aynı ada sahip başka bir canavar varsa: Bu kartı Mezarlığından sürgün edebilirsin; 2 kart çek"}
+{"en": "If this card is Normal Summoned: You can Special Summon 1 \"Infernity\" monster with 0 DEF from your hand or GY, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters", "text": "Bu kart Normal Çağrılırsa: Elinden veya Mezarlığından DEF değeri 0 olan 1 \"Infernity\" canavarını Özel Çağırabilirsin, ayrıca bu turun geri kalanında Senkro Canavarları hariç Ekstra Desteden Özel Çağrı yapamazsın"}
+{"en": "You can banish this card from your GY; add 1 Level 5 or higher \"Infernity\" monster from your Deck or GY to your hand", "text": "Bu kartı Mezarlığından sürgün edebilirsin; Destenden veya Mezarlığından 1 Seviye 5 veya daha yüksek \"Infernity\" canavarını eline ekle"}
+{"en": "Affected by Infernity Shield Bearerr\": cannot Special Summon from the Extra Dek, except Synchro Monsters", "text": "Infernity Shield Bearerr\" etkisinde: Senkro Canavarları hariç, Ekstra Desteden Özel Çağıramazsın"}
+{"en": "Change the ATK?", "text": "ATK değiştirilsin mi?"}
+{"en": "Link Summoned using \"King of Beasts, Risen from the Valley of Flames\" as material", "text": "\"King of Beasts, Risen from the Valley of Flames\" materyal olarak kullanılarak Link Çağrıldı"}
+{"en": "Sf this card is Normal Summoned: You can Special Summon 1 Level 4 Insect monster from your hand or GY", "text": "Bu kart Normal Çağrılırsa: Elinden veya Mezarlığından 1 Seviye 4 Böcek canavarını Özel Çağırabilirsin"}
+{"en": "You can banish this card from your GY, then target 1 Insect Xyz Monster you control; detach 1 material from that monster you control, and if you do, Special Summon from your Extra Deck, 1 \"Number\" monster that is 1 Rank higher than that monster, by using it as material (this is treated as an Xyz Summon, transfer its materials), also you cannot Special Summon for the rest of this turn", "text": "Bu kartı Mezarlığından sürgün edebilir, sonra kontrol ettiğin 1 Böcek Xyz Canavarını hedef alabilirsin; kontrol ettiğin o canavardan 1 materyal ayır ve öyle yaparsan materyal olarak kullanarak, Ekstra Destenden o canavardan 1 Rütbe yüksek olan 1 \"Number\" canavarını Özel Çağır (bu bir Xyz Çağırma sayılır, materyallerini aktar), ayrıca bu turun geri kalanında Özel Çağrı yapamazsın"}
+{"en": "Affected by \"Rainbow Spider\": cannot Special Summon", "text": "Etkisinde: \"Rainbow Spider\": Özel Çağıramazsın"}
+{"en": "Banished face-down by \"Emptiness Devouring Xenovader△ Jahannam\"", "text": "\"Emptiness Devouring Xenovader△ Jahannam\" ile kapalı sürgün edildi"}
+{"en": "Banished face-down by effect ① of \"Sky Thunder Xenovader△ Yomi\"", "text": "\"Sky Thunder Xenovader△ Yomi\" kartının ① efektiyle kapalı sürgün edildi"}
+{"en": "Banished face-down by effect ② of \"Sky Thunder Xenovader△ Yomi\"", "text": "\"Sky Thunder Xenovader△ Yomi\" kartının ② efektiyle kapalı sürgün edildi"}
+{"en": "Activate this card when your monster is targeted for an attack: Neither battling monster can be destroyed by that battle, also banish them after damage calculation until their controller's 2nd Standby Phase", "text": "Canavarın bir saldırı için hedef alındığında bu kartı aktifleştir: Savaşan canavarların hiçbiri o savaşta yok edilemez, ayrıca hasar hesaplamasından sonra onları kontrolcülerinin 2. Bekleme Aşamasına kadar sürgün et"}
+{"en": "During your Draw Phase, instead of conducting your normal draw: You can add 1 monster from your Deck to your hand", "text": "Çekme Aşaman sırasında, normal çekişini yapmak yerine: Destenden 1 canavarı eline ekleyebilirsin"}
+{"en": "The effect of \"Ars Magna of Purification and Corruption\" is currently being applied.", "text": "Şu anda \"Ars Magna of Purification and Corruption\" efekti uygulanıyor."}
+{"en": "If this card is added from the Deck to your hand, except by drawing it: You can Special Summon it", "text": "Bu kart, çekmek hariç, Desteden eline eklenirse: Onu Özel Çağırabilirsin"}
+{"en": "If this card is Special Summoned: You can pay half your LP; destroy as many other monsters on the field as possible, and if you do, inflict damage to your opponent equal to the highest ATK on the field among the destroyed face-up monsters they own, and if you do that, this card gains that much ATK", "text": "Bu kart Özel Çağrılırsa: LP'nin yarısını ödeyebilirsin; sahadaki mümkün olduğunca çok diğer canavarı yok et ve öyle yaparsan yok edilen, sahibi rakibin olan açık canavarların sahadaki en yüksek ATK değeri kadar rakibine hasar ver ve bunu yaparsan bu kart o kadar ATK kazanır"}
+{"en": "If this card is destroyed: You can add 1 \"Final Geas\" from your Deck to your hand", "text": "Bu kart yok edilirse: Destenden 1 \"Final Geas\" kartını eline ekleyebilirsin"}
+{"en": "Banish until the next Standby Phase", "text": "Bir sonraki Bekleme Aşamasına kadar sürgün et"}
+{"en": "Choose the number of cards to send to the GY", "text": "Mezarlığa gönderilecek kart sayısını seç"}
+{"en": "No effect", "text": "Efekt yok"}
+{"en": "Activate by applying the effect of \"Corpse-Seller Crow\".", "text": "\"Corpse-Seller Crow\" efektini uygulayarak aktifleştir."}
+{"en": "Return the card to the hand?", "text": "Kart ele döndürülsün mü?"}
+{"en": "Special Summon a monster from the GY", "text": "Mezarlıktan bir canavarı Özel Çağır"}
+{"en": "Send the selected card to the GY?", "text": "Seçilen kart Mezarlığa gönderilsin mi?"}
+{"en": "Negate the card's effects?", "text": "Kartın efektleri geçersiz kılınsın mı?"}
+{"en": "Activate by applying the effect of \"Dominusteer Rosepamela\".", "text": "\"Dominusteer Rosepamela\" efektini uygulayarak aktifleştir."}
+{"en": "Banish from the field/GY", "text": "Sahadan/Mezarlıktan sürgün et"}
+{"en": "Banish from the hand/field/GY", "text": "Elden/sahadan/Mezarlıktan sürgün et"}
+{"en": "Banish a card from your hand?", "text": "Elinden bir kart sürgün edilsin mi?"}
+{"en": "Negate a monster?", "text": "Bir canavarın efektleri geçersiz kılınsın mı?"}
+{"en": "Select monsters to return to the Deck?", "text": "Desteye döndürülecek canavarlar seçilsin mi?"}
+{"en": "Activate by applying the effect of \"Mind Mirror Force\".", "text": "\"Mind Mirror Force\" efektini uygulayarak aktifleştir."}
+{"en": "Select the Level to increase", "text": "Artırılacak Seviyeyi seç"}
+{"en": "Send 1 Warrior monster from your hand or Deck to the GY, then target 1 face-up monster your opponent controls; it loses ATK equal to the sent monster's ATK", "text": "Elinden veya Destenden 1 Savaşçı canavarını Mezarlığa gönder, sonra rakibinin kontrol ettiği 1 açık canavarı hedef al; o, gönderilen canavarın ATK değeri kadar ATK kaybeder"}
+{"en": "Tribute Summon using 1 Beast-Warrior monster", "text": "1 Hayvan-Savaşçı canavarı kullanarak Kurban Çağrısı yap"}
+{"en": "Tribute Summon?", "text": "Kurban Çağrısı yapılsın mı?"}
+{"en": "Send the card to the GY?", "text": "Kart Mezarlığa gönderilsin mi?"}
+{"en": "Deck manipulation", "text": "Deste düzenlemesi"}
+{"en": "Perform a Fusion Summon?", "text": "Füzyon Çağrısı yapılsın mı?"}
+{"en": "When your opponent activates a Spell/Trap Card and you have a Level 7 or higher DARK monster with 2500 DEF in your field or GY: Negate the activation, and if you do, destroy that card, then if this card was activated during your turn, you can apply this effect.\n● Neither player can activate Spell/Trap Cards for the rest of this turn", "text": "Rakibin bir Büyü/Tuzak Kartı aktifleştirdiğinde ve sahanda veya Mezarlığında DEF değeri 2500 olan Seviye 7 veya daha yüksek bir KARANLIK canavarı varsa: Aktifleştirmeyi geçersiz kıl ve öyle yaparsan o kartı yok et, sonra bu kart senin turunda aktifleştirildiyse bu efekti uygulayabilirsin.\n● Bu turun geri kalanında hiçbir oyuncu Büyü/Tuzak Kartı aktifleştiremez"}
+{"en": "Apply this effect?\n● Neither player can activate Spell/Trap Cards for the rest of this turn.", "text": "Bu efekt uygulansın mı?\n● Bu turun geri kalanında hiçbir oyuncu Büyü/Tuzak Kartı aktifleştiremez."}
+{"en": "Affected by \"Domain of the Dark Ruler\": cannot activate Spells/Traps", "text": "Etkisinde: \"Domain of the Dark Ruler\": Büyü/Tuzak aktifleştiremezsin"}
+{"en": "Switch ATK", "text": "ATK değerlerini takas et"}
+{"en": "Select a card to place on top of the Deck.", "text": "Destenin üstüne yerleştirilecek kartı seç."}
+{"en": "Banished face-down by \"Xenovader△ of Sky Sheol\"", "text": "\"Xenovader△ of Sky Sheol\" ile kapalı sürgün edildi"}
+{"en": "Special Summon a \"Koala\" monster", "text": "Bir \"Koala\" canavarını Özel Çağır"}
+{"en": "The effect of \"Eucalyptus Mole\" is currently being applied.", "text": "Şu anda \"Eucalyptus Mole\" efekti uygulanıyor."}
+{"en": "If this card is in your hand and you control a Normal Monster or a Dinosaur monster: You can Special Summon this card", "text": "Bu kart elindeyse ve bir Normal Canavar veya Dinozor canavarı kontrol ediyorsan: Bu kartı Özel Çağırabilirsin"}
+{"en": "If this card is destroyed by battle or card effect and sent to the GY: You can equip this card to 1 face-up monster on the field as an Equip Spell with these effects.\n● The equipped monster loses 2400 ATK\n● If the equipped monster has 2500 or more original ATK, neither player can activate its effects", "text": "Bu kart savaşta veya kart efektiyle yok edilip Mezarlığa gönderilirse: Bu kartı, bu efektlere sahip bir Kuşanma Büyüsü olarak sahadaki 1 açık canavara kuşandırabilirsin.\n● Kuşanmış canavar 2400 ATK kaybeder\n● Kuşanmış canavarın orijinal ATK değeri 2500 veya daha fazlaysa, hiçbir oyuncu onun efektlerini aktifleştiremez"}
+{"en": "Activate by applying the effect of \"Dark Magic Talisman\".", "text": "\"Dark Magic Talisman\" efektini uygulayarak aktifleştir."}
+{"en": "Declare 2 Attributes", "text": "2 Nitelik ilan et"}
+{"en": "Declare 3 Attributes", "text": "3 Nitelik ilan et"}
+{"en": "Declare 4 Attributes", "text": "4 Nitelik ilan et"}
+{"en": "Coin Toss effect", "text": "Yazı tura efekti"}
+{"en": "Return to the Deck and draw 1 card", "text": "Desteye döndür ve 1 kart çek"}
+{"en": "Change the effect?", "text": "Efekt değiştirilsin mi?"}
+{"en": "Dice effect", "text": "Zar efekti"}
+{"en": "Take control?", "text": "Kontrol alınsın mı?"}
+{"en": "As material", "text": "Materyal olarak"}
+{"en": "Return to the Deck and Special Summon", "text": "Desteye döndür ve Özel Çağır"}
+{"en": "Fusion Summon using your hand, field, and Deck", "text": "Elini, sahanı ve Desteni kullanarak Füzyon Çağır"}
+{"en": "Fusion Summon using monsters on both fields", "text": "İki sahadaki canavarları kullanarak Füzyon Çağır"}
+{"en": "Destroy all face-up Spell Cards your opponent controls", "text": "Rakibinin kontrol ettiği tüm açık Büyü Kartlarını yok et"}
+{"en": "Make the targeted monster's ATK 0 and negate its effects", "text": "Hedeflenen canavarın ATK değerini 0 yap ve efektlerini geçersiz kıl"}
+{"en": "Destroy 1 card in your opponent's hand or field", "text": "Rakibinin elindeki veya sahasındaki 1 kartı yok et"}
+{"en": "Randomly select a card in your opponent's hand to destroy", "text": "Rakibinin elinden yok edilecek bir kartı rastgele seç"}
+{"en": "Select 1 card your opponent controls to destroy", "text": "Rakibinin kontrol ettiği, yok edilecek 1 kartı seç"}
+{"en": "Apply as a Link-2 for a Link Summon (Levia-Dragoon - Daedalus)", "text": "Bir Link Çağrısı için Link-2 olarak uygula (Levia-Dragoon - Daedalus)"}
+{"en": "Your opponent discards and draws", "text": "Rakibin kart atar ve kart çeker"}
+{"en": "Xyz Summon by overlaying on a monster you control?", "text": "Kontrol ettiğin bir canavarın üzerine koyularak Xyz Çağrılsın mı?"}
+{"en": "Special Summon and negate the effect", "text": "Özel Çağır ve efekti geçersiz kıl"}
+{"en": "Tribute a monster to activate?", "text": "Aktifleştirmek için bir canavar Kurban edilsin mi?"}
+{"en": "The effect of \"Ars Magna Academic Arcane Apparition Acropolis\" is currently being applied.", "text": "Şu anda \"Ars Magna Academic Arcane Apparition Acropolis\" efekti uygulanıyor."}
+{"en": "Randomly discard 1 card from your opponent's hand?", "text": "Rakibinin elinden rastgele 1 kart atılsın mı?"}
+{"en": "Place face-up", "text": "Açık olarak yerleştir"}
+{"en": "If this card is Normal or Special Summoned: You can add 1 card that mentions \"Spell Counter\" in its effect text or 1 \"Endymion\" card from your Deck to your hand, except \"Rogue, the Dagger of Endymion\"", "text": "Bu kart Normal veya Özel Çağrılırsa: \"Rogue, the Dagger of Endymion\" hariç, Destenden efekt metninde \"Spell Counter\" ifadesini anan 1 kartı veya 1 \"Endymion\" kartını eline ekleyebilirsin"}
+{"en": "During the Main Phase, if you have \"Regulus, the Prince of Endymion\" in your field or GY (Quick Effect): You can target 1 card your opponent controls; give control of this card to your opponent, and if you do, destroy that card", "text": "Ana Aşama sırasında, sahanda veya Mezarlığında \"Regulus, the Prince of Endymion\" varsa (Hızlı Efekt): Rakibinin kontrol ettiği 1 kartı hedef alabilirsin; bu kartın kontrolünü rakibine ver ve öyle yaparsan o kartı yok et"}
+{"en": "You can send any number of WATER monsters from your hand to the GY; WATER monsters you control gain 500 ATK for each monster sent to the GY this way for the rest of this turn.", "text": "Elinden istediğin sayıda SU canavarını Mezarlığa gönderebilirsin; bu turun geri kalanında kontrol ettiğin SU canavarları bu şekilde Mezarlığa gönderilen her canavar için 500 ATK kazanır."}
+{"en": "If this card is sent to the GY: You can Special Summon 1 WATER monster from your GY in Defense Position, and if you do, it is treated as a Tuner", "text": "Bu kart Mezarlığa gönderilirse: Mezarlığından 1 SU canavarını Savunma Pozisyonunda Özel Çağırabilirsin ve öyle yaparsan o bir Tuner sayılır"}
+{"en": "Affected by \"White Nightmare\": WATER monsters they control gain 500 ATK for each monster sent to the GY this way", "text": "Etkisinde: \"White Nightmare\": kontrol ettiğin SU canavarları bu şekilde Mezarlığa gönderilen her canavar için 500 ATK kazanır"}
+{"en": "Status", "text": "Durum"}
+{"en": "Normal Summon without Tributing (Final Journey of the Soul)", "text": "Kurban vermeden Normal Çağır (Final Journey of the Soul)"}
+{"en": "If this card is Normal Summoned or flipped face-up: You can target 1 monster in your opponent's GY; Special Summon it to your field in Defense Position, but its effects are negated, also it becomes an Insect monster", "text": "Bu kart Normal Çağrılırsa veya açık çevrilirse: Rakibinin Mezarlığındaki 1 canavarı hedef alabilirsin; onu Savunma Pozisyonunda senin sahana Özel Çağır, ancak efektleri geçersiz kılınır, ayrıca o bir Böcek canavarı olur"}
+{"en": "If this card is sent to the GY and you control a face-up non-Insect monster: You can banish 1 face-up monster on the field until the End Phase", "text": "Bu kart Mezarlığa gönderilirse ve açık, Böcek olmayan bir canavar kontrol ediyorsan: Sahadaki 1 açık canavarı Bitiş Aşamasına kadar sürgün edebilirsin"}
+{"en": "The effect of \"Timaeus the United Magical Dragon\" is currently being applied.", "text": "Şu anda \"Timaeus the United Magical Dragon\" efekti uygulanıyor."}
+{"en": "The effect of \"Angelechy Seneschal\" is currently being applied.", "text": "Şu anda \"Angelechy Seneschal\" efekti uygulanıyor."}
+{"en": "Return a card to the hand?", "text": "Bir kart ele döndürülsün mü?"}
+{"en": "If this card is in your hand and a \"Magistus\" monster is on the field: You can Special Summon this card", "text": "Bu kart elindeyse ve sahada bir \"Magistus\" canavarı varsa: Bu kartı Özel Çağırabilirsin"}
+{"en": "You can target 1 face-up monster your opponent controls; negate its effects until the end of this turn", "text": "Rakibinin kontrol ettiği 1 açık canavarı hedefleyebilirsin; bu turun sonuna kadar efektlerini geçersiz kıl"}
+{"en": "If this card is sent to the GY: You can banish it, then target 1 \"Magistus\" or \"Witchcrafter\" monster in your GY; Special Summon it", "text": "Bu kart Mezarlığa gönderilirse: Onu sürgün edebilir, sonra Mezarlığındaki 1 \"Magistus\" veya \"Witchcrafter\" canavarını hedef alabilirsin; onu Özel Çağır"}
+{"en": "If this card is Special Summoned from the Extra Deck: You can equip 1 \"Magistus\" or Spellcaster monster from your Extra Deck to this card as an Equip Spell", "text": "Bu kart Ekstra Desteden Özel Çağrılırsa: Ekstra Destenden 1 \"Magistus\" veya Büyücü canavarını bir Kuşanma Büyüsü olarak bu karta kuşandırabilirsin"}
+{"en": "You can discard 1 card; return all Fusion, Synchro, Xyz, and Link Monsters from your opponent's field and GY to the Extra Deck", "text": "1 kart atabilirsin; rakibinin sahasından ve Mezarlığından tüm Füzyon, Senkro, Xyz ve Link Canavarlarını Ekstra Desteye döndür"}
+{"en": "During your opponent's Main Phase (Quick Effect): You can add 1 \"Magistus\" card from your GY or banishment to your hand", "text": "Rakibinin Ana Aşaması sırasında (Hızlı Efekt): Mezarlığından veya sürgündeki kartlarından 1 \"Magistus\" kartını eline ekleyebilirsin"}
+{"en": "Effect already used", "text": "Efekt zaten kullanıldı"}
+{"en": "Lock effect", "text": "Kilitleme efekti"}
+{"en": "Special Summon (\"Apprentice Magician of the Lamp\")", "text": "(\"Apprentice Magician of the Lamp\") Özel Çağır"}
+{"en": "Activate by applying the effect of \"Ghostrick Lich\".", "text": "\"Ghostrick Lich\" efektini uygulayarak aktifleştir."}
+{"en": "Effect lock", "text": "Efekt kilidi"}
+{"en": "Send 1 card from your hand to the GY, then activate 1 of these effects;\n● Target 1 monster in either GY; Special Summon it to your field.\n● Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field.\n● Ritual Summon 1 Ritual Monster from your hand, by Tributing monsters from your hand or field whose total Levels equal or exceed its Level.", "text": "Elinden 1 kartı Mezarlığa gönder, sonra bu efektlerden 1 tanesini aktifleştir;\n● Herhangi bir Mezarlıktaki 1 canavarı hedef al; onu senin sahana Özel Çağır.\n● Elinden veya sahandan canavarları kullanarak Ekstra Destenden 1 Füzyon Canavarını Füzyon Çağır.\n● Elinden veya sahandan, toplam Seviyeleri onun Seviyesine eşit veya daha fazla olan canavarları Kurban ederek elinden 1 Ritüel Canavarını Ritüel Çağır."}
+{"en": "● Special Summon 1 monster from either GY", "text": "● Herhangi bir Mezarlıktan 1 canavarı Özel Çağır"}
+{"en": "● Fusion Summon 1 monster from your Extra Deck", "text": "● Ekstra Destenden 1 canavarı Füzyon Çağır"}
+{"en": "● Ritual Summon 1 monster from your hand", "text": "● Elinden 1 canavarı Ritüel Çağır"}
+{"en": "Xyz Summon by using \"Teardrop the Rikka Queen\" as material?", "text": "\"Teardrop the Rikka Queen\" materyal olarak kullanılarak Xyz Çağrılsın mı?"}
+{"en": "Tribute a monster?", "text": "Bir canavar Kurban edilsin mi?"}
+{"en": "Link Summon as Link-1 (Atlantis, City of the Sea Dragon)", "text": "Link-1 olarak Link Çağrısı yap (Atlantis, City of the Sea Dragon)"}
+{"en": "If this card is Synchro Summoned: You can send 1 \"Infernity\" monster from your Deck to the GY", "text": "Bu kart Senkro Çağrılırsa: Destenden 1 \"Infernity\" canavarını Mezarlığa gönderebilirsin"}
+{"en": "When your opponent activates a card or effect and you have no cards in your hand (Quick Effect): You can negate the activation, and if you do, destroy that card, and if you do that, this card gains 500 ATK", "text": "Rakibin bir kart veya efekt aktifleştirdiğinde ve elinde kart yoksa (Hızlı Efekt): Aktifleştirmeyi etkisiz kılabilirsin ve kılarsan, o kartı yok et ve bunu yaparsan, bu kart 500 ATK kazanır"}
+{"en": "Summoned by the effect of \"Trirealm Rift Gospel\"", "text": "\"Trirealm Rift Gospel\" efektiyle Çağrılır"}
+{"en": "Banished face-down by the activation of \"Trirealm Rift Gospel\"", "text": "\"Trirealm Rift Gospel\" aktifleştirilmesiyle kapalı sürgün edildi"}
+{"en": "Banished face-down by effect ② of \"Trirealm Rift Gospel\"", "text": "\"Trirealm Rift Gospel\" kartının ② efektiyle kapalı sürgün edildi"}
+{"en": "Destroy or banish", "text": "Yok et veya sürgün et"}
+{"en": "Special Summon (\"Cyber Alsafi\")", "text": "(\"Cyber Alsafi\") Özel Çağır"}
+{"en": "If this card is Special Summoned: You can add 1 \"Born from Draconis\" from your Deck to your hand.", "text": "Bu kart Özel Çağrılırsa: Destenden 1 \"Born from Draconis\" kartını eline ekleyebilirsin."}
+{"en": "If this card is banished: You can activate this effect; until the end of your turn, the next battle damage your Level 10 LIGHT Machine monster inflicts to your opponent is doubled", "text": "Bu kart sürgün edilirse: Bu efekti aktifleştirebilirsin; turunun sonuna kadar, Seviye 10 IŞIK Makine canavarının rakibine vereceği bir sonraki savaş hasarı iki katına çıkar"}
+{"en": "Affected by \"Cyber Alsafi\": the next battle damage their Level 10 LIGHT Machine monster inflicts to their opponent is doubled", "text": "Etkisinde: \"Cyber Alsafi\": Seviye 10 IŞIK Makine canavarının rakibine vereceği bir sonraki savaş hasarı iki katına çıkar"}
+{"en": "Special Summon (\"Cyber Struve\")", "text": "(\"Cyber Struve\") Özel Çağır"}
+{"en": "If this card is Special Summoned: You can add 1 of these cards from your Deck to your hand.\n● Machine \"Cyber\" monster, except a Level 6 monster\n● Spell/Trap that mentions \"Cyber Dragon\"", "text": "Bu kart Özel Çağrılırsa: Destenden bu kartlardan 1 tanesini eline ekleyebilirsin.\n● Seviye 6 bir canavar hariç, Makine \"Cyber\" canavarı\n● \"Cyber Dragon\" kartını anan Büyü/Tuzak"}
+{"en": "Affected by \"Cyber Struve\": cannot activate monster effects, except Machine \"Cyber\" monsters'", "text": "Etkisinde: \"Cyber Struve\": Makine \"Cyber\" canavarlarınınki hariç, canavar efektlerini aktifleştiremezsin"}
+{"en": "Make your opponent lose LP and increase ATK", "text": "Rakibine LP kaybettir ve ATK'yı artır"}
+{"en": "Destroy and add to hand?", "text": "Yok edilip ele eklensin mi?"}
+{"en": "GY effect", "text": "Mezarlık efekti"}
+{"en": "Destroy your own cards", "text": "Kendi kartlarını yok et"}
+{"en": "Destroy an opponent's card", "text": "Rakibin bir kartını yok et"}
+{"en": "Main Monster Zone", "text": "Ana Canavar Bölgesi"}
+{"en": "Spell & Trap Zone", "text": "Büyü ve Tuzak Bölgesi"}
+{"en": "Select the number of cards to draw", "text": "Çekilecek kart sayısını seç"}
+{"en": "The effect of \"Time-Tearing Morganite\" is currently being applied.", "text": "Şu anda \"Time-Tearing Morganite\" efekti uygulanıyor."}
+{"en": "The effect of \"Sekka's Light\" is currently being applied.", "text": "Şu anda \"Sekka's Light\" efekti uygulanıyor."}
+{"en": "The effect of \"Dominus Impulse\" is currently being applied.", "text": "Şu anda \"Dominus Impulse\" efekti uygulanıyor."}
+{"en": "Select the monster that can attack directly", "text": "Doğrudan saldırabilecek canavarı seç"}
+{"en": "The effect of \"Songs of the Dominators\" is currently being applied.", "text": "Şu anda \"Songs of the Dominators\" efekti uygulanıyor."}
+{"en": "Treat as a Tuner?", "text": "Tuner sayılsın mı?"}
+{"en": "The effect of \"Succumbing-Song Morganite\" is currently being applied.", "text": "Şu anda \"Succumbing-Song Morganite\" efekti uygulanıyor."}
+{"en": "The effect of \"Dominus Purge\" is currently being applied.", "text": "Şu anda \"Dominus Purge\" efekti uygulanıyor."}

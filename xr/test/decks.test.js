@@ -61,6 +61,14 @@ test('a deck goes out as a .ydk file and comes back the same', () => {
   assert.deepEqual(back.extra, d.extra);
 });
 
+test('a saved deck gets the IDs that Konami gave its cards since', () => {
+  const st = fakeStorage();
+  new DeckStore(st).save({ name: 'Old', main: [100200257, 5], extra: [101403051] });
+  assert.deepEqual(new DeckStore(st).find('Old').main, [100200257, 5], 'nothing to change without the list');
+  const deck = new DeckStore(st, { 100200257: 3837261, 101403051: 58406693 }).find('Old');
+  assert.deepEqual([deck.main, deck.extra], [[3837261, 5], [58406693]]);
+});
+
 test('the player decks are kept in storage by name and folder', () => {
   const st = fakeStorage();
   const store = new DeckStore(st);

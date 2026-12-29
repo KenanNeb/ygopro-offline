@@ -17,7 +17,7 @@ import prompt_texts  # noqa: E402
 
 def texts():
     out = {}
-    for db in ["cards.cdb"] + [f"expansions/{n}" for n in ("anime.cdb", "rush.cdb", "fan.cdb")]:
+    for db in ["cards.cdb"] + [f"expansions/{n}" for n in ("anime.cdb", "rush.cdb", "fan.cdb", "konami.cdb")]:
         con = sqlite3.connect(os.path.join(ROOT, db))
         for row in con.execute("select * from texts"):
             out[row[0]] = [s or "" for s in row[3:]]
@@ -89,7 +89,7 @@ def test_counters_have_names():
 
 
 def test_no_placeholders_and_nothing_left_to_repair(tmp_path):
-    for name in ("anime.cdb", "rush.cdb"):
+    for name in ("anime.cdb", "rush.cdb", "konami.cdb"):
         con = sqlite3.connect(os.path.join(ROOT, "expansions", name))
         for row in con.execute("select * from texts"):
             assert not [s for s in row[3:] if s and prompt_texts.is_blank(s)], row[0]

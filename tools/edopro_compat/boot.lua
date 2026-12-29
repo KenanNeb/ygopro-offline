@@ -20,6 +20,7 @@ function EDO_BOOT()
 	EDO_PATCH_MAXIMUM(env)
 	EDO_PATCH_LISTS(env)
 	EDO_PATCH_PROCS(env)
+	EDO_PATCH_NATIVE(env)
 	for _,msg in G.ipairs(EDO_ERRORS) do G.Debug.Message("EDOPro library: "..msg) end
 	return env
 end

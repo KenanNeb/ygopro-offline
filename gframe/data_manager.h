@@ -112,6 +112,7 @@ public:
 	const std::unordered_map<uint32_t, CardString>& GetStringTable() const {
 		return _strings;
 	}
+	uint32_t GetCurrentCode(uint32_t code) const;
 	bool GetData(uint32_t code, CardData* pData) const;
 	bool GetString(uint32_t code, CardString* pStr) const;
 	const wchar_t* GetName(uint32_t code) const;
@@ -165,6 +166,7 @@ public:
 private:
 	const wchar_t* GetMapString(const wstring_map& table, uint32_t code) const;
 	std::unordered_map<uint32_t, CardDataC> _datas;
+	std::unordered_map<uint32_t, uint32_t> _renames; // temporary ID -> the ID the card has now
 	std::unordered_map<uint32_t, CardString> _strings;
 	// a string reference is code * 16 + n in 32 bits, so for a code above 0x0fffffff (many anime
 	// cards: 511000000+) only the low 28 bits arrive; this maps them back to the card
