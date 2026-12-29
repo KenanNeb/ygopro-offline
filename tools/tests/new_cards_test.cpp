@@ -141,6 +141,88 @@ static const std::vector<Setup> SETUPS = {
 	{ 54453775, { { 'g', "Dunamis Magistus" }, { 'f', "Number 39: Utopia" }, { 'd', "Rilliona, the Magistus of Verre" } }, EFFECT + 1 },
 	{ 59827495, { { 'g', "Rainbow Spider" }, { 'f', "Archfiend Soldier" }, { 'f', "Archfiend Soldier" }, { 'e', "Number 66: Master Key Beetle" }, { 'e', "Number 61: Volcasaurus" } }, EFFECT + 1 },
 	{ 83977964, { { 'd', "Magical Citadel of Endymion" } }, EFFECT + 0 }, // Rogue, the Dagger of Endymion
+	{ 18016631, { { 'f', "Number 104: Masquerade" }, { 'e', "Number C104: Umbral Horror Masquerade" }, { 'e', "Number 104: Masquerade" } }, ACTIVATED }, // Chaos Barian's Change
+	{ 22283204, { { 'f', "Dark Magician" }, { 'e', "Dark Paladin" }, { 'e', "Dark Magician the Dragon Knight" } }, ACTIVATED }, // The Gaze of Timaeus
+	{ 77856460, { { 'f', "Mechanicalchaser" }, { 'f', "Mechanicalchaser" }, { 'F', "Summoned Skull" } }, EFFECT + 0 }, // Helping Robo
+	{ 85672957, { { 'h', "Mask Change" }, { 'f', "Elemental HERO Burstinatrix" }, { 'g', "Masked HERO Acid" } }, EFFECT + 0 }, // Masked HERO Atomic
+	{ 32232538, { { 'f', "D/D Berfomet" }, { 'f', "D/D Berfomet" }, { 'd', "D/D Savant Galilei" } }, EFFECT + 0 }, // Wise King Solomon
+	{ 71440209, { { 'g', "Dark Magic Talisman" }, { 'g', "Dark Magician" }, { 'h', "Monster Reborn" } }, ACTIVATED }, // Dark Magic Talisman
+	{ 91461780, { { 'h', "Polymerization" }, { 'h', "Blue-Eyes White Dragon" }, { 'h', "Blue-Eyes White Dragon" }, { 'h', "Blue-Eyes White Dragon" } }, SUMMONED },
+	{ 91461780, { { 'f', "Blue-Eyes Ultimate Dragon, the God-Surpassing Servant" }, { 'S', "Mirror Force" }, { 'S', "Mirror Force" } }, ACTIVATED },
+	{ 38001022, { { 'f', "Number C104: Umbral Horror Masquerade" }, { 'H', "Pot of Greed" }, { 'H', "Pot of Greed" }, { 'H', "Raigeki" } }, ACTIVATED }, // Barian's Seal
+	{ 53038955, { { 'h', "Polymerization" }, { 'h', "Dark Magician" }, { 'h', "Blue-Eyes White Dragon" } }, SUMMONED }, // Dark Paladin - Wave-Motion
+	{ 53038955, { { 'f', "Dark Paladin - Wave-Motion" }, { 'H', "Pot of Greed" }, { 'H', "Pot of Greed" } }, ACTIVATED },
+	{ 9762295, { { 'h', "Mystical Elf" }, { 'g', "Mystical Elf" }, { 'g', "Summoned Skull" } }, ACTIVATED }, // Return Journey to the Light
+	{ 39123673, { { 'd', "Magical Citadel of Endymion" } }, ACTIVATED }, // Spell Power Attainment
+	{ 54641720, { { 'f', "Destiny HERO - Dreadmaster" }, { 'd', "Destiny HERO - Malicious" }, { 'd', "Destiny HERO - Diamond Dude" } }, EFFECT + 0 }, // Dreadnought Master
+	{ 57961015, { { 'f', "Cyber Commander" }, { 'f', "Cyber Commander" }, { 'f', "Cyber Commander" }, { 'F', "Summoned Skull" } }, ACTIVATED }, // Number 96: Dark Manipulator
+	{ 3441553, { { 'h', "Inferno of the Sacred Beasts - Uria, Lord of Searing Flames" }, { 'h', "Mystical Elf" }, { 'd', "Illusion Gate" }, { 'F', "Summoned Skull" } }, ACTIVATED }, // Sacred Beasts Skyfall
+	{ 5148778, { { 'h', "Polymerization" }, { 'f', "Elemental HERO Flame Wingman" }, { 'f', "Clear Wing Synchro Dragon" } }, SUMMONED }, // Starving Venom Wing Dragon
+	{ 5148778, { { 'f', "Starving Venom Wing Dragon" }, { 'H', "Kuriboh" }, { 'H', "Monster Reborn" }, { 'G', "Summoned Skull" } }, EFFECT + 1 },
+	{ 5148778, { { 'f', "Starving Venom Wing Dragon" }, { 'S', "Mirror Force" }, { 'H', "Pot of Greed" }, { 'H', "Pot of Greed" } }, EFFECT + 2 },
+	{ 5148778, { { 'f', "Starving Venom Wing Dragon" }, { 'H', "Raigeki" }, { 'H', "Raigeki" } }, EFFECT + 3 },
+	{ 6772168, { { 'h', "Polymerization" }, { 'h', "Aleister the Invoker" }, { 'h', "Summoned Skull" } }, SUMMONED }, // Invoked Oceanus
+	{ 6772168, { { 'g', "Invoked Oceanus" }, { 'f', "Invoked Caliga" } }, EFFECT + 1 },
+	{ 8778267, { { 'f', "Blue-Eyes White Dragon" }, { 'h', "Cyber Dragon" }, { 'h', "Cyber Dragon" }, { 'e', "Cyber Twin Dragon" }, { 'F', "Kuriboh" }, { 'F', "Mystical Elf" } }, ACTIVATED }, // Penetration Fusion
+	{ 24461358, { { 'd', "Black Luster Ritual" }, { 'h', "Black Luster Ritual" }, { 'd', "Black Luster Soldier" } }, EFFECT + 0 }, // Ragged Records of Rites
+	{ 24461358, { { 'g', "Ragged Records of Rites" }, { 'f', "Black Luster Soldier" }, { 'H', "Raigeki" }, { 'H', "Raigeki" } }, EFFECT + 1 },
+	{ 30275298, { { 'h', "Polymerization" }, { 'h', "Cyber Dragon" }, { 'h', "Cyber Dragon" }, { 'h', "Cyber Dragon" }, { 'd', "Limiter Removal" } }, EFFECT + 0 }, // Cyber End Dragon, the Final Strike Dragon
+	{ 30698243, { { 'f', "Effect Veiler" }, { 'f', "Effect Veiler" }, { 'f', "Effect Veiler" }, { 'f', "Effect Veiler" }, { 'f', "Stardust Dragon" } }, SUMMONED }, // Red Hypernova Dragon
+	{ 30698243, { { 'f', "Red Hypernova Dragon" }, { 'e', "Red Nova Dragon" }, { 'F', "Summoned Skull" }, { 'G', "Kuriboh" } }, EFFECT + 0 },
+	{ 38354018, { { 'f', "Night Express Knight" }, { 'f', "Night Express Knight" }, { 'd', "Barrage Blast" } }, EFFECT + 0 }, // Superdreadnought Rail Cannon Flying Launcher
+	{ 38354018, { { 'f', "Night Express Knight" }, { 'f', "Night Express Knight" }, { 'S', "Mirror Force" }, { 'S', "Mirror Force" } }, EFFECT + 2 },
+	{ 45151304, { { 'g', "Zenet-Mose Nekhbet" }, { 'h', "Mystical Elf" }, { 'h', "Summoned Skull" }, { 'd', "Blue-Eyes White Dragon" } }, ACTIVATED }, // Amduat Zenet
+	{ 48940617, { { 's', "Zenet Thunder Fall" }, { 'f', "Mystical Elf" }, { 'H', "Pot of Greed" }, { 'H', "Pot of Greed" }, { 'H', "Raigeki" } }, EFFECT + 0 },
+	{ 48940617, { { 'g', "Zenet Thunder Fall" }, { 'f', "Blue-Eyes White Dragon" }, { 'f', "Blue-Eyes White Dragon" } }, EFFECT + 1 },
+	{ 79791695, { { 'f', "Number C101: Silent Honor DARK" } }, SUMMONED }, // CXyz Hope Chaos Barian Dragon
+	{ 79791695, { { 'f', "CXyz Hope Chaos Barian Dragon" }, { 'f', "Number C101: Silent Honor DARK" } }, EFFECT + 1 },
+	{ 80635735, { { 'h', "Polymerization" }, { 'h', "Polymerization" }, { 'h', "Aleister the Invoker" }, { 'h', "Cyber Dragon" }, { 'h', "Cyber Dragon" }, { 'e', "Cyber Twin Dragon" } }, SUMMONED }, // Invoked De Anima
+	{ 80635735, { { 'f', "Invoked De Anima" }, { 'd', "Aleister the Invoker" }, { 'G', "Breakthrough Skill" }, { 'G', "Galaxy Cyclone" } }, EFFECT + 1 },
+	{ 82323997, { { 'f', "Red Nova Dragon" }, { 's', "Assault Mode Activate" } }, SUMMONED }, // Red Nova Dragon/Assault Mode
+	{ 82323997, { { 'f', "Red Nova Dragon/Assault Mode" }, { 'g', "Effect Veiler" }, { 'g', "Red Resonator" }, { 'H', "Pot of Greed" }, { 'F', "Summoned Skull" } }, EFFECT + 0 },
+	{ 82323997, { { 'f', "Red Nova Dragon/Assault Mode" }, { 'F', "Blue-Eyes White Dragon" }, { 'F', "Blue-Eyes White Dragon" } }, EFFECT + 1 },
+	{ 82323997, { { 'e', "Red Nova Dragon" }, { 'f', "Red Dragon Archfiend" }, { 'f', "Red Resonator" }, { 'f', "Red Resonator" }, { 's', "Assault Mode Activate" }, { 'H', "Raigeki" }, { 'H', "Raigeki" } }, EFFECT + 2 },
+	{ 15778492, { { 'f', "Mechanicalchaser" }, { 'f', "Mechanicalchaser" }, { 'F', "Summoned Skull" } }, EFFECT + 0 }, // Gaming Gamer GG
+	{ 15778492, { { 'f', "Mechanicalchaser" }, { 'f', "Mechanicalchaser" }, { 'F', "Summoned Skull" }, { 'g', "Superdreadnought Rail Cannon Gustav Max" } }, EFFECT + 1 },
+	{ 16908882, { { 'f', "Archfiend Soldier" }, { 'f', "Archfiend Soldier" }, { 'f', "Archfiend Soldier" }, { 'd', "Barian's Seal" } }, EFFECT + 0 }, // Number 104: Masquerade V
+	{ 22011594, { { 'f', "Necromancer of Dragon Magic" }, { 'e', "Blue-Eyes Ultimate Dragon" }, { 'g', "Blue-Eyes White Dragon" }, { 'g', "Blue-Eyes White Dragon" }, { 'g', "Blue-Eyes White Dragon" } }, EFFECT + 0 },
+	{ 29053656, { { 'f', "Red Resonator" }, { 'f', "Night Express Knight" }, { 'g', "Stardust Dragon" } }, EFFECT + 0 }, // Crimson Dragon Quetzalcoatl
+	{ 29053656, { { 'f', "Crimson Dragon Quetzalcoatl" }, { 'f', "Stardust Dragon" }, { 'F', "Breaker the Magical Warrior" }, { 'F', "Exiled Force" } }, EFFECT + 1 },
+	{ 41763141, { { 'f', "Fata Dragna" }, { 'h', "Polymerization" }, { 'h', "Harpie Lady" }, { 'e', "Mudragon of the Swamp" } }, EFFECT + 1 },
+	{ 45223540, { { 'e', "Dark Paladin" }, { 'd', "Dark Magician" }, { 'd', "Buster Blader" } }, EFFECT + 0 }, // Sorcerer of the Swamp
+	{ 66787942, { { 'f', "Effect Veiler" }, { 'f', "Giant Soldier of Stone" }, { 'g', "Predaplant Moray Nepenthes" } }, EFFECT + 0 }, // Predaplant Bal Teah
+	{ 66787942, { { 'g', "Predaplant Bal Teah" }, { 'g', "Polymerization" }, { 'h', "Cyber Dragon" }, { 'h', "Cyber Dragon" }, { 'e', "Cyber Twin Dragon" }, { 'H', "Kuriboh" }, { 'H', "Monster Reborn" }, { 'G', "Summoned Skull" } }, EFFECT + 1 },
+	{ 67809530, { { 'f', "Red Resonator" }, { 'f', "Summoned Skull" }, { 'd', "Fiend Piece Golem" } }, EFFECT + 0 }, // The Crimson King
+	{ 67809530, { { 'f', "The Crimson King" }, { 'e', "Red Dragon Archfiend" }, { 'F', "Breaker the Magical Warrior" }, { 'F', "Exiled Force" } }, EFFECT + 1 },
+	{ 70383419, { { 'h', "Polymerization" }, { 'h', "Aleister the Invoker" }, { 'h', "Mystical Elf" }, { 'd', "Gamma Summon" } }, EFFECT + 0 }, // Invoked Baybarron
+	{ 70383419, { { 'g', "Invoked Baybarron" }, { 'f', "Invoked Caliga" }, { 'F', "Summoned Skull" } }, EFFECT + 1 },
+	{ 82692552, { { 'h', "Umi" }, { 'g', "Coralianectes, the Luminous Cradle Dragon" }, { 'h', "Salvage" }, { 'h', "Mermaid Knight" } }, EFFECT + 0 }, // Coralianectes
+	{ 87395095, { { 'f', "Mother Grizzly" }, { 'F', "Blue-Eyes White Dragon" }, { 'd', "Giant Soldier of Stone" } }, EFFECT + 0 }, // Half Slice of Nickeline
+	{ 87395095, { { 'f', "Half Slice of Nickeline" }, { 'f', "Junk Synchron" }, { 'e', "Black Rose Dragon" }, { 'h', "Giant Soldier of Stone" } }, EFFECT + 1 },
+	{ 88300002, { { 'h', "Mystical Elf" } }, EFFECT + 1 }, // Evil Dragon Cards - Earth Dragon
+	{ 88300002, { { 'h', "Giant Rat" }, { 'h', "Giant Soldier of Stone" }, { 'F', "Breaker the Magical Warrior" }, { 'F', "Exiled Force" } }, EFFECT + 2 },
+	{ 92359409, { { 'f', "Superdreadnought Rail Cannon Gustav Max" }, { 'h', "Kuriboh" }, { 'F', "Breaker the Magical Warrior" }, { 'F', "Exiled Force" } }, EFFECT + 1 }, // Superdreadnought Rail Cannon Gustav Rocket
+	{ 9843627, { { 'f', "Illusion Palladium Oracle Mahad" }, { 'g', "Dark Magician" }, { 'F', "Kuriboh" }, { 'F', "Mystical Elf" } }, EFFECT + 1 },
+	{ 30875635, { { 'd', "Neo-Spacian Aqua Dolphin" } }, EFFECT + 0 }, // Miracle Ejector
+	{ 30875635, { { 'd', "Feather Shot" }, { 'd', "Terra Firma Gravity" } }, EFFECT + 1 },
+	{ 49828011, { { 'r', "Officiating Reverie" }, { 'f', "Number 22: Zombiestein" } }, EFFECT + 2 },
+	{ 56838842, { { 'f', "Red Resonator" } }, EFFECT + 0 }, // Fiend Piece Golem
+	{ 56838842, { { 'f', "Fiend Piece Golem" }, { 'f', "Junk Synchron" }, { 'e', "Red Dragon Archfiend" }, { 'g', "Archfiend Soldier" } }, EFFECT + 2 },
+	{ 61345801, { { 'g', "Void Unleashing" }, { 'd', "Infernoid Harmadik" } }, EFFECT + 1 },
+	{ 70488851, { { 'g', "Dark Paladin" }, { 'g', "Stardust Dragon" }, { 'g', "Number 39: Utopia" }, { 'g', "Vidolium the Unstable Power Patron of Unity" } }, EFFECT + 4 }, // Vidolium
+	{ 10673071, { { 'g', "Aleister the Invoker" } }, EFFECT + 0 }, // Virakam, the Divine Spirit of Artifice
+	{ 26364381, { { 'd', "Virgil, Rock Star of the Burning Abyss" }, { 'd', "Mobius the Frost Monarch" }, { 'd', "Full Active Duplex" }, { 'd', "Dual Assembwurm" }, { 'd', "Kaiser Sea Snake" } }, EFFECT + 0 }, // Demiurge Ema
+	{ 86319972, { { 'g', "Gamma Summon" }, { 'r', "Invoked Caliga" }, { 'g', "Kycoo the Ghost Destroyer" }, { 'h', "Aleister the Invoker" }, { 'g', "Invocation" } }, EFFECT + 1 },
+	{ 87818869, { { 'f', "Number 39: Utopia" }, { 'e', "Number 99: Utopic Dragon" }, { 'F', "Breaker the Magical Warrior" } }, EFFECT + 1 },
+	{ 90011273, { { 'f', "Rokket Barrage" }, { 'f', "Starving Venom Fusion Dragon" }, { 'd', "Borrel Supplier" } }, EFFECT + 0 }, // Breachborrel Dragon
+	{ 10307853, { { 's', "Garden of Talistones" }, { 'd', "Skill Drain" }, { 'd', "Call of the Haunted" }, { 'd', "Gravity Bind" }, { 'd', "Rivalry of Warlords" }, { 'd', "Gozen Match" } }, EFFECT + 1 }, // Garden of Talistones
+	{ 53481938, { { 'f', "Rokket Barrage" }, { 'f', "Booster Dragon" } }, EFFECT + 1 }, // Rokket Barrage
+	{ 34298391, { { 's', "Mind Scan" }, { 'g', "Toon Summoned Skull" }, { 'g', "Toon Table of Contents" } }, EFFECT + 1 }, // Mind Scan
+	{ 10673071, { { 'f', "Virakam, the Divine Spirit of Artifice" }, { 'f', "Invoked Sorath" }, { 'g', "Mystical Elf" }, { 'H', "Effect Veiler" }, { 'H', "Effect Veiler" }, { 'H', "Effect Veiler" } }, EFFECT + 2 },
+	{ 6361316, { { 'd', "Aroma Jar" } }, EFFECT + 0 }, // WAKE CUP! Kuro
+	{ 33302589, { { 'f', "Constellar Castor" }, { 'f', "Constellar Pollux" }, { 'e', "Constellar Omega" }, { 'H', "Pot of Greed" }, { 'H', "Raigeki" } }, EFFECT + 1 },
+	{ 38984832, { { 'h', "Summoned Skull" } }, ACTIVATED }, // GMX 55th Experiment Report
+	{ 43989315, { { 'g', "Invoked Sorath" }, { 'g', "Aleister the Invoker" }, { 'g', "Mystical Elf" }, { 'f', "Summoned Skull" } }, EFFECT + 1 },
 };
 
 struct Outcome { bool locked = false; int turns = 0; };
@@ -194,6 +276,9 @@ static Outcome play_new(const Deck& d0, const Deck& d1, int level0, int level1, 
 				const uint32_t code = ch.triggering_effect->get_handler()->data.code;
 				g_used[code] |= 1;
 				g_effects[code].insert(ch.triggering_effect->description & 0xf);
+				// an effect that an Xyz Monster has from its material carries the material's button text
+				const uint32_t text_of = ch.triggering_effect->description >> 4;
+				if(text_of != code && g_info.count(text_of)) g_effects[text_of].insert(ch.triggering_effect->description & 0xf);
 			}
 		for(int p = 0; p < 2; ++p) {
 			for(auto c : f->player[p].list_mzone) if(c) g_used[c->data.code] |= 2;

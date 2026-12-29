@@ -368,7 +368,7 @@ end
 -- A card in hand used as Synchro Material: in EDOPro's scripts the value of the effect is the filter for those cards, in
 -- ours a number (their limit), which EDOPro's Synchro procedure cannot use.
 function EDO_HAND_FILTER(te)
-	if G.type(te:GetValue())=="function" then return te end
+	if te and G.type(te:GetValue())=="function" then return te end
 	return {GetValue=function() return function() return false end end}
 end
 -- Cards made for our own engine and the converted ones can be in the same duel, and what they hand each other differs.
