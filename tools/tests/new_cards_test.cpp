@@ -223,6 +223,9 @@ static const std::vector<Setup> SETUPS = {
 	{ 33302589, { { 'f', "Constellar Castor" }, { 'f', "Constellar Pollux" }, { 'e', "Constellar Omega" }, { 'H', "Pot of Greed" }, { 'H', "Raigeki" } }, EFFECT + 1 },
 	{ 38984832, { { 'h', "Summoned Skull" } }, ACTIVATED }, // GMX 55th Experiment Report
 	{ 43989315, { { 'g', "Invoked Sorath" }, { 'g', "Aleister the Invoker" }, { 'g', "Mystical Elf" }, { 'f', "Summoned Skull" } }, EFFECT + 1 },
+	{ 10000101, { { 'h', "Polymerization" }, { 'h', "The Winged Dragon of Ra" }, { 'h', "Helpoemer, Chanter of the Sun God" }, { 'h', "Gil Garth, Exterminator of the Sun God" }, { 'h', "Viser Des Shock, Tormentor of the Sun God" } }, SUMMONED }, // Ra, Sun God of Darkness
+	{ 10000101, { { 'f', "The Winged Dragon of Ra, Sun God of Darkness" }, { 'h', "Sun God Domination" }, { 'F', "Summoned Skull" } }, EFFECT + 0 },
+	{ 10000101, { { 'f', "The Winged Dragon of Ra, Sun God of Darkness" }, { 'F', "Summoned Skull" } }, EFFECT + 1 },
 	{ 11911336, { { 'd', "Aussa the Earth Charmer" }, { 'd', "Eria the Water Charmer" }, { 'd', "Hiita the Fire Charmer" }, { 'd', "Wynn the Wind Charmer" } }, EFFECT + 0 }, // Spellbook of the Grand Circle
 	{ 11911336, { { 'g', "Spellbook of the Grand Circle" }, { 'h', "Aussa the Earth Charmer" }, { 'h', "Familiar-Possessed - Aussa" }, { 'e', "Garura, Wings of Resonant Life" } }, EFFECT + 1 },
 	{ 13023431, { { 'f', "Chevreuil, Hunting Scout of the Deep Forest" }, { 'f', "Gilford the Legend" }, { 'g', "Marauding Captain" }, { 'F', "Kuriboh" }, { 'F', "Kuriboh" } }, EFFECT + 1 },

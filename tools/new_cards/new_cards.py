@@ -72,6 +72,9 @@ class Sources:
     def __init__(self, work):
         self.work = work
         self.data = rows(self.path("ygopro-database", "locales", "en-US", "cards.cdb"))
+        self.source_id = {ours: int(theirs) for theirs, ours in OVERRIDES["our_id"].items()}
+        for ours, theirs in self.source_id.items():
+            self.data[ours] = dict(self.data.pop(theirs), id=ours, alias=0)
         self.cards = []
         for f in glob.glob(self.path("yaml-yugi", "data", "cards", "*.json")):
             self.cards.append(json.load(open(f, encoding="utf-8")))
@@ -87,7 +90,7 @@ class Sources:
         return os.path.join(self.work, *parts)
 
     def native(self, code):
-        p = self.path("ygopro-scripts", "c%d.lua" % code)
+        p = self.path("ygopro-scripts", "c%d.lua" % self.source_id.get(code, code))
         return p if os.path.exists(p) else None
 
     def ignis(self, code, name):
@@ -569,6 +572,12 @@ def report(src):
                 "normal monster" if src.data[code]["type"] & NORMAL else "NO SCRIPT"
             print("  %9d  %-6s  %s" % (code, {1: "OCG", 2: "TCG", 3: "both"}.get(pool(src, code, card) & 3, "?"),
                                        card["name"]["en"]) + ("" if origin == "native" else "  [%s]" % origin))
+    by_hand = sorted(n for n, c in waiting.items() if c.get("konami_id"))
+    if by_hand:  # like the Egyptian Gods: printed with no passcode, so only their ID in the card data tells them apart
+        print("\nprinted without a passcode, to add by hand (overrides.json, \"printed\"): %s" % "; ".join(by_hand))
+        for n in by_hand:
+            print("  IDs with that name in the card data: %s" % [c for c, r in src.data.items() if plain(r["name"]) == plain(n)])
+            del waiting[n]
     print("\nannounced, no passcode or Konami ID yet (waiting): %d" % len(waiting))
     groups = collections.defaultdict(list)
     for name, card in waiting.items():

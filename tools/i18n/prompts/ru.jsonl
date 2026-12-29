@@ -5940,7 +5940,6 @@
 {"en": "Make the opponent send 1 card to the Graveyard", "text": "Заставить противника отправить 1 карту на Кладбище"}
 {"en": "Make the opponent send 1 monster to the GY", "text": "Заставить противника отправить 1 монстра на Кладбище"}
 {"en": "Make the opponent send cards", "text": "Заставить противника отправить карты"}
-{"en": "Make the opponent send monsters to the GY", "text": "Заставить противника отправить монстров на Кладбище"}
 {"en": "Make the opponent's monster's ATK 0", "text": "Сделать ATK монстра противника 0"}
 {"en": "Make the second attack", "text": "Совершить вторую атаку"}
 {"en": "Make the summoned monster gain ATK ?", "text": "Дать призванному монстру ATK?"}
@@ -8002,7 +8001,6 @@
 {"en": "Select the \"Penguin\" monster in hand or field whose Level will be reduced.", "text": "Выбрать монстра \"Penguin\" в руке или на поле, Уровень которого будет понижен."}
 {"en": "Select the Attack Position monster with the highest ATK", "text": "Выбрать монстра в Позиции Атаки с наибольшей ATK"}
 {"en": "Select the Attack Position monster with the lowest ATK", "text": "Выбрать монстра в Позиции Атаки с наименьшей ATK"}
-{"en": "Select the Monster Zones to send monsters to the GY from", "text": "Выбрать Зоны Монстров, из которых монстры отправятся на Кладбище"}
 {"en": "Select the Set card cannot be activated this turn.", "text": "Выбрать выложенную карту, которую нельзя активировать в этом ходу."}
 {"en": "Select the Xyz Monster whose effect will be activated", "text": "Выбрать Монстра Икс, эффект которого будет активирован"}
 {"en": "Select the card to add to the Extra Deck face-up", "text": "Выбрать карту, чтобы добавить лицом вверх в Дополнительную Колоду"}
@@ -12546,7 +12544,6 @@
 {"en": "When a monster on the field activates its effect, except \"Bunny Instruct-ear\" (Quick Effect): You can place 1 Bunny Ears Counter on that monster.", "text": "Когда монстр на поле, кроме \"Bunny Instruct-ear\", активирует свой эффект (Быстрый Эффект): Вы можете поместить 1 Счётчик Кроличьих Ушей на этого монстра."}
 {"en": "When a monster(s) is Normal or Special Summoned: You can increase its Level by 1.", "text": "Когда монстр(ы) призван(ы) Обычным или Особым Призывом: Вы можете повысить его Уровень на 1."}
 {"en": "When a monster(s) is destroyed by this card's previous effect: Target an equal number of face-up monsters your opponent controls; this card gains ATK equal to those monsters' total original ATK until the end of your next turn.", "text": "Когда монстр(ы) уничтожен(ы) предыдущим эффектом этой карты: Выбрать целью равное число монстров лицом вверх под контролем противника; эта карта получает ATK, равную суммарной исходной ATK этих монстров, до конца вашего следующего хода."}
-{"en": "When an attack is declared involving this card: You can pay LP so that you only have 1 left; this card gains ATK/DEF equal to the amount of LP paid and the total ATK of all \"Sun God\" monsters currently in your GY", "text": "Когда объявляется атака с участием этой карты: Вы можете заплатить столько LP, чтобы у вас осталось только 1; эта карта получает ATK/DEF, равные заплаченным LP и суммарной ATK всех монстров \"Sun God\" на вашем Кладбище на данный момент"}
 {"en": "When an attack is declared involving your \"Battlin' Boxer\" monster and an opponent's monster: Send 1 \"Battlin' Boxer\" monster from your hand or Deck to the GY, and if you do, attach that opponent's monster to this card as material.", "text": "Когда объявляется атака с участием вашего монстра \"Battlin' Boxer\" и монстра противника: Отправить 1 монстра \"Battlin' Boxer\" из вашей руки или Колоды на Кладбище, и если это сделано, прикрепить этого монстра противника к этой карте как материал."}
 {"en": "When an opponent's monster attacks: Target the attacking monster; change that target to Defense Position", "text": "Когда атакует монстр противника: Выбрать целью атакующего монстра; перевести эту цель в Позицию Защиты"}
 {"en": "When an opponent's monster declares an attack with this card: You can activate Trap Card(s) from your hand.", "text": "Когда монстр противника объявляет атаку на эту карту: Вы можете активировать Карту(ы) Ловушки из вашей руки."}

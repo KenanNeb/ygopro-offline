@@ -1,6 +1,9 @@
 {
- "_note": "What the sources do not know yet, checked by hand. printed: cards Konami has printed though the list has no Konami ID or passcode for them. tcg_out: TCG sets that are out though the card data still says OCG only. archetypes: archetypes that cards the game already had belong to since a newer card names them. temporary: cards that were added under a temporary ID before they had their official one (old ID: official ID); saved decks keep working through the renames table of expansions/konami.cdb. buttons: button texts the card data leaves empty though the script uses them, and texts of cards that only hold their name. names: archetypes, and names inside card texts, that got another English name when they were printed in English. printed_name: English names that the list has wrong. anime: official cards that stay allowed in the Anime card pool too.",
- "printed": [85211100, 10000110],
+ "_note": "What the sources do not know yet, checked by hand. printed: cards Konami has printed though the list has no Konami ID or passcode for them. our_id: cards whose ID in the card data is the ID of another card here (10000100 is an artwork of Black Luster Soldier): the ID they get instead. tcg_out: TCG sets that are out though the card data still says OCG only. archetypes: archetypes that cards the game already had belong to since a newer card names them. temporary: cards that were added under a temporary ID before they had their official one (old ID: official ID); saved decks keep working through the renames table of expansions/konami.cdb. buttons: button texts the card data leaves empty though the script uses them, and texts of cards that only hold their name. names: archetypes, and names inside card texts, that got another English name when they were printed in English. printed_name: English names that the list has wrong. anime: official cards that stay allowed in the Anime card pool too.",
+ "printed": [85211100, 10000110, 10000101],
+ "our_id": {
+  "10000100": 10000101
+ },
  "tcg_out": {
   "GLVI": "2026-12-04"
  },
@@ -53,6 +56,8 @@
   "100242025": 58288218,
   "100242026": 85672957,
   "100463001": 10000110,
+  "101403030": 10000101,
+  "101403130": 10000101,
   "101302201": 67322708,
   "101302202": 93317313,
   "101302203": 20715411,
@@ -72,5 +77,5 @@
   "101403072": 43266500,
   "101403073": 79654215
  },
- "anime": [97426608, 10000110, 82951145, 18446859, 45430558, 81839663, 64740385, 58406693, 85804398, 43266500, 79654215]
+ "anime": [97426608, 10000110, 10000101, 82951145, 18446859, 45430558, 81839663, 64740385, 58406693, 85804398, 43266500, 79654215]
 }

@@ -11,6 +11,9 @@
 //   - "Obelisk the Tormentor, the Pharaoh's Memory": drawn by "Pot of Greed" after "Dark Hole" destroyed
 //     3 of your monsters this turn: Special Summon them, Tribute them, Special Summon Obelisk, destroy the
 //     opponent's monsters and halve their LP
+//   - "The Winged Dragon of Ra, Sun God of Darkness" (expansions/konami.cdb): Fusion Summon it with Ra and
+//     3 printed "Sun God" monsters, discard 2 "Sun God" cards to send 2 of 3 monsters to the GY, stay on the
+//     field through "Dark Hole", then attack with the LP paid and the ATK of the "Sun God" monsters in the GY
 // Build and run from the repository root:
 //   g++ -O2 -std=c++17 -o tools/script_check/egyptian_god_test tools/script_check/egyptian_god_test.cpp \
 //       bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3 && tools/script_check/egyptian_god_test
@@ -33,6 +36,9 @@ static constexpr uint32_t FILLER = 89631139; // Blue-Eyes White Dragon
 static constexpr uint32_t CYBER_DRAGON = 70095154, WARWOLF = 69247929; // Effect / Normal Monster
 static constexpr uint32_t DARK_HOLE = 53129443, POT_OF_GREED = 55144522;
 static constexpr uint32_t DAI_SOJO = 41090784; // Ice Barrier monsters can't be destroyed by Spell/Trap effects
+static constexpr uint32_t DARKNESS_RA = 10000101, RA = 10000010, POLYMERIZATION = 24094653;
+static constexpr uint32_t HELPOEMER = 82951145, GIL_GARTH = 45430558, VISER = 81839663; // ATK 2000, 1800, 800
+static constexpr uint32_t IMMORTAL_SUN_GOD = 58406693, SUN_GOD_DOMINATION = 43266500;
 static std::unordered_map<uint32_t, card_data> g_cards;
 static std::vector<uint8_t> g_buf;
 static std::vector<std::string> g_errors;
@@ -100,6 +106,7 @@ static void load_db(const char* path) {
 
 static int g_fail = 0;
 static uint32_t g_chain_code = 0;
+static uint8_t g_select = 0; // how many cards the next choice of cards takes, if more than it must
 static void check(bool ok, const char* what, long got, long want) {
 	std::printf("%s %s (got %ld, want %ld)\n", ok ? "ok  " : "FAIL", what, got, want);
 	if(!ok) ++g_fail;
@@ -130,6 +137,17 @@ static uint16_t run(intptr_t pduel) {
 			set_responseb(pduel, resp);
 			break;
 		}
+		case PROCESSOR_SELECT_DISFIELD: { // as many zones as asked, the first ones that can be chosen
+			uint8_t resp[96] = {}, n = 0;
+			for(uint8_t bit = 0; bit < 32 && n < (uint8_t)u.arg3; ++bit) {
+				if((uint32_t)u.arg2 & (1u << bit)) continue;
+				resp[3 * n] = (uint8_t)(bit < 16 ? u.arg1 : 1 - u.arg1);
+				resp[3 * n + 1] = (bit & 8) ? LOCATION_SZONE : LOCATION_MZONE;
+				resp[3 * n++ + 2] = bit & 7;
+			}
+			set_responseb(pduel, resp);
+			break;
+		}
 		case PROCESSOR_SELECT_UNSELECT_CARD:
 			if(!f->core.select_cards.empty()) {
 				uint8_t resp[2] = { 1, 0 };
@@ -140,6 +158,7 @@ static uint16_t run(intptr_t pduel) {
 		case PROCESSOR_SELECT_CARD: {
 			uint8_t min = (uint8_t)(u.arg2 & 0xff);
 			if(!min) min = 1;
+			if(g_select > min) { min = g_select; g_select = 0; }
 			uint8_t resp[64] = { min };
 			for(uint8_t i = 0; i < min; ++i) resp[i + 1] = i;
 			set_responseb(pduel, resp);
@@ -321,6 +340,56 @@ static void pharaoh_obelisk_duel() {
 	end_duel(pduel);
 }
 
+static void darkness_ra_duel() {
+	std::printf("-- The Winged Dragon of Ra, Sun God of Darkness\n");
+	intptr_t pduel = create_duel(17);
+	field* f = ((duel*)pduel)->game_field;
+	set_player_info(pduel, 0, 8000, 0, 1);
+	set_player_info(pduel, 1, 20000, 0, 1);
+	for(uint8_t p = 0; p < 2; ++p)
+		for(int i = 0; i < 35; ++i) new_card(pduel, FILLER, p, p, LOCATION_DECK, 0, POS_FACEDOWN_DEFENSE);
+	for(uint32_t code : { POLYMERIZATION, RA, HELPOEMER, GIL_GARTH, VISER, IMMORTAL_SUN_GOD, SUN_GOD_DOMINATION, DARK_HOLE })
+		new_card(pduel, code, 0, 0, LOCATION_HAND, 0, POS_FACEDOWN_DEFENSE);
+	new_card(pduel, DARKNESS_RA, 0, 0, LOCATION_EXTRA, 0, POS_FACEDOWN_DEFENSE);
+	new_card(pduel, CYBER_DRAGON, 1, 1, LOCATION_MZONE, 0, POS_FACEUP_ATTACK);
+	new_card(pduel, WARWOLF, 1, 1, LOCATION_MZONE, 2, POS_FACEUP_ATTACK);
+	new_card(pduel, FILLER, 1, 1, LOCATION_MZONE, 4, POS_FACEUP_ATTACK);
+	start_duel(pduel, (4u << 16) | DUEL_PSEUDO_SHUFFLE | DUEL_ATTACK_FIRST_TURN);
+
+	uint16_t t = run(pduel);
+	check(t == PROCESSOR_SELECT_IDLECMD, "player 0 is in Main Phase 1", t, PROCESSOR_SELECT_IDLECMD);
+	auto& p0 = f->player[0];
+	auto& p1 = f->player[1];
+	t = activate(pduel, f, POLYMERIZATION, "Polymerization can be activated with Ra and 3 Sun God monsters");
+	check(count(p0.list_mzone, DARKNESS_RA) == 1, "it was Fusion Summoned", count(p0.list_mzone, DARKNESS_RA), 1);
+	long gone = count(p0.list_grave, RA) + count(p0.list_grave, HELPOEMER) + count(p0.list_grave, GIL_GARTH) + count(p0.list_grave, VISER);
+	check(gone == 4, "Ra and the 3 Sun God monsters were its materials", gone, 4);
+
+	g_select = 2;
+	t = activate(pduel, f, DARKNESS_RA, "its Quick Effect can be activated in the Main Phase");
+	check(count(p0.list_hand, IMMORTAL_SUN_GOD) + count(p0.list_hand, SUN_GOD_DOMINATION) == 0, "2 Sun God cards were discarded",
+		count(p0.list_hand, IMMORTAL_SUN_GOD) + count(p0.list_hand, SUN_GOD_DOMINATION), 0);
+	check(count(p1.list_grave, CYBER_DRAGON) == 1 && count(p1.list_grave, WARWOLF) == 1 && count(p1.list_mzone, FILLER) == 1,
+		"the monsters in the 2 chosen zones went to the GY, the third stays", (long)p1.list_grave.size(), 2);
+
+	t = activate(pduel, f, DARK_HOLE, "Dark Hole can be activated");
+	check(count(p1.list_mzone, FILLER) == 0 && count(p0.list_mzone, DARKNESS_RA) == 1,
+		"Dark Hole destroys the opponent's monster but not Ra", count(p0.list_mzone, DARKNESS_RA), 1);
+
+	set_responsei(pduel, 6); // to the Battle Phase
+	t = run(pduel);
+	check(t == PROCESSOR_SELECT_BATTLECMD, "player 0 is in the Battle Phase", t, PROCESSOR_SELECT_BATTLECMD);
+	g_chain_code = DARKNESS_RA;
+	set_responsei(pduel, 1); // attack with the first monster
+	t = run(pduel);
+	check(p0.lp == 1, "LP were paid down to 1", (long)p0.lp, 1);
+	card* ra = p0.list_mzone[5] ? p0.list_mzone[5] : p0.list_mzone[0];
+	const long want = 7999 + 2000 + 1800 + 800;
+	check(ra && ra->get_attack() == want, "its ATK is the LP paid + the ATK of the Sun God monsters in the GY", ra ? ra->get_attack() : -1, want);
+	check(p1.lp == 20000 - want, "player 1 took that much damage", (long)p1.lp, 20000 - want);
+	end_duel(pduel);
+}
+
 int main() {
 	load_db("cards.cdb");
 	load_db("expansions/konami.cdb");
@@ -331,6 +400,7 @@ int main() {
 	musketeers_duel();
 	lightning_negate_duel();
 	pharaoh_obelisk_duel();
+	darkness_ra_duel();
 	for(auto& e : g_errors) std::printf("script: %s\n", e.c_str());
 	check(g_errors.empty(), "no script errors", (long)g_errors.size(), 0);
 	std::printf(g_fail ? "FAILED %d\n" : "PASSED\n", g_fail);
