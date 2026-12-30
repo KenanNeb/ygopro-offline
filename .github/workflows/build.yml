@@ -361,6 +361,11 @@ jobs:
         g++ -O2 -std=c++17 -o tools/script_check/gallant_bandit_test tools/script_check/gallant_bandit_test.cpp gframe/duel_ai.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
         tools/script_check/gallant_bandit_test
 
+    - name: Dark Luster Magician (fan card) in a duel
+      run: |
+        g++ -O2 -std=c++17 -o tools/script_check/dark_luster_test tools/script_check/dark_luster_test.cpp gframe/duel_ai.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3
+        tools/script_check/dark_luster_test
+
     - name: Every anime card's and new printed card's script loads
       run: |
         g++ -O2 -std=c++17 -o tools/script_check/script_check tools/script_check/script_check.cpp bin/release/libocgcore.a bin/release/liblua.a -Ilua/src -lsqlite3

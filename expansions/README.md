@@ -50,6 +50,10 @@ and OCG/TCG card pools as well, as printed.
   Tributes in the target of a summon procedure, which our engine never calls (it would Summon with none).
 - custom: Egyptian God support proposed by TeamSamuraiX1 (IDs 260000101-260000106, scripts in
   `tools/edopro_compat/custom/`)
+- custom: "Dark Luster Magician" (260000107), a fan card seen only as a picture; its maker is unknown, and Konami's
+  card database has no such card. The picture's text says "in your G Spell & Trap Zone" and gives the negate no
+  limit; here it is "in your GY or Spell & Trap Zone", once per turn, so it cannot stop every card of a duel.
+  Test: `tools/script_check/dark_luster_test.cpp`
 
 Rebuild (after `build_bundle.py`):
 ```
